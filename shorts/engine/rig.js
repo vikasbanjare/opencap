@@ -12,6 +12,7 @@ export const POSES = {
   give: { aL: [30, 88], aR: [130, 8], lean: .06, elbow: 14 }, reach: { aL: [120, 20], aR: [134, 4], lean: .15, elbow: 10 }, plead: { aL: [-76, -6], aR: [-76, -6], tilt: .1, headY: 14, sq: .95, elbow: 40 },
   facepalm: { aL: [34, 90], aR: [-34, -222], tilt: .1, headY: 10, elbow: 86 }, eat: { aL: [-60, 40], aR: [-72, -66], elbow: 44 }, slump: { aL: [30, 104], aR: [30, 104], sq: .92, headY: 26, tilt: .1 },
   hug: { aL: [104, 26], aR: [120, 30], lean: .16, tilt: .14, elbow: 26 }, scared: { aL: [-70, -56], aR: [-70, -56], sq: 1.06, lean: -.1, elbow: 34 }, stomp: { aL: [46, 74], aR: [46, 74], sq: .94, headY: 6, elbow: 30 },
+  hands: { aL: [16, 84], aR: [62, 66], elbow: 12, tilt: .05 },
   sleep: { aL: [24, 96], aR: [24, 96], tilt: .2, headY: 26, sq: .96 }, twirl: { aL: [104, 24], aR: [104, 24], tilt: -.08, sq: 1.04 }, sip: { aL: [-66, -34], aR: [-66, -34], elbow: 42, headY: 4 },
 }
 // eye: dot | happy | closed | heart | squeeze | star | flat ; brow: angle(+ = angry), height ; mouth: curve(+ = smile), open

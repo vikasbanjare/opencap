@@ -3,7 +3,7 @@ import { createCanvas, GlobalFonts } from '@napi-rs/canvas'
 import { spawn } from 'node:child_process'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { once } from 'node:events'
-import { drawActor, blankActor, POSES, FACES, INK, heart, star, PROPS, PLUSH } from './rig.js'
+import { drawActor, blankActor, POSES, FACES, INK, heart, star, drawProp, PROPS, PLUSH } from './rig.js'
 import { drawPlush } from './plush.js'
 import { SETS } from './sets.js'
 const F = new URL('../node_modules/@fontsource/baloo-2/files/', import.meta.url).pathname
@@ -30,7 +30,7 @@ function bgCanvas(name, t, soft) {
 // --- state ---
 const NUM = Object.keys(blankActor()), A = {}, V = {}, G = {}
 for (const w of ['lolo', 'tuk']) { A[w] = blankActor(); V[w] = {}; G[w] = { on: false, x: w === 'lolo' ? -215 : 215, y: 0, pose: 'idle', face: 'neutral', hold: null, holdN: 1, look: null, walk: { p: 0, k: 0 }, hopT: -9 } }
-let set = 'living', items = [], opt = { pull: 0 }, cam = { x: 0, y: -390, z: 1 }, camT = { ...cam }, camBase = { ...cam }, camMode = 'two', push = 0, camStart = 0, shakeT = -9, shakeA = 0, cutT = -9, setT = -9, fxs = [], bi = -1
+let set = 'living', items = [], opt = { pull: 0 }, crab = null, cam = { x: 0, y: -390, z: 1 }, camT = { ...cam }, camBase = { ...cam }, camMode = 'two', push = 0, camStart = 0, shakeT = -9, shakeA = 0, cutT = -9, setT = -9, fxs = [], bi = -1
 const other = w => w === 'lolo' ? 'tuk' : 'lolo'
 function snap(w) { const t = target(w); for (const k of NUM) { A[w][k] = t[k]; V[w][k] = 0 } }
 function target(w) {
@@ -48,6 +48,8 @@ function frameCam(mode) {
 function enterBeat(b, t) {
   const hard = !!b.set
   if (b.set) { set = b.set; items = []; opt = { pull: 0 }; setT = bi ? t : -9; for (const w of ['lolo', 'tuk']) { G[w].on = false; G[w].sit = false; G[w].shell = false; G[w].hold = null; G[w].y = PLUSH && SETS[set].counter ? (w === 'lolo' ? -150 : -45) : 0; G[w].look = null } }
+  if (hard) crab = null
+  if (b.crab) crab = { x: b.crab.from ?? crab?.x ?? 700, y: 60, k: 0, ...crab, ...(b.crab.from !== undefined ? { x: b.crab.from } : {}), v: b.crab.speed ?? 9, tx: b.crab.x ?? crab?.tx, ice: b.crab.ice ?? crab?.ice, y0: b.crab.y ?? crab?.y0 ?? 60 }
   if (b.table) items = b.table
   if (b.pull !== undefined) opt.pullT = b.pull
   for (const w of ['lolo', 'tuk']) { // state changes
@@ -72,6 +74,7 @@ function step(t) {
     for (const k of NUM) { if (k === 'x') { const d = T.x - a.x, m = (g.run ? 22 : 13); a.x += clamp(d, -m, m); const mv = Math.min(1, Math.abs(d) / 24); g.walk.k += (mv - g.walk.k) * .35; g.walk.p += .36 * g.walk.k; if (mv > .5) g.walkDir = Math.sign(d); continue }
       v[k] = (v[k] || 0) * .62 + (T[k] - a[k]) * .2; a[k] += v[k] }
   }
+  if (crab) { const d = crab.tx - crab.x; crab.x += clamp(d, -crab.v, crab.v); crab.k += ((Math.abs(d) > 2 ? 1 : 0) - crab.k) * .3 }
   const z = 1 + push * Math.min(1, (t - camStart) / 3), live = frameCam(camMode); // follow walkers gently
   camT = { x: lerp(camBase.x, live.x, .6), y: camBase.y, z: camBase.z * z }; for (const k of ['x', 'y', 'z']) cam[k] += (camT[k] - cam[k]) * .13
 }
@@ -95,6 +98,12 @@ function drawFx(t) {
     if (f.k === 'crumbs') for (let i = 0; i < 10; i++) { const q = e * 1.4 - (i % 5) * .06; if (q < 0) continue; c.fillStyle = '#ffd25e'; c.beginPath(); c.arc(hx + (hash(i) - .5) * 260 * (.3 + q), hy + 60 - 120 * q + 330 * q * q, 7, 0, TAU); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke() }
     c.restore()
   }
+}
+function drawCrab(t) { // a small scene-stealer; opt in with "crab": { "x", "from", "ice" }
+  const k = crab.k, e = '#b95a55', f = '#f28b7d', w = Math.sin(t * 34) * k; c.save(); c.translate(crab.x, crab.y0 - Math.abs(w) * 5); c.lineCap = 'round'; c.strokeStyle = e
+  for (const s of [-1, 1]) { c.lineWidth = 8; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(s * 34, -16 + i * 6); c.lineTo(s * (66 + i * 3), -14 + i * 9 + w * (i % 2 ? 7 : -7)); c.lineTo(s * (72 - i * 4), 8 + i * 3); c.stroke() } const up = crab.ice ? -78 : -40 + Math.sin(t * 5 + s) * 5; c.lineWidth = 10; c.beginPath(); c.moveTo(s * 44, -30); c.quadraticCurveTo(s * 70, -46, s * (crab.ice ? 26 : 66), up); c.stroke(); c.beginPath(); c.ellipse(s * (crab.ice ? 26 : 68), up - 8, 17, 14, 0, 0, TAU); c.fillStyle = f; c.fill(); c.lineWidth = 5; c.stroke() }
+  c.beginPath(); c.ellipse(0, -28, 54, 36, 0, 0, TAU); c.fillStyle = f; c.fill(); c.lineWidth = 6; c.stroke(); for (const s of [-1, 1]) { c.fillStyle = INK; c.beginPath(); c.arc(s * 17, -36, 6.5, 0, TAU); c.fill() } c.strokeStyle = INK; c.lineWidth = 4; c.beginPath(); c.arc(0, -28, 9, .3, Math.PI - .3); c.stroke()
+  if (crab.ice) { c.translate(0, -112); c.scale(1.05, 1.05); drawProp(c, 'icecream', t) } c.restore()
 }
 function txt(s, x, y, size, fill, stroke = 18, align = 'center') { c.font = `${size}px ${FONT}`; c.textAlign = align; c.textBaseline = 'middle'; c.lineJoin = 'round'; if (stroke) { c.strokeStyle = INK; c.lineWidth = stroke; c.strokeText(s, x, y) } c.fillStyle = fill; c.fillText(s, x, y) }
 function captions(t) {
@@ -121,13 +130,14 @@ function draw(t) {
   const z = cam.z * (1 + Math.max(0, 1 - (t - cutT) / .2) * .03); const bgHalf = W / 2 / z, cx = clamp(cam.x, -BX + bgHalf + 30, BX - bgHalf - 30)
   c.setTransform(z, 0, 0, z, W / 2 - cx * z + dx, 960 - cam.y * z + dy); const soft = z > 1.3
   c.drawImage(bgCanvas(set, t, soft), -BX, -BY, BGW, BGH)
-  if (PLUSH) { c.fillStyle = S.night ? 'rgba(150,140,210,.25)' : 'rgba(255,248,238,.42)'; c.fillRect(-BX, -BY, BGW, BGH) } // quieter backgrounds
+  if (PLUSH && set !== 'beach') { c.fillStyle = S.night ? 'rgba(150,140,210,.25)' : 'rgba(255,248,238,.42)'; c.fillRect(-BX, -BY, BGW, BGH) } // quieter backgrounds
   const ray = fxs.find(f => f.k === 'rays' && t >= f.t); if (ray) { const [hx, hy] = headPos(ray.who); c.save(); c.globalAlpha = .92; c.fillStyle = ray.color || '#ff5a5f'; c.fillRect(-1500, -2000, 3000, 3200); c.translate(hx, hy); c.fillStyle = 'rgba(255,255,255,.22)'; for (let i = 0; i < 18; i++) { const a = i * TAU / 18 + Math.floor(t * 12) * .05; c.beginPath(); c.moveTo(Math.cos(a) * 170, Math.sin(a) * 170); c.lineTo(Math.cos(a - .09) * 2200, Math.sin(a - .09) * 2200); c.lineTo(Math.cos(a + .09) * 2200, Math.sin(a + .09) * 2200); c.fill() } c.restore() }
   const order = ['lolo', 'tuk'].filter(w => G[w].on); if (b.front && order.includes(b.front)) order.sort((p, q) => (p === b.front) - (q === b.front))
   const flash = t - cutT
   for (const w of order) { const g = G[w], dir = g.walk.k > .4 && g.walkDir ? g.walkDir : A[w].look < -.15 ? -1 : A[w].look > .15 ? 1 : w === 'lolo' ? 1 : -1, hp = t - g.hopT;
     if (PLUSH && set === 'cafe') { c.fillStyle = '#b77d62'; c.strokeStyle = INK; c.lineWidth = 7; c.beginPath(); c.roundRect(A[w].x - 16, A[w].y, 32, 90 - A[w].y, 6); c.fill(); c.stroke(); c.beginPath(); c.ellipse(A[w].x, A[w].y + 8, 130, 24, 0, 0, TAU); c.fillStyle = '#ff9f9f'; c.fill(); c.stroke() }
     (PLUSH ? drawPlush : drawActor)(c, w, A[w], FACES[g.face] || FACES.neutral, { t, talk: talkOf(w, t), blink: ray || g.face === 'furious' || g.face === 'shock' ? 0 : blinkAt(w, t), walk: g.walk, hold: g.hold, holdN: g.holdN, dir, hop: hp < .45 ? Math.abs(Math.sin(hp / .225 * Math.PI)) * 60 * (1 - hp) : 0, noShadow: g.sit || set === 'bedroom' || S.counter }) }
+  if (crab) drawCrab(t)
   if (S.fg && !ray) S.fg(c, t, items, opt)
   drawFx(t)
   c.setTransform(1, 0, 0, 1, 0, 0); S.over?.(c, t)

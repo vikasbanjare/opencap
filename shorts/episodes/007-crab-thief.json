@@ -1,0 +1,21 @@
+{ "id": "007-crab-thief", "cast": "plush", "music": "sweet", "seed": 71,
+  "hook": { "hi": "\"Meri ice cream mat khaana\"", "en": "\"Do NOT eat my ice cream\"" },
+  "title": { "hi": "Ice cream kisne khayi? 🍦🦀 | Pihu & Golu #shorts", "en": "Who ate the ice cream? 🍦🦀 | Pihu & Golu #shorts" },
+  "caption": { "hi": "Kekda chor hai... par akela nahi. 🦀🍦", "en": "The crab did it. But not alone. 🦀🍦" },
+  "beats": [
+    { "set": "beach", "front": "lolo", "cam": { "mode": "two", "push": 0.02 }, "lolo": { "x": -190, "pose": "give", "face": "suspicious", "hold": "icecream" }, "tuk": { "x": 185, "pose": "idle", "face": "happy" }, "who": "lolo", "line": { "hi": { "say": "इसे पकड़ो। खाना मत!", "cap": "Ise pakdo. Khaana MAT!" }, "en": "Hold this. Do NOT eat it!" }, "gap": 0.15 },
+    { "lolo": { "hold": null, "face": "happy", "pose": "idle" }, "tuk": { "hold": "icecream", "pose": "hold", "face": "soft" }, "who": "tuk", "line": { "hi": { "say": "मैं? कभी नहीं।", "cap": "Main? Kabhi nahi." }, "en": "Me? Never." }, "sfx": ["pop"], "gap": 0.1 },
+    { "lolo": { "x": -900 }, "tuk": { "look": "cam" }, "wait": 0.75, "sfx": [["step", 0.1], ["step", 0.28], ["step", 0.46]] },
+    { "cam": { "mode": "wide", "z": 1.12 }, "lolo": "exit", "tuk": { "x": 60, "pose": "sleep", "face": "sleep", "hold": "icecream" }, "crab": { "from": 640, "x": 235, "y": 50 }, "fx": { "k": "zzz", "who": "tuk" }, "wait": 1.6, "sfx": ["snore", ["tick", 0.1]] },
+    { "tuk": { "hold": null }, "crab": { "x": 235, "ice": true }, "wait": 0.5, "sfx": ["pop"], "mute": true },
+    { "crab": { "x": 430 }, "wait": 0.7, "sfx": [["tick", 0]] },
+    { "cam": "two", "who": "lolo", "lolo": { "x": -190, "from": -520, "face": "shock", "pose": "idle" }, "tuk": { "x": 185, "face": "shock", "pose": "scared", "look": "other", "hop": true }, "crab": { "from": 900, "x": 900 }, "line": { "hi": { "say": "मेरी आइसक्रीम कहाँ है?", "cap": "Meri ice cream kahan hai?" }, "en": "Where is my ice cream?" }, "sfx": ["boing"], "gap": 0.1 },
+    { "who": "tuk", "tuk": { "face": "scared", "pose": "plead" }, "fx": "sweat", "line": { "hi": { "say": "केकड़ा ले गया!", "cap": "Kekda le gaya!" }, "en": "A crab took it!" }, "gap": 0.1 },
+    { "who": "lolo", "lolo": { "face": "angry", "pose": "hips" }, "line": { "hi": { "say": "हाँ हाँ। केकड़ा।", "cap": "Haan haan. Kekda." }, "en": "Sure. A crab." }, "speed": 0.93, "gap": 0.2 },
+    { "cam": { "mode": "wide", "z": 1.12 }, "crab": { "from": 620, "x": -900, "y": 150, "ice": true, "speed": 16 }, "lolo": { "look": "right" }, "tuk": { "look": "right" }, "wait": 1.4, "sfx": [["tick", 0]], "mute": true },
+    { "lolo": { "look": "left", "face": "shock", "pose": "idle" }, "tuk": { "look": "left", "face": "smug", "pose": "idle" }, "wait": 1.1, "sfx": [["sparkle", 0.2]], "mute": true },
+    { "cam": { "mode": "two", "push": 0.02 }, "who": "lolo", "lolo": { "look": "other", "face": "sad", "pose": "shy" }, "tuk": { "look": "other", "face": "soft" }, "line": { "hi": { "say": "सॉरी, गोलू।", "cap": "Sorry, Golu." }, "en": "Sorry, Golu." }, "gap": 0.2 },
+    { "lolo": { "x": -175, "pose": "hands", "face": "joy" }, "tuk": { "x": 170, "pose": "hands", "face": "shut" }, "wait": 1.1, "fx": { "k": "hearts", "who": "lolo" }, "sfx": ["heart"] },
+    { "cam": { "mode": "low", "push": 0.05 }, "who": "tuk", "tuk": { "face": "smug", "look": "cam" }, "line": { "hi": { "say": "आधी मैंने खाई थी।", "cap": "Aadhi maine khayi thi." }, "en": "I ate half of it." }, "vol": 0.85, "gap": 0.1 },
+    { "lolo": { "face": "furious", "pose": "hips" }, "tuk": { "face": "scared", "shell": true, "pose": "idle" }, "wait": 0.8, "sfx": ["thud", "steam"], "fx": [{ "k": "steam", "who": "lolo" }], "shake": 0.6, "mute": true }
+  ] }

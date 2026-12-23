@@ -19,9 +19,7 @@ export function drawPlush(c, who, a, f, st) {
   const [W, H] = [p.W, p.H], body = () => { c.beginPath(); c.moveTo(0, -H); c.bezierCurveTo(W * (duck ? .98 : .8), -H, W * (duck ? 1.02 : .84), -H * .56, W * .98, -H * .3); c.bezierCurveTo(W * 1.12, -H * .06, W * .8, 0, 0, 0); c.bezierCurveTo(-W * .8, 0, -W * 1.12, -H * .06, -W * .98, -H * .3); c.bezierCurveTo(-W * (duck ? 1.02 : .84), -H * .56, -W * (duck ? .98 : .8), -H, 0, -H); c.closePath() }
   body(); c.fillStyle = p.shade; c.fill(); c.save(); body(); c.clip()
   c.fillStyle = a.red > .3 ? '#ffb08e' : p.skin; ell(c, -10, -H * .56, W * 1.04, H * .54); c.fill()
-  const g = c.createRadialGradient(-W * .35, -H * .82, 8, -W * .35, -H * .82, W * 1.2); g.addColorStop(0, p.light); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(-W * 1.3, -H - 9, W * 2.6, H + 18)
   c.fillStyle = p.light; c.globalAlpha = .75; ell(c, a.look * 14, -H * .17, W * .62, H * .2); c.fill()
-  c.lineWidth = 3.4; c.lineCap = 'round'; for (let i = 0; i < 150; i++) { const x = (h(i) - .5) * 2.2 * W, y = -h(i + 500) * H, q = h(i + 900) * .8 - .4; c.globalAlpha = .34; c.strokeStyle = i % 2 ? p.light : p.shade; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + q * 12, y + 8, x + q * 20, y + 17); c.stroke() }
   c.globalAlpha = 1; c.restore(); body(); c.strokeStyle = p.edge; c.lineWidth = 6; c.stroke()
   const top = clamp(a.gill / 2)
   if (duck) for (const [r, l] of [[-.5, 44], [0, 58], [.5, 42]]) { c.save(); c.translate(0, -H + 6); c.rotate(r * (.6 + top) + (1 - top * 2 > 0 ? (1 - top * 2) * .9 : 0) + Math.sin(t * 3 + r) * .08); fill(() => ell(c, 0, -l * .5, 11, l * .55), p.skin); c.restore() }

@@ -12,4 +12,4 @@ Publishing needs a `channel.json`:
 
     { "metricool_brand_id": "...", "timezone": "Asia/Kolkata", "language": "hi", "slots": ["10:00", "14:00", "19:00"], "media_host": "..." }
 
-Second cast (sample): `CAST=plush ./make.sh episodes/003-five-minutes.json hi` draws Pihu, a duckling, and Golu, a seal, in a softer plush style. In that cast the `shell` state makes Golu flop flat; stories that say "shell" in dialogue or captions (001, 005, and the 004 caption) still need rewriting for him.
+Second cast (sample): episodes with `"cast": "plush"`, such as 007, or any episode run with `CAST=plush`, draw Pihu, a duckling, and Golu, a seal, in a softer plush style. In that cast the `shell` state makes Golu flop flat; stories that say "shell" in dialogue or captions (001, 005, and the 004 caption) still need rewriting for him.
