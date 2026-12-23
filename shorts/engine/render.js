@@ -3,7 +3,8 @@ import { createCanvas, GlobalFonts } from '@napi-rs/canvas'
 import { spawn } from 'node:child_process'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { once } from 'node:events'
-import { drawActor, blankActor, POSES, FACES, INK, heart, star, PROPS } from './rig.js'
+import { drawActor, blankActor, POSES, FACES, INK, heart, star, PROPS, PLUSH } from './rig.js'
+import { drawPlush } from './plush.js'
 import { SETS } from './sets.js'
 const F = new URL('../node_modules/@fontsource/baloo-2/files/', import.meta.url).pathname
 for (const s of ['latin', 'latin-ext', 'devanagari']) GlobalFonts.registerFromPath(`${F}baloo-2-${s}-800-normal.woff2`, s === 'devanagari' ? 'BalooDev' : s === 'latin' ? 'Baloo' : 'BalooExt')
@@ -42,11 +43,11 @@ function target(w) {
 }
 function frameCam(mode) {
   const a = G.lolo, b = G.tuk, on = ['lolo', 'tuk'].filter(w => G[w].on), mid = on.length ? on.reduce((s, w) => s + G[w].x, 0) / on.length : 0, y = on.length ? Math.min(...on.map(w => G[w].y)) : 0
-  return { two: { x: mid, y: y - 330, z: 1.08 }, wide: { x: mid * .5, y: -430, z: .8 }, lolo: { x: a.x, y: a.y - 330, z: 1.72 }, tuk: { x: b.x, y: b.y - (b.shell ? 235 : 350), z: 1.62 }, loloMid: { x: a.x * .8, y: a.y - 320, z: 1.36 }, tukMid: { x: b.x * .8, y: b.y - 330, z: 1.32 }, low: { x: mid, y: y - 390, z: 1.2 }, table: { x: 0, y: -300, z: 1.75 } }[mode] || { x: mid, y: -330, z: 1 }
+  return { two: { x: mid, y: y - 330, z: 1.08 }, wide: { x: mid * .5, y: -430, z: .8 }, lolo: { x: a.x, y: a.y - (PLUSH ? 215 : 330), z: 1.72 }, tuk: { x: b.x, y: b.y - (b.shell ? 235 : 350), z: 1.62 }, loloMid: { x: a.x * .8, y: a.y - (PLUSH ? 235 : 320), z: 1.36 }, tukMid: { x: b.x * .8, y: b.y - 330, z: 1.32 }, low: { x: mid, y: y - 390, z: 1.2 }, table: { x: 0, y: -300, z: 1.75 } }[mode] || { x: mid, y: -330, z: 1 }
 }
 function enterBeat(b, t) {
   const hard = !!b.set
-  if (b.set) { set = b.set; items = []; opt = { pull: 0 }; setT = bi ? t : -9; for (const w of ['lolo', 'tuk']) { G[w].on = false; G[w].sit = false; G[w].shell = false; G[w].hold = null; G[w].y = 0; G[w].look = null } }
+  if (b.set) { set = b.set; items = []; opt = { pull: 0 }; setT = bi ? t : -9; for (const w of ['lolo', 'tuk']) { G[w].on = false; G[w].sit = false; G[w].shell = false; G[w].hold = null; G[w].y = PLUSH && SETS[set].counter ? (w === 'lolo' ? -150 : -45) : 0; G[w].look = null } }
   if (b.table) items = b.table
   if (b.pull !== undefined) opt.pullT = b.pull
   for (const w of ['lolo', 'tuk']) { // state changes
@@ -80,7 +81,7 @@ function talkOf(w, t) {
   const i = Math.floor((t - b.voiceStart) * fps); if (i < 0 || i >= b.env.length) return { on: t < b.voiceStart + b.voiceDur, v: 0, w: 0 }
   const e = (b.env[i] * 2 + (b.env[i - 1] || 0) + (b.env[i + 1] || 0)) / 4; return { on: true, v: e < .1 ? 0 : clamp(.18 + e * .85), w: clamp((b.zc[i] || 0) * 3) }
 }
-const headPos = w => [A[w].x, A[w].y + (w === 'lolo' ? -400 : -465) + (A[w].shell > .5 ? 210 : 0)]
+const headPos = w => [A[w].x, A[w].y + (PLUSH ? (w === 'lolo' ? -270 : -400) : w === 'lolo' ? -400 : -465) + (A[w].shell > .5 ? 210 : 0)]
 function drawFx(t) {
   for (const f of fxs) {
     const u = (t - f.t) / f.d; if (u < 0) continue; const e = t - f.t, [hx, hy] = headPos(f.who), pop = back(clamp(e / .22)), fade = clamp((1 - u) * 5), s = f.who === 'lolo' ? -1 : 1; c.save(); c.globalAlpha = fade
@@ -120,11 +121,13 @@ function draw(t) {
   const z = cam.z * (1 + Math.max(0, 1 - (t - cutT) / .2) * .03); const bgHalf = W / 2 / z, cx = clamp(cam.x, -BX + bgHalf + 30, BX - bgHalf - 30)
   c.setTransform(z, 0, 0, z, W / 2 - cx * z + dx, 960 - cam.y * z + dy); const soft = z > 1.3
   c.drawImage(bgCanvas(set, t, soft), -BX, -BY, BGW, BGH)
+  if (PLUSH) { c.fillStyle = S.night ? 'rgba(150,140,210,.25)' : 'rgba(255,248,238,.42)'; c.fillRect(-BX, -BY, BGW, BGH) } // quieter backgrounds
   const ray = fxs.find(f => f.k === 'rays' && t >= f.t); if (ray) { const [hx, hy] = headPos(ray.who); c.save(); c.globalAlpha = .92; c.fillStyle = ray.color || '#ff5a5f'; c.fillRect(-1500, -2000, 3000, 3200); c.translate(hx, hy); c.fillStyle = 'rgba(255,255,255,.22)'; for (let i = 0; i < 18; i++) { const a = i * TAU / 18 + Math.floor(t * 12) * .05; c.beginPath(); c.moveTo(Math.cos(a) * 170, Math.sin(a) * 170); c.lineTo(Math.cos(a - .09) * 2200, Math.sin(a - .09) * 2200); c.lineTo(Math.cos(a + .09) * 2200, Math.sin(a + .09) * 2200); c.fill() } c.restore() }
   const order = ['lolo', 'tuk'].filter(w => G[w].on); if (b.front && order.includes(b.front)) order.sort((p, q) => (p === b.front) - (q === b.front))
   const flash = t - cutT
-  for (const w of order) { const g = G[w], dir = g.walk.k > .4 && g.walkDir ? g.walkDir : A[w].look < -.15 ? -1 : A[w].look > .15 ? 1 : w === 'lolo' ? 1 : -1, hp = t - g.hopT
-    drawActor(c, w, A[w], FACES[g.face] || FACES.neutral, { t, talk: talkOf(w, t), blink: ray || g.face === 'furious' || g.face === 'shock' ? 0 : blinkAt(w, t), walk: g.walk, hold: g.hold, holdN: g.holdN, dir, hop: hp < .45 ? Math.abs(Math.sin(hp / .225 * Math.PI)) * 60 * (1 - hp) : 0, noShadow: g.sit || set === 'bedroom' || S.counter }) }
+  for (const w of order) { const g = G[w], dir = g.walk.k > .4 && g.walkDir ? g.walkDir : A[w].look < -.15 ? -1 : A[w].look > .15 ? 1 : w === 'lolo' ? 1 : -1, hp = t - g.hopT;
+    if (PLUSH && set === 'cafe') { c.fillStyle = '#b77d62'; c.strokeStyle = INK; c.lineWidth = 7; c.beginPath(); c.roundRect(A[w].x - 16, A[w].y, 32, 90 - A[w].y, 6); c.fill(); c.stroke(); c.beginPath(); c.ellipse(A[w].x, A[w].y + 8, 130, 24, 0, 0, TAU); c.fillStyle = '#ff9f9f'; c.fill(); c.stroke() }
+    (PLUSH ? drawPlush : drawActor)(c, w, A[w], FACES[g.face] || FACES.neutral, { t, talk: talkOf(w, t), blink: ray || g.face === 'furious' || g.face === 'shock' ? 0 : blinkAt(w, t), walk: g.walk, hold: g.hold, holdN: g.holdN, dir, hop: hp < .45 ? Math.abs(Math.sin(hp / .225 * Math.PI)) * 60 * (1 - hp) : 0, noShadow: g.sit || set === 'bedroom' || S.counter }) }
   if (S.fg && !ray) S.fg(c, t, items, opt)
   drawFx(t)
   c.setTransform(1, 0, 0, 1, 0, 0); S.over?.(c, t)

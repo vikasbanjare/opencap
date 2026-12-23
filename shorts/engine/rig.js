@@ -1,5 +1,6 @@
 // Lolo (axolotl) and Tuk (turtle): original characters drawn from vectors, posed by numbers.
-export const INK = '#4b2e39'
+export const PLUSH = process.env.CAST === 'plush'
+export const INK = PLUSH ? '#6b4a45' : '#4b2e39'
 const TAU = Math.PI * 2, lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
 // hand targets are relative to the shoulder; + x is outward, + y is down
@@ -90,8 +91,8 @@ function shellBack(c, col) {
   c.beginPath(); c.ellipse(0, -178, 172, 158, 0, .15, Math.PI - .15); c.strokeStyle = col.rim; c.lineWidth = 13; c.stroke()
 }
 
-function face(c, who, a, f, t, talk, blink, col) {
-  const lx = a.look * 46, ly = a.lookY * 24, E = who === 'lolo' ? { dx: 92, y: 6, rx: 21, ry: 27 } : { dx: 74, y: -8, rx: 21, ry: 28 }
+export function face(c, who, a, f, t, talk, blink, col) {
+  const lx = a.look * 46, ly = a.lookY * 24, E = col.E ? col.E : who === 'lolo' ? { dx: 92, y: 6, rx: 21, ry: 27 } : { dx: 74, y: -8, rx: 21, ry: 28 }
   for (const s of [-1, 1]) { // cheeks
     c.globalAlpha = clamp(.45 + a.blush * .4); c.fillStyle = col.cheek; ell(c, lx * 1.1 + s * (E.dx + 28), E.y + 46, 30 * (1 - s * a.look * .2), 18); c.fill(); c.globalAlpha = 1
     if (a.puff > .05) { c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.arc(lx + s * (E.dx + 14), E.y + 58, 28 * a.puff, s > 0 ? -.9 : Math.PI - .5, s > 0 ? .5 : Math.PI + .9); c.stroke() }
@@ -121,6 +122,7 @@ function face(c, who, a, f, t, talk, blink, col) {
     c.restore()
   }
   if (f.tears) for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { const u = (t * 1.6 + i * .5) % 1; c.fillStyle = '#8fd8ff'; c.strokeStyle = INK; c.lineWidth = 4; ell(c, lx + s * (E.dx + 10 + u * 34), E.y + 22 + u * 90, 10, 14); c.globalAlpha = 1 - u * u; c.fill(); c.stroke(); c.globalAlpha = 1 }
+  if (col.noMouth) return
   // mouth
   const mx = lx * 1.35 + (f.side ? 16 : 0), my = E.y + (who === 'lolo' ? 46 : 48) + ly, chew = f.chew ? Math.abs(Math.sin(t * 13)) * .35 : 0
   const op = Math.max(a.open * (talk.on ? .3 : 1), talk.v, chew), w = (who === 'lolo' ? 36 : 30) * (1 - .3 * a.round) * (talk.on ? .82 + talk.w * .4 : 1)
