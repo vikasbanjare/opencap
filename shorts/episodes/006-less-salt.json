@@ -1,0 +1,18 @@
+{ "id": "006-less-salt", "music": "playful", "seed": 62,
+  "hook": { "hi": "Jab wo pehli baar khana banaye", "en": "Her first time cooking for him" },
+  "title": { "hi": "Khana kaisa bana? 😅🍲 | Lolo & Tuk #shorts", "en": "How's the food? 😅🍲 | Lolo & Tuk #shorts" },
+  "caption": { "hi": "Sach bolna tha ya jaan bachani thi? 😭🍲", "en": "Honesty or survival? 😭🍲" },
+  "beats": [
+    { "set": "kitchen", "cam": { "mode": "loloMid", "push": 0.06 }, "lolo": { "x": -205, "pose": "cheer", "face": "joy" }, "tuk": { "x": 205, "pose": "idle", "face": "happy" }, "table": [{ "p": "chai", "x": 190 }], "who": "lolo", "line": { "hi": { "say": "मैंने सूप बनाया है!", "cap": "Maine soup banaya hai!" }, "en": "I made you soup!" }, "sfx": ["ding"], "gap": 0.1 },
+    { "cam": { "mode": "tuk", "push": 0.08 }, "tuk": { "pose": "eat", "face": "happy", "hold": "spoon" }, "wait": 0.8, "sfx": [["pop", 0.1], ["squeak", 0.5]] },
+    { "tuk": { "face": "shock", "pose": "eat" }, "wait": 0.6, "shake": 0.7, "sfx": ["boing"], "fx": [{ "k": "steam", "who": "tuk" }], "mute": true },
+    { "cam": { "mode": "lolo", "push": 0.12 }, "who": "lolo", "lolo": { "pose": "plead", "face": "soft" }, "line": { "hi": { "say": "अच्छा बना है ना?", "cap": "Accha bana hai na?" }, "en": "It's good, right?" }, "gap": 0.1 },
+    { "cam": { "mode": "tuk", "push": 0.15 }, "who": "tuk", "tuk": { "face": "scared", "pose": "idle", "look": "cam", "hold": null }, "fx": "sweat", "line": { "hi": { "say": "बहुत... यादगार है।", "cap": "Bahut... yaadgaar hai." }, "en": "It's... unforgettable." }, "speed": 0.92, "gap": 0.2 },
+    { "cam": "two", "who": "lolo", "lolo": { "face": "joy", "pose": "cheer", "hop": true }, "tuk": { "look": "other" }, "line": { "hi": { "say": "तो और लो!", "cap": "Toh aur lo!" }, "en": "Then have more!" }, "table": [{ "p": "chai", "x": 70 }, { "p": "chai", "x": 190 }, { "p": "chai", "x": 310 }], "sfx": ["pop", ["pop", 0.15], ["pop", 0.3]], "gap": 0.15 },
+    { "tuk": { "shell": true }, "lolo": { "face": "suspicious", "pose": "hips" }, "wait": 0.9, "sfx": ["zip", ["thud", 0.25]], "mute": true, "shake": 0.3 },
+    { "cam": { "mode": "loloMid", "push": 0.1 }, "lolo": { "pose": "eat", "face": "neutral", "hold": "spoon", "look": "cam" }, "wait": 0.75, "sfx": [["pop", 0.2]] },
+    { "lolo": { "face": "cry", "pose": "scared", "hold": null }, "who": "lolo", "line": { "hi": { "say": "इसमें तो चीनी है!", "cap": "Isme toh CHEENI hai!" }, "en": "That was SUGAR!" }, "sfx": ["bonk"], "shake": 0.8, "gap": 0.2 },
+    { "set": "rooftop", "cam": { "mode": "two", "push": 0.05 }, "lolo": { "x": -165, "pose": "hold", "face": "chew", "hold": "fries" }, "tuk": { "x": 170, "pose": "hold", "face": "soft", "hold": "chai" }, "wait": 0.8, "sfx": ["sparkle", ["crunch", 0.4]] },
+    { "cam": { "mode": "tukMid", "push": 0.05 }, "who": "tuk", "tuk": { "face": "soft" }, "line": { "hi": { "say": "कल मैं बनाऊँगा।", "cap": "Kal main banaunga." }, "en": "Tomorrow, I'll cook." }, "gap": 0.15 },
+    { "cam": { "mode": "lolo", "push": 0.12 }, "who": "lolo", "lolo": { "face": "smug", "look": "cam" }, "line": { "hi": { "say": "प्लान काम कर गया।", "cap": "Plan kaam kar gaya." }, "en": "The plan worked." }, "speed": 0.95, "fx": "sparkle", "sfx": ["ding"], "gap": 0.3 }
+  ] }

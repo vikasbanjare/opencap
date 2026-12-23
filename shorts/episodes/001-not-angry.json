@@ -1,0 +1,22 @@
+{ "id": "001-not-angry", "music": "sneaky", "seed": 11,
+  "hook": { "hi": "Jab wo bole \"main gussa nahi hoon\"", "en": "When she says \"I'm not angry\"" },
+  "title": { "hi": "Main gussa nahi hoon 😤 | Lolo & Tuk #shorts", "en": "\"I'm not angry\" 😤 | Lolo & Tuk #shorts" },
+  "caption": { "hi": "Shell mein network nahi aata. 🐢 Tag karo apni Lolo ko 👇", "en": "No signal inside the shell. 🐢 Tag your Lolo 👇" },
+  "beats": [
+    { "set": "living", "cam": { "mode": "loloMid", "push": 0.12 }, "lolo": { "x": -200, "pose": "crossed", "face": "angry", "look": "away" }, "tuk": { "x": 205, "pose": "idle", "face": "neutral" }, "who": "lolo", "line": { "hi": { "say": "मैं गुस्सा नहीं हूँ!", "cap": "Main gussa nahi hoon!" }, "en": "I am not angry!" }, "fx": "steam", "sfx": "steam", "gap": 0.15 },
+    { "cam": "tuk", "tuk": { "face": "scared", "pose": "plead" }, "wait": 0.75, "fx": { "k": "sweat", "who": "tuk" }, "sfx": ["squeak"], "mute": true },
+    { "cam": "two", "who": "tuk", "tuk": { "pose": "idle", "face": "scared" }, "line": { "hi": { "say": "पक्का?", "cap": "Pakka?" }, "en": "You sure?" }, "pitch": 1.06 },
+    { "cam": { "mode": "lolo", "push": 0.2 }, "who": "lolo", "lolo": { "face": "furious", "pose": "stomp", "look": "other" }, "line": { "hi": { "say": "हाँ! पक्का!", "cap": "Haan! PAKKA!" }, "en": "Yes! I'm SURE!" }, "vol": 1.15, "shake": 1, "fx": ["rays", "anger"], "sfx": ["thud"], "gap": 0.1 },
+    { "cam": "two", "tuk": { "shell": true, "face": "scared" }, "lolo": { "face": "shock", "pose": "idle" }, "wait": 0.9, "sfx": ["zip", ["thud", 0.25]], "shake": 0.4, "mute": true },
+    { "who": "lolo", "lolo": { "face": "suspicious", "pose": "hips" }, "line": { "hi": { "say": "शेल में क्यों घुस गए?", "cap": "Shell mein kyun ghus gaye?" }, "en": "Why are you in your shell?" }, "fx": "question", "sfx": "bonk" },
+    { "cam": { "mode": "tuk", "push": 0.1 }, "who": "tuk", "line": { "hi": { "say": "मौसम ख़राब है।", "cap": "Mausam kharab hai." }, "en": "Bad weather." }, "vol": 0.85, "gap": 0.35 },
+    { "cam": "loloMid", "lolo": { "face": "pout", "pose": "crossed", "look": "away" }, "wait": 0.7, "sfx": "sting", "mute": true },
+    { "cam": "two", "tuk": { "hold": "choco" }, "wait": 0.6, "sfx": ["pop"] },
+    { "who": "tuk", "line": { "hi": { "say": "चॉकलेट?", "cap": "Chocolate?" }, "en": "Chocolate?" }, "pitch": 1.05 },
+    { "cam": { "mode": "lolo", "push": 0.08 }, "lolo": { "look": "other", "face": "soft", "pose": "shy" }, "wait": 0.75, "fx": "sparkle", "sfx": "sparkle" },
+    { "cam": "two", "who": "lolo", "lolo": { "x": -110, "face": "pout", "pose": "reach" }, "line": { "hi": { "say": "थोड़ा सा गुस्सा थी।", "cap": "Thoda sa gussa thi..." }, "en": "Maybe a little angry." }, "gap": 0.1 },
+    { "lolo": { "hold": "choco", "face": "joy", "pose": "hold", "hop": true, "x": -170 }, "tuk": { "hold": null, "shell": false, "face": "happy" }, "wait": 0.8, "fx": "hearts", "sfx": ["pop", "sparkle"] },
+    { "cam": "tukMid", "who": "tuk", "tuk": { "face": "smug", "pose": "shrug" }, "line": { "hi": { "say": "वैसे, मैंने किया क्या था?", "cap": "Waise... maine kiya kya tha?" }, "en": "So... what did I even do?" }, "gap": 0.2 },
+    { "cam": { "mode": "lolo", "push": 0.25 }, "who": "lolo", "lolo": { "face": "furious", "pose": "hold", "look": "other" }, "line": { "hi": { "say": "तुम्हें पता भी नहीं?", "cap": "Tumhe pata bhi NAHI?!" }, "en": "You don't even KNOW?!" }, "vol": 1.15, "shake": 1.2, "fx": ["rays", "steam"], "sfx": ["thud", "steam"], "gap": 0.05 },
+    { "cam": "two", "tuk": { "shell": true, "pose": "idle", "face": "scared" }, "wait": 0.75, "sfx": ["zip", ["thud", 0.22]], "shake": 0.5, "mute": true }
+  ] }

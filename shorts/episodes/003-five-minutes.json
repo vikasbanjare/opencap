@@ -1,0 +1,21 @@
+{ "id": "003-five-minutes", "music": "playful", "seed": 5,
+  "hook": { "hi": "\"Bas 5 minute mein ready\"", "en": "\"Ready in 5 minutes\"" },
+  "title": { "hi": "Bas 5 minute... ⏰💀 | Lolo & Tuk #shorts", "en": "Just 5 minutes... ⏰💀 | Lolo & Tuk #shorts" },
+  "caption": { "hi": "Uske 5 minute kitne ghante ke hote hain? ⏰👇", "en": "How long is HER five minutes? ⏰👇" },
+  "beats": [
+    { "set": "living", "cam": "two", "lolo": { "x": -170, "pose": "idle", "face": "happy" }, "tuk": { "x": 205, "pose": "idle", "face": "happy" }, "who": "lolo", "line": { "hi": { "say": "बस पाँच मिनट!", "cap": "Bas paanch minute!" }, "en": "Just five minutes!" }, "gap": 0.05 },
+    { "lolo": { "x": -900 }, "wait": 0.8, "sfx": ["whoosh", ["step", 0.1], ["step", 0.28], ["step", 0.46]] },
+    { "lolo": "exit", "cam": "tukMid", "who": "tuk", "tuk": { "x": 60, "pose": "hold", "face": "happy", "look": "cam", "hold": "flower" }, "line": { "hi": { "say": "पाँच मिनट, कोई बात नहीं।", "cap": "Paanch minute? Koi baat nahi." }, "en": "Five minutes? No problem." }, "gap": 0.1 },
+    { "fx": { "k": "card", "text": { "hi": "2 ghante baad", "en": "2 hours later" }, "color": "#ffb35c" }, "who": "tuk", "wait": 0.95, "sfx": ["tick"], "mute": true },
+    { "set": "living", "cam": { "mode": "tuk", "push": 0.04 }, "tuk": { "x": 0, "sit": true, "pose": "sleep", "face": "sleep", "look": "down", "hold": null }, "fx": { "k": "zzz", "who": "tuk" }, "wait": 1.7, "sfx": ["snore"] },
+    { "who": "lolo", "lolo": { "x": -210, "from": -800, "pose": "twirl", "face": "joy", "hold": "bag" }, "cam": "wide", "line": { "hi": { "say": "मैं रेडी!", "cap": "Main READY!" }, "en": "I'm ready!" }, "sfx": [["sparkle", 0.3]], "fx": "sparkle", "vol": 1.1, "gap": 0 },
+    { "cam": { "mode": "tuk", "push": 0.05 }, "tuk": { "x": 200, "sit": false, "y": 0, "pose": "scared", "face": "shock", "look": "other", "hop": true }, "wait": 0.5, "sfx": ["boing"], "shake": 0.6 },
+    { "cam": "two", "who": "lolo", "lolo": { "pose": "hips", "face": "happy", "hold": null }, "tuk": { "pose": "idle", "face": "neutral" }, "line": { "hi": { "say": "कैसी लग रही हूँ?", "cap": "Kaisi lag rahi hoon?" }, "en": "How do I look?" }, "gap": 0.15 },
+    { "cam": { "mode": "tuk", "push": 0.12 }, "who": "tuk", "tuk": { "pose": "think", "face": "suspicious" }, "line": { "hi": { "say": "वैसी ही, जैसी पहले थी।", "cap": "Waisi hi... jaisi pehle thi." }, "en": "Same... as before." }, "speed": 0.95, "gap": 0.1 },
+    { "cam": { "mode": "lolo", "push": 0.3 }, "lolo": { "face": "furious", "pose": "hips" }, "wait": 0.95, "fx": [{ "k": "rays", "who": "lolo" }, { "k": "steam", "who": "lolo" }], "sfx": ["thud", "steam"], "shake": 0.8, "mute": true },
+    { "cam": { "mode": "tuk", "push": 0.1 }, "who": "tuk", "tuk": { "pose": "plead", "face": "scared" }, "fx": "sweat", "line": { "hi": { "say": "मतलब, पहले दिन जैसी! सबसे सुंदर!", "cap": "Matlab... pehle DIN jaisi! Sabse sundar!" }, "en": "I mean, like the day we met! Beautiful!" }, "speed": 1.1, "gap": 0.15 },
+    { "cam": "two", "lolo": { "face": "love", "pose": "shy" }, "tuk": { "face": "soft", "pose": "idle" }, "wait": 1.0, "fx": { "k": "hearts", "who": "lolo" }, "sfx": ["sparkle"] },
+    { "cam": { "mode": "tukMid", "push": 0.05 }, "who": "tuk", "tuk": { "face": "joy", "pose": "cheer" }, "line": { "hi": { "say": "चलें?", "cap": "Chalein?" }, "en": "Shall we go?" }, "gap": 0.05 },
+    { "cam": { "mode": "lolo", "push": 0.1 }, "who": "lolo", "lolo": { "face": "shock", "pose": "facepalm", "look": "cam" }, "tuk": { "pose": "idle", "face": "happy" }, "line": { "hi": { "say": "अरे! मेरा फ़ोन!", "cap": "Arre! Mera phone!" }, "en": "Wait! My phone!" }, "sfx": ["bonk"], "fx": "exclaim", "gap": 0.1 },
+    { "cam": { "mode": "tuk", "push": 0.2 }, "tuk": { "face": "deadpan", "look": "cam" }, "wait": 0.75, "sfx": ["sting"], "mute": true }
+  ] }

@@ -1,0 +1,17 @@
+{ "id": "005-umbrella", "music": "rainy", "seed": 47,
+  "hook": { "hi": "Ek chhata, do log", "en": "Two people, one umbrella" },
+  "title": { "hi": "Baarish mein ek hi chhata ☔ | Lolo & Tuk #shorts", "en": "One umbrella in the rain ☔ | Lolo & Tuk #shorts" },
+  "caption": { "hi": "Uske paas shell tha... phir bhi bheega. ☔💚", "en": "He had a shell the whole time. ☔💚" },
+  "beats": [
+    { "set": "street", "cam": { "mode": "wide", "z": 1.15 }, "lolo": { "x": -150, "from": -620, "pose": "scared", "face": "scared" }, "tuk": { "x": 160, "pose": "hold", "face": "happy", "hold": "umbrella" }, "who": "lolo", "line": { "hi": { "say": "अरे! बारिश!", "cap": "Arre! Baarish!" }, "en": "Oh no! It's raining!" }, "sfx": ["rain", ["step", 0.1], ["step", 0.28], ["step", 0.46]], "gap": 0.1 },
+    { "cam": { "mode": "tukMid" }, "who": "tuk", "line": { "hi": { "say": "आ जाओ, छाता है ना।", "cap": "Aa jao, chhata hai na." }, "en": "Come here, I've got you." }, "gap": 0.1 },
+    { "cam": "wide", "lolo": { "x": -60, "face": "soft", "pose": "shy", "hop": true }, "tuk": { "x": 190 }, "wait": 0.9, "sfx": ["pop", ["rain", 0.1]] },
+    { "cam": { "mode": "wide", "z": 1.25 }, "who": "lolo", "lolo": { "hold": "umbrella", "pose": "hold", "face": "happy" }, "tuk": { "hold": null, "pose": "idle", "face": "happy", "x": 270 }, "line": { "hi": { "say": "मैं पकड़ती हूँ!", "cap": "Main pakadti hoon!" }, "en": "Let me hold it!" }, "sfx": ["whoosh"], "gap": 0.2 },
+    { "cam": { "mode": "tuk", "push": 0.12 }, "tuk": { "face": "deadpan", "look": "cam", "pose": "slump" }, "wait": 1.1, "fx": { "k": "sweat", "who": "tuk" }, "sfx": ["rain", ["bonk", 0.4]], "mute": true },
+    { "cam": { "mode": "loloMid", "push": 0.08 }, "who": "lolo", "lolo": { "look": "right", "face": "shock" }, "line": { "hi": { "say": "तुम भीग रहे हो!", "cap": "Tum bheeg rahe ho!" }, "en": "You're getting soaked!" }, "gap": 0.1 },
+    { "cam": { "mode": "tuk", "push": 0.06 }, "who": "tuk", "tuk": { "face": "soft", "pose": "idle", "look": "other" }, "line": { "hi": { "say": "तुम नहीं भीगी ना? बस।", "cap": "Tum nahi bheegi na? Bas." }, "en": "But you're dry, right? Good." }, "speed": 0.93, "gap": 0.3 },
+    { "cam": { "mode": "lolo", "push": 0.15 }, "lolo": { "face": "love" }, "wait": 1.0, "fx": "hearts", "sfx": ["heart"] },
+    { "cam": { "mode": "loloMid" }, "who": "lolo", "lolo": { "face": "suspicious" }, "line": { "hi": { "say": "पर तुम्हारे पास तो शेल है!", "cap": "Par tumhare paas toh SHELL hai!" }, "en": "Wait. You have a SHELL!" }, "fx": "question", "sfx": ["bonk"], "gap": 0.15 },
+    { "cam": { "mode": "tuk", "push": 0.1 }, "tuk": { "face": "shock", "look": "cam" }, "wait": 0.65, "sfx": ["sting"], "mute": true },
+    { "cam": "wide", "tuk": { "shell": true }, "lolo": { "face": "joy" }, "wait": 0.8, "sfx": ["zip", ["thud", 0.25]], "shake": 0.4 }
+  ] }
