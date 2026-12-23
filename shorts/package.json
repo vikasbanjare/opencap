@@ -1,0 +1,2 @@
+{ "name": "lolo-and-tuk", "private": true, "type": "module",
+  "dependencies": { "@napi-rs/canvas": "^0.1.80", "@fontsource/baloo-2": "^5.2.0" } }

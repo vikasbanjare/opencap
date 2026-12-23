@@ -1,0 +1,19 @@
+{ "id": "004-blanket", "music": "sleepy", "seed": 31,
+  "hook": { "hi": "Raat ke 3 baje, ek kambal", "en": "3 AM. One blanket." },
+  "title": { "hi": "Kambal kiska hai? 🥶 | Lolo & Tuk #shorts", "en": "Whose blanket is it? 🥶 | Lolo & Tuk #shorts" },
+  "caption": { "hi": "Shell wale boyfriend ke fayde. 🐢💚 Kambal chor ko tag karo!", "en": "Perks of dating someone with a shell. 🐢💚 Tag your blanket thief!" },
+  "beats": [
+    { "set": "bedroom", "cam": { "mode": "two", "push": 0.04 }, "lolo": { "x": -215, "y": -120, "pose": "sleep", "face": "sleep", "look": "cam" }, "tuk": { "x": 215, "y": -120, "pose": "sleep", "face": "sleep", "look": "cam" }, "fx": { "k": "zzz", "who": "lolo" }, "who": "lolo", "line": { "hi": { "say": "मेरा कंबल है।", "cap": "Mera... kambal... hai..." }, "en": "My... blanket..." }, "speed": 0.85, "vol": 0.8, "gap": 0.15 },
+    { "pull": -1, "lolo": { "face": "sleep", "look": "left" }, "wait": 0.6, "sfx": ["whoosh"], "shake": 0.3 },
+    { "cam": { "mode": "tuk", "push": 0.08 }, "who": "tuk", "tuk": { "face": "scared", "pose": "plead" }, "line": { "hi": { "say": "ठंड लग रही है!", "cap": "Thand lag rahi hai!" }, "en": "It's freezing!" }, "vol": 0.85, "gap": 0.1 },
+    { "cam": "two", "tuk": { "face": "suspicious", "pose": "reach", "look": "other" }, "pull": 0.9, "wait": 0.75, "sfx": [["whoosh", 0.1], ["pop", 0.3]] },
+    { "cam": { "mode": "lolo", "push": 0.15 }, "who": "lolo", "lolo": { "face": "furious", "look": "other", "pose": "idle" }, "tuk": { "face": "sleep", "pose": "sleep", "look": "away" }, "line": { "hi": { "say": "मेरा कंबल वापस करो!", "cap": "Mera kambal wapas karo!" }, "en": "Give me my blanket back!" }, "sfx": ["thud"], "fx": "anger", "gap": 0.1 },
+    { "cam": { "mode": "tuk", "push": 0.05 }, "who": "tuk", "tuk": { "face": "shut", "pose": "idle", "look": "away" }, "line": { "hi": { "say": "मैं तो सो रहा हूँ।", "cap": "Main toh so raha hoon." }, "en": "I'm asleep right now." }, "gap": 0.2 },
+    { "cam": "two", "lolo": { "face": "sad", "look": "cam", "pose": "slump" }, "wait": 0.8, "sfx": ["sad"], "mute": true },
+    { "cam": { "mode": "tuk", "push": 0.1 }, "tuk": { "face": "soft", "look": "other" }, "wait": 0.75 },
+    { "cam": "two", "pull": 0, "who": "tuk", "tuk": { "face": "soft", "pose": "give", "x": 160 }, "lolo": { "look": "other", "face": "soft", "pose": "idle", "x": -165 }, "line": { "hi": { "say": "इधर आओ। आधा आधा।", "cap": "Idhar aao. Aadha aadha." }, "en": "Come here. Half and half." }, "sfx": ["whoosh"], "speed": 0.95, "gap": 0.15 },
+    { "lolo": { "face": "love", "pose": "hug", "x": -140 }, "tuk": { "face": "shut", "pose": "idle" }, "wait": 1.0, "fx": { "k": "hearts", "who": "lolo" }, "sfx": ["heart"] },
+    { "lolo": { "face": "sleep", "pose": "sleep", "look": "cam", "x": -215 }, "tuk": { "face": "sleep", "x": 215, "look": "cam" }, "fx": { "k": "zzz", "who": "lolo" }, "wait": 0.7 },
+    { "pull": -1, "lolo": { "face": "smug", "look": "cam" }, "wait": 0.7, "sfx": ["whoosh"], "shake": 0.4, "mute": true },
+    { "cam": { "mode": "tuk", "push": 0.15 }, "tuk": { "face": "deadpan", "pose": "idle", "look": "cam" }, "who": "tuk", "line": { "hi": { "say": "हर रात यही होता है।", "cap": "Har raat yahi hota hai." }, "en": "Every. Single. Night." }, "mute": true, "gap": 0.3 }
+  ] }

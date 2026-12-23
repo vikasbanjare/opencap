@@ -1,0 +1,21 @@
+{ "id": "002-not-hungry", "music": "bouncy", "seed": 23,
+  "hook": { "hi": "Usne kaha \"mujhe bhook nahi hai\"", "en": "She said \"I'm not hungry\"" },
+  "title": { "hi": "Usne kaha bhook nahi hai 🍟😭 | Lolo & Tuk #shorts", "en": "She said she wasn't hungry 🍟😭 | Lolo & Tuk #shorts" },
+  "caption": { "hi": "Do order karna hi pyaar hai. 🍟 Kaun hai tumhari fries chor?", "en": "Ordering two IS the love language. 🍟 Who steals your fries?" },
+  "beats": [
+    { "set": "cafe", "cam": { "mode": "tukMid", "push": 0.06 }, "lolo": { "x": -205, "pose": "idle", "face": "happy" }, "tuk": { "x": 205, "pose": "talk", "face": "neutral" }, "who": "tuk", "line": { "hi": { "say": "तुम्हारे लिए भी मंगाऊँ?", "cap": "Tumhare liye bhi mangaun?" }, "en": "Should I order you some too?" }, "gap": 0.1 },
+    { "cam": "lolo", "who": "lolo", "lolo": { "pose": "shrug", "face": "shut" }, "line": { "hi": { "say": "नहीं, मुझे भूख नहीं है।", "cap": "Nahi, mujhe bhook nahi hai." }, "en": "No no. I'm not hungry." }, "gap": 0.12 },
+    { "cam": { "mode": "table", "push": 0.1 }, "table": [{ "p": "fries", "x": 150 }], "lolo": { "pose": "idle", "face": "shock", "look": "right" }, "tuk": { "pose": "idle", "face": "joy", "look": "left" }, "wait": 0.85, "sfx": ["ding"], "fx": { "k": "sparkle", "who": "tuk" } },
+    { "cam": { "mode": "loloMid", "push": 0.2 }, "who": "lolo", "lolo": { "face": "soft", "pose": "plead", "look": "right" }, "line": { "hi": { "say": "बस एक?", "cap": "Bas ek?" }, "en": "Just one?" }, "speed": 0.9, "pitch": 1.06 },
+    { "cam": "two", "lolo": { "face": "chew", "pose": "eat", "hold": "fry" }, "table": [{ "p": "fries", "x": 150, "n": 0.7 }], "wait": 0.55, "sfx": ["pop", ["crunch", 0.15]], "fx": "crumbs" },
+    { "cam": { "mode": "tuk", "push": 0.05 }, "tuk": { "face": "deadpan" }, "table": [{ "p": "fries", "x": 150, "n": 0.35 }], "wait": 0.6, "sfx": ["crunch", ["crunch", 0.28]] },
+    { "cam": "two", "table": [{ "p": "fries", "x": 150, "n": 0 }], "wait": 0.55, "fx": "crumbs", "sfx": ["crunch", ["crunch", 0.25]], "tuk": { "face": "shock" } },
+    { "who": "tuk", "tuk": { "face": "sad", "pose": "slump" }, "line": { "hi": { "say": "एक बोला था ना?", "cap": "Ek bola tha na?" }, "en": "You said one." }, "mute": true, "gap": 0.2 },
+    { "cam": { "mode": "lolo", "push": 0.12 }, "who": "lolo", "lolo": { "hold": null, "pose": "point", "face": "smug" }, "line": { "hi": { "say": "हाँ। एक प्लेट!", "cap": "Haan. Ek PLATE!" }, "en": "Yes. One PLATE!" }, "sfx": ["boing"], "gap": 0.25 },
+    { "cam": { "mode": "tuk", "push": 0.12 }, "tuk": { "face": "smug", "pose": "crossed", "look": "cam" }, "wait": 0.8, "sfx": [["tick", 0]], "mute": true },
+    { "cam": "two", "tuk": { "pose": "give", "look": "other" }, "table": [{ "p": "fries", "x": 40 }], "who": "tuk", "line": { "hi": { "say": "पता था। दो मंगाए थे।", "cap": "Pata tha. DO mangaye the." }, "en": "I know. I ordered two." }, "sfx": ["ding"], "gap": 0.15 },
+    { "cam": { "mode": "lolo", "push": 0.15 }, "lolo": { "face": "love", "pose": "shy" }, "wait": 1.0, "fx": "hearts", "sfx": ["heart"] },
+    { "cam": "two", "who": "lolo", "lolo": { "face": "happy", "pose": "hug", "x": -150 }, "tuk": { "face": "shut", "pose": "idle" }, "line": { "hi": { "say": "तुम कितने अच्छे हो।", "cap": "Tum kitne acche ho." }, "en": "You're the best." }, "speed": 0.92, "gap": 0.2 },
+    { "lolo": { "face": "chew", "pose": "eat", "hold": "fries", "holdN": 0.6, "x": -205, "look": "cam" }, "table": [], "wait": 0.6, "sfx": ["whoosh", ["crunch", 0.2], ["crunch", 0.45]], "fx": "crumbs" },
+    { "cam": { "mode": "tuk", "push": 0.2 }, "tuk": { "face": "deadpan", "look": "cam" }, "who": "tuk", "line": { "hi": { "say": "कल से तीन।", "cap": "Kal se... TEEN." }, "en": "Tomorrow... three." }, "mute": true, "gap": 0.35 }
+  ] }
