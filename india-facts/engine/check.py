@@ -6,14 +6,17 @@ ep=sys.argv[1];R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));E=f
 m=json.load(open(E+'episode.json'));ch=json.load(open(E+'chunks.json'));bad=0
 def g(rule,ok,info=''):
     global bad;bad+=not ok;print(('PASS ' if ok else 'FAIL ')+rule+(f'  [{info}]' if info else ''))
+Z=m.get('tempo',1);ch=[[[w,a/Z,b/Z] for w,a,b in c] for c in ch]
+for k in('duration','turn','hook_end'):m[k]=round(m[k]/Z,2)
+m['shots']=[x/Z for x in m['shots']];m['blackouts']=[[a/Z,b/Z] for a,b in m['blackouts']]
 words=[w for c in ch for w in c];D=m['duration']
 g('1.1 length 25-60 s',25<=D<=60,f'{D}s')
 first=[w for w in words if w[2]<=m['hook_end']+.01];g('1.2 hook <=12 words, done by 4.5 s',len(first)<=12 and first[-1][0][-1]=='।' and m['hook_end']<=4.5,f"{len(first)} words, {m['hook_end']}s")
 g('1.3 turn at 35-60%',.35<=m['turn']/D<=.6,f"{m['turn']/D:.0%}")
 g('1.4 sources and claim labels',len(m['sources'])>=2 and all(c['status'] in('documented','estimate','theory','legend') for c in m['claims']),f"{len(m['sources'])} sources, {len(m['claims'])} claims")
-sh=np.diff(m['shots']);g('4.4 no shot over 4.5 s',sh.max()<=4.5 and m['shots'][-1]==D,f'longest {sh.max():.2f}s of {len(sh)}')
+sh=np.diff(m['shots']);g('4.4 no shot over 4.5 s',sh.max()<=4.5 and abs(m['shots'][-1]-D)<.02,f'longest {sh.max():.2f}s of {len(sh)}')
 g('5.3 captions <=4 words',max(map(len,ch))<=4)
-F=sorted(glob.glob(O+'frames/*.jpg'));g('7.1 frame count',len(F)==round(D*24),str(len(F)))
+F=sorted(glob.glob(O+'frames/*.jpg'));g('7.1 frame count',abs(len(F)-D*24)<=1.5,str(len(F)))
 bl=lambda t:any(a<=t<=b for a,b in m['blackouts'])
 from multiprocessing import Pool
 def load(f):

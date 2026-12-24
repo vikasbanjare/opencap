@@ -17,7 +17,8 @@ Numbers marked † are our own working limits, not platform rules. Change them w
 5. Legend is spoken as legend ("कहते हैं"). Theory is never spoken as proof. Numbers that are estimates say "करीब".
 6. Beats connect with BUT or THEREFORE, never "and then".
 7. The last line answers the first line and loops into it. No "like and subscribe".
-8. Words are plain spoken Hindi. No insult to any community, caste, faith or state.
+8. On-screen text never claims more than the narration, and never shows a number no source gives (counters included).
+9. Words are plain spoken Hindi. No insult to any community, caste, faith or state.
 
 ## 2. Style lock: "Shadow Theatre" (छाया)
 Backlit silhouettes on 5 or more depth planes, one light source, haze between planes.
@@ -26,6 +27,7 @@ Backlit silhouettes on 5 or more depth planes, one light source, haze between pl
 3. [EYE] Silhouette test: every figure must read as a solid black shape.
 4. [EYE] Gold hairline rim on edges facing the light. No outlines, no stickers, no white borders.
 5. Each state changes the architecture, costume, plants and pattern. The lighting system never changes.
+   Each region may use one muted tint from `engine/scenes.js` (desert violet, forest teal, snow blue, coast blue).
 6. India's outline always follows the official boundary.
 
 ## 3. Colour gate
@@ -53,7 +55,7 @@ Backlit silhouettes on 5 or more depth planes, one light source, haze between pl
 1. [AUTO] Text stays inside x 110-970, y 200-1540† so the Shorts buttons and description do not cover it.
 2. [AUTO] Caption contrast at least 4.5:1 against what is behind it.
 3. Captions: 4 words or fewer, 84 px or larger, spoken word in gold.
-4. One title idea on screen at a time. Titles are gold foil, Rozha One. Captions are Baloo 2.
+4. One title idea on screen at a time. Titles never sit on the moon or sun. Titles are gold foil, Rozha One. Captions are Baloo 2.
 
 ## 6. Sound gate
 1. [AUTO] Mix -14 LUFS (plus or minus 1), true peak -1 dBTP or lower.
@@ -66,7 +68,11 @@ Backlit silhouettes on 5 or more depth planes, one light source, haze between pl
 3. Review at phone size. If any frame looks cheap, fix it before rendering again.
 
 ## Production order
-Research and sources, script, script gate, voiceover, word timings, animation, contact sheet, fixes, full render, `check.py`, publish.
+Research and sources, script, voiceover, word timings, animation, contact sheet, fixes, full render, `check.py`, frames from the MP4, publish.
+
+For each episode: `episode.json` (facts, shots, sound cues), `words.txt` (word timings), `film.js` (animation), then
+`engine/words.py <ep>`, `engine/look.sh <ep> "<seconds>"` for a contact sheet, and `engine/make.sh <ep>` to render and gate it.
+Tragedies are shown through objects (a lamp, a pot, a lantern), never through bodies.
 
 ## Why these rules
 - Length and opening: Google recommends Shorts ads under 60 s, vertical, with sound ([Google Ads Help](https://support.google.com/google-ads/answer/16041697)). Creator-side data puts many strong Shorts near 25-35 s and the stay-or-swipe decision in the first 1-2 s. YouTube publishes no official benchmark ([1of10](https://1of10.com/blog/youtube-shorts-analytics/), [Toptal](https://www.toptal.com/creator/post/youtube-shorts-length)).

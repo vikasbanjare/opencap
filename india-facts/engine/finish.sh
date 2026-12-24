@@ -1,6 +1,6 @@
 #!/bin/bash
 # engine/finish.sh <episode>: mix audio, normalise to -14 LUFS, mux with rendered frames
-set -e; cd "$(dirname "$0")/.."; O=out/$1; python3 episodes/$1/audio.py
+set -e; cd "$(dirname "$0")/.."; O=out/$1; if [ -f episodes/$1/audio.py ]; then python3 episodes/$1/audio.py; else python3 engine/score.py $1; fi
 F="loudnorm=I=-14:TP=-1.5:LRA=11"
 M=$(ffmpeg -hide_banner -i $O/mix.wav -af $F:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
 v(){ echo "$M" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"; }
