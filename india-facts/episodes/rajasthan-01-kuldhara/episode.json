@@ -1,0 +1,5 @@
+{"state":"Rajasthan","title":"Kuldhara: the village that vanished","duration":51.75,"turn":25.28,"hook_end":3.76,
+"shots":[0,3.95,6.6,9.45,12.2,14.2,17,20,21.3,25.3,28.6,32,34.8,36.75,38.45,40.9,42.75,45.5,48.6,51.75],
+"blackouts":[[0,0.3],[50.6,51.75]],
+"sources":["https://en.wikipedia.org/wiki/Kuldhara","A. B. Roy et al., Current Science, 2017 (cited there; confirm in the original)","S. Ali Nadeem Rezavi, 1995 (cited there; confirm in the original)"],
+"claims":[{"t":"About 1,500 people once lived here","status":"estimate"},{"t":"A minister wanted a village girl; everyone left overnight; a curse","status":"legend"},{"t":"About 800 people in 1815, 37 in 1890","status":"estimate"},{"t":"Wells had dried up by 1815","status":"documented"},{"t":"Earthquake damage, 2017 study","status":"theory"}]}
