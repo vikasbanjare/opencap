@@ -168,5 +168,155 @@
   "cover": "covers/rajasthan-02-tanot.jpg",
   "uploadId": "1f15f281-f359-4dce-9861-e5d4a85ba0dd",
   "imageId": "0e57873a-eab0-483a-8eae-0a584cfe709f"
+ },
+ {
+  "order": 11,
+  "episode": "telangana-01-golconda",
+  "title": "एक ताली, और राजा को ख़बर मिल जाती थी | Golconda Fort #shorts",
+  "description": "जो क़िला एक ताली सुन लेता था, वो एक धोखा नहीं सुन पाया।\n\nSource: https://www.indiatoday.in/science/science-of-sound/story/golconda-fort-clap-sound-mystery-acoustics-hyderabad-clapping-portico-bala-hisar-ncert-science-of-sound-3065108-2026-12-20\nIndia map: @svg-maps/india, CC BY 4.0\n\n#GolcondaFort #India #IndiaFacts",
+  "tags": [
+   "golconda fort",
+   "telangana",
+   "hyderabad",
+   "history",
+   "india"
+  ],
+  "instagram": "ताली सुन ली। धोखा नहीं।\n\n#GolcondaFort #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/telangana-01-golconda.jpg"
+ },
+ {
+  "order": 12,
+  "episode": "manipur-01-loktak",
+  "title": "इस झील में ज़मीन तैरती है | Loktak Lake #shorts",
+  "description": "तैरती घास के द्वीप, और उन पर रहने वाला एक हिरण जो जंगल में बस यहीं बचा है।\n\nSource: https://en.wikipedia.org/wiki/Loktak_Lake\nIndia map: @svg-maps/india, CC BY 4.0\n\n#LoktakLake #India #IndiaFacts",
+  "tags": [
+   "loktak lake",
+   "manipur",
+   "sangai",
+   "phumdi",
+   "india"
+  ],
+  "instagram": "ज़मीन तैरती है। हिरण भी साथ में।\n\n#LoktakLake #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/manipur-01-loktak.jpg"
+ },
+ {
+  "order": 13,
+  "episode": "uttarpradesh-01-kannauj",
+  "title": "इस शीशी में बारिश बंद है | Kannauj Mitti Attar #shorts",
+  "description": "कन्नौज में मिट्टी से इत्र बनता है, और उसमें पहली बारिश की महक होती है।\n\nSource: https://bigthink.com/high-culture/mitti-attar-rain-perfume/\nIndia map: @svg-maps/india, CC BY 4.0\n\n#MittiAttar #India #IndiaFacts",
+  "tags": [
+   "mitti attar",
+   "kannauj",
+   "uttar pradesh",
+   "perfume",
+   "india"
+  ],
+  "instagram": "बारिश रुक जाती है। महक नहीं।\n\n#MittiAttar #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/uttarpradesh-01-kannauj.jpg"
+ },
+ {
+  "order": 14,
+  "episode": "uttarakhand-02-chipko",
+  "title": "बंदूकों के सामने 27 औरतें | Chipko Movement #shorts",
+  "description": "मार्च 1974, रैणी गाँव। गौरा देवी और 27 औरतें पेड़ों से लिपट गईं।\n\nSource: https://en.wikipedia.org/wiki/Chipko_movement\nIndia map: @svg-maps/india, CC BY 4.0\n\n#ChipkoMovement #India #IndiaFacts",
+  "tags": [
+   "chipko movement",
+   "uttarakhand",
+   "gaura devi",
+   "history",
+   "india"
+  ],
+  "instagram": "हथियार नहीं थे। बस गले लगाया।\n\n#ChipkoMovement #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/uttarakhand-02-chipko.jpg"
+ },
+ {
+  "order": 15,
+  "episode": "andhra-01-lepakshi",
+  "title": "पत्थर का ये खंभा हवा में लटका है? | Lepakshi #shorts",
+  "description": "सत्तर खंभे, और एक जिसके नीचे से कपड़ा निकल जाता है।\n\nSource: https://en.wikipedia.org/wiki/Veerabhadra_Temple,_Lepakshi\nIndia map: @svg-maps/india, CC BY 4.0\n\n#Lepakshi #India #IndiaFacts",
+  "tags": [
+   "lepakshi",
+   "andhra pradesh",
+   "hanging pillar",
+   "temple",
+   "india"
+  ],
+  "instagram": "बाकी खंभे छत उठाते हैं। ये एक सवाल।\n\n#Lepakshi #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/andhra-01-lepakshi.jpg"
+ },
+ {
+  "order": 16,
+  "episode": "meghalaya-02-kongthong",
+  "title": "इस गाँव में आपका नाम एक धुन है | Kongthong #shorts",
+  "description": "कोंगथोंग में माँ हर बच्चे के लिए एक अलग धुन बनाती है।\n\nSource: https://www.bbc.com/travel/article/20211123-kongthong-the-indian-village-where-your-name-is-a-song\nIndia map: @svg-maps/india, CC BY 4.0\n\n#Kongthong #India #IndiaFacts",
+  "tags": [
+   "kongthong",
+   "meghalaya",
+   "whistling village",
+   "khasi",
+   "india"
+  ],
+  "instagram": "माँ ने नाम नहीं रखा। धुन बनाई।\n\n#Kongthong #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/meghalaya-02-kongthong.jpg"
+ },
+ {
+  "order": 17,
+  "episode": "odisha-01-konark",
+  "title": "मंदिर नहीं, सूरज का रथ | Konark Sun Temple #shorts",
+  "description": "चौबीस पहिए, सात घोड़े, और एक हॉल जिसे 1903 में रेत से भर दिया गया।\n\nSource: https://en.wikipedia.org/wiki/Konark_Sun_Temple\nIndia map: @svg-maps/india, CC BY 4.0\n\n#Konark #India #IndiaFacts",
+  "tags": [
+   "konark sun temple",
+   "odisha",
+   "temple",
+   "history",
+   "india"
+  ],
+  "instagram": "सूरज का घर। अंदर अँधेरा।\n\n#Konark #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/odisha-01-konark.jpg"
+ },
+ {
+  "order": 18,
+  "episode": "maharashtra-02-lonar",
+  "title": "आसमान से गिरी झील, जो गुलाबी हो गई | Lonar Lake #shorts",
+  "description": "एक उल्कापिंड से बना गड्ढा, और 2020 में उसका पानी गुलाबी हो गया।\n\nSource: https://en.wikipedia.org/wiki/Lonar_Lake\nIndia map: @svg-maps/india, CC BY 4.0\n\n#LonarLake #India #IndiaFacts",
+  "tags": [
+   "lonar lake",
+   "maharashtra",
+   "meteor crater",
+   "pink lake",
+   "india"
+  ],
+  "instagram": "झील वही थी। रंग बदल गया।\n\n#LonarLake #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/maharashtra-02-lonar.jpg"
+ },
+ {
+  "order": 19,
+  "episode": "gujarat-01-rani-ki-vav",
+  "title": "ज़मीन के नीचे बना उल्टा मंदिर | Rani Ki Vav #shorts",
+  "description": "पाटन की सात मंज़िल गहरी बावड़ी, जो सदियों तक मिट्टी में दबी रही।\n\nSource: https://en.wikipedia.org/wiki/Rani_ki_Vav\nIndia map: @svg-maps/india, CC BY 4.0\n\n#RaniKiVav #India #IndiaFacts",
+  "tags": [
+   "rani ki vav",
+   "gujarat",
+   "patan",
+   "stepwell",
+   "india"
+  ],
+  "instagram": "यहाँ भगवान से मिलने नीचे उतरते हैं।\n\n#RaniKiVav #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/gujarat-01-rani-ki-vav.jpg"
+ },
+ {
+  "order": 20,
+  "episode": "delhi-01-iron-pillar",
+  "title": "1600 साल से बारिश में, फिर भी नहीं गला | Iron Pillar #shorts",
+  "description": "क़ुतुब परिसर का लोहे का खंभा। ज़ंग लगी थी, और उसी ज़ंग ने इसे बचा लिया।\n\nSource: https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi\nIndia map: @svg-maps/india, CC BY 4.0\n\n#IronPillar #India #IndiaFacts",
+  "tags": [
+   "iron pillar",
+   "delhi",
+   "qutub complex",
+   "metallurgy",
+   "india"
+  ],
+  "instagram": "आपकी साइकिल एक बरसात नहीं झेल पाती।\n\n#IronPillar #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/delhi-01-iron-pillar.jpg"
  }
 ]

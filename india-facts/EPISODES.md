@@ -1,6 +1,6 @@
 # Episode list
 
-Production stopped at 10 finished videos, as requested. The other rows are ideas for later.
+Two batches of 10 are finished. The other rows are ideas for later.
 
 Status: **done** = passed every gate. Everything else is a story idea from general knowledge and **must be researched and sourced before scripting**. Drop any idea the sources do not support.
 
@@ -11,14 +11,14 @@ Status: **done** = passed every gate. Everything else is a story idea from gener
 | 3 | Meghalaya | Bridges that are grown, not built | done |
 | 4 | Kerala | Kodinhi, the village of twins | done |
 | 5 | Nagaland | Longwa, the house in two countries | |
-| 6 | Meghalaya | Kongthong, where your name is a tune | |
+| 6 | Meghalaya | Kongthong, where your name is a tune | done |
 | 7 | Maharashtra | Shani Shingnapur, houses without doors | |
 | 8 | Gujarat | The last home of the Asiatic lion | |
 | 9 | Assam | Majuli, the river island that is disappearing | |
 | 10 | Uttarakhand | Roopkund, the lake of skeletons | done |
 | 11 | Tamil Nadu | Dhanushkodi, the town the sea took in one night | done |
 | 12 | Karnataka | Hampi, the richest city that fell silent | |
-| 13 | Odisha | Konark, the temple that tells time | |
+| 13 | Odisha | Konark, the temple that tells time | done |
 | 14 | Bihar | Nalanda, the library that burned for months | |
 | 15 | Madhya Pradesh | Bhimbetka, paintings older than writing | |
 | 16 | Ladakh | Magnetic Hill, where cars roll uphill | |
@@ -26,7 +26,7 @@ Status: **done** = passed every gate. Everything else is a story idea from gener
 | 18 | Goa | The church, the saint and the 400-year-old body | |
 | 19 | West Bengal | Sundarbans, where people wear masks for tigers | done |
 | 20 | Himachal Pradesh | Malana, the village with its own rules | |
-| 21 | Manipur | Loktak, the lake with floating islands | |
+| 21 | Manipur | Loktak, the lake with floating islands | done |
 | 22 | Manipur | Ima Keithel, the market run only by women | |
 | 23 | Mizoram | One man's very large family | |
 | 24 | Arunachal Pradesh | Dong, first village to see the sun | |
@@ -34,12 +34,12 @@ Status: **done** = passed every gate. Everything else is a story idea from gener
 | 26 | Tripura | Unakoti, one less than a crore faces | |
 | 27 | Jharkhand | Jaduguda and the uranium hills | |
 | 28 | Chhattisgarh | Bastar's 75-day Dussehra | |
-| 29 | Telangana | Golconda, a clap heard a kilometre away | |
-| 30 | Andhra Pradesh | Lepakshi, the pillar that hangs | |
+| 29 | Telangana | Golconda, a clap heard a kilometre away | done |
+| 30 | Andhra Pradesh | Lepakshi, the pillar that hangs | done |
 | 31 | Haryana | Rakhigarhi, a city older than its fame | |
-| 32 | Uttar Pradesh | Kannauj, where rain is bottled as perfume | |
+| 32 | Uttar Pradesh | Kannauj, where rain is bottled as perfume | done |
 | 33 | Jammu & Kashmir | The floating post office of Dal Lake | |
-| 34 | Delhi | The iron pillar that will not rust | |
+| 34 | Delhi | The iron pillar that will not rust | done |
 | 35 | Puducherry | Auroville, the city without owners | |
 | 36 | Andaman & Nicobar | North Sentinel, the island that says no | |
 | 37 | Lakshadweep | Islands built by tiny animals | |
@@ -52,9 +52,9 @@ Status: **done** = passed every gate. Everything else is a story idea from gener
 | 44 | Gujarat | Dholavira, the desert city that stored water | |
 | 45 | Gujarat | Lothal, an ancient dock far from the sea | |
 | 46 | Gujarat | Rann of Kutch, the desert that was a sea | |
-| 47 | Gujarat | Rani ki Vav, the stepwell buried for centuries | |
+| 47 | Gujarat | Rani ki Vav, the stepwell buried for centuries | done |
 | 48 | Maharashtra | Ellora, a temple carved from the top down | done |
-| 49 | Maharashtra | Lonar, the lake made by a meteor | |
+| 49 | Maharashtra | Lonar, the lake made by a meteor | done |
 | 50 | Maharashtra | Ajanta, found by a tiger hunter | |
 | 51 | Maharashtra | Hiware Bazar, from drought to lakhpatis | |
 | 52 | Karnataka | Mattur, the village that speaks Sanskrit | |
@@ -92,7 +92,7 @@ Status: **done** = passed every gate. Everything else is a story idea from gener
 | 84 | Himachal Pradesh | Spiti's monk who never decayed | |
 | 85 | Himachal Pradesh | Bijli Mahadev, struck by lightning | |
 | 86 | Uttarakhand | Valley of Flowers, found by accident | |
-| 87 | Uttarakhand | Chipko, the women who hugged trees | |
+| 87 | Uttarakhand | Chipko, the women who hugged trees | done |
 | 88 | Uttarakhand | Jageshwar and the ancient deodars | |
 | 89 | Punjab | Attari-Wagah, the daily border ritual | |
 | 90 | Haryana | Kurukshetra and Panipat, one ground, many wars | |
