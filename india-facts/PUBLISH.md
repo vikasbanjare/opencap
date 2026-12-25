@@ -1,9 +1,9 @@
 # Publishing kit
 
-Generated from `publish.json`. Same packaging as the Whole Story channel: curiosity title with #shorts, one line plus source, five short tags, big-title cover, deadpan Instagram caption. One video a day, in this order, 7:30 pm IST. Category Education, not made for kids.
+Generated from `publish.json`. Same packaging as the Whole Story channel: curiosity title with #shorts, one line plus source, five short tags, big-title cover, deadpan Instagram caption. Three videos a day, in this order, at 1:00 pm, 4:00 pm and 7:30 pm IST. Category Education, not made for kids.
 Check the sources yourself before posting.
 
-## Day 1: bihar-01-manjhi
+## Video 1: bihar-01-manjhi
 
 **Title:** एक आदमी, एक हथौड़ा, 22 साल | Dashrath Manjhi #shorts
 
@@ -31,7 +31,7 @@ India map: @svg-maps/india, CC BY 4.0
 
 **Cover:** `covers/bihar-01-manjhi.jpg`
 
-## Day 2: tamilnadu-01-dhanushkodi
+## Video 2: tamilnadu-01-dhanushkodi
 
 **Title:** वो ट्रेन जो कभी नहीं पहुँची | Dhanushkodi 1964 #shorts
 
@@ -59,7 +59,7 @@ India map: @svg-maps/india, CC BY 4.0
 
 **Cover:** `covers/tamilnadu-01-dhanushkodi.jpg`
 
-## Day 3: westbengal-01-sundarbans
+## Video 3: westbengal-01-sundarbans
 
 **Title:** सिर के पीछे चेहरा क्यों लगाते थे लोग? | Sundarbans #shorts
 
@@ -87,7 +87,7 @@ India map: @svg-maps/india, CC BY 4.0
 
 **Cover:** `covers/westbengal-01-sundarbans.jpg`
 
-## Day 4: meghalaya-01-root-bridges
+## Video 4: meghalaya-01-root-bridges
 
 **Title:** ये पुल बनाया नहीं, उगाया गया है | Living Root Bridge #shorts
 
@@ -115,7 +115,7 @@ India map: @svg-maps/india, CC BY 4.0
 
 **Cover:** `covers/meghalaya-01-root-bridges.jpg`
 
-## Day 5: rajasthan-01-kuldhara
+## Video 5: rajasthan-01-kuldhara
 
 **Title:** एक रात में गायब हुआ गाँव? | Kuldhara का सच #shorts
 
@@ -143,7 +143,7 @@ India map: @svg-maps/india, CC BY 4.0
 
 **Cover:** `covers/rajasthan-01-kuldhara.jpg`
 
-## Day 6: uttarakhand-01-roopkund
+## Video 6: uttarakhand-01-roopkund
 
 **Title:** कंकालों की झील: DNA ने कहानी पलट दी | Roopkund #shorts
 
@@ -171,7 +171,7 @@ India map: @svg-maps/india, CC BY 4.0
 
 **Cover:** `covers/uttarakhand-01-roopkund.jpg`
 
-## Day 7: kerala-01-kodinhi
+## Video 7: kerala-01-kodinhi
 
 **Title:** इस गाँव में इतने जुड़वाँ क्यों? | Kodinhi Twin Village #shorts
 
@@ -199,7 +199,7 @@ India map: @svg-maps/india, CC BY 4.0
 
 **Cover:** `covers/kerala-01-kodinhi.jpg`
 
-## Day 8: maharashtra-01-kailasa
+## Video 8: maharashtra-01-kailasa
 
 **Title:** ये मंदिर ऊपर से नीचे बना | Kailasa Temple Ellora #shorts
 
@@ -227,7 +227,7 @@ India map: @svg-maps/india, CC BY 4.0
 
 **Cover:** `covers/maharashtra-01-kailasa.jpg`
 
-## Day 9: assam-01-kaziranga
+## Video 9: assam-01-kaziranga
 
 **Title:** मुट्ठी भर गैंडों से 2,613 तक | Kaziranga #shorts
 
@@ -256,7 +256,7 @@ India map: @svg-maps/india, CC BY 4.0
 
 **Cover:** `covers/assam-01-kaziranga.jpg`
 
-## Day 10: rajasthan-02-tanot
+## Video 10: rajasthan-02-tanot
 
 **Title:** 3,000 गोले, और मंदिर खड़ा रहा | Tanot Mata #shorts
 
