@@ -11,7 +11,7 @@ const tents=(t,m)=>{fill(m.pl[4]);for(let i=0;i<7;i++){const x=20+i*175,s=.8+(i%
 Q.run({ep,dur:52.8,tearAt:30,shots:[
 [0,(t,k)=>clapShot(t,M.dusk,.42)],
 [1.15,(t,k)=>{fort(t,M.desert,{lit:P(t,1.9,2.3)});Q.waves(300,1190,t,1.15,620,6,4.4,6)}],
-[3.76,(t,k,a,b)=>S.map(t,a,b,{id:'tg',pin:S.pinAt(78.4,17.38),name:'गोलकोंडा',state:'तेलंगाना',tName:3.86,tState:4.96}),{still:1}],
+[3.76,(t,k,a,b)=>S.map(t,a,b,{id:'tg',frac:S.inState('tg',78.4,17.38),name:'गोलकोंडा',state:'तेलंगाना',tName:3.86,tState:4.96}),{still:1}],
 [6,(t,k)=>{const m=M.dusk;dome(t,m);fill('#070309');fig(X,540,1285,340,'mundu',0,{still:1,raise:t>7.9});Q.waves(540,1080,t,8.2,300,5,3.3,6.1)}],
 [9.2,(t,k)=>{const m=M.desert;fort(t,m,{lit:P(t,11.6,12.2)});const u=sm(P(t,9.6,11.8));for(let i=0;i<7;i++){const q=cl(u-i*.05);const x=lerp(180,560,q)+Math.sin(q*9)*20,y=lerp(1180,650,q);X.strokeStyle=`rgba(255,224,150,${.8-i*.1})`;X.lineWidth=6;X.beginPath();X.arc(x,y,24+i*13,-2.6,-.2);X.stroke()}glow(lerp(180,560,u),lerp(1180,650,u),150,'255,220,150',.8)}],
 [13.1,(t,k)=>{const m=M.threat;back(m,t,{orb:[300,560,110]});Q.gate(760,1262,300,470);army(t,m,15)}],

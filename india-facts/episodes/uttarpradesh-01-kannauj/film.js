@@ -11,7 +11,7 @@ const win=(t,open,o={})=>{room(540,900,'255,190,115',.3);X.save();X.beginPath();
 const waft=(t,a,y0=0)=>{X.save();X.globalCompositeOperation='screen';for(let i=0;i<6;i++){const g=X.createLinearGradient(260,0,900,0);g.addColorStop(0,'rgba(255,214,150,0)');g.addColorStop(.5,`rgba(255,214,150,${.4*a})`);g.addColorStop(1,'rgba(255,214,150,0)');X.strokeStyle=g;X.lineWidth=9;X.beginPath();for(let x=200;x<=940;x+=20)X.lineTo(x,820+i*44+y0*(.6+i*.1)+Math.sin(x*.011+t*2.2+i)*30);X.stroke()}X.restore()};
 Q.run({ins:[15.75,6.7],ep,dur:55.9,tearAt:16.08,shots:[
 [0,(t,k)=>vial(t,k)],
-[2.58,(t,k,a,b)=>S.map(t,a,b,{id:'up',pin:S.pinAt(79.92,27.05),name:'कन्नौज',state:'उत्तर प्रदेश',tName:2.7,tState:3.55}),{still:1}],
+[2.58,(t,k,a,b)=>S.map(t,a,b,{id:'up',frac:S.inState('up',79.92,27.05),name:'कन्नौज',state:'उत्तर प्रदेश',tName:2.7,tState:3.55}),{still:1}],
 [4.92,(t,k)=>{const m=M.dusk;land(m,t,{orb:[760,640,140]});fill('#0d0817');for(let i=0;i<7;i++){const h=[260,340,210,390,280,330,240][i];X.fillRect(-60+i*180,1240-h,170,h);for(let q=0;q<3;q++)S.windowLight([-30+i*180+q*48,1270-h,26,46],(i+q)%3?.8:.2);fill('#0d0817')}for(let i=0;i<9;i++)Q.claypot(120+i*105,1262-(i%2)*4,.8);fill(DK);fig(X,lerp(300,430,k),1262,280,'mundu',t*4)}],
 [7.7,(t,k)=>{room(540,860);fill('#120a16');X.fillRect(-100,1262,1300,800);Q.bottle(540,980,1.34,t,null,.5);for(let i=0;i<3;i++){const u=(t*.3+i/3)%1;X.strokeStyle=`rgba(255,225,170,${.5*(1-u)})`;X.lineWidth=6;X.beginPath();for(let q=0;q<30;q++)X.lineTo(540+Math.sin(q*.3+t*2+i*2)*(12+q*2.2),500-q*5*u-20);X.stroke()}}],
 [10.24,(t,k)=>{wetland(t,M.dusk,P(t,11.2,12));fill(DK);line(7,540,1216,548,1150,540,1100);ell(560,1096,26,11,-.5);ell(520,1112,22,9,.5)}],

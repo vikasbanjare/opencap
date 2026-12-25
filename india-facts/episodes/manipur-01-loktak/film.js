@@ -10,7 +10,7 @@ const section=(t,wl,o={})=>{const m=o.m||M.forest;back(m,t,{orb:[800,440,100],st
 const sangai=(x,y,s,ph,o)=>{fill('#050b0c');A.deer(X,x,y,s,ph,o)};
 Q.run({ep,dur:56.6,tearAt:28.4,shots:[
 [0,(t,k)=>{lake(t);rings(t);fill('#050b0c');Q.hut(800,1222+Math.sin(t*1.2+5)*5,.8,1);fig(X,430,1124+Math.sin(t*1.2+3)*5,120,'mundu',0,{still:1})}],
-[3.05,(t,k,a,b)=>S.map(t,a,b,{id:'mn',pin:S.pinAt(93.78,24.55),name:'लोकटक',state:'मणिपुर',tName:3.15,tState:4.2}),{still:1}],
+[3.05,(t,k,a,b)=>S.map(t,a,b,{id:'mn',frac:S.inState('mn',93.78,24.55),name:'लोकटक',state:'मणिपुर',tName:3.15,tState:4.2}),{still:1}],
 [5.15,(t,k)=>{lake(t,M.dawn,{craters:false,top:'#c79a8c',bot:'#33404e'});rings(t)}],
 [7.6,(t,k)=>{room(540,860,'225,214,150',.35);const u=[7.65,8.45,9.15];X.save();X.translate(0,-60);X.globalAlpha=out(P(t,u[2],u[2]+.4));const g=X.createLinearGradient(0,900,0,1240);g.addColorStop(0,'#6b4c34');g.addColorStop(1,'#2a1a16');X.fillStyle=g;X.beginPath();X.ellipse(540,1010,410,170,0,0,7);X.fill();X.globalAlpha=out(P(t,u[1],u[1]+.4));X.strokeStyle='#b58c5c';for(let i=0;i<30;i++){const a=180+i*25;X.lineWidth=5;X.beginPath();X.moveTo(a,1010);X.bezierCurveTo(a+Math.sin(i*2)*50,1080,a-Math.sin(i*3)*60,1150,a+Math.sin(i*5+t)*30,1200+Math.sin(i*7)*60);X.stroke()}X.globalAlpha=out(P(t,u[0],u[0]+.4));for(let i=0;i<70;i++){const a=150+i*11.3,h=180+Math.sin(i*4.1)*90;X.strokeStyle=i%3?'#5f8a6c':'#9db27a';X.lineWidth=7;X.beginPath();X.moveTo(a,1000-Math.sin((i/70)*3.14)*100);X.quadraticCurveTo(a,900-h*.4,a+Math.sin(t*1.6+i*.5)*16+Math.sin(i)*22,900-h);X.stroke()}X.globalAlpha=1;X.restore()}],
 [10.15,(t,k)=>{lake(t,M.dusk,{top:'#9b6a72',bot:'#1c1a34'});Q.mat(540,1130+Math.sin(t*1.4)*7,380,t,{th:60,g:1.5,c:'#2c2838'});}],

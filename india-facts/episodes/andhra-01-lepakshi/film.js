@@ -11,7 +11,7 @@ const base=(t,k,o={})=>{const m=M.dusk;back(m,t,{orb:[540,900,360],gl:.9});const
 const cloth=(t,u)=>{X.fillStyle='#b0483e';X.beginPath();const x0=lerp(-420,420,u);X.moveTo(x0,F-22);for(let i=0;i<=20;i++)X.lineTo(x0+i*34,F-22+Math.sin(i*.8+t*6)*4);for(let i=20;i>=0;i--)X.lineTo(x0+i*34,F-6+Math.sin(i*.8+t*6+1)*3);X.fill();X.strokeStyle='#ecc67c';X.lineWidth=3;X.stroke()};
 Q.run({ep,dur:54.1,tearAt:21.12,shots:[
 [0,(t,k)=>{const m=M.dusk;four(t,m);floor(m);hang(t)}],
-[3.22,(t,k,a,b)=>S.map(t,a,b,{id:'ap',pin:S.pinAt(77.61,13.8),name:'लेपाक्षी',state:'आंध्र प्रदेश',tName:3.32,tState:4.45}),{still:1}],
+[3.22,(t,k,a,b)=>S.map(t,a,b,{id:'ap',frac:S.inState('ap',77.61,13.8),name:'लेपाक्षी',state:'आंध्र प्रदेश',tName:3.32,tState:4.45}),{still:1}],
 [5.7,(t,k)=>{const m=M.desert;land(m,t,{orb:[780,520,100],stars:1});fill(DK);Q.shikhara(540,1262,250,560);X.fillRect(180,1090,720,172);for(let i=0;i<9;i++){X.fillStyle='rgba(240,192,132,.75)';K.arch(X,206+i*78,1130,44,132);X.fill()}fill(DK);K.arch(X,0,0,0,0);Q.pidha(200,1262,200,300);Q.pidha(880,1262,200,300)}],
 [8.42,(t,k)=>{const m=M.dusk;back(m,t,{stars:.4});ground(1262,6,.007,1,m.pl[3],m.pl[4],m.rim);for(let i=0;i<70;i++){const q=out(P(t,8.5+i*.012,8.8+i*.012)),r=Math.floor(i/14),c=i%14;X.globalAlpha=q;X.fillStyle=i==38&&t>10?'#ecc67c':'#120a1a';Q.pillar(64+c*73,560+r*138,560+r*138+118,24,'rgba(246,196,134,.25)');if(i==38&&t>10)glow(64+c*73,620+r*138,120,'255,215,140',.8*P(t,10,10.5))}X.globalAlpha=1}],
 [11.3,(t,k)=>{const m=M.dusk;four(t,m);floor(m);cloth(t,sm(P(t,11.6,13.9)));hang(t)},{y:1080,x:540,z:1.25}],

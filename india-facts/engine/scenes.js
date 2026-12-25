@@ -20,6 +20,9 @@ export function windowLight(w,a){if(!(a>.01))return;X.globalAlpha=a;const g=X.cr
 const svg=new DOMParser().parseFromString(await(await fetch('/node_modules/@svg-maps/india/india.svg')).text(),'image/svg+xml');const st=[...svg.querySelectorAll('path')].map(p=>[p.id,p.getAttribute('d'),new Path2D(p.getAttribute('d'))]);
 const tmp=document.createElementNS('http://www.w3.org/2000/svg','svg');document.body.append(tmp);const bb=d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);tmp.append(p);const b=p.getBBox();p.remove();return b};
 export const pinAt=(lon,lat)=>[27+(lon-69.5)*20.8,(37.1-lat)*24.2+10];
+/* pin as a fraction of the state's own box, from its real west, east, south, north limits: exact to a few km */
+const EXT={ap:[76.76,84.75,12.62,19.17],dl:[76.84,77.35,28.4,28.88],gj:[68.16,74.48,20.12,24.71],mh:[72.65,80.9,15.6,22.03],mn:[92.97,94.78,23.83,25.69],ml:[89.82,92.8,25.03,26.12],or:[81.38,87.49,17.81,22.57],tg:[77.24,81.32,15.84,19.92],ut:[77.57,81.04,28.72,31.46],up:[77.08,84.67,23.87,30.41]};
+export const inState=(id,lon,lat)=>{const e=EXT[id];return[(lon-e[0])/(e[1]-e[0]),(e[3]-lat)/(e[3]-e[2])]};
 /** a..b seconds. o: id, pin[x,y] in map units, z zoom, name, state, tName, tState */
 export function map(t,a,b,o){const s0=st.find(s=>s[0]==o.id),B=s0.b||(s0.b=bb(s0[1])),z1=o.z||Math.min(9.5,620/Math.max(B.width,B.height*.8)),pin=o.pin||(o.frac?[B.x+B.width*o.frac[0],B.y+B.height*o.frac[1]]:[B.x+B.width/2,B.y+B.height/2]),k=io(P(t,a+(b-a)*.6,b)),z=lerp(1.56,z1,k),fx=lerp(306,pin[0],k),fy=lerp(330,pin[1],k),cy=lerp(1060,930,k);
  let g=X.createRadialGradient(W/2,1000,60,W/2,960,1250);g.addColorStop(0,'#3a2c55');g.addColorStop(1,'#080613');X.fillStyle=g;X.fillRect(0,0,W,H);K.stars(t,.35);const e=out(P(t,a,a+.8));X.save();X.translate(W/2,cy);X.scale(z*(.94+.06*e),z*(.94+.06*e));X.translate(-fx,-fy);
