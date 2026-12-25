@@ -20,17 +20,28 @@ Numbers marked † are our own working limits, not platform rules. Change them w
 8. On-screen text never claims more than the narration, and never shows a number no source gives (counters included).
 9. Words are plain spoken Hindi. No insult to any community, caste, faith or state.
 
+## 1b. Story gate (season 3 onward)
+1. One person, one want, one choice. If the script is a list of facts, rewrite it.
+2. At least one line someone says out loud, or one moment nobody speaks.
+3. One object carries the story (a cradle, a paper boat, a pestle, a mirror) and returns changed in the last shot.
+4. The last line reframes the first; it is not a new fact.
+5. [EYE] The state name arrives as a corner tag while the story keeps moving. Never stop the film for a full-screen map.
+6. Every new film tries one thing the last one did not. Write it in `CRAFT.md`.
+
 ## 2. Style lock: "Shadow Theatre" (छाया)
 Backlit silhouettes on 5 or more depth planes, one light source, haze between planes.
 1. [EYE] One hero light per shot (moon, sun, lamp or lit parchment). Everything else is silhouette.
 2. [EYE] Atmospheric perspective: far planes lighter and hazier, near planes darkest.
 3. [EYE] Silhouette test: every figure must read as a solid black shape.
 4. [EYE] Gold hairline rim on edges facing the light. No outlines, no stickers, no white borders.
-5. Each state changes the architecture, costume, plants and pattern. The lighting system never changes.
+5. Figures are jointed and act: they walk, kneel, reach, flinch. No sliding cut-outs (`engine/stage.js`).
+6. Each state changes the architecture, costume, plants and pattern. The lighting system never changes.
    Each region may use one muted tint from `engine/scenes.js` (desert violet, forest teal, snow blue, coast blue).
-6. India's outline always follows the official boundary.
+7. India's outline always follows the official boundary.
 
 ## 3. Colour gate
+Season 1-2 films use the night table below. From season 3 each film gets its own palette of one light, one mid and one dark, daylight included (salt white, jade mist, dust ochre). The gates still apply.
+
 | Role | Share | Colours |
 |---|---|---|
 | Night base | about 60% | `#0A0714` `#1B1531` `#30264A` |
@@ -70,7 +81,7 @@ Backlit silhouettes on 5 or more depth planes, one light source, haze between pl
 ## Production order
 Research and sources, script, voiceover, word timings, animation, contact sheet, fixes, full render, `check.py`, frames from the MP4, publish.
 
-For each episode: `episode.json` (facts, shots, sound cues), `words.txt` (word timings), `film.js` (animation), then
+For each episode: `episode.json` (facts, shots, sound cues), `words.txt` (word timings), `film.js` (animation, built on `engine/stage.js`), then
 `engine/words.py <ep>`, `engine/look.sh <ep> "<seconds>"` for a contact sheet, and `engine/make.sh <ep>` to render and gate it.
 Tragedies are shown through objects (a lamp, a pot, a lantern), never through bodies.
 

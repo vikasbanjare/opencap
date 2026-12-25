@@ -1,6 +1,6 @@
 # Episode list
 
-Two batches of 10 are finished. The other rows are ideas for later.
+Three batches of 10 are finished. The other rows are ideas for later.
 
 Status: **done** = passed every gate. Everything else is a story idea from general knowledge and **must be researched and sourced before scripting**. Drop any idea the sources do not support.
 
@@ -10,7 +10,7 @@ Status: **done** = passed every gate. Everything else is a story idea from gener
 | 2 | Rajasthan | Tanot, the temple the shells could not break | done |
 | 3 | Meghalaya | Bridges that are grown, not built | done |
 | 4 | Kerala | Kodinhi, the village of twins | done |
-| 5 | Nagaland | Longwa, the house in two countries | |
+| 5 | Nagaland | Longwa, the house in two countries | done |
 | 6 | Meghalaya | Kongthong, where your name is a tune | done |
 | 7 | Maharashtra | Shani Shingnapur, houses without doors | |
 | 8 | Gujarat | The last home of the Asiatic lion | |
@@ -84,11 +84,11 @@ Status: **done** = passed every gate. Everything else is a story idea from gener
 | 76 | Uttar Pradesh | Varanasi, among the oldest living cities | |
 | 77 | Uttar Pradesh | Chunar, the fort no one could hold | |
 | 78 | Madhya Pradesh | Khajuraho, lost in the forest | |
-| 79 | Madhya Pradesh | Orchha, where Ram is king | |
+| 79 | Madhya Pradesh | Orchha, where Ram is king | done |
 | 80 | Madhya Pradesh | Mandu, the ship-shaped palace | |
 | 81 | Madhya Pradesh | The cheetah returns to Kuno | |
 | 82 | Chhattisgarh | Sirpur, the forgotten capital | |
-| 83 | Himachal Pradesh | Kalka-Shimla and the man who followed his stick | |
+| 83 | Himachal Pradesh | Kalka-Shimla and the man who followed his stick | done |
 | 84 | Himachal Pradesh | Spiti's monk who never decayed | |
 | 85 | Himachal Pradesh | Bijli Mahadev, struck by lightning | |
 | 86 | Uttarakhand | Valley of Flowers, found by accident | |
@@ -106,3 +106,10 @@ Status: **done** = passed every gate. Everything else is a story idea from gener
 | 98 | Arunachal Pradesh | Tawang and the birth of a Dalai Lama | |
 | 99 | Sikkim | Gurudongmar, the lake that will not fully freeze | |
 | 100 | Goa | Mollem, the waterfall a train runs through | |
+| 101 | Rajasthan | Panna Dhai, the mother who swapped the cradles | done |
+| 102 | Gujarat | Balachadi, the king who became a father to Polish children | done |
+| 103 | Assam | Jadav Payeng, shade for the snakes | done |
+| 104 | Ladakh | Chewang Norphel, the man who makes glaciers | done |
+| 105 | Sikkim | Harbhajan Singh, still on duty | done |
+| 106 | Karnataka | Obavva, one pestle against an army | done |
+| 107 | Punjab | Saragarhi, the man with the mirror | done |
