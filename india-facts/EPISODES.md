@@ -1,6 +1,6 @@
 # Episode list
 
-Three batches of 10 are finished. The other rows are ideas for later.
+Three batches of 10 and one of 4 are finished. The other rows are ideas for later.
 
 Status: **done** = passed every gate. Everything else is a story idea from general knowledge and **must be researched and sourced before scripting**. Drop any idea the sources do not support.
 
@@ -113,3 +113,7 @@ Status: **done** = passed every gate. Everything else is a story idea from gener
 | 105 | Sikkim | Harbhajan Singh, still on duty | done |
 | 106 | Karnataka | Obavva, one pestle against an army | done |
 | 107 | Punjab | Saragarhi, the man with the mirror | done |
+| 108 | Andaman and Nicobar | Lipa, the deserted bride | done |
+| 109 | Telangana | Husein Khan, one mosquito, one anna | done |
+| 110 | Assam | Saiban Bibi, four guards for one sick woman | done |
+| 111 | West Bengal | Konai, the hand nobody trusted | done |

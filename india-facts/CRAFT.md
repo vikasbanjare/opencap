@@ -22,6 +22,16 @@ What each film tried that the earlier ones did not. Read the last entries before
 | Barog and Bhalku | the shamed engineer, the man with a stick | one-rupee coin | a cut-away mountain that shows the mistake before it is told |
 | Longwa | the chief refuses to choose a country | red thread | the border is a character: it intrudes, becomes a skipping rope, then sits by the fire |
 
+## Season 4: the person history ignored
+Feedback that started it: the season 3 stories were well drawn but already told by thousands of channels. These were chosen by checking YouTube first.
+
+| Film | Whose side | Object that returns | New in the craft |
+|---|---|---|---|
+| Lipa (Andaman) | the bride, not the escaped convict | canoe for two | still water that mirrors every scene; half the reflection goes missing |
+| Husein Khan (Telangana) | the patient, not the Nobel winner | one-anna coin | extreme close-ups: a mosquito as large as the frame, microscope circles |
+| Saiban Bibi (Assam) | the woman on the platform, not the campaign | station bench | danger shown as red light running down a net of railway lines |
+| Konai (West Bengal) | the contractor, not the inventor | hand print | ink on lit paper; fingerprint ridges open out into land |
+
 Music: each film has a four-note motif. It is heard in the hook, broken in the middle, and whole again at the end.
 
 ## Try next

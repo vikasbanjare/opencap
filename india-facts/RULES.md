@@ -9,6 +9,11 @@ Numbers marked † are our own working limits, not platform rules. Change them w
 - ElevenLabs: voiceover only. Music and effects are synthesised in code.
 - Allowed assets: open fonts, and the CC BY 4.0 India map (`@svg-maps/india`). Credit the map in the description.
 
+## 0b. Story choice gate (before any script)
+1. Search YouTube for the story in Hindi and English first. If several Shorts already tell it the same way, drop it. Famous is not a reason to pick it.
+2. If the event is known, tell it from the person history ignored (the bride, the patient, the contractor), not the famous one.
+3. Write down what the search showed. A few top results are a check, not proof that nobody has made it.
+
 ## 1. Script gate (before any animation)
 1. [AUTO] Running time 25-60 s. Never above 60 without a retention reason.
 2. [AUTO] First sentence is the impossible claim: 12 words or fewer, spoken by 4.5 s. No greeting, logo or "did you know".
@@ -25,7 +30,7 @@ Numbers marked † are our own working limits, not platform rules. Change them w
 2. At least one line someone says out loud, or one moment nobody speaks.
 3. One object carries the story (a cradle, a paper boat, a pestle, a mirror) and returns changed in the last shot.
 4. The last line reframes the first; it is not a new fact.
-5. [EYE] The state name arrives as a corner tag while the story keeps moving. Never stop the film for a full-screen map.
+5. [EYE] The state or city is inside the hook sentence, and its corner tag is on screen from the first frame. Never open with the name alone, and never stop the film for a full-screen map. The name also goes in the title, cover and hashtags.
 6. Every new film tries one thing the last one did not. Write it in `CRAFT.md`.
 
 ## 2. Style lock: "Shadow Theatre" (छाया)

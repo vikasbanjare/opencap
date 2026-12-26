@@ -843,3 +843,115 @@ India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/rajasthan-03-panna.jpg`
+
+## Video 31: andaman-01-lipa
+
+**Title:** अंडमान की वो दुल्हन जिसे सब भूल गए | Modo Lipa, Andaman #shorts
+
+**Description:**
+
+```
+1858 का अंडमान। क़ैदी दूधनाथ तिवारी को जिस समुदाय ने बचाया, उसी को वो छोड़ आया। कुछ स्रोतों में उसकी दो शादियाँ बताई गई हैं, और इतिहासकार उसके बयान के कुछ हिस्सों पर सवाल उठाते हैं।
+
+Source: https://www.thehindu.com/society/history-and-culture/a-battle-and-a-betrayal/article19472513.ece
+India map: @svg-maps/india, CC BY 4.0
+
+#Andaman #PortBlair #India #IndiaFacts
+```
+
+**Tags:** andaman, andaman history, dudhnath tewari, battle of aberdeen, india
+
+**Instagram caption:**
+
+```
+अंग्रेज़ों ने लिखा, अच्छी सेवा। क़बीले ने कुछ और नाम दिया।
+
+#Andaman #PortBlair #India #IndiaFacts
+India map: @svg-maps/india, CC BY 4.0
+```
+
+**Cover:** `covers/andaman-01-lipa.jpg`
+
+## Video 32: telangana-02-husein
+
+**Title:** सिकंदराबाद में मच्छर से कटवाने के पैसे मिलते थे | Husein Khan 1897 #shorts
+
+**Description:**
+
+```
+तेलंगाना का सिकंदराबाद, 1897। रोनाल्ड रॉस की मलेरिया की खोज के पीछे एक मरीज़ था, हुसैन ख़ान। हर मच्छर के बदले एक आना।
+
+Source: https://en.wikipedia.org/wiki/Ronald_Ross
+India map: @svg-maps/india, CC BY 4.0
+
+#Secunderabad #Telangana #India #IndiaFacts
+```
+
+**Tags:** secunderabad, telangana, ronald ross, malaria discovery, india
+
+**Instagram caption:**
+
+```
+एक को नोबेल मिला। एक को, एक आना।
+
+#Secunderabad #Telangana #India #IndiaFacts
+India map: @svg-maps/india, CC BY 4.0
+```
+
+**Cover:** `covers/telangana-02-husein.jpg`
+
+## Video 33: assam-03-saiban
+
+**Title:** असम में एक बीमार औरत पर 4 पहरेदार क्यों थे? | Karimganj 1975 #shorts
+
+**Description:**
+
+```
+करीमगंज स्टेशन, असम, 1975। भारत में चेचक की आख़िरी मरीज़ सायबान बीबी की कहानी।
+
+Source: https://iris.who.int/bitstreams/9b99f2cb-502d-4abe-b2aa-fea9530cd8d1/download
+India map: @svg-maps/india, CC BY 4.0
+
+#Assam #Karimganj #India #IndiaFacts
+```
+
+**Tags:** assam, karimganj, smallpox, indian history, india
+
+**Instagram caption:**
+
+```
+पूरा शहर अगले मरीज़ का इंतज़ार करता रहा।
+
+#Assam #Karimganj #India #IndiaFacts
+India map: @svg-maps/india, CC BY 4.0
+```
+
+**Cover:** `covers/assam-03-saiban.jpg`
+
+## Video 34: westbengal-02-konai
+
+**Title:** बंगाल के एक शक से निकला आपका फ़िंगरप्रिंट | Konai, Jangipur 1858 #shorts
+
+**Description:**
+
+```
+जंगीपुर, बंगाल, 1858। ठेकेदार राज्यधर कोनाई के हाथ का निशान, जो सिर्फ़ डराने के लिए लिया गया था। आधुनिक फ़िंगरप्रिंट की कहानी अक्सर यहीं से शुरू मानी जाती है।
+
+Source: https://www.gutenberg.org/files/34859/34859-h/34859-h.htm
+India map: @svg-maps/india, CC BY 4.0
+
+#Bengal #Murshidabad #India #IndiaFacts
+```
+
+**Tags:** west bengal, jangipur, fingerprint history, murshidabad, india
+
+**Instagram caption:**
+
+```
+निशान पहचान के लिए नहीं था। डराने के लिए था।
+
+#Bengal #Murshidabad #India #IndiaFacts
+India map: @svg-maps/india, CC BY 4.0
+```
+
+**Cover:** `covers/westbengal-02-konai.jpg`
