@@ -846,6 +846,8 @@ India map: @svg-maps/india, CC BY 4.0
 
 ## Video 31: andaman-01-lipa
 
+**Style in the test:** shadow
+
 **Title:** अंडमान की वो दुल्हन जिसे सब भूल गए | Modo Lipa, Andaman #shorts
 
 **Description:**
@@ -872,7 +874,39 @@ India map: @svg-maps/india, CC BY 4.0
 
 **Cover:** `covers/andaman-01-lipa.jpg`
 
-## Video 32: telangana-02-husein
+## Video 32: tamilnadu-02-lambton
+
+**Style in the test:** 3d
+
+**Title:** तमिलनाडु के इस मंदिर पर आधे टन की मशीन क्यों चढ़ी? | Thanjavur 1808 #shorts
+
+**Description:**
+
+```
+तंजावुर, तमिलनाडु, करीब 1808। हिंदुस्तान नापने वाली मशीन की रस्सी मंदिर पर टूट गई। फिर विलियम लैम्बटन तंबू में बंद हो गए।
+
+Source: https://frontline.thehindu.com/the-nation/survey-saga/article64755599.ece
+India map: @svg-maps/india, CC BY 4.0
+
+#TamilNadu #Thanjavur #India #IndiaFacts
+```
+
+**Tags:** tamil nadu, thanjavur, great arc, indian history, india
+
+**Instagram caption:**
+
+```
+रस्सी टूटी। मशीन टूटी। आदमी नहीं टूटा।
+
+#TamilNadu #Thanjavur #India #IndiaFacts
+India map: @svg-maps/india, CC BY 4.0
+```
+
+**Cover:** `covers/tamilnadu-02-lambton.jpg`
+
+## Video 33: telangana-02-husein
+
+**Style in the test:** shadow
 
 **Title:** सिकंदराबाद में मच्छर से कटवाने के पैसे मिलते थे | Husein Khan 1897 #shorts
 
@@ -900,7 +934,39 @@ India map: @svg-maps/india, CC BY 4.0
 
 **Cover:** `covers/telangana-02-husein.jpg`
 
-## Video 33: assam-03-saiban
+## Video 34: madhyapradesh-02-lat
+
+**Style in the test:** 3d
+
+**Title:** मध्य प्रदेश के इस खंभे ने बादशाह का हुक्म नहीं माना | Dhar Iron Pillar #shorts
+
+**Description:**
+
+```
+धार, मध्य प्रदेश। जहाँगीर इसे आगरा ले जाकर अकबर के मक़बरे पर दीया जलाना चाहते थे। खंभा आज भी धार में है।
+
+Source: https://home.iitk.ac.in/~bala/journalpaper/journal/journalpaper_23.pdf
+India map: @svg-maps/india, CC BY 4.0
+
+#MadhyaPradesh #Dhar #India #IndiaFacts
+```
+
+**Tags:** madhya pradesh, dhar, iron pillar, jahangir, india
+
+**Instagram caption:**
+
+```
+हुक्म आगरा जाने का था। खंभा सुनता ही नहीं।
+
+#MadhyaPradesh #Dhar #India #IndiaFacts
+India map: @svg-maps/india, CC BY 4.0
+```
+
+**Cover:** `covers/madhyapradesh-02-lat.jpg`
+
+## Video 35: assam-03-saiban
+
+**Style in the test:** shadow
 
 **Title:** असम में एक बीमार औरत पर 4 पहरेदार क्यों थे? | Karimganj 1975 #shorts
 
@@ -928,7 +994,39 @@ India map: @svg-maps/india, CC BY 4.0
 
 **Cover:** `covers/assam-03-saiban.jpg`
 
-## Video 34: westbengal-02-konai
+## Video 36: kashmir-01-burzahom
+
+**Style in the test:** 3d
+
+**Title:** कश्मीर के इस पत्थर पर दो सूरज क्यों हैं? | Burzahom #shorts
+
+**Description:**
+
+```
+बुर्ज़होम, श्रीनगर के पास। वैज्ञानिकों का अंदाज़ा है कि इनमें से एक चाँद है और दूसरा एक फटता हुआ तारा। यह एक सिद्धांत है, पक्का सबूत नहीं।
+
+Source: https://www.theguardian.com/world/2018/jan/10/two-suns-no-its-a-supernova-drawn-6000-years-ago-say-indian-scientists
+India map: @svg-maps/india, CC BY 4.0
+
+#Kashmir #Srinagar #India #IndiaFacts
+```
+
+**Tags:** kashmir, burzahom, supernova, srinagar, india
+
+**Instagram caption:**
+
+```
+आसमान में एक सूरज ज़्यादा था। किसी ने नोट कर लिया।
+
+#Kashmir #Srinagar #India #IndiaFacts
+India map: @svg-maps/india, CC BY 4.0
+```
+
+**Cover:** `covers/kashmir-01-burzahom.jpg`
+
+## Video 37: westbengal-02-konai
+
+**Style in the test:** shadow
 
 **Title:** बंगाल के एक शक से निकला आपका फ़िंगरप्रिंट | Konai, Jangipur 1858 #shorts
 
@@ -955,3 +1053,34 @@ India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/westbengal-02-konai.jpg`
+
+## Video 38: uttarpradesh-04-sohgaura
+
+**Style in the test:** 3d
+
+**Title:** उत्तर प्रदेश की यह प्लेट भूख से लड़ने का हुक्म है | Sohgaura, Gorakhpur #shorts
+
+**Description:**
+
+```
+सोहगौरा, गोरखपुर, उत्तर प्रदेश। दो हज़ार साल से पुराने ताम्रपत्र पर अनाज के गोदाम। अर्थ के.पी. जायसवाल के पाठ के अनुसार है, विद्वानों में मतभेद है।
+
+Source: https://en.wikipedia.org/wiki/Sohgaura_copper_plate_inscription
+India map: @svg-maps/india, CC BY 4.0
+
+#UttarPradesh #Gorakhpur #India #IndiaFacts
+```
+
+**Tags:** uttar pradesh, gorakhpur, sohgaura, copper plate, india
+
+**Instagram caption:**
+
+```
+न राजा का नाम। न जंग की जीत। बस अनाज का हिसाब।
+
+#UttarPradesh #Gorakhpur #India #IndiaFacts
+India map: @svg-maps/india, CC BY 4.0
+```
+
+**Cover:** `covers/uttarpradesh-04-sohgaura.jpg`
+

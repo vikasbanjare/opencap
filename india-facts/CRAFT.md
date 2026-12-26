@@ -60,3 +60,10 @@ Rules for a deep film
 - A place pin is taken from the state's own box, not the global formula (that put Thanjavur in the sea).
 - `lean` in stage poses is radians. Render with `engine/make3d.sh` (four browsers; one browser uses only one core).
 - Sources: easing, overlap, motion blur and sound on the impact frame ([Khua](https://www.madebykhua.com/blog/why-your-motion-graphics-look-amateur)); muted base plus one strong colour, objects on the map, motivated camera ([MotionVid](https://motionvid.ai/blog/johnny-harris-style-map-animation)); texture on everything ([Easy-Peasy](https://easy-peasy.ai/blog/how-to-make-vox-style-videos-with-ai)).
+
+### Second batch of deep films (Dhar, Burzahom, Sohgaura)
+- `engine/deepfilm.js` holds the shared parts: `mapShot`, `relief` (a drawing becomes a real carving), `shadowScreen`, `skyRing`, lettering, `deepFilm`.
+- Dropped before writing because Hindi or English Shorts already tell them: Shergotty meteorite, Kolar neutrino, Bombay Time, Muziris papyrus.
+- Glows need a soft falloff, or they turn into flat discs. Shots that look sideways need `skyRing`, or the sky ends in a hard edge.
+- A pot or bowl modelled from few points looks faceted: run the profile through a spline and draw both sides.
+- Theory stays theory on screen too: "वैज्ञानिकों का अंदाज़ा", "एक विद्वान का पाठ".

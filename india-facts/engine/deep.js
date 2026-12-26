@@ -103,5 +103,5 @@ export function india(on,{base='#4a4a4c',hot='#c8141c'}={}){const g=new THREE.Gr
 /** text lying on the map */
 export const label=(s,x,y,z,size,{c='#8f8f8f',sp=0,font='Bal',r=0,op=.8}={})=>{const t=tex(1400,220,(q,w,h)=>{q.font=`800 130px ${font}`;if(font=='Roz')q.font='130px Roz';q.textAlign='center';q.textBaseline='middle';q.letterSpacing=sp+'px';q.fillStyle=c;q.fillText(s,w/2,h/2)});const m=new THREE.Mesh(new THREE.PlaneGeometry(size*6.36,size),new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:op,depthWrite:false}));m.position.set(x,y,z);m.rotation.z=r;return m};
 /** soft additive light sprite */
-const gl=tex(128,128,(x,w)=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,w)});
+const gl=tex(128,128,(x,w)=>{const g=x.createRadialGradient(64,64,0,64,64,64);[[0,1],[.06,.78],[.14,.46],[.26,.2],[.42,.075],[.62,.022],[.82,.005],[1,0]].forEach(([p,a])=>g.addColorStop(p,`rgba(255,255,255,${a})`));x.fillStyle=g;x.fillRect(0,0,w,w)});
 export const flare=(c,s,op=1,add=1)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:gl,color:c,transparent:true,opacity:op,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,depthWrite:false,fog:false}));m.scale.set(s,s,1);return m};

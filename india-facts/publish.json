@@ -482,10 +482,27 @@
    "india"
   ],
   "instagram": "अंग्रेज़ों ने लिखा, अच्छी सेवा। क़बीले ने कुछ और नाम दिया।\n\n#Andaman #PortBlair #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
-  "cover": "covers/andaman-01-lipa.jpg"
+  "cover": "covers/andaman-01-lipa.jpg",
+  "style": "shadow"
  },
  {
   "order": 32,
+  "episode": "tamilnadu-02-lambton",
+  "title": "तमिलनाडु के इस मंदिर पर आधे टन की मशीन क्यों चढ़ी? | Thanjavur 1808 #shorts",
+  "description": "तंजावुर, तमिलनाडु, करीब 1808। हिंदुस्तान नापने वाली मशीन की रस्सी मंदिर पर टूट गई। फिर विलियम लैम्बटन तंबू में बंद हो गए।\n\nSource: https://frontline.thehindu.com/the-nation/survey-saga/article64755599.ece\nIndia map: @svg-maps/india, CC BY 4.0\n\n#TamilNadu #Thanjavur #India #IndiaFacts",
+  "tags": [
+   "tamil nadu",
+   "thanjavur",
+   "great arc",
+   "indian history",
+   "india"
+  ],
+  "instagram": "रस्सी टूटी। मशीन टूटी। आदमी नहीं टूटा।\n\n#TamilNadu #Thanjavur #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/tamilnadu-02-lambton.jpg",
+  "style": "3d"
+ },
+ {
+  "order": 33,
   "episode": "telangana-02-husein",
   "title": "सिकंदराबाद में मच्छर से कटवाने के पैसे मिलते थे | Husein Khan 1897 #shorts",
   "description": "तेलंगाना का सिकंदराबाद, 1897। रोनाल्ड रॉस की मलेरिया की खोज के पीछे एक मरीज़ था, हुसैन ख़ान। हर मच्छर के बदले एक आना।\n\nSource: https://en.wikipedia.org/wiki/Ronald_Ross\nIndia map: @svg-maps/india, CC BY 4.0\n\n#Secunderabad #Telangana #India #IndiaFacts",
@@ -497,10 +514,27 @@
    "india"
   ],
   "instagram": "एक को नोबेल मिला। एक को, एक आना।\n\n#Secunderabad #Telangana #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
-  "cover": "covers/telangana-02-husein.jpg"
+  "cover": "covers/telangana-02-husein.jpg",
+  "style": "shadow"
  },
  {
-  "order": 33,
+  "order": 34,
+  "episode": "madhyapradesh-02-lat",
+  "title": "मध्य प्रदेश के इस खंभे ने बादशाह का हुक्म नहीं माना | Dhar Iron Pillar #shorts",
+  "description": "धार, मध्य प्रदेश। जहाँगीर इसे आगरा ले जाकर अकबर के मक़बरे पर दीया जलाना चाहते थे। खंभा आज भी धार में है।\n\nSource: https://home.iitk.ac.in/~bala/journalpaper/journal/journalpaper_23.pdf\nIndia map: @svg-maps/india, CC BY 4.0\n\n#MadhyaPradesh #Dhar #India #IndiaFacts",
+  "tags": [
+   "madhya pradesh",
+   "dhar",
+   "iron pillar",
+   "jahangir",
+   "india"
+  ],
+  "instagram": "हुक्म आगरा जाने का था। खंभा सुनता ही नहीं।\n\n#MadhyaPradesh #Dhar #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/madhyapradesh-02-lat.jpg",
+  "style": "3d"
+ },
+ {
+  "order": 35,
   "episode": "assam-03-saiban",
   "title": "असम में एक बीमार औरत पर 4 पहरेदार क्यों थे? | Karimganj 1975 #shorts",
   "description": "करीमगंज स्टेशन, असम, 1975। भारत में चेचक की आख़िरी मरीज़ सायबान बीबी की कहानी।\n\nSource: https://iris.who.int/bitstreams/9b99f2cb-502d-4abe-b2aa-fea9530cd8d1/download\nIndia map: @svg-maps/india, CC BY 4.0\n\n#Assam #Karimganj #India #IndiaFacts",
@@ -512,10 +546,27 @@
    "india"
   ],
   "instagram": "पूरा शहर अगले मरीज़ का इंतज़ार करता रहा।\n\n#Assam #Karimganj #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
-  "cover": "covers/assam-03-saiban.jpg"
+  "cover": "covers/assam-03-saiban.jpg",
+  "style": "shadow"
  },
  {
-  "order": 34,
+  "order": 36,
+  "episode": "kashmir-01-burzahom",
+  "title": "कश्मीर के इस पत्थर पर दो सूरज क्यों हैं? | Burzahom #shorts",
+  "description": "बुर्ज़होम, श्रीनगर के पास। वैज्ञानिकों का अंदाज़ा है कि इनमें से एक चाँद है और दूसरा एक फटता हुआ तारा। यह एक सिद्धांत है, पक्का सबूत नहीं।\n\nSource: https://www.theguardian.com/world/2018/jan/10/two-suns-no-its-a-supernova-drawn-6000-years-ago-say-indian-scientists\nIndia map: @svg-maps/india, CC BY 4.0\n\n#Kashmir #Srinagar #India #IndiaFacts",
+  "tags": [
+   "kashmir",
+   "burzahom",
+   "supernova",
+   "srinagar",
+   "india"
+  ],
+  "instagram": "आसमान में एक सूरज ज़्यादा था। किसी ने नोट कर लिया।\n\n#Kashmir #Srinagar #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/kashmir-01-burzahom.jpg",
+  "style": "3d"
+ },
+ {
+  "order": 37,
   "episode": "westbengal-02-konai",
   "title": "बंगाल के एक शक से निकला आपका फ़िंगरप्रिंट | Konai, Jangipur 1858 #shorts",
   "description": "जंगीपुर, बंगाल, 1858। ठेकेदार राज्यधर कोनाई के हाथ का निशान, जो सिर्फ़ डराने के लिए लिया गया था। आधुनिक फ़िंगरप्रिंट की कहानी अक्सर यहीं से शुरू मानी जाती है।\n\nSource: https://www.gutenberg.org/files/34859/34859-h/34859-h.htm\nIndia map: @svg-maps/india, CC BY 4.0\n\n#Bengal #Murshidabad #India #IndiaFacts",
@@ -527,6 +578,23 @@
    "india"
   ],
   "instagram": "निशान पहचान के लिए नहीं था। डराने के लिए था।\n\n#Bengal #Murshidabad #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
-  "cover": "covers/westbengal-02-konai.jpg"
+  "cover": "covers/westbengal-02-konai.jpg",
+  "style": "shadow"
+ },
+ {
+  "order": 38,
+  "episode": "uttarpradesh-04-sohgaura",
+  "title": "उत्तर प्रदेश की यह प्लेट भूख से लड़ने का हुक्म है | Sohgaura, Gorakhpur #shorts",
+  "description": "सोहगौरा, गोरखपुर, उत्तर प्रदेश। दो हज़ार साल से पुराने ताम्रपत्र पर अनाज के गोदाम। अर्थ के.पी. जायसवाल के पाठ के अनुसार है, विद्वानों में मतभेद है।\n\nSource: https://en.wikipedia.org/wiki/Sohgaura_copper_plate_inscription\nIndia map: @svg-maps/india, CC BY 4.0\n\n#UttarPradesh #Gorakhpur #India #IndiaFacts",
+  "tags": [
+   "uttar pradesh",
+   "gorakhpur",
+   "sohgaura",
+   "copper plate",
+   "india"
+  ],
+  "instagram": "न राजा का नाम। न जंग की जीत। बस अनाज का हिसाब।\n\n#UttarPradesh #Gorakhpur #India #IndiaFacts\nIndia map: @svg-maps/india, CC BY 4.0",
+  "cover": "covers/uttarpradesh-04-sohgaura.jpg",
+  "style": "3d"
  }
 ]

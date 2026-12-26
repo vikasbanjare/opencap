@@ -117,3 +117,7 @@ Status: **done** = passed every gate. Everything else is a story idea from gener
 | 109 | Telangana | Husein Khan, one mosquito, one anna | done |
 | 110 | Assam | Saiban Bibi, four guards for one sick woman | done |
 | 111 | West Bengal | Konai, the hand nobody trusted | done |
+| 112 | Tamil Nadu | Lambton, the half-ton machine that fell (3D) | in test |
+| 113 | Madhya Pradesh | Dhar, the pillar that ignored an emperor (3D) | in test |
+| 114 | Jammu and Kashmir | Burzahom, the stone with two suns (3D) | in test |
+| 115 | Uttar Pradesh | Sohgaura, the plate that ordered grain (3D) | in test |
