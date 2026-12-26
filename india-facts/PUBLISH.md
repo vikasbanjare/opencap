@@ -13,7 +13,6 @@ Check the sources yourself before posting.
 पत्नी को खोने के बाद दशरथ माँझी ने अकेले पहाड़ काटकर रास्ता बना दिया।
 
 Source: https://en.wikipedia.org/wiki/Dashrath_Manjhi
-India map: @svg-maps/india, CC BY 4.0
 
 #DashrathManjhi #India #IndiaFacts
 ```
@@ -26,7 +25,6 @@ India map: @svg-maps/india, CC BY 4.0
 लोगों ने पागल कहा। पहाड़ ने रास्ता दे दिया।
 
 #DashrathManjhi #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/bihar-01-manjhi.jpg`
@@ -41,7 +39,6 @@ India map: @svg-maps/india, CC BY 4.0
 23 दिसंबर 1964 की रात, धनुषकोडी को समुद्र निगल गया।
 
 Source: https://en.wikipedia.org/wiki/1964_Rameswaram_cyclone
-India map: @svg-maps/india, CC BY 4.0
 
 #Dhanushkodi #India #IndiaFacts
 ```
@@ -54,7 +51,6 @@ India map: @svg-maps/india, CC BY 4.0
 आख़िरी स्टेशन आया ही नहीं।
 
 #Dhanushkodi #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/tamilnadu-01-dhanushkodi.jpg`
@@ -69,7 +65,6 @@ India map: @svg-maps/india, CC BY 4.0
 सुंदरबन में बाघ से बचने की एक अजीब तरकीब।
 
 Source: https://www.nytimes.com/1989/09/05/science/face-masks-fool-the-bengal-tigers.html
-India map: @svg-maps/india, CC BY 4.0
 
 #Sundarbans #India #IndiaFacts
 ```
@@ -82,7 +77,6 @@ India map: @svg-maps/india, CC BY 4.0
 बाघ अक्सर पीछे से आता है। तो उन्होंने पीछे भी एक चेहरा लगा लिया।
 
 #Sundarbans #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/westbengal-01-sundarbans.jpg`
@@ -97,7 +91,6 @@ India map: @svg-maps/india, CC BY 4.0
 मेघालय में खासी और जयंतिया लोग पेड़ की जड़ों से ज़िंदा पुल उगाते हैं।
 
 Source: https://www.nature.com/articles/s41598-019-48652-w
-India map: @svg-maps/india, CC BY 4.0
 
 #LivingRootBridge #India #IndiaFacts
 ```
@@ -110,7 +103,6 @@ India map: @svg-maps/india, CC BY 4.0
 इस पुल को बनाने के लिए पहले एक पेड़ लगाइए। फिर इंतज़ार कीजिए।
 
 #LivingRootBridge #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/meghalaya-01-root-bridges.jpg`
@@ -125,7 +117,6 @@ India map: @svg-maps/india, CC BY 4.0
 कहते हैं कुलधरा एक ही रात में खाली हो गया। पुराने रिकॉर्ड कुछ और बताते हैं।
 
 Source: https://en.wikipedia.org/wiki/Kuldhara
-India map: @svg-maps/india, CC BY 4.0
 
 #Kuldhara #India #IndiaFacts
 ```
@@ -138,7 +129,6 @@ India map: @svg-maps/india, CC BY 4.0
 कहानी कहती है एक रात। रिकॉर्ड कुछ और कहते हैं।
 
 #Kuldhara #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/rajasthan-01-kuldhara.jpg`
@@ -153,7 +143,6 @@ India map: @svg-maps/india, CC BY 4.0
 हिमालय की झील में मिले कंकाल एक साथ नहीं मरे थे। तो फिर हुआ क्या था?
 
 Source: https://www.nature.com/articles/s41467-019-11357-9
-India map: @svg-maps/india, CC BY 4.0
 
 #Roopkund #India #IndiaFacts
 ```
@@ -166,7 +155,6 @@ India map: @svg-maps/india, CC BY 4.0
 सबको लगा था जवाब मिल गया। फिर DNA आया।
 
 #Roopkund #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/uttarakhand-01-roopkund.jpg`
@@ -181,7 +169,6 @@ India map: @svg-maps/india, CC BY 4.0
 केरल का वो गाँव जहाँ जुड़वाँ बच्चों की गिनती ने वैज्ञानिकों को भी उलझा दिया।
 
 Source: https://en.wikipedia.org/wiki/Kodinhi
-India map: @svg-maps/india, CC BY 4.0
 
 #Kodinhi #India #IndiaFacts
 ```
@@ -194,7 +181,6 @@ India map: @svg-maps/india, CC BY 4.0
 यहाँ हर चेहरा दो बार दिख सकता है।
 
 #Kodinhi #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/kerala-01-kodinhi.jpg`
@@ -209,7 +195,6 @@ India map: @svg-maps/india, CC BY 4.0
 एलोरा का कैलाश मंदिर: एक ही चट्टान, और ग़लती की कोई गुंजाइश नहीं।
 
 Source: https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora
-India map: @svg-maps/india, CC BY 4.0
 
 #KailasaTemple #India #IndiaFacts
 ```
@@ -222,7 +207,6 @@ India map: @svg-maps/india, CC BY 4.0
 उन्होंने मंदिर बनाया नहीं। बाकी पत्थर हटा दिया।
 
 #KailasaTemple #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/maharashtra-01-kailasa.jpg`
@@ -238,7 +222,6 @@ India map: @svg-maps/india, CC BY 4.0
 
 Source: https://en.wikipedia.org/wiki/History_of_Kaziranga_National_Park
 https://www.deccanherald.com/india/kazirangas-latest-census-pegs-rhino-population-at-2613-up-by-200-from-2018-1095819.html
-India map: @svg-maps/india, CC BY 4.0
 
 #Kaziranga #India #IndiaFacts
 ```
@@ -251,7 +234,6 @@ India map: @svg-maps/india, CC BY 4.0
 गैंडा नहीं दिखा। सिर्फ़ पैरों के निशान दिखे। उतना काफ़ी था।
 
 #Kaziranga #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/assam-01-kaziranga.jpg`
@@ -266,7 +248,6 @@ India map: @svg-maps/india, CC BY 4.0
 1965 की जंग, रेत में खड़ा एक छोटा मंदिर, और वो गोले जो फटे ही नहीं।
 
 Source: https://en.wikipedia.org/wiki/Tanot_Mata_Temple
-India map: @svg-maps/india, CC BY 4.0
 
 #TanotMata #India #IndiaFacts
 ```
@@ -279,7 +260,6 @@ India map: @svg-maps/india, CC BY 4.0
 गोले आए। मंदिर कहीं नहीं गया।
 
 #TanotMata #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/rajasthan-02-tanot.jpg`
@@ -294,7 +274,6 @@ India map: @svg-maps/india, CC BY 4.0
 जो क़िला एक ताली सुन लेता था, वो एक धोखा नहीं सुन पाया।
 
 Source: https://www.indiatoday.in/science/science-of-sound/story/golconda-fort-clap-sound-mystery-acoustics-hyderabad-clapping-portico-bala-hisar-ncert-science-of-sound-3065108-2026-12-20
-India map: @svg-maps/india, CC BY 4.0
 
 #GolcondaFort #India #IndiaFacts
 ```
@@ -307,7 +286,6 @@ India map: @svg-maps/india, CC BY 4.0
 ताली सुन ली। धोखा नहीं।
 
 #GolcondaFort #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/telangana-01-golconda.jpg`
@@ -322,7 +300,6 @@ India map: @svg-maps/india, CC BY 4.0
 तैरती घास के द्वीप, और उन पर रहने वाला एक हिरण जो जंगल में बस यहीं बचा है।
 
 Source: https://en.wikipedia.org/wiki/Loktak_Lake
-India map: @svg-maps/india, CC BY 4.0
 
 #LoktakLake #India #IndiaFacts
 ```
@@ -335,7 +312,6 @@ India map: @svg-maps/india, CC BY 4.0
 ज़मीन तैरती है। हिरण भी साथ में।
 
 #LoktakLake #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/manipur-01-loktak.jpg`
@@ -350,7 +326,6 @@ India map: @svg-maps/india, CC BY 4.0
 कन्नौज में मिट्टी से इत्र बनता है, और उसमें पहली बारिश की महक होती है।
 
 Source: https://bigthink.com/high-culture/mitti-attar-rain-perfume/
-India map: @svg-maps/india, CC BY 4.0
 
 #MittiAttar #India #IndiaFacts
 ```
@@ -363,7 +338,6 @@ India map: @svg-maps/india, CC BY 4.0
 बारिश रुक जाती है। महक नहीं।
 
 #MittiAttar #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/uttarpradesh-01-kannauj.jpg`
@@ -378,7 +352,6 @@ India map: @svg-maps/india, CC BY 4.0
 मार्च 1974, रैणी गाँव। गौरा देवी और 27 औरतें पेड़ों से लिपट गईं।
 
 Source: https://en.wikipedia.org/wiki/Chipko_movement
-India map: @svg-maps/india, CC BY 4.0
 
 #ChipkoMovement #India #IndiaFacts
 ```
@@ -391,7 +364,6 @@ India map: @svg-maps/india, CC BY 4.0
 हथियार नहीं थे। बस गले लगाया।
 
 #ChipkoMovement #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/uttarakhand-02-chipko.jpg`
@@ -406,7 +378,6 @@ India map: @svg-maps/india, CC BY 4.0
 सत्तर खंभे, और एक जिसके नीचे से कपड़ा निकल जाता है।
 
 Source: https://en.wikipedia.org/wiki/Veerabhadra_Temple,_Lepakshi
-India map: @svg-maps/india, CC BY 4.0
 
 #Lepakshi #India #IndiaFacts
 ```
@@ -419,7 +390,6 @@ India map: @svg-maps/india, CC BY 4.0
 बाकी खंभे छत उठाते हैं। ये एक सवाल।
 
 #Lepakshi #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/andhra-01-lepakshi.jpg`
@@ -434,7 +404,6 @@ India map: @svg-maps/india, CC BY 4.0
 कोंगथोंग में माँ हर बच्चे के लिए एक अलग धुन बनाती है।
 
 Source: https://www.bbc.com/travel/article/20211123-kongthong-the-indian-village-where-your-name-is-a-song
-India map: @svg-maps/india, CC BY 4.0
 
 #Kongthong #India #IndiaFacts
 ```
@@ -447,7 +416,6 @@ India map: @svg-maps/india, CC BY 4.0
 माँ ने नाम नहीं रखा। धुन बनाई।
 
 #Kongthong #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/meghalaya-02-kongthong.jpg`
@@ -462,7 +430,6 @@ India map: @svg-maps/india, CC BY 4.0
 चौबीस पहिए, सात घोड़े, और एक हॉल जिसे 1903 में रेत से भर दिया गया।
 
 Source: https://en.wikipedia.org/wiki/Konark_Sun_Temple
-India map: @svg-maps/india, CC BY 4.0
 
 #Konark #India #IndiaFacts
 ```
@@ -475,7 +442,6 @@ India map: @svg-maps/india, CC BY 4.0
 सूरज का घर। अंदर अँधेरा।
 
 #Konark #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/odisha-01-konark.jpg`
@@ -490,7 +456,6 @@ India map: @svg-maps/india, CC BY 4.0
 एक उल्कापिंड से बना गड्ढा, और 2020 में उसका पानी गुलाबी हो गया।
 
 Source: https://en.wikipedia.org/wiki/Lonar_Lake
-India map: @svg-maps/india, CC BY 4.0
 
 #LonarLake #India #IndiaFacts
 ```
@@ -503,7 +468,6 @@ India map: @svg-maps/india, CC BY 4.0
 झील वही थी। रंग बदल गया।
 
 #LonarLake #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/maharashtra-02-lonar.jpg`
@@ -518,7 +482,6 @@ India map: @svg-maps/india, CC BY 4.0
 पाटन की सात मंज़िल गहरी बावड़ी, जो सदियों तक मिट्टी में दबी रही।
 
 Source: https://en.wikipedia.org/wiki/Rani_ki_Vav
-India map: @svg-maps/india, CC BY 4.0
 
 #RaniKiVav #India #IndiaFacts
 ```
@@ -531,7 +494,6 @@ India map: @svg-maps/india, CC BY 4.0
 यहाँ भगवान से मिलने नीचे उतरते हैं।
 
 #RaniKiVav #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/gujarat-01-rani-ki-vav.jpg`
@@ -546,7 +508,6 @@ India map: @svg-maps/india, CC BY 4.0
 क़ुतुब परिसर का लोहे का खंभा। ज़ंग लगी थी, और उसी ज़ंग ने इसे बचा लिया।
 
 Source: https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi
-India map: @svg-maps/india, CC BY 4.0
 
 #IronPillar #India #IndiaFacts
 ```
@@ -559,7 +520,6 @@ India map: @svg-maps/india, CC BY 4.0
 आपकी साइकिल एक बरसात नहीं झेल पाती।
 
 #IronPillar #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/delhi-01-iron-pillar.jpg`
@@ -574,7 +534,6 @@ India map: @svg-maps/india, CC BY 4.0
 नाथू ला के सिपाही हरभजन सिंह, जिनके जूते आज भी चमकाए जाते हैं। सपने और कीचड़ की बात सैनिकों की मान्यता है।
 
 Source: https://en.wikipedia.org/wiki/Baba_Harbhajan_Singh
-India map: @svg-maps/india, CC BY 4.0
 
 #HarbhajanSingh #India #IndiaFacts
 ```
@@ -587,7 +546,6 @@ India map: @svg-maps/india, CC BY 4.0
 उस बर्फ़ में कोई अकेला पहरा नहीं देता।
 
 #HarbhajanSingh #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/sikkim-01-harbhajan.jpg`
@@ -602,7 +560,6 @@ India map: @svg-maps/india, CC BY 4.0
 नागालैंड का लोंगवा गाँव, जहाँ सरहद मुखिया के घर के बीच से निकलती है।
 
 Source: https://en.wikipedia.org/wiki/Lungwa
-India map: @svg-maps/india, CC BY 4.0
 
 #Longwa #India #IndiaFacts
 ```
@@ -615,7 +572,6 @@ India map: @svg-maps/india, CC BY 4.0
 लकीर घर बाँटने आई थी। घर ने उसे अंदर बिठा लिया।
 
 #Longwa #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/nagaland-01-longwa.jpg`
@@ -630,7 +586,6 @@ India map: @svg-maps/india, CC BY 4.0
 1942 में नवानगर के महाराजा दिग्विजय सिंह ने पोलैंड के सैकड़ों बच्चों को घर दिया।
 
 Source: https://culture.pl/en/article/the-maharaja-who-saved-hundreds-of-polish-orphans
-India map: @svg-maps/india, CC BY 4.0
 
 #Balachadi #India #IndiaFacts
 ```
@@ -643,7 +598,6 @@ India map: @svg-maps/india, CC BY 4.0
 जब कोई जगह नहीं दे रहा था, एक राजा ने कहा, मैं तुम्हारा बापू हूँ।
 
 #Balachadi #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/gujarat-02-balachadi.jpg`
@@ -658,7 +612,6 @@ India map: @svg-maps/india, CC BY 4.0
 चित्रदुर्ग क़िले की वो दरार आज भी ओबव्वा के नाम से जानी जाती है। लड़ाई का ब्योरा लोककथा से है।
 
 Source: https://en.wikipedia.org/wiki/Onake_Obavva
-India map: @svg-maps/india, CC BY 4.0
 
 #OnakeObavva #India #IndiaFacts
 ```
@@ -671,7 +624,6 @@ India map: @svg-maps/india, CC BY 4.0
 वो चिल्ला सकती थी। वो चुप खड़ी रही।
 
 #OnakeObavva #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/karnataka-01-obavva.jpg`
@@ -686,7 +638,6 @@ India map: @svg-maps/india, CC BY 4.0
 मरे हुए साँपों को देखकर सोलह साल के जादव ने बाँस लगाए। आज वहाँ 550 हेक्टेयर का जंगल है।
 
 Source: https://en.wikipedia.org/wiki/Jadav_Payeng
-India map: @svg-maps/india, CC BY 4.0
 
 #JadavPayeng #India #IndiaFacts
 ```
@@ -699,7 +650,6 @@ India map: @svg-maps/india, CC BY 4.0
 उसे जंगल नहीं चाहिए था। बस थोड़ी छाँव।
 
 #JadavPayeng #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/assam-02-payeng.jpg`
@@ -714,7 +664,6 @@ India map: @svg-maps/india, CC BY 4.0
 ओरछा में राम राजा हैं, और उन्हें रोज़ सलामी दी जाती है। रानी की यात्रा की कथा मान्यता है।
 
 Source: https://en.wikipedia.org/wiki/Ram_Raja_Temple
-India map: @svg-maps/india, CC BY 4.0
 
 #Orchha #India #IndiaFacts
 ```
@@ -727,7 +676,6 @@ India map: @svg-maps/india, CC BY 4.0
 सबसे ऊँचा मंदिर ख़ाली है। एक छोटा कमरा नहीं।
 
 #Orchha #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/madhyapradesh-01-orchha.jpg`
@@ -742,7 +690,6 @@ India map: @svg-maps/india, CC BY 4.0
 12 सितंबर 1897। गुरमुख सिंह आख़िर तक शीशे से संदेश भेजते रहे।
 
 Source: https://en.wikipedia.org/wiki/Battle_of_Saragarhi
-India map: @svg-maps/india, CC BY 4.0
 
 #Saragarhi #India #IndiaFacts
 ```
@@ -755,7 +702,6 @@ India map: @svg-maps/india, CC BY 4.0
 उसके हाथ में बंदूक नहीं, रोशनी थी।
 
 #Saragarhi #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/punjab-01-saragarhi.jpg`
@@ -770,7 +716,6 @@ India map: @svg-maps/india, CC BY 4.0
 लद्दाख के इंजीनियर चेवांग नोरफेल ने पानी को बस धीमा कर दिया, और बर्फ़ जम गई।
 
 Source: https://en.wikipedia.org/wiki/Chewang_Norphel
-India map: @svg-maps/india, CC BY 4.0
 
 #Norphel #India #IndiaFacts
 ```
@@ -783,7 +728,6 @@ India map: @svg-maps/india, CC BY 4.0
 पानी को रोको मत। धीमा कर दो।
 
 #Norphel #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/ladakh-01-norphel.jpg`
@@ -798,7 +742,6 @@ India map: @svg-maps/india, CC BY 4.0
 कालका शिमला रेल की बरोग सुरंग, और लाठी लेकर रास्ता बताने वाला भलकू। जुर्माने और लाठी की बात लोककथा से है।
 
 Source: https://en.wikipedia.org/wiki/Kalka%E2%80%93Shimla_Railway
-India map: @svg-maps/india, CC BY 4.0
 
 #Barog #India #IndiaFacts
 ```
@@ -811,7 +754,6 @@ India map: @svg-maps/india, CC BY 4.0
 जो रास्ता नहीं खोज पाया, हर ट्रेन उसी के नाम पर रुकती है।
 
 #Barog #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/himachal-01-barog.jpg`
@@ -826,7 +768,6 @@ India map: @svg-maps/india, CC BY 4.0
 चित्तौड़ की पन्ना धाय, जिनकी वजह से उदय सिंह बचे और उदयपुर बसा।
 
 Source: https://en.wikipedia.org/wiki/Udai_Singh_II
-India map: @svg-maps/india, CC BY 4.0
 
 #PannaDhai #India #IndiaFacts
 ```
@@ -839,7 +780,6 @@ India map: @svg-maps/india, CC BY 4.0
 शहर पर नाम उदय का है। नींव में चंदन है।
 
 #PannaDhai #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/rajasthan-03-panna.jpg`
@@ -856,7 +796,6 @@ India map: @svg-maps/india, CC BY 4.0
 1858 का अंडमान। क़ैदी दूधनाथ तिवारी को जिस समुदाय ने बचाया, उसी को वो छोड़ आया। कुछ स्रोतों में उसकी दो शादियाँ बताई गई हैं, और इतिहासकार उसके बयान के कुछ हिस्सों पर सवाल उठाते हैं।
 
 Source: https://www.thehindu.com/society/history-and-culture/a-battle-and-a-betrayal/article19472513.ece
-India map: @svg-maps/india, CC BY 4.0
 
 #Andaman #PortBlair #India #IndiaFacts
 ```
@@ -869,7 +808,6 @@ India map: @svg-maps/india, CC BY 4.0
 अंग्रेज़ों ने लिखा, अच्छी सेवा। क़बीले ने कुछ और नाम दिया।
 
 #Andaman #PortBlair #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/andaman-01-lipa.jpg`
@@ -886,7 +824,6 @@ India map: @svg-maps/india, CC BY 4.0
 तंजावुर, तमिलनाडु, करीब 1808। हिंदुस्तान नापने वाली मशीन की रस्सी मंदिर पर टूट गई। फिर विलियम लैम्बटन तंबू में बंद हो गए।
 
 Source: https://frontline.thehindu.com/the-nation/survey-saga/article64755599.ece
-India map: @svg-maps/india, CC BY 4.0
 
 #TamilNadu #Thanjavur #India #IndiaFacts
 ```
@@ -899,7 +836,6 @@ India map: @svg-maps/india, CC BY 4.0
 रस्सी टूटी। मशीन टूटी। आदमी नहीं टूटा।
 
 #TamilNadu #Thanjavur #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/tamilnadu-02-lambton.jpg`
@@ -916,7 +852,6 @@ India map: @svg-maps/india, CC BY 4.0
 तेलंगाना का सिकंदराबाद, 1897। रोनाल्ड रॉस की मलेरिया की खोज के पीछे एक मरीज़ था, हुसैन ख़ान। हर मच्छर के बदले एक आना।
 
 Source: https://en.wikipedia.org/wiki/Ronald_Ross
-India map: @svg-maps/india, CC BY 4.0
 
 #Secunderabad #Telangana #India #IndiaFacts
 ```
@@ -929,7 +864,6 @@ India map: @svg-maps/india, CC BY 4.0
 एक को नोबेल मिला। एक को, एक आना।
 
 #Secunderabad #Telangana #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/telangana-02-husein.jpg`
@@ -946,7 +880,6 @@ India map: @svg-maps/india, CC BY 4.0
 धार, मध्य प्रदेश। जहाँगीर इसे आगरा ले जाकर अकबर के मक़बरे पर दीया जलाना चाहते थे। खंभा आज भी धार में है।
 
 Source: https://home.iitk.ac.in/~bala/journalpaper/journal/journalpaper_23.pdf
-India map: @svg-maps/india, CC BY 4.0
 
 #MadhyaPradesh #Dhar #India #IndiaFacts
 ```
@@ -959,7 +892,6 @@ India map: @svg-maps/india, CC BY 4.0
 हुक्म आगरा जाने का था। खंभा सुनता ही नहीं।
 
 #MadhyaPradesh #Dhar #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/madhyapradesh-02-lat.jpg`
@@ -976,7 +908,6 @@ India map: @svg-maps/india, CC BY 4.0
 करीमगंज स्टेशन, असम, 1975। भारत में चेचक की आख़िरी मरीज़ सायबान बीबी की कहानी।
 
 Source: https://iris.who.int/bitstreams/9b99f2cb-502d-4abe-b2aa-fea9530cd8d1/download
-India map: @svg-maps/india, CC BY 4.0
 
 #Assam #Karimganj #India #IndiaFacts
 ```
@@ -989,7 +920,6 @@ India map: @svg-maps/india, CC BY 4.0
 पूरा शहर अगले मरीज़ का इंतज़ार करता रहा।
 
 #Assam #Karimganj #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/assam-03-saiban.jpg`
@@ -1006,7 +936,6 @@ India map: @svg-maps/india, CC BY 4.0
 बुर्ज़होम, श्रीनगर के पास। वैज्ञानिकों का अंदाज़ा है कि इनमें से एक चाँद है और दूसरा एक फटता हुआ तारा। यह एक सिद्धांत है, पक्का सबूत नहीं।
 
 Source: https://www.theguardian.com/world/2018/jan/10/two-suns-no-its-a-supernova-drawn-6000-years-ago-say-indian-scientists
-India map: @svg-maps/india, CC BY 4.0
 
 #Kashmir #Srinagar #India #IndiaFacts
 ```
@@ -1019,7 +948,6 @@ India map: @svg-maps/india, CC BY 4.0
 आसमान में एक सूरज ज़्यादा था। किसी ने नोट कर लिया।
 
 #Kashmir #Srinagar #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/kashmir-01-burzahom.jpg`
@@ -1036,7 +964,6 @@ India map: @svg-maps/india, CC BY 4.0
 जंगीपुर, बंगाल, 1858। ठेकेदार राज्यधर कोनाई के हाथ का निशान, जो सिर्फ़ डराने के लिए लिया गया था। आधुनिक फ़िंगरप्रिंट की कहानी अक्सर यहीं से शुरू मानी जाती है।
 
 Source: https://www.gutenberg.org/files/34859/34859-h/34859-h.htm
-India map: @svg-maps/india, CC BY 4.0
 
 #Bengal #Murshidabad #India #IndiaFacts
 ```
@@ -1049,7 +976,6 @@ India map: @svg-maps/india, CC BY 4.0
 निशान पहचान के लिए नहीं था। डराने के लिए था।
 
 #Bengal #Murshidabad #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/westbengal-02-konai.jpg`
@@ -1066,7 +992,6 @@ India map: @svg-maps/india, CC BY 4.0
 सोहगौरा, गोरखपुर, उत्तर प्रदेश। दो हज़ार साल से पुराने ताम्रपत्र पर अनाज के गोदाम। अर्थ के.पी. जायसवाल के पाठ के अनुसार है, विद्वानों में मतभेद है।
 
 Source: https://en.wikipedia.org/wiki/Sohgaura_copper_plate_inscription
-India map: @svg-maps/india, CC BY 4.0
 
 #UttarPradesh #Gorakhpur #India #IndiaFacts
 ```
@@ -1079,7 +1004,6 @@ India map: @svg-maps/india, CC BY 4.0
 न राजा का नाम। न जंग की जीत। बस अनाज का हिसाब।
 
 #UttarPradesh #Gorakhpur #India #IndiaFacts
-India map: @svg-maps/india, CC BY 4.0
 ```
 
 **Cover:** `covers/uttarpradesh-04-sohgaura.jpg`

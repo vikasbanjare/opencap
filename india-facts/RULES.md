@@ -7,7 +7,7 @@ Numbers marked † are our own working limits, not platform rules. Change them w
 ## 0. Tools
 - Animation: code written in Claude Code only. No AI image or video generators, no stock clips.
 - ElevenLabs: voiceover only. Music and effects are synthesised in code.
-- Allowed assets: open fonts, and the CC BY 4.0 India map (`@svg-maps/india`). Credit the map in the description.
+- Allowed assets: open fonts, and the CC BY 4.0 India map (`@svg-maps/india`). Never put the map credit in captions or descriptions (the owner finds it confusing); it belongs once in the channel About page.
 
 ## 0b. Story choice gate (before any script)
 1. Search YouTube for the story in Hindi and English first. If several Shorts already tell it the same way, drop it. Famous is not a reason to pick it.
@@ -95,3 +95,6 @@ Tragedies are shown through objects (a lamp, a pot, a lantern), never through bo
 - Easing, anticipation, overlap, timing: [12 principles of animation](https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation).
 - Depth planes: [multiplane camera](https://en.wikipedia.org/wiki/Multiplane_camera), first built by Lotte Reiniger for silhouette films.
 - Flash limit: [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html).
+
+## 8. Caption gate
+Captions and descriptions hold only the story line, the source (YouTube only) and hashtags. No licence text, file names, tool names or anything a viewer would not understand.
