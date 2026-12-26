@@ -640,7 +640,7 @@ India map: @svg-maps/india, CC BY 4.0
 **Instagram caption:**
 
 ```
-पूरी दुनिया ने मना किया। एक राजा ने कहा, मैं तुम्हारा बापू हूँ।
+जब कोई जगह नहीं दे रहा था, एक राजा ने कहा, मैं तुम्हारा बापू हूँ।
 
 #Balachadi #India #IndiaFacts
 India map: @svg-maps/india, CC BY 4.0
