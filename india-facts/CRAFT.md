@@ -39,3 +39,24 @@ Music: each film has a four-note motif. It is heard in the hook, broken in the m
 - One unbroken camera move instead of cuts.
 - Weather or a crowd as the antagonist.
 - Check these guesses against real retention once there are a few hundred views per film.
+
+## Season 5: the deep look (3D, `engine/deep.js`)
+Why: the user found the paper-collage sample flat. Watched the reference reel frame by frame (Instagram DhXxC38INW1) and compared.
+
+What it had and we did not:
+| Reference | Our old films | Now |
+|---|---|---|
+| One detailed hero object per scene | Black silhouettes, no material | Modelled objects in brass, stone, rope, cloth |
+| Shallow focus, soft corners | Everything equally sharp | Lens blur from a real focus distance |
+| Blur on every fast move | Drawn frame by frame, so it strobes | Shutter blur: each frame averages 10-15 moments |
+| Near-black ground, one burning colour | Many mid tones | Charcoal world, one accent (red, or brass) |
+| Real light and cast shadows | Painted gradients | Lights with shadows and reflections |
+| Shot sizes jump (map, macro, top view) | Mostly mid-wide | Wide, close, macro, top-down, map in one film |
+| Bold two-line heading | Small gold titles | White heavy line, red strap |
+
+Rules for a deep film
+- Make one real object the star; show it whole, broken and whole again.
+- Never two shots in a row with the same size or background; use one pale shot in the middle to reset the eye.
+- A place pin is taken from the state's own box, not the global formula (that put Thanjavur in the sea).
+- `lean` in stage poses is radians. Render with `engine/make3d.sh` (four browsers; one browser uses only one core).
+- Sources: easing, overlap, motion blur and sound on the impact frame ([Khua](https://www.madebykhua.com/blog/why-your-motion-graphics-look-amateur)); muted base plus one strong colour, objects on the map, motivated camera ([MotionVid](https://motionvid.ai/blog/johnny-harris-style-map-animation)); texture on everything ([Easy-Peasy](https://easy-peasy.ai/blog/how-to-make-vox-style-videos-with-ai)).
