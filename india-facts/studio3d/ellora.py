@@ -59,7 +59,7 @@ def hill(detail=1.0,tree=1.0,far=True,rimmed=True,near=None):
             vs.append((x+nx*(max(0,d)+out),y+ny*(max(0,d)+out),z))
     fs=[(i*(m+1)+j,(i+1)*(m+1)+j,(i+1)*(m+1)+j+1,i*(m+1)+j+1) for i in range(len(pts)-1) for j in range(m)];P['wall']=B.mesh('wall',vs,fs,B.rock(),True)
     # trench floor over the whole pit
-    s=.8/detail;nx=int(2*X0/s)+1;ny=int((Y1-Y0)/s)+1;E=1.3;g=[(-X0-E+i*2*(X0+E)/(nx-1),Y0+j*(Y1+E-Y0)/(ny-1)) for j in range(ny) for i in range(nx)];H=[h(x,y)-(.6 if abs(x)>X0+.05 or y>Y1+.05 else 0) for x,y in g];fq=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)]
+    s=.8/detail;nx=int(2*X0/s)+1;ny=int((Y1-Y0)/s)+1;E=1.3;g=[(-X0-E+i*2*(X0+E)/(nx-1),Y0+j*(Y1+E-Y0)/(ny-1)) for j in range(ny) for i in range(nx)];H=[h(x,y)-(.1 if abs(x)>X0+.05 or y>Y1+.05 else 0) for x,y in g];fq=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)]
     o=B.mesh('floor',[(x,y,z) for (x,y),z in zip(g,H)],fq,cutmat(),True);_orig(o,H);R=[rough(x,y,0) for x,y in g];q={(round(p[0],3),round(p[1],3)):r for p,r in zip(g,R)}
     P['fk']=_keys(o,lambda p,L:(p.x,p.y,min(p.z,max(0,L+q[(round(p.x,3),round(p.y,3))]*(.12 if L<=0 else .8)))));P['floor']=o
     # central rock: rough top and sides in one skin

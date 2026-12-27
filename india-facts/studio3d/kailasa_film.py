@@ -25,7 +25,7 @@ def chips(pos,frames,n=9,seed=1,s=.05,v=2.6,mat=None,dirn=(0,-1,0)):
             for k in range(0,15,2):
                 t=k/24;p=V(pos)+d*t+V((0,0,up*t-4.9*t*t));o.location=p;o.rotation_euler=(t*9*r.random(),t*12,t*7);o.keyframe_insert('location',frame=f+k);o.keyframe_insert('rotation_euler',frame=f+k)
             o.scale=(0,0,0);o.keyframe_insert('scale',frame=f+15)
-def dust(pos,f0,f1,n=14,r0=1.2,seed=3,colr='#d8c6a8',a=.35):
+def dust(pos,f0,f1,n=14,r0=1.2,seed=3,colr='#d8c6a8',a=.13):
     """soft dust: growing, thinning puffs"""
     r=random.Random(seed);m,nt,b=B._nt('dust%d'%seed);b.inputs['Base Color'].default_value=B.rgb(colr);b.inputs['Roughness'].default_value=1;lw=B._n(nt,'ShaderNodeLayerWeight');lw.inputs[0].default_value=.35;mr=B._n(nt,'ShaderNodeMapRange');mr.inputs[1].default_value=0;mr.inputs[2].default_value=.8;mr.inputs[3].default_value=a;mr.inputs[4].default_value=0;nt.links.new(lw.outputs['Facing'],mr.inputs[0]);nt.links.new(mr.outputs[0],b.inputs['Alpha'])
     try:m.surface_render_method='BLENDED'
@@ -112,7 +112,7 @@ def s05(n):
 def s06(n):
     P=world();done(P);c=B.cam(24);B.move(c,[(0,(-14,-104,17),(-2,-40,8)),(1,(-14,-104,17),(-40,-60,4))],1,n)
 def s07(n):
-    P=world(az=165,elev=38);done(P);c=B.cam(22);B.move(c,[(0,(-9,-30,2.2),(0,20,16)),(1,(0,-33,3.4),(0,30,15))],1,n)
+    P=world(az=165,elev=38);done(P);c=B.cam(22);B.move(c,[(0,(-13,-50,13),(0,24,13)),(1,(-3,-42,22),(0,32,14))],1,n)
 def s08(n):
     P=world();done(P);c=B.cam(26);B.move(c,[(0,(150,-330,300),(0,40,0)),(1,(24,-70,60),(0,34,8))],1,n)
 def s09(n):
@@ -185,7 +185,7 @@ def s24(n):
     for f,b in((1,26),(t(70.3),17.5),(t(70.7),16.2),(t(71.3),14.2),(n,8.6)):E.set_levels(P,None,b,f)
     c=B.cam(26);B.move(c,[(0,(-24,-2,46),(0,46,23)),(1,(-21,-20,33),(0,40,11))],1,n)
 def s25(n):
-    P=world(az=236,elev=44);done(P);parts(P,BODY);c=B.cam(34,8);B.move(c,[(0,(-20.8,24,7.4),(-13,38,7)),(1,(-20.4,26,1.8),(-13.2,33.5,2.7))],1,n)
+    P=world(az=214,elev=66,fill=.75);done(P);parts(P,BODY);c=B.cam(34,8);B.move(c,[(0,(-20.8,24,7.4),(-13,38,7)),(1,(-20.4,26,1.8),(-13.2,33.5,2.7))],1,n)
 def s26(n):
     P=world(az=150);L=16.0;E.set_levels(P,5,L);parts(P,('shikhara','roof'));q=onrock(P,L-1.8,[(-13.5,30,110),(-13.2,36,95),(-13.8,25,120)],(1,n),('chisel',),seed=60)
     for i in range(8):
@@ -194,7 +194,7 @@ def s26(n):
 def s27(n):
     P=world(az=175,elev=40);L=14;E.set_levels(P,4,L);parts(P,('shikhara','roof'));x,y=-14.2,22;z=top_z(x,y,L);_,st=folk('worker',(x,y,z),15,81,'chisel',(1,n));chips((x+.2,y-.72,z+.12),st or [8,24,40],16,s=.05);c=B.cam(62,2.8);B.move(c,[(0,(x-1.2,y-2.3,z+.75),(x+.05,y-.45,z+.45)),(1,(x-.9,y-1.9,z+.62),(x+.1,y-.5,z+.36))],1,n)
 def s28(n):
-    P=world(az=232,elev=46);done(P);parts(P,BODY);x,y=-16.4,30.5;folk('worker',(x,y,0),255,91,'stand',(1,n));folk('master',(x-1.5,y-1.1,0),235,2,'point',(1,n),kw=dict(target=(-13,30.5,2.6)));c=B.cam(34,5);B.move(c,[(0,(-21,23.5,1.7),(-14.5,30.4,2.2)),(1,(-20.4,25.2,1.9),(-14,30.6,2.6))],1,n)
+    P=world(az=214,elev=66,fill=.75);done(P);parts(P,BODY);x,y=-16.4,30.5;folk('worker',(x,y,0),255,91,'stand',(1,n));folk('master',(x-1.5,y-1.1,0),235,2,'point',(1,n),kw=dict(target=(-13,30.5,2.6)));c=B.cam(34,5);B.move(c,[(0,(-21,23.5,1.7),(-14.5,30.4,2.2)),(1,(-20.4,25.2,1.9),(-14,30.6,2.6))],1,n)
 def s29(n):
     B.day(44,150,5,fill=.5);flat();_,st=folk('worker',(-1.1,0,0),12,95,'stand',(1,n));m=TM.stone();ft=.3048*1.75
     for i in range(4):
@@ -214,7 +214,7 @@ def s31(n):
             x=-238.5+i*3.0;y=-70-j*8.6
             if abs(x)<6:continue
             pt.append((x,y,.02))
-    flat2=B.mesh('g2',[(-1500,-1500,-.05),(1500,-1500,-.05),(1500,900,-.05),(-1500,900,-.05)],[(0,1,2,3)],B.dirt());r=random.Random(3);C=B.col('trk')
+    flat2=B.mesh('g2',[(-1500,-1500,-.05),(1500,-1500,-.05),(1500,900,-.05),(-1500,900,-.05)],[(0,1,2,3)],B.hill());r=random.Random(3);C=B.col('trk')
     for p in pt:
         o=bpy.data.objects.new('tr',r.choice(tr).data);o.location=p;o.rotation_euler=(0,0,math.pi);C.objects.link(o)
     print('TRUCKS',len(pt));c=B.cam(24);B.move(c,[(0,(-8,-92,3),(0,-40,8)),(1,(-60,-330,150),(0,-150,-10))],1,n)
