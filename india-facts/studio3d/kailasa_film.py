@@ -80,12 +80,15 @@ def folk(kind,loc,rz=0,seed=0,anim=None,f=(1,100),**k):
     return p,r
 def top_z(x,y,L):return min(E.h(x,y),max(0,L+E.rough(x+7,y-3,0)*.9))
 def floor_z(x,y,L):return min(E.h(x,y),max(0,L+E.rough(x,y,0)*.8))
+def gz(x,y):
+    """ground a person stands on: the cut floor in front of the gate is level"""
+    return 0.0 if abs(x)<E.X0 and y>E.Y0 else E.h(x,y)
 def bounce(az=270,e=1.6,elev=30):
     """sunlight thrown back by the pale rock: lifts deep shade, casts no shadow"""
     d=bpy.data.lights.new('bounce','SUN');d.energy=e;d.use_shadow=False;d.color=(1,.94,.86);o=B.link(bpy.data.objects.new('bounce',d));a,q=math.radians(az),math.radians(elev);o.rotation_euler=V((math.sin(a)*math.cos(q),math.cos(a)*math.cos(q),math.sin(q))).to_track_quat('Z','Y').to_euler()
 def slab(cx,cy,R=3.2,H_=.5,seed=3):
     """a bare rock outcrop on the grass; returns its height function"""
-    z=lambda x,y:E.h(x,y)-.25+(H_+.25)*max(0,1-(math.hypot(x-cx,(y-cy)*1.15)/R)**4)*(1+.10*B.fbm(x,y,.7,4,seed))
+    z=lambda x,y:gz(x,y)-.25+(H_+.25)*max(0,1-(math.hypot(x-cx,(y-cy)*1.15)/R)**4)*(1+.10*B.fbm(x,y,.7,4,seed))
     k=56;v=[(cx-R+2*R*i/k,cy-R+2*R*j/k) for j in range(k+1) for i in range(k+1)];B.mesh('slab',[(x,y,z(x,y)) for x,y in v],[(j*(k+1)+i,j*(k+1)+i+1,(j+1)*(k+1)+i+1,(j+1)*(k+1)+i) for j in range(k) for i in range(k)],TM.stone(),True);return z
 def clear_trees(x0,x1,y0,y1):
     for o in bpy.data.objects:
@@ -102,7 +105,7 @@ def s02(n):
         for f,h in((1,True),(int(n*u),False)):o.hide_render=h;o.keyframe_insert('hide_render',frame=f)
     c=B.cam(24);B.move(c,[(0,(-46,-50,52),(0,34,12)),(1,(-38,-50,46),(0,34,12))],1,n)
 def s03(n):
-    P=world(az=228,elev=52);done(P);c=B.cam(38,8);B.move(c,[(0,(-20.3,24,6),(-10,33,6.4)),(1,(-20.5,30,10.5),(-10,38.5,11))],1,n)
+    P=world(az=228,elev=52);done(P);bounce(262,2.2,30);c=B.cam(38,8);B.move(c,[(0,(-20.3,24,6),(-10,33,6.4)),(1,(-20.5,30,10.5),(-10,38.5,11))],1,n)
 def s04(n):
     P=world();done(P);c=B.cam(26);B.move(c,[(0,(-6,8,34),(0,46,22)),(1,(-44,-58,72),(0,38,8))],1,n)
 def heap(cx,cy,R,H_,n,seed=4,s=(.5,1.8)):
@@ -232,7 +235,7 @@ def s29(n,near=False):
     for i in range(4):
         o=B.join_mesh('cube%d'%i,[B.box(0,0,0,ft,ft,ft)],m);md=o.modifiers.new('b','BEVEL');md.width=.012;md.segments=2;x,q=(.62+(i%2)*(ft+.02),(i//2)*(ft+.01));k=int(n*(.12+i*.12)) if near else 10**5
         for g,q2 in((1,0),(k,0),(k+5,1.12),(k+8,1)):o.scale=(max(q2,.001),)*3;o.keyframe_insert('scale',frame=g)
-        o.location=(x,y-1.0,max(E.h(x,y-1),f(x,y-1) if math.hypot(x+.75,-1.3)<2 else -9)+q)
+        o.location=(x,y-1.0,max(gz(x,y-1),f(x,y-1) if math.hypot(x+.75,-1.3)<2 else -9)+q)
     c=B.cam(38,4.6)
     if near:B.move(c,[(0,(1.7,y-4.6,z+1.15),(.3,y-.3,z+.72)),(1,(1.2,y-4.0,z+1.05),(.3,y-.4,z+.68))],1,n)
     else:B.move(c,[(0,(-2.6,y-4.2,z+1.4),(-.6,y,z+.95)),(1,(-2.0,y-3.5,z+1.3),(-.6,y,z+.9))],1,n)
@@ -246,7 +249,7 @@ def s30(n):
 def s30b(n):
     P=world(az=165,elev=42);done(P);clear_trees(-20,20,-64,-8);sun=bpy.data.objects['sun'];pt=[]
     for i in range(44):
-        s_=1 if i%2 else -1;x=s_*2.2+random.Random(i).uniform(-.5,.5);a=-6-i*1.05;q=[(x,a-j*2.4,E.h(x,a-j*2.4)) for j in range(9)];pt.append(q if s_>0 else q[::-1])
+        s_=1 if i%2 else -1;x=s_*2.2+random.Random(i).uniform(-.5,.5);a=-6-i*1.05;q=[(x,a-j*2.4,gz(x,a-j*2.4)) for j in range(9)];pt.append(q if s_>0 else q[::-1])
     H.crowd(44,('worker',),pt,'carry',14)
     for d in range(3):  # three days pass
         for j in range(9):
@@ -280,12 +283,12 @@ def s34(n):
 def s35(n):
     B.day(34,128,3.9,sky=('#1f66c0','#9fcdf0'),fill=.6);P={'t':TM.build(mat=B.plaster())}
     def hk(x,y):
-        a,b=abs(x*.92+(y-420)*.28),abs((y-420)*.86-x*.26);q=(max(a,b)*.72+math.hypot(a,b)*.28);r=B.fbm(x,y,.012,6,5);k=max(0,1-q/250);z=330*(1-(1-k)**1.7)*(k>0)*(1+.10*r);z+=7*math.sin(z/9.5)*min(1,k*3)-26*max(0,1-abs(x*.92+10)/16)*min(1,k*2.4);return max(z,34*max(0,r+.35)*(1-k))-6
-    B.terrain(hk,-620,620,80,900,5,B.ground('snow',('#9fb0c4','#e6eef6','#ffffff'),.02,.8,1.2,rough=.6,slope=(.42,.62),slope_cols=('#3f4654','#6a7486','#98a4b6')));B.mesh('g',[(-900,-300,-.1),(900,-300,-.1),(900,900,-.1),(-900,900,-.1)],[(0,1,2,3)],B.ground('snowfield',('#c9d6e4','#eef4fa','#ffffff'),.05,.4,.1));c=B.cam(26);B.move(c,[(0,(-30,-66,14),(0,60,40)),(1,(-24,-58,20),(0,60,44))],1,n)
+        a,b=abs(x*.92+(y-420)*.28),abs((y-420)*.86-x*.26);q=(max(a,b)*.72+math.hypot(a,b)*.28);r=B.fbm(x,y,.012,6,5);k=max(0,1-q/250);z=345*(1-(1-k)**1.22)*(k>0)*(1+.13*r+.05*B.fbm(x,y,.05,4,2));z+=3.4*math.sin(z/7.5)*min(1,k*3)-15*max(0,1-abs(x*.92+10+z*.05)/9)*min(1,k*2);return max(z,34*max(0,r+.35)*(1-k))-6
+    B.terrain(hk,-620,620,80,900,5,B.ground('snow',('#9fb0c4','#e6eef6','#ffffff'),.02,.8,1.2,rough=.6,slope=(.50,.68),slope_cols=('#3f4654','#6a7486','#98a4b6')));B.mesh('g',[(-900,-300,-.1),(900,-300,-.1),(900,900,-.1),(-900,900,-.1)],[(0,1,2,3)],B.ground('snowfield',('#c9d6e4','#eef4fa','#ffffff'),.05,.4,.1));c=B.cam(26);B.move(c,[(0,(-30,-66,14),(0,60,40)),(1,(-24,-58,20),(0,60,44))],1,n)
 def s36(n):
     P=world(az=196,elev=26);done(P);ps=((-3.2,-14),(-1.1,-16),(1.4,-13.6),(3.4,-15.6),(5.2,-13.2))
-    for i,(x,y) in enumerate(ps):folk('master' if i==1 else 'worker',(x,y,E.h(x,y)),0,100+i,'walk',(1,n),kw=dict(path=[(x,y,E.h(x,y)),(x*1.2,y-6.5,E.h(x*1.2,y-6.5))]))
-    c=B.cam(26,8);B.move(c,[(0,(-.6,-22.5,E.h(-1,-22)+1.4),(1,-8,3.2)),(1,(0,-28,E.h(0,-28)+1.7),(1,0,5))],1,n)
+    for i,(x,y) in enumerate(ps):folk('master' if i==1 else 'worker',(x,y,gz(x,y)),0,100+i,'walk',(1,n),kw=dict(path=[(x,y,gz(x,y)),(x*1.2,y-6.5,gz(x*1.2,y-6.5))]))
+    c=B.cam(26,8);B.move(c,[(0,(-.6,-22.5,gz(-1,-22)+1.4),(1,-8,3.2)),(1,(0,-28,gz(0,-28)+1.7),(1,0,5))],1,n)
 def s37(n):
     P=world(az=160,elev=44,strength=5.4);parts(P,ALL)
     for f,l,k in((1,40,40),(int(n*.40),1,34),(int(n*.86),0,0),(n,0,0)):E.set_levels(P,l,k,f)
