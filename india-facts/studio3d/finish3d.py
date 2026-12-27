@@ -24,6 +24,7 @@ print('frames',len(fr),'needed',N);assert look or len(fr)==N,'frame count differ
 shutil.rmtree(O+'src',ignore_errors=True);os.makedirs(O+'src')
 for i,f in enumerate(fr):os.symlink(f,O+f'src/{i:05d}.jpg')
 shutil.copy(W+f'episodes/{ep}/vo_raw.mp3',O+'vo_raw.mp3')
+subprocess.run(['python3','engine/words.py',ep],cwd=W,check=True)
 class H(http.server.SimpleHTTPRequestHandler):
     extensions_map={**http.server.SimpleHTTPRequestHandler.extensions_map,'.js':'text/javascript','.woff2':'font/woff2','.svg':'image/svg+xml'}
     def log_message(self,*a):pass
