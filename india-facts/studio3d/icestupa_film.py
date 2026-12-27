@@ -81,8 +81,8 @@ def s04(n):
     s=I.Sh('bigdrop');k=s.val('fz',0.);p=s.pos();tc=s.node('ShaderNodeTexCoord');m_=s.noise(tc.outputs['Object'],2.2,6,.6);m=(k*1.5-m_).ss(0.,.18);l=s.node('ShaderNodeLayerWeight');l.inputs[0].default_value=.35;fc=I.N(s.nt,l.outputs['Facing']);nz=s.xyz(s.node('ShaderNodeNewGeometry').outputs['Normal'])[2];c0=s.mix(fc.ss(.35,1.)*.8,s.ramp(nz*.5+.5,(.0,'#f4fcff'),(.30,'#7fd0f8'),(.62,'#0b63bc'),(1.,'#04347c')),'#eafaff');co=s.mix(m,c0,'#f7fcff');s.set(Base_Color=co,Roughness=m*.35+.03,Specular_IOR_Level=.8,Emission_Color=co,Emission_Strength=.12);s.bump(m_*m,.8,.01);mat=s.done()
     f1=int(n*.74);z0=3.5;E_=lambda f:zt+.035+(z0-zt)*max(0,1-f/f1)**1.0
     v,f=B.ball(0,0,0,.055,.055,.066,n=40,m=28);d=B.mesh('drop',v,f,mat,True);d.location=(-.12,.02,z0);sp=I.K()
-    for i in range(170):
-        q=V((r.gauss(0,1),r.gauss(0,1),r.gauss(0,1))).normalized();sp.add(B.tube(tuple(q*.050),tuple(q*r.uniform(.060,.076)),.0034,.0005,5),B.plain('spike','#f4fbff',.2,emit=.25))
+    for i in range(520):
+        q=V((r.gauss(0,1),r.gauss(0,1),r.gauss(0,1))).normalized();sp.add(B.tube(tuple(q*.050),tuple(q*r.uniform(.056,.0625)),.0026,.0004,4),B.plain('spike','#f4fbff',.2,emit=.25))
     sp=sp.build('spikes');sp.parent=d
     for g in range(1,n+1):
         t=g;d.location.z=E_(t);w=.10*math.sin(g*.5)*(1-min(1,g/(n*.45)));sq=1+w if t<f1 else 1-.30*math.exp(-(t-f1)*.35);d.scale=(1/math.sqrt(sq),1/math.sqrt(sq),sq);d.rotation_euler=(g*.012,g*.02,g*.03);[d.keyframe_insert(q,frame=g) for q in('location','scale','rotation_euler')]
@@ -93,7 +93,7 @@ def s04(n):
         o.scale=(sc,sc,sc*1.5)
         for g in(1,n):o.location=(x,y,zz-vv*g);o.keyframe_insert('location',frame=g)
         I.linear(o)
-    g=np.linspace(-1,1,190);GX,GY=np.meshgrid(g*1.0,g*.62+.30);dd=np.hypot(GX+.10,(GY-.02)*1.25);b1=I.noise3(GX*9,GY*9,0*GX,3);b1=1-np.abs(2*b1-1);b2=I.noise3(GX*23,GY*23,0*GX,5);zz=zt-.012+.050*(b1**1.6-.5)*I.S(dd,.02,.22)+.014*b2+.05*I.fb(GX*2.2,GY*2.2,o=3,s=4)*I.S(dd,.05,.4)+.35*np.maximum(GY-.35,0)-1.7*np.maximum(-GY-.02,0)**1.5;I.fastmesh('ledge',np.stack([GX,GY,zz],-1).reshape(-1,3),I.gridf(190,190),I.icemat('iceled',scale=6.,mid='#9ad4f4',frost=.2),True,dict(cav=np.clip(.15+.6*b1+.3*b2,0,1).ravel()))
+    g=np.linspace(-1,1,190);GX,GY=np.meshgrid(g*1.0,g*.62+.30);dd=np.hypot(GX+.10,(GY-.02)*1.25);b1=I.noise3(GX*9,GY*9,0*GX,3);b1=1-np.abs(2*b1-1);b2=I.noise3(GX*23,GY*23,0*GX,5);zz=zt-.012+.050*(b1**1.6-.5)*I.S(dd,.02,.22)+.014*b2+.05*I.fb(GX*2.2,GY*2.2,o=3,s=4)*I.S(dd,.05,.4)+.35*np.maximum(GY-.35,0)-1.7*np.maximum(-GY-.02,0)**1.5;I.fastmesh('ledge',np.stack([GX,GY,zz],-1).reshape(-1,3),I.gridf(190,190),I.icemat('iceled',scale=6.,deep='#0f64b4',mid='#4aa6e4',light='#d4effc',frost=.0),True,dict(cav=np.clip(.15+.6*b1+.3*b2,0,1).ravel()))
     c=cam(50,2.4);B.move(c,[(0,(-.42,-1.15,z0+.05),(-.10,.02,z0-.05)),(f1/n,(-.46,-1.12,zt+.34),(-.10,.02,zt+.02)),(1,(-.42,-.98,zt+.30),(-.11,.02,zt+.02))],1,n,lambda k:k)
 def s05(n):
     world(n,snow=.22,near=16);pts=I.smooth([(6,3.4,h(6,3.4)+.10),(3,1.6,.12),(1.2,.5,.10),(.35,.08,.10),(.06,0,.20),(0,0,.55),(0,0,1.2),(0,0,2.1),(0,0,2.9)],10);L=sum((b-a).length for a,b in zip(pts,pts[1:]));f=int(n*.62);I.seepipe(pts,.085,n,front=[(1,L-3.6),(f,L),(n,L+2)],speed=2.2);I.pipestand(0,0,2.86,2.92,.085);I.fountain(0,0,3.1,1.5,.6,7000,.0110,on=[(1,0),(f-1,0),(f+5,1),(n,1)])
@@ -131,11 +131,11 @@ def s08(n):
     I.field(-9,-9,18,22,seed=3)
     for i in range(4):I.wall([(-9.4+i*6.2,13.4),(-4.6+i*6.2,13.4)],.7,.5,i)
     mw=I.watermat('meltw',('#2f8fd8','#8fd0f8','#ffffff'),scale=.02,foam=1.,emit=.5);k=0
-    for x,y in((-900,3300),(-420,4300),(260,3900),(820,3000),(1250,3500),(-1350,2700),(520,5200),(60,3000)):
+    for x,y in((-900,3300),(-420,4300),(260,3900),(820,3000),(1250,3500),(-620,2500),(520,5200),(60,3000),(-250,3300),(520,2700),(-700,4000),(900,4300)):
         q=I.rill(x,y)
-        if len(q)>12:q=I.smooth(q[::4],5);q=[V((a_.x,a_.y,a_.z)) for a_ in q];I.ribbon('rill%d'%k,q,[(9+16*i/len(q))*(.5+y/5000) for i in range(len(q))],mw,7.,3);k+=1
+        if len(q)>12:q=I.smooth(q[::4],5);q=[V((a_.x,a_.y,a_.z)) for a_ in q];I.ribbon('rill%d'%k,q,[(20+34*i/len(q))*(.5+y/5000) for i in range(len(q))],mw,7.,3);k+=1
     I.runwater(mw,n,300.);I.keyval(mw,'front',[(1,-50),(int(n*.30),-50),(n,2600)])
-    folk('farmer2',P3(.95,-1.2,.18),-20,fn=lambda p,i,m_,T_:(p.look(V((-.9,-4,2.4)),.6)),f=(1,n))
+    folk('farmer2',P3(.95,-1.2,.18),-20,anim='point',f=(1,n),kw=dict(target=(-7,-1.6,6.5),hand='R'))
     c=cam(30);B.move(c,[(0,(-.5,-7.4,1.9),(.2,10,3.4)),(1,(-.35,-7.9,2.5),(.1,40,12.5))],1,n)
 def flatice(n,cy=86,walls=4,frz=None):
     I.MODE='valley';out=[];z0=None
@@ -171,15 +171,15 @@ def s11(n):
     x0=bridgeset(n);I.stream(-20,60,.9,n,1.2,False);z=.40;folk('man',(x0+2.4,.1,z),0,anim='walk',f=(1,n),kw=dict(path=[(x0+2.3,.15,z),(x0-.2,-.10,z)]));c=cam(30);B.move(c,[(0,(x0-4.3,-4.2,1.9),(x0+1.3,0,1.05)),(1,(x0-4.0,-3.1,1.7),(x0+.1,0,1.10))],1,n)
 def s12(n):
     x0=bridgeset(n,light=dict(elev=60,az=222,fill=1.1));zb=-1.25;f=int(n*.34);m=I.icemat('bice',scale=2.2,deep='#3aa0de',mid='#a6dcf7')
-    v,q=B.ball(0,0,0,.62,.46,.30,n=110,m=70);v=np.array(v);nn=1+.30*I.fb(v[:,0]*4,v[:,1]*4,v[:,2]*4,5,3);v=v*nn[:,None];o=I.fastmesh('lump',v,np.array(q),m,True,dict(cav=np.clip(.6+1.6*(nn-1),0,1)));o.location=(x0-.42,-.35,zb+.20)
+    v,q=B.ball(0,0,0,.62,.46,.30,n=110,m=70);v=np.array(v);nn=1+.30*I.fb(v[:,0]*4,v[:,1]*4,v[:,2]*4,5,3);v=v*nn[:,None];o=I.fastmesh('lump',v,np.array(q),m,True,dict(cav=np.clip(.6+1.6*(nn-1),0,1)));o.location=(x0-.26,-.35,zb+.20)
     g=B.plain('glint','#ffffff',.05,emit=3.)
-    for i,(a,b,c_) in enumerate(((-.32,-.80,.10),(.02,-.84,.22),(.24,-.80,.06))):s=B.mesh('gl',*B.lathe(0,0,[(.001,-.05),(.008,0),(.001,.05)],8),g);s.location=(x0-.42+a,b,zb+.2+c_);[(setattr(s,'scale',(k,k,k)),s.keyframe_insert('scale',frame=max(1,f+8+i*9+j*4))) for j,k in enumerate((.001,1.4,.001))]
+    for i,(a,b,c_) in enumerate(((-.32,-.80,.10),(.02,-.84,.22),(.24,-.80,.06))):s=B.mesh('gl',*B.lathe(0,0,[(.001,-.05),(.008,0),(.001,.05)],8),g);s.location=(x0-.26+a,b,zb+.2+c_);[(setattr(s,'scale',(k,k,k)),s.keyframe_insert('scale',frame=max(1,f+8+i*9+j*4))) for j,k in enumerate((.001,1.4,.001))]
     I.ribbon('trick',I.smooth([(x0+.95,8,zb+.06),(x0+.8,3,zb+.05),(x0+1.0,0,zb+.05),(x0+.7,-3,zb+.05),(x0+.9,-8,zb+.05)],8),.55,I.watermat('trickw',scale=2.2),.02,5);I.runwater(B._M['trickw'],n,1.2)
     def fn(p,i,m_,T_):
         k=H.S01((i+9)/(f*.9+9));I.lean(p,62*k,.20*k,.22*k)
         for S_,x in H.SD:kn=p.g('shin'+S_)[1];I.reach(p,S_,V((x*.17,kn.y-.09,kn.z+.10)),(-x*.7,-.4,.2),(0,-.7,-.7),.4) if k>.45 else p.hang(S_,8,4+20*k,18)
         p.look(V((-.1,-2.2,.45)),.9*k);p.face(0,0,0,3*k+5*H.S01((i-f)/8),7*H.S01((i-f)/8))
-    folk('man',P3(x0+.20,1.55),-6,fn=fn,f=(1,n));c=cam(27);B.move(c,[(0,(x0-.75,-4.6,-.05),(x0+.05,1.2,-.05)),(f/n,(x0-.45,-3.6,-.18),(x0+.02,.8,-.30)),(1,(x0-.25,-2.9,-.30),(x0-.08,.6,-.42))],1,n)
+    folk('man',P3(x0+.30,1.55),-8,fn=fn,f=(1,n));c=cam(27);B.move(c,[(0,(x0-.75,-4.6,-.05),(x0+.05,1.2,-.05)),(f/n,(x0-.45,-3.6,-.18),(x0+.02,.8,-.30)),(1,(x0-.25,-2.9,-.30),(x0-.08,.6,-.42))],1,n)
 def s13(n):
     world(n,'winter',snow=.1,near=24,light=dict(elev=60,az=140,strength=5.6));I.iceflat(-7.5,7.5,.0,13,.02,th=.42);hp=(-.55,.62,2.06);u=I.umbrella(.42);u.location=(hp[0],hp[1],hp[2]+.52);x,y=-.18,.95
     def fn(p,i,m,T_):w=.02*math.sin(i*.22);I.reach(p,'R',((hp[0]-x)/p.P.h+.02,(hp[1]-y)/p.P.h,(hp[2]-.44)/p.P.h),(0,0,1),(-.3,-1,0),.95);p.look(V((-.5,-.9,.2 if i%52>26 else 2.1)),.75);p.face(0,0,0,4,5)
@@ -190,7 +190,7 @@ def s14(n):
     world(n,snow=.12,near=24,light=dict(az=222,elev=50));o=I.disccone(R0,H0,HC,RC,1);o.location=(0,3,0);a,b=at('s14',39.44),at('s14',40.9)
     for f,k in((1,0),(a,0),(a+4,-.02),(b-4,1.06),(b+2,.985),(b+8,1),(n,1)):I.stage(o,max(0,min(1,k)),f)
     for x,y,rz,k,t in((1.9,-2.2,-22,'volw',1),(-2.0,-2.4,20,'boy',0),(2.75,-1.2,-30,'farmer3',1)):p=folk(k,P3(x,y),rz);I.act(p,1,n,lambda q,i,m,T_,p=p,t=t:(q.look(V((0,-1.4,.9)).lerp(V((0,-1.4,3.4)),H.S01((i-a)/22)),.42),_cheer(q,i,m,T_,b+2) if not t else q.face(0,0,0,6*H.S01((i-b)/8),6)))
-    c=cam(25);B.move(c,[(0,(-4.6,-8.8,4.6),(0,2.4,.9)),(.45,(-2.4,-10.2,3.4),(0,2.6,1.7)),(1,(2.2,-10.4,2.7),(0,2.8,1.9))],1,n)
+    c=cam(25);B.move(c,[(0,(-3.4,-10.4,4.8),(.1,2.4,.9)),(.45,(-2.4,-10.2,3.4),(0,2.6,1.7)),(1,(2.2,-10.4,2.7),(0,2.8,1.9))],1,n)
 def s15(n):
     w=world(n,snow=.10,near=24,light=dict(az=205,elev=56,strength=5.6));d=I.sunvec(w['sun']);A,C=V((-1.95,1.6,0)),V((3.55,2.6,0));m=I.icemat();a=I.disccone(R0*.86,H0*.86,HC,RC,1);a.location=A;I.stage(a,0);k=.86;co=I.stupa(C.x,C.y,0,((HC*k,RC*k),),icicles=300);hits=[[],[]];g=1.12
     def hit(o,kind):
@@ -237,28 +237,28 @@ def _onpipe(P,n,g):
 def kneelfn(tg,ln=34,face=5,look=None):
     """kneeling, both hands at points tg(i)->(left,right) in person space"""
     def fn(p,i,n,T_):
-        q=H._kneel(p.P,ln+1.5*math.sin(T_*2));p.loc=q.loc;bl={k:v for k,v in p.q.items() if k[:3] in('lid','eye','bro','jaw')};p.q=q.q;p.q.update(bl);L_,R_=tg(i)
+        q=H._kneel(p.P,(ln(i) if callable(ln) else ln)+1.5*math.sin(T_*2));p.loc=q.loc;bl={k:v for k,v in p.q.items() if k[:3] in('lid','eye','bro','jaw')};p.q=q.q;p.q.update(bl);L_,R_=tg(i)
         for S_,t in(('L',L_),('R',R_)):I.reach(p,S_,t,(0,-.35,.9),(-.35 if S_=='L' else .35,-1,-.1),.8)
         p.look(V(look(i) if look else ((L_[0]+R_[0])/2,-.9,.5)),.62)
     return fn
 def s17(n):
     highworld(n,light=dict(az=222,elev=50));I.stream(-14,150,1.5,n,2.2);x,y=-1.35,.9;xs=float(I.STREAM(.2));zw=h(xs,.2)+.42;f=int(n*.40)
-    a=V((xs-.05,.05,zw-.10));base=[a,a+V((.55,.28,.16)),a+V((1.05,.62,.34)),V((-.6,1.0,h(-.6,1.0)+.22)),V((.6,2.6,h(.6,2.6)+.1)),V((1.6,6,h(1.6,6)+.1)),V((2.2,14,h(2.2,14)+.1)),V((3,40,h(3,40)+.1)),V((4,90,h(4,90)+.15)),V((2,170,h(2,170)+.2))];o=pipeline(base,.062);off=V((.42,.26,.30))
+    a=V((xs-.28,.0,zw-.12));base=[a,a+V((.62,.30,.20)),a+V((1.22,.66,.40)),V((-.6,1.0,h(-.6,1.0)+.22)),V((.6,2.6,h(.6,2.6)+.1)),V((1.6,6,h(1.6,6)+.1)),V((2.2,14,h(2.2,14)+.1)),V((3,40,h(3,40)+.1)),V((4,90,h(4,90)+.15)),V((2,170,h(2,170)+.2))];o=pipeline(base,.062);off=V((.42,.26,.30))
     for g,k in((1,1),(4,1),(f,0),(n,0)):o.location=off*k;o.keyframe_insert('location',frame=int(g))
     X,Y,Z=-.98,1.12,h(-.98,1.12)
     sp=I.smooth(base,8);G=[min(sp,key=lambda v:abs((v-a).length-q)) for q in(.62,.98)]
     def tg(i):
         k=1-H.S01((i-4)/(f-4));q=G[0]+off*k;q2=G[1]+off*k;A=math.radians(-38);l=lambda w:V(((w.x-X)*math.cos(A)+(w.y-Y)*math.sin(A),-(w.x-X)*math.sin(A)+(w.y-Y)*math.cos(A),w.z-Z));return tuple(l(q2)),tuple(l(q))
-    folk('vol2',(X,Y,Z),-38,fn=kneelfn(tg,28,look=lambda i:(-.25,-1.6,.85)),f=(1,n));st=B.stones(4,5,I.rockm(),.5)
+    folk('vol2',(X,Y,Z),-38,fn=kneelfn(tg,lambda i:26+24*H.S01((i-4)/(f-4)),look=lambda i:(-.25,-1.6,.85)),f=(1,n));st=B.stones(4,5,I.rockm(),.5)
     for i,(dx,dy,s) in enumerate(((.42,.02,.42),(.40,.42,.36),(.74,.18,.34),(.15,.34,.30))):
         q=inst(st[i],a+V((dx,dy,.03)),i*70,s)
         for g,z in((1,1.4 if i==0 else 0),(f+4,1.4 if i==0 else 0),(f+12,0)):q.location.z=a.z+.03+z*(1 if i==0 else 0);q.keyframe_insert('location',frame=int(g))
         if i==0:hide(q,[(1,True),(f+4,False)])
     c=cam(30,5);B.move(c,[(0,(xs-.75,-2.35,zw+1.15),(xs+.75,.8,zw+.42)),(1,(xs-.70,-1.95,zw+.95),(xs+.72,.8,zw+.40))],1,n)
 def bankset(n,up):
-    I.MODE='bank';world(n,mode='bank',snow=.0,near=24,vil=False,light=dict(az=208,elev=48));I.stream(-22,60,2.2,n,2.0,False,'bstream');zs=h(float(I.STREAM(0)),0)+.42
+    I.MODE='bank';world(n,mode='bank',snow=.0,near=24,vil=False,light=dict(az=150,elev=48));I.stream(-22,60,2.2,n,2.0,False,'bstream');zs=h(float(I.STREAM(0)),0)+.42
     pr=[I.house(8,6.5,2,1),I.house(9.5,7,2,2)];[inst(pr[i%2],(x,y,min(h(x-4,y-3),h(x+4,y-3))+.1),a) for i,(x,y,a) in enumerate(((8,72,-8),(19,76,6),(29,74,-5),(13,90,3),(24,92,2),(2,88,6)))];pp=I.poplars(3,2);B.scatter(pp,[(x,y,h(x,y)) for x,y in((2,68),(4,69),(13.5,68),(15,70),(24,69),(9,84),(19,84),(-2,82),(32,80))],'pops',.7,1.,3)
-    x0=float(I.STREAM(0))+.3;P_=[(x0,0,zs-.15),(-8.9,0,h(-8.9,0)+.22),(-8.0,0,h(-8.0,0)+.16),(-7,0,h(-7,0)+.15),(-5.4,0,h(-5.4,0)+.15),(-3.6,0,h(-3.6,0)+.15),(-2,0,h(-2,0)+.15),(0,0,.17),(1.8,0,.16),(3.3,0,.16)];P_+=[(3.85,0,.25),(4.0,0,.9),(4.0,0,1.7),(4.0,0,2.6)] if up else [];return I.smooth(P_,10),zs
+    x0=float(I.STREAM(0))+.3;P_=[(x0,0,zs-.15),(-8.9,0,h(-8.9,0)+.22),(-8.0,0,h(-8.0,0)+.16),(-7,0,h(-7,0)+.15),(-5.4,0,h(-5.4,0)+.15),(-3.6,0,h(-3.6,0)+.15),(-2,0,h(-2,0)+.15),(0,0,.17),(1.2,0,.16),(2.0,0,.16)];P_+=[(2.45,0,.25),(2.6,0,.9),(2.6,0,1.7),(2.6,0,2.6)] if up else [];return I.smooth(P_,10),zs
 def s18(n):
     p,zs=bankset(n,False);L=[0]
     for a,b in zip(p,p[1:]):L.append(L[-1]+(b-a).length)
@@ -269,8 +269,8 @@ def s18(n):
         q=folk(k,(0,0,0));a=[];m0=max(2,f)
         x1=xat(L[-1]);xs=[x1-3.0*(1-j/8)-lag for j in range(9)];H.walk(q,1,m0,[(x,dy,h(x,dy)) for x in xs]);H.stand(q,m0+1,n)
     o=I.K();rp=rope()
-    for i in range(9):o.add(B.tube((3.3+.0,-.4+i*.1,.1),(3.3,-.3+i*.1,.1),.02,n=5),rp)
-    c=cam(24);B.move(c,[(0,(-1.6,-22.0,13.0),(-2.7,0,4.5)),(1,(-1.6,-20.6,11.6),(-2.8,0,4.4))],1,n)
+    for i in range(9):o.add(B.tube((2.0+.0,-.4+i*.1,.1),(2.0,-.3+i*.1,.1),.02,n=5),rp)
+    c=cam(24);B.move(c,[(0,(-1.9,-21.0,12.4),(-3.2,0,4.3)),(1,(-1.9,-19.4,11.0),(-3.2,0,4.2))],1,n)
 def s19(n):
     world(n,snow=.2,near=14);lv=1.30;j=I.K();gl=I.glassm('jar');x0=-.44;k=26;prof=[(.13,1.02),(.145,1.04),(.145,1.42),(.15,1.44)];y=-.30
     B.mesh('jar',*B.lathe(x0,y,prof,k),gl,True);wm=B.plain('jw','#1f8fee',.05,emit=.35);w=B.mesh('jw',*B.lathe(x0,y,[(.132,1.035),(.132,lv)],k),wm,True)
@@ -280,17 +280,17 @@ def s19(n):
     e=[l for a,l in zip(p,L) if a.z<=lv+.004][-1];f=int(n*.62);I.seepipe(p,.028,n,'hose',[(1,.05),(int(n*.15),.35),(f,e*1.02),(f+4,e*.985),(f+8,e),(n,e)],1.6,scale=9.)
     ln=I.ray((x0-.22,y-.17,lv),(x0-.21,y-.17,lv),.0065,'levelm','#ff9a12',2.4);ln.scale=(1,1,.001);ln.keyframe_insert('scale',frame=int(n*.30));ln.scale=(1,1,1.28);ln.rotation_quaternion=V((1,0,0)).to_track_quat('Z','Y');ln.keyframe_insert('scale',frame=f)
     X,Y=.62,.10;s_=.70
-    def fn(q,i,m,T_):t=V((x0+.83-X,y-.02-Y,1.40));I.reach(q,'R',t/q.P.h,(0,0,1),(.4,-1,0),.8);I.reach(q,'L',V((.16,-.30,.80))/q.P.h*1.,(0,0,1),(-1,-.3,0),.4);q.look(V((-.45,-.8,1.42))/q.P.h,.65);q.face(0,0,0,3+7*H.S01((i-f)/7),8*H.S01((i-f)/7))
+    def fn(q,i,m,T_):t=V((x0+.83-X,y-.02-Y,1.41-.30));I.reach(q,'R',t/q.P.h,(0,0,1),(.4,-1,0),.8);I.reach(q,'L',V((.16,-.30,.80))/q.P.h*1.,(0,0,1),(-1,-.3,0),.4);q.look(V((-.45,-.8,1.42))/q.P.h,.65);q.face(0,0,0,3+7*H.S01((i-f)/7),8*H.S01((i-f)/7))
     folk('boy',P3(X,Y,.30),0,fn=fn,f=(1,n),height=.80);B.mesh('step',*B.box(X,Y,-.05,.7,.5,.345),I.drystone());c=cam(40,6);B.move(c,[(0,(-.1,-3.75,1.5),(.14,0,.98)),(1,(.05,-3.35,1.45),(.16,0,1.02))],1,n)
 def s20(n):
-    p,zs=bankset(n,True);L=sum((b-a).length for a,b in zip(p,p[1:]));f=int(n*.42);I.seepipe(p,.16,n,front=[(1,L*.30),(f,L),(n,L+3)],speed=5.);I.pipestand(4,0,2.55,2.6,.15);H_=(zs-2.85)*.88;I.fountain(4,0,2.85,H_,.55,12000,.034,on=[(1,0),(f,0),(f+7,1.04),(f+11,1),(n,1)])
+    p,zs=bankset(n,True);L=sum((b-a).length for a,b in zip(p,p[1:]));f=int(n*.42);I.seepipe(p,.16,n,front=[(1,L*.30),(f,L),(n,L+3)],speed=5.);I.pipestand(2.6,0,2.55,2.6,.15);H_=(zs-2.85)*.88;I.fountain(2.6,0,2.85,H_,.42,12000,.034,on=[(1,0),(f,0),(f+7,1.04),(f+11,1),(n,1)])
     x0=float(I.STREAM(0));lm=B.plain('levelm','#ff9a12',.6,emit=2.4);k=26
-    for i in range(k):a=x0+.6+i*(5.4-x0)/k;o=B.mesh('dash',*B.tube((a,-.25,zs),(a+.42,-.25,zs),.075,n=8),lm);o.visible_shadow=False;hide(o,[(1,True),(2+int(i*f*.9/k),False)])
-    folk('volw',P3(2.2,-1.4),20,anim='look_up',f=(1,n));folk('vol2',P3(5.7,-.6),-30,anim='look_up',f=(1,n));c=cam(24);B.move(c,[(0,(-1.6,-20.6,11.6),(-2.8,0,4.4)),(1,(-1.3,-19.6,10.4),(-2.7,0,4.7))],1,n)
+    for i in range(k):a=x0+.6+i*(4.6-x0)/k;o=B.mesh('dash',*B.tube((a,-.25,zs),(a+.42,-.25,zs),.075,n=8),lm);o.visible_shadow=False;hide(o,[(1,True),(2+int(i*f*.9/k),False)])
+    folk('volw',P3(.6,-1.5),20,anim='look_up',f=(1,n));folk('vol2',P3(4.3,-.9),-30,anim='look_up',f=(1,n));c=cam(24);B.move(c,[(0,(-1.9,-19.4,11.0),(-3.2,0,4.2)),(1,(-1.7,-18.8,10.2),(-3.0,0,4.4))],1,n)
 def s21(n):
     world(n,snow=.25,near=18);d=I.domeframe(1.7,2.5);d.location=(0,2,0);p=I.pipestand(0,0,-.05,5.6,.055);p.location=(0,2,.1);p.rotation_mode='XYZ';f=int(n*.74);A=lambda i:math.radians(58)*(1-H.S01(i/f))-math.radians(2)*math.exp(-max(0,i-f)*.3)*(i>f)*math.sin((i-f)*.8)
     for i in range(1,n+1):p.rotation_euler.y=A(i);p.keyframe_insert('rotation_euler',frame=i)
-    I.linear(p);tip=lambda i,l=4.4:V((math.sin(A(i))*l,2,.1+math.cos(A(i))*l));ps=[(-1.95,.35,38,'vol',4.6),(-2.35,1.75,58,'volw',4.6)]
+    I.linear(p);tip=lambda i,l=4.4:V((math.sin(A(i))*l,2,.1+math.cos(A(i))*l));ps=[(-2.1,.75,42,'vol',4.6),(-1.0,-1.0,26,'volw',4.6)]
     for X,Y,rz,k,l in ps:
         a=math.radians(rz)
         def hp(i,X=X,Y=Y,a=a,l=l):c0=V((X,Y,h(X,Y)));t=(tip(i,l)-c0-V((0,0,1.15))).normalized();sw=.10*math.sin(i*.42);return c0+V((0,0,1.18))+V((t.x,t.y,t.z*.6)).normalized()*(.44+sw)
@@ -390,7 +390,7 @@ def s31(n):
     X,Y=.42,.42;folk('woman',P3(X,Y),-6,fn=lambda q,i,m,T_:(I.lean(q,16,.03),I.reach(q,'R',((kp.x+.03-X)/q.P.h,(kp.y-Y)/q.P.h,(kp.z+.33)/q.P.h),(-1,0,.1),(0,-1,-.2),.9),I.reach(q,'L',((kp.x+.10-X)/q.P.h,(kp.y+.02-Y)/q.P.h,(kp.z+.04)/q.P.h),(0,0,1),(-1,-.4,.1),.35),q.look(V((-.5,-1.2,1.0)),.6)),f=(1,n))
     def sh(x0,rz):
         def fn(q,i,m,T_):
-            j=(math.sin(i*.35)>0);dz=.014*math.sin((i+1)*2.3)*j;I.lean(q,30,.10,.08)
+            j=(math.sin(i*.35)>0);dz=.014*math.sin((i+1)*2.3)*j;I.lean(q,40,.13,.10)
             for S_,s in H.SD:I.reach(q,S_,(s*.24/q.P.h,(y-.42)/q.P.h,(zp+dz)/q.P.h),(-s,0,.1),(0,-.5,-1),.9)
             q.look(V((.1,-1.5,1.15)),.65)
         return fn
@@ -425,7 +425,10 @@ def s36(n):
     world(n,snow=.2,near=16);f=int(n*.62);I.stupa(-1.9,12,0,((6,3.1),),icicles=300,seed=2);I.pipestand(-1.9,12,5,6.8);I.fountain(-1.9,12,7,2.4,.6,5000,.022,cone=(6,0,3.1),on=[(1,1),(int(n*.35),1),(f+3,0),(n,0)]);v,w=I.valve(.075);v.location=(-.12,.15,.27);pipeline([(5.5,1.6,.12),(2.2,.6,.14),(.9,.2,.24),(0,.15,.27),(-.8,.15,.27),(-1.7,.6,.2),(-3,2.2,.12),(-2.6,8.6,.12)],.075)
     for i in range(1,n+1):w.rotation_euler.z=-5.2*H.S01((i-3)/(f-3));w.keyframe_insert('rotation_euler',frame=i)
     I.linear(w);st=B.stones(3,5,I.rockm(),.5);[inst(st[i],(x,y,z),a,s) for i,(x,y,z,a,s) in enumerate(((-.52,.17,.05,0,.42),(.34,.2,.05,50,.42)))];sl=B.mesh('slab',*B.box(.56,-.42,-.1,.62,.44,.40,.9),I.drystone());X,Y=-.06,.66
-    def tg(i):a=-5.2*H.S01((i-2)/(f-3));q=.13;d=.10*math.sin(a*2);wz=.27+.45;return((.13,(.15-Y)-.02+d*.5,wz+.02),(-.42,(.15-Y)-.02-d*.5,wz+.02))
+    def tg(i):                                               # the hands turn with the wheel, then let go and take a new grip
+        a=5.2*H.S01((i-2)/(f-3));u=(a/.9)%1;o=-.9*u if u<.85 else -.765*(1-(u-.85)/.15);r=math.radians(-6);out=[]
+        for t in(.35+o,math.pi+.35+o):w=V((-.12+math.cos(t)*.205-X,.15+math.sin(t)*.205-Y,.27+.45+(.05 if u>=.85 else 0)));out.append((( w.x*math.cos(r)+w.y*math.sin(r))/.97,(-w.x*math.sin(r)+w.y*math.cos(r))/.97,w.z/.97))
+        return out
     folk('elder',P3(X,Y),-6,fn=kneelfn(tg,9,look=lambda i:(.12,-1.1,.72)),f=(1,n));k=I.K();pm=B.plain('paper','#fffaf0',.8);k.add(([(-.15,-.105,0),(0,-.105,.030),(0,.105,.030),(-.15,.105,0),(.15,-.105,0),(.15,.105,0)],[(0,1,2,3),(1,4,5,2)]),pm);k.add(B.ball(.09,-.05,.028,.018,.018,.006,n=14,m=8),B.plain('seal','#b8202c',.5));p=k.build('order');P0=V((.55,-.46,.31))
     for g,z,a in((1,.30,.5),(int(n*.22),0,0),(n,0,0)):p.location=P0+V((0,0,z));p.rotation_euler=(.12,a,.3);p.keyframe_insert('location',frame=g);p.keyframe_insert('rotation_euler',frame=g)
     c=cam(32,6);B.move(c,[(0,(.50,-3.3,1.35),(.16,.3,.66)),(1,(.22,-3.0,1.38),(.10,.4,.72))],1,n)
@@ -437,7 +440,7 @@ def s37(n):
     v,w=I.valve(.085,'#e8b02c');v.location=(.25,.1,.45);mo=B.mesh('motor',*B.box(.25,.1,.86,.26,.26,.30),B.plain('motorm','#e9edf0',.4));cb=B.plain('cable','#22252b',.5);I.sweep('cable',I.smooth([(-1.05,.72,1.2),(-.95,.5,.5),(-.6,.3,.12),(-.1,.2,.2),(.1,.1,.75),(.14,.1,.95)],8),.012,cb,7)
     for i in range(1,n+1):w.rotation_euler.z=4.5*H.S01((i-a)/16);w.keyframe_insert('rotation_euler',frame=i)
     pts=I.smooth([(-6,1.2,.12),(-2.6,.4,.25),(-1.2,.1,.43),(0,.1,.45),(1.0,.1,.45),(1.75,.5,.35),(2.05,2.2,.15),(1.55,3.9,.12),(1.12,4.4,.2),(1.0,4.5,.8),(1.0,4.5,1.8),(1.0,4.5,2.9)],10);L=sum((q-p).length for p,q in zip(pts,pts[1:]));lv=5.9;I.seepipe(pts,.085,n,'auto',[(1,lv),(a+3,lv),(f+14,L),(n,L+3)],3.);I.pipestand(1.0,4.5,2.85,2.92,.085);I.fountain(1.0,4.5,3.1,2.5,.7,9000,.0145,on=[(1,0),(f+13,0),(f+20,1),(n,1)]);st=B.stones(3,5,I.rockm(),.5);[inst(st[i],(x,.1,.15),i*50,.75) for i,x in enumerate((-.25,.75))]
-    folk('sci',P3(2.0,1.3),-34,fn=lambda q,i,m_,T_:(q.look(V((-1.6,-1.2,.7)).lerp(V((-.6,.2,3.8)),H.S01((i-f-10)/9)),.5),q.face(0,0,0,3,5)),f=(1,n));c=cam(26);B.move(c,[(0,(-1.7,-2.6,1.75),(-.75,.9,1.62)),(at('s37',106.56)/n,(-1.2,-3.3,1.5),(-.35,.8,1.35)),(1,(-.5,-5.6,1.7),(.35,1.6,1.95))],1,n)
+    folk('sci',P3(.15,2.3),-10,fn=lambda q,i,m_,T_:(q.look(V((-1.0,-1.2,1.1)).lerp(V((.9,-.6,3.4)),H.S01((i-f-10)/9)),.5),q.face(0,0,0,3,5)),f=(1,n));c=cam(26);B.move(c,[(0,(-1.7,-2.6,1.75),(-.75,.9,1.62)),(at('s37',106.56)/n,(-1.2,-3.3,1.5),(-.35,.8,1.35)),(1,(-.5,-5.6,1.7),(.35,1.6,1.95))],1,n)
 def s38(n):
     I.MODE='valley';I.day(40,232,4.3,.42,sky=('#1a55b8','#6ea8e8'));I.land(0,0,'winter',1.6,24,far=False,deco=.8);I.mountains('winter',seed=11,snowline=350);pn=I.pines(3);r=random.Random(4);pt=[]
     while len(pt)<330:
@@ -487,7 +490,7 @@ def s42(n):
     for i in range(150):q=V((r.gauss(0,1),r.gauss(0,1),r.gauss(0,.9))).normalized();b=V((q.x*.030,q.y*.030,q.z*(.050 if q.z>0 else .036)-.002));sp.add(B.tube(tuple(b*.9),tuple(b+q*r.uniform(.003,.011)),.0017,.0003,5),B.plain('spk','#e6f6ff',.15,emit=.25))
     sp=sp.build('spk');sp.parent=d
     for q,sc in((1,.3),(f2,.3),(min(n-3,f2+14),1.)):sp.scale=(sc,)*3;sp.keyframe_insert('scale',frame=q)
-    folk('woman2',P3(1.6,2.6,.05),-18,fn=lambda q,i,m,T_:(q.look(V((-1.2,-1.6,2.3)),.5),q.face(0,0,0,3,6)),f=(1,n));c=cam(27,3.5);B.move(c,[(0,(-1.5,-6.0,1.5),(.15,0,1.75)),(.42,(-1.0,-3.0,2.1),(.04,0,2.25)),(1,(-.28,-.52,zt+.10),(-.035,0,zt+.035))],1,n)
+    folk('woman2',P3(2.5,3.4,.05),-24,fn=lambda q,i,m,T_:(q.look(V((-1.2,-1.6,2.3)),.5),q.face(0,0,0,3,6)),f=(1,n));c=cam(27,3.5);B.move(c,[(0,(-1.5,-6.0,1.5),(.15,0,1.75)),(.42,(-1.0,-3.0,2.1),(.04,0,2.25)),(1,(-.28,-.52,zt+.10),(-.035,0,zt+.035))],1,n)
 if __name__=='__main__':
     a=B.args();mode=a[0]
     for s in a[1:]:

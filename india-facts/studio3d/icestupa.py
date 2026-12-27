@@ -177,7 +177,7 @@ def hz(x,y):
     if MODE=='high':
         q=S(y,6,86);z=z*.35-62*q+q*(1-q)*18*fb(x*.05,y*.05,o=5,s=61)+S(np.abs(x)-7,0,40)*(1-q)*14*(.6+.5*fb(x*.04,y*.04,o=4,s=62));return z-.75*(1-S(d,.9,2.3))
     if MODE=='bank':
-        q=1-S(x+.5*fb(x*.3,y*.3,o=3,s=63),-7.6,-.8);z=z*(1-.8*q)+8*q+.35*q*(1-q)*4*fb(x*.7,y*.7,o=4,s=64);return z-.75*(1-S(d,.9,2.0))
+        q=1-S(x+.5*fb(x*.3,y*.3,o=3,s=63),-7.6,-.8);q=q*(1-S(y,70,230));z=z*(1-.8*q)+8*q+.35*q*(1-q)*4*fb(x*.7,y*.7,o=4,s=64);return z-.75*(1-S(d,.9,2.0))
     return z-1.25*(1-S(d,1.6,5.2))
 h=lambda x,y:float(hz(x,y))
 def P3(x,y,dz=0.):return (x,y,h(x,y)+dz)
