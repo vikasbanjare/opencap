@@ -33,6 +33,17 @@ Numbers marked † are our own working limits, not platform rules. Change them w
 5. [EYE] The state or city is inside the hook sentence, and its corner tag is on screen from the first frame. Never open with the name alone, and never stop the film for a full-screen map. The name also goes in the title, cover and hashtags.
 6. Every new film tries one thing the last one did not. Write it in `CRAFT.md`.
 
+## 1d. Explain it fully (from 28 December 2026, asked for by the channel owner; replaces short poetic films)
+The owner's reference: a 110-second Kailasa reel with 559K likes. Ours on the same temple said "they climbed up and started digging". Never again.
+1. Research first: at least 3 good sources read, with the numbers, the names, the tools and the steps written down before the script.
+2. The film answers HOW, step by step ("पहला क़दम", "दूसरा क़दम"). Every step is something you can see.
+3. Every big number gets a comparison from daily life (100 feet = a ten-storey building).
+4. A proper ending: what they achieved, what happened next, what is proven and what nobody knows. A pretty line alone is not an ending.
+5. Legend, calculation and proof are told apart in the narration. Popular claims without evidence are left out or called claims.
+6. Length 75 to 118 s. Rules 1.1 and 1.3 (60 s, turn at 35-60%) do not apply to these films.
+7. Look: bright 3D daylight made in Blender with Python (`studio3d/`), natural colours, real sun and shadow. A new colour world for every film; never the same dominant colour as the last two.
+8. Each film is compared with the one before it by a reviewer who has not seen the plan. If story or picture is not better, it goes back.
+
 ## 1c. Story engine (season 6 onward, checked by `engine/script.py` before any voiceover)
 Built from our own YouTube numbers and checked research. Reasons and sources: `STORY.md`.
 1. [AUTO] The first line is one person doing something impossible, or a contradiction you can picture. It names the state, is 12 words or fewer, and keeps back the WHY or the HOW.
