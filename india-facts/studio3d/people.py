@@ -750,6 +750,7 @@ class Pose:
     def feet(p,w=0.0,turn=9,fwd=0.):
         for S,x in SD:a=p.J['foot'+S];p.leg(S,V((a.x+w*x,a.y+fwd*x,a.z)),Rz(turn*x),V((x*.16,-1,0)))
     def face(p,blink=0,yaw=0,pitch=0,jaw=0,brow=0):
+        blink=.24+.76*blink  # relaxed upper lids; wide-open eyes look startled
         for S,x in SD:p.q['lidU'+S]=Rx(43*blink+pitch*-.45*(1-blink));p.q['lidD'+S]=Rx(-5*blink-pitch*.2*(1-blink));p.q['eye'+S]=Rz(yaw)@Rx(-pitch);p.q['brow'+S]=Rx(-brow)
         p.q['jaw']=Rx(jaw)
     def look(p,t,w=1.,mx=62):
