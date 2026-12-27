@@ -95,14 +95,14 @@ def s03(n):
     boats(n,[('launch',(18,-95),(10,-38),1),('sail',(-26,-52),(-20,-32),2),('sail',(52,-20),(47,0),3),('row',(-6,-10),(-3,6),4),('far',(30,55),(27,70),5)]);K.air()
     c=cam(27);go(c,n,(0,(42,-172,62),(0,0,30)),(1,(30,-148,54),(0,0,33)))
 def s04(n):
-    b=K.world(n,deck=False,az=160,elev=46);b.upto(2);b.grow(2,18,2,fr(n,.92),drop=14)
+    b=K.world(n,deck=False,az=160,elev=46);b.upto(8);b.grow(8,18,2,fr(n,.92),drop=14)
     for s in(-1,1):
-        cr=K.Crane();creep(cr,s,node(2)-3,node(18)-7,2,fr(n,.94));cr.run([(0,0,30,20),(.12,0,45,8),(.25,0,30,20),(.37,0,45,8),(.5,0,30,20),(.62,0,45,8),(.75,0,30,20),(.87,0,45,8),(1,0,36,14)],1,n)
+        cr=K.Crane();creep(cr,s,node(8)-5,node(18)-7,2,fr(n,.94));cr.run([(0,0,30,20),(.12,0,45,8),(.25,0,30,20),(.37,0,45,8),(.5,0,30,20),(.62,0,45,8),(.75,0,30,20),(.87,0,45,8),(1,0,36,14)],1,n)
     boats(n,[('launch',(-30,-120),(-24,-30),1),('sail',(44,-96),(40,-70),2),('sail',(-6,-60),(-2,-36),3)]);K.air()
-    c=cam(25);go(c,n,(0,(-30,-400,86),(0,0,16)),(1,(-4,-205,64),(0,0,38)))
+    c=cam(25);go(c,n,(0,(-22,-318,76),(0,0,26)),(1,(-4,-205,64),(0,0,38)))
 def lookdown(P,f0,f1):
     def fn(p,i,n):
-        k=H.S01(i/12);p.loc=p.J['hips']+V((0,.05*k,-.05*k));p.set('hips',K.Rx(12*k));p.add('spine',K.Rx(13*k));p.add('chest',K.Rx(9*k));p.set('neck',K.Rx(13*k),K.Rz(6*math.sin(i*.09)));p.set('head',K.Rx(15*k),K.Rz(8*math.sin(i*.09)));p.face(0,0,0,jaw=6*k,brow=6*k)
+        k=H.S01(i/12);p.loc=p.J['hips']+V((0,.05*k,-.05*k));p.set('hips',K.Rx(7*k));p.add('spine',K.Rx(7*k));p.add('chest',K.Rx(5*k));p.set('neck',K.Rx(7*k),K.Rz(6*math.sin(i*.09)));p.set('head',K.Rx(9*k),K.Rz(8*math.sin(i*.09)));p.face(0,0,0,jaw=6*k,brow=6*k)
         K.reach(p,'L',V((.30,-.05,.95)).lerp(V((.42,-.22,1.10)),k),(0,0,1),(.4,-.9,0),V((.8,.6,-.4)),.15);K.reach(p,'R',V((-.30,-.05,.95)).lerp(V((-.40,-.05,1.12)),k),(0,0,1),(-.4,-.9,0),V((-.8,.6,-.4)),.15)
     return K.act(P,f0,f1,fn)
 def s05(n):
@@ -112,7 +112,7 @@ def s05(n):
     u=CA;z=ztop(u)+.9;x=X(1,u);S=Soup()
     for i in range(5):S.box(x+5.5,-YT-.62+i*.31,z,14,.29,.06)
     S.obj('walk',K.wood());m=fr(n,.55);P=man('worker',(x+2.6,-YT,z+.06),-90,11);H.walk(P,1,m,[(x+2.6,-YT,z+.06),(x+.55,-YT,z+.06)]);lookdown(P,m+1,n);boats(n,[('sail',(66,2),(62,22),2),('launch',(100,-60),(96,20),4)]);K.air()
-    c=cam(27,9);go(c,n,(0,(x-5.2,-YT-2.6,z+4.4),(x+1.6,-YT+.35,z+.55)),(1,(x-3.4,-YT-2.0,z+4.0),(x+.9,-YT+.15,z+.45)))
+    c=cam(27,9);go(c,n,(0,(x-5.2,-YT-2.6,z+4.4),(x+1.6,-YT+.35,z+.55)),(1,(x-3.6,-YT-1.7,z+2.5),(x+.8,-YT+.15,z+.62)))
 def s06(n):
     b=K.world(n,deck=False,az=205,elev=50,rv=((1,19),(-1,19),(1,18)));b.upto(19);x=X(1,node(19));z=ztop(node(19))+.95
     for s in(-1,1):
@@ -194,8 +194,8 @@ def under(n,sink,flat=False,night=False):
     st=K.strata();x0,x1=HALF-BOXW/2,HALF+BOXW/2;B.mesh('cutL',[(-300,yc,-90),(x0,yc,-90),(x0,yc,LAND),(214,yc,LAND),(214,yc,-1),(180,yc,-9),(-300,yc,-13)],[(0,1,2,3,4,5,6)],st);B.mesh('cutR',[(x1,yc,-90),(900,yc,-90),(900,yc,LAND),(x1,yc,LAND)],[(0,1,2,3)],st)
     w=B.ground('cutwater',('#33503e','#48684d','#5f7f5c'),.05,.1,.05,rough=.25);B.mesh('cutw',[(-300,yc-.02,-13),(180,yc-.02,-9),(214,yc-.02,-1),(214,yc-.02,0),(-300,yc-.02,0)],[(0,1,2,3,4)],w)
     e=B.mesh('cutM',[(x0,yc+.03,-90),(x1,yc+.03,-90),(x1,yc+.03,0),(x0,yc+.03,0)],[(0,1,2,3)],st);e.location=(0,0,0)
-    v=[(x0,yc+.03,-90),(x1,yc+.03,-90)]
-    for i in range(25):v.append((x1-(x1-x0)*i/24,yc+.03,0))
+    v=[(x0-.3,yc+.03,-90),(x1+.3,yc+.03,-90)]
+    for i in range(25):v.append((x1+.3-(x1-x0+.6)*i/24,yc+.03,0))
     bpy.data.objects.remove(e);e=B.mesh('cutM',v,[tuple(range(len(v)))],st);S=Soup();S.box(HALF,BOXD/4,-.6,BOXW,BOXD/2,.6);fl=S.obj('shaftfloor',K.clay())
     e.shape_key_add(name='Basis');ks=e.shape_key_add(name='deep')
     for i in range(2,len(v)):ks.data[i].co.z=-40
@@ -218,7 +218,7 @@ def s17(n):
     top=6.4;m,d,D=site(n,top,night=True);lamps([(HALF-4,-29.6),(HALF+9,-29.6),(HALF-12.8,-29.4),(HALF+14,-20),(HALF-.4,-13)],e=900);y=-31.6;f=fr(n,.62)
     for i,(x,a,rz) in enumerate(((-2.3,'dig',35),(-.3,'carry',60),(1.7,'talk',-30),(3.1,'stand',-45))):
         P=man('worker',(HALF+x,y+(i%2)*.9,LAND),rz,80+i)
-        if a=='carry':H.carry(P,1,n,[(HALF-2.2,y-.9,LAND),(HALF+1.0,y-1.3,LAND)])
+        if a=='carry':H.carry(P,1,n,[(HALF-2.2,y-.9,LAND),(HALF+.1,y-1.5,LAND)])
         else:getattr(H,a)(P,1,n)
     S=Soup();r=random.Random(5)                                        # the crack: dark jagged opening along the box
     px=[(HALF-13+i*.65,-28.35-.35*abs(math.sin(i*1.7))-r.uniform(0,.3)) for i in range(42)];v=[];q=[]
@@ -338,8 +338,8 @@ def gang(n,at=(0,0,60),anim=True,seed=130,hits=None):
     """a riveting gang on the level chord: fire, thrower, catcher, two men closing a rivet. at = top of the chord"""
     x,y,z=at;R=chordset(16,skip=lambda a,b:abs(a+.45)<.05 and abs(b+.32)<.12);R.location=at;bpy.context.view_layer.update();return R
 def s26(n):
-    b=K.world(n,deck=False,az=215,elev=50);b.upto(16);b2=b;x,y,z=-40,-48,64;gang(n,(x,y,z));A=man('worker',(x-.42,y+.28,z+.04),14,131);h=H.chisel(A,1,n,(0.,-.50,.05));p=A.root.matrix_world@V((0,-.50,.05));hr=K.rivet(.045);hr.location=p;C=man('villager_man',(x+.62,y-.30,z+.04),-104,132,shawl=None);h2=H.chisel(C,5,n,(0.,-.62,.05));K.sparks(tuple(p+V((0,0,.05))),h or [10,26,42],22,2,.011,3.4,(-.1,-.7,.55),1.1,15)
-    q=C.root.matrix_world@V((0,-.62,.05));o=K.rivet(.045);o.location=q;K.sparks(tuple(q+V((0,0,.05))),h2 or [14,30],12,5,.010,2.8,(-.3,-.6,.5),1.1,13)
+    b=K.world(n,deck=False,az=215,elev=50);b.upto(16);b2=b;x,y,z=-40,-48,64;gang(n,(x,y,z));A=man('worker',(x-.42,y+.28,z+.04),14,131);h=H.chisel(A,1,n,(0.,-.50,.05));p=A.root.matrix_world@V((0,-.50,.05));hr=K.rivet(.045);hr.location=p;C=man('villager_man',(x+.62,y-.30,z+.04),-104,132,shawl=None);h2=H.chisel(C,5,n,(0.,-.62,.05));K.sparks(tuple(p+V((0,0,.05))),h or [10,26,42],34,2,.017,3.6,(-.1,-.7,.55),1.1,15)
+    q=C.root.matrix_world@V((0,-.62,.05));o=K.rivet(.045);o.location=q;K.sparks(tuple(q+V((0,0,.05))),h2 or [14,30],18,5,.015,2.9,(-.3,-.6,.5),1.1,13)
     zp=z-.02;D=man('worker',(x+2.9,y+2.6,zp),-52,133);K.thrower(D,1,n,14);br=K.brazier();br.location=(x+3.25,y+1.75,zp);K.lamp((x+3.25,y+1.75,zp+1.1),40);Q=man('worker',(x-.9,y+2.5,zp),52,134);cf=fly(D,Q,14,34,n);K.catcher(Q,1,n,cf,wp(D,(0,-.3,1.4)))
     cr=K.Crane();cr.R.rotation_euler=(0,0,math.pi);S=Soup();S.beams([(x+30,y+30+s*YT,z+3) for s in(-1,1)],[(x-60,y+30+s*YT,z+3) for s in(-1,1)],1.2,1.6);S.obj('chords',K.steel());key(cr.R,'location',[(1,(x+9,y+30,z+3.8)),(n,(x-3,y+30,z+3.8))]);g=K.girder(9);cr.hang(g,-1.6);cr.run([(0,20,42,10),(1,-10,36,13)],1,n);boats(n,[('sail',(-60,-10),(-62,10),2),('launch',(-20,-30),(-24,40),4)]);K.air()
     c=cam(33,6.5);go(c,n,(0,(x-2.5,y-4.4,z+1.85),(x+.35,y+.7,z+.75)),(1,(x-2.0,y-4.0,z+1.75),(x+.12,y+.7,z+.76)))
@@ -362,10 +362,10 @@ def s28(n):
         S.laced((ox-9,oy+y,11),(ox,oy+y,14.5),.9,.7,1.3,bar=.09);S.laced((ox+9,oy+y,11),(ox,oy+y,14.5),.9,.7,1.3,bar=.09)
     S.obj('shed',K.steel());B.mesh('roof',[(ox-10,oy+20,11.2),(ox,oy+20,15),(ox+10,oy+20,11.2),(ox-10,oy+46,11.2),(ox,oy+46,15),(ox+10,oy+46,11.2)],[(0,1,4,3),(1,2,5,4)],P_('roof','#9a5a44',.8));pr=K.cityprotos();B.scatter([pr[5],pr[6],pr[8]],[(ox-110+i*22+7*(i%2),oy+80+(i*37)%60,0) for i in range(12)],'works',1.1,1.5);S=Soup();S.box(ox,oy+40,0,13,7,8,m=0);S.box(ox,oy+36.45,.6,4.4,.2,3.6,m=1);S.box(ox,oy+36.3,4.2,5.2,.5,.6,m=2)
     for q in(-5,5):S.part(B.lathe(ox+q,oy+44,[(1.4,8),(1.0,27),(1.25,27.4)],16),0)
-    S.obj('furnace',[K.brick(),K.glow('glow','#ff5200',1.1),K.steel()]);S=Soup()
+    S.obj('furnace',[K.brick(),K.glow('glow','#ff7810',1.1),K.steel()]);S=Soup()
     for i in range(44):S.part(B.tube((ox-1.2,oy-3+i*.9,.72),(ox+1.2,oy-3+i*.9,.72),.15,n=14),0)
     for q in(-1.35,1.35):S.box(ox+q,oy+16,.3,.26,40,.62,m=1)
-    S.obj('rollers',[P_('chrome','#dfe6ea',.12,metal=.95),K.steel()]);m=B.ground('hotsteel',('#e03000','#ff4c04','#ff7a14'),1.4,.1,.01);b=m.node_tree.nodes['Principled BSDF'];m.node_tree.links.new(b.inputs['Base Color'].links[0].from_socket,b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=.8;m.node_tree.links.remove(b.inputs['Base Color'].links[0]);b.inputs['Base Color'].default_value=(.02,.004,0,1)
+    S.obj('rollers',[P_('chrome','#dfe6ea',.12,metal=.95),K.steel()]);m=B.ground('hotsteel',('#f04c00','#ff7a10','#ffa430'),1.4,.1,.01);b=m.node_tree.nodes['Principled BSDF'];m.node_tree.links.new(b.inputs['Base Color'].links[0].from_socket,b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=.8;m.node_tree.links.remove(b.inputs['Base Color'].links[0]);b.inputs['Base Color'].default_value=(.02,.004,0,1)
     for j,(a,c_) in enumerate(((27,3.2),(47,24))):
         S=Soup();S.box(0,0,.88,.95,13,.10);S.box(0,0,.98,.10,13,.55);S.box(0,0,1.53,.95,13,.10);o=S.obj('hotbeam',m);key(o,'location',[(1,(ox,oy+a,0)),(n,(ox,oy+c_,0))],lin=True)
         for q in(-3,3):l=K.lamp((0,q,2.3),420,(1,.42,.1),.6);l.parent=o
@@ -425,7 +425,7 @@ def s33(n):
     for i in range(8):
         for j in range(2):
             R,P=K.jack(.9);R.location=(x-.42,y-.7+i*1.5,z-.05+j*1.58);R.scale=(1.08,1.0,1.0);key(P,'location',[(1,(.17,0,0)),(f0,(.17,0,0)),(f1,(.17+D/1.08,0,0))])
-    S=Soup();S.box(x-.6,y-2.35,z-1.62,7.4,1.5,.08);S.obj('plk',K.wood());S=Soup();S.box(x-3.3,y-2.3,z-1.54,.5,.5,.8,m=0);S.tube((x-3.3,y-2.3,z-.9),(x-3.3,y-2.3,z-.35),.05,m=1);S.obj('pump',[P_('jackblue','#2f6485',.35),K.steel()]);man('worker',(x-2.0,y-2.4,z-1.54),20,171,'talk',(1,n));man('worker',(x+2.1,y-2.4,z-1.54),-30,172,K.hold,(1,n),kw=dict(a=(-.12,-.46,1.0),b=(.14,-.46,1.05),amp=.10,sp=.45));S=Soup();S.tube((0,0,0),(.0,0,.5),.02);boats(n,[('sail',(-20,20),(-22,40),2)]);K.sparks((x+.72,y-.7,z+.2),[f0+4,f0+16],6,3,.006,.8,(0,-1,.3),1,10,P_('drops2','#e8f2f4',.1));K.air();c=cam(30,10);go(c,n,(0,(x-.9,y-8.6,z+2.5),(x-.25,y+1.5,z+.2)),(1,(x-.75,y-7.7,z+2.0),(x-.42,y+1.5,z+.12)))
+    S=Soup();S.box(x-.6,y-2.35,z-1.62,7.4,1.5,.08);S.obj('plk',K.wood());S=Soup();S.box(x-3.3,y-2.3,z-1.54,.5,.5,.8,m=0);S.tube((x-3.3,y-2.3,z-.9),(x-3.3,y-2.3,z-.35),.05,m=1);S.obj('pump',[P_('jackblue','#2f6485',.35),K.steel()]);man('worker',(x-2.0,y-2.4,z-1.54),20,171,'talk',(1,n));man('worker',(x+2.1,y-2.4,z-1.54),-30,172,K.hold,(1,n),kw=dict(a=(-.12,-.46,1.0),b=(.14,-.46,1.05),amp=.10,sp=.45));S=Soup();S.tube((0,0,0),(.0,0,.5),.02);boats(n,[('sail',(-20,20),(-22,40),2)]);K.sparks((x+.72,y-.7,z+.2),[f0+4,f0+16],6,3,.006,.8,(0,-1,.3),1,10,P_('drops2','#e8f2f4',.1));K.air();c=cam(30,10);go(c,n,(0,(x-1.7,y-9.6,z+6.4),(x-.35,y+2.6,z+.1)),(1,(x-.75,y-7.7,z+2.0),(x-.42,y+1.5,z+.12)))
 def s34(n):
     b=K.world(n,deck=False,az=205,elev=50);b.upto(20);z=ztop(HALF)+1.6;at=fr(n,.58);cl=fr(n,.40);W=[]
     for s in(-1,1):
@@ -475,7 +475,7 @@ def s36(n):
     B0.hide_render=True;rv.hide_render=True;man('worker',(x+1.62,y-1.15,z-.92),-34,221,'point',(1,n),kw=dict(target=(x+.2,y-.1,zc+.1)));S=Soup();S.box(x,y-1.2,z-1.0,6,2.0,.08);S.obj('plk',K.wood());boats(n,[('sail',(10,20),(8,40),2)]);K.air();c=cam(33,7);go(c,n,(0,(x-1.2,y-5.6,zc+.5),(x+.72,y,zc-.12)),(1,(x-.5,y-5.1,zc+.35),(x+.84,y,zc-.12)))
 def s37(n):
     b=K.world(n,deck=False,az=215,elev=48);b.upto(16);x,y,z=-36,-46,64;gang(n,(x,y,z));zp=z-.02;D=man('worker',(x+1.55,y+1.55,zp),-58,231);K.thrower(D,1,n,12,every=30);br=K.brazier();br.location=(x+1.25,y+.95,zp);br.scale=(.95,)*3;K.lamp((x+1.2,y+.8,zp+1.1),30)
-    Q=man('villager_man',(x-1.65,y+1.9,zp),58,232,shawl=None);cf=fly(D,Q,12,30,n,15,.055);K.catcher(Q,1,n,cf,wp(D,(0,-.3,1.4)));A=man('worker',(x-.28,y+.25,z+.04),20,233);h=H.chisel(A,1,n,(0.,-.50,.05));p=A.root.matrix_world@V((0,-.50,.05));o=K.rivet(.045);o.location=p;K.sparks(tuple(p+V((0,0,.05))),h or [10,26],22,2,.010,3.2,(-.1,-.7,.55),1.1,14);boats(n,[('sail',(-50,0),(-52,20),2)]);K.air()
+    Q=man('villager_man',(x-1.65,y+1.9,zp),58,232,shawl=None);cf=fly(D,Q,12,30,n,15,.055);K.catcher(Q,1,n,cf,wp(D,(0,-.3,1.4)));A=man('worker',(x-.28,y+.25,z+.04),20,233);h=H.chisel(A,1,n,(0.,-.50,.05));p=A.root.matrix_world@V((0,-.50,.05));o=K.rivet(.045);o.location=p;K.sparks(tuple(p+V((0,0,.05))),h or [10,26],34,2,.017,3.4,(-.1,-.7,.55),1.1,14);boats(n,[('sail',(-50,0),(-52,20),2)]);K.air()
     c=cam(32,7);go(c,n,(0,(x-.7,y-5.2,z+1.9),(x+.0,y+1.2,z+.95)),(1,(x-.3,y-4.5,z+1.7),(x+.0,y+1.2,z+.95)))
 def s38(n):
     b=K.world(n,deck=False,az=205,elev=46);x,y,z=30,-60,DK+2;S=Soup();S.beams([(x-4,y,z+1.6)],[(x+4,y,z+1.6)],.5,1.3);S.beams([(x-4,y-.32,z+q) for q in(1.0,2.2)],[(x+4,y-.32,z+q) for q in(1.0,2.2)],.32,.07);S.rivets([(x+a,y-.26,z+q) for a in np.arange(-3.9,3.9,.2) for q in(1.12,2.08)],(0,-1,0),.032,n=9)
@@ -605,8 +605,8 @@ def s46(n):
     for i in range(len(E)-1):
         q=[(a,y+lev(a,h),h) for (a,h),d in zip(P,D) if E[i]<=d<E[i+1]]
         if not q:continue
-        cnt+=len(q);S=Soup();S.rivets(q,(0,-1,0),.062,n=9 if E[i]<4 else 6);o=S.obj('rv',m,True,.7)
-        if i:f=3+int(i*n*.66/14);show(o,f);key(o,'location',[(f,(0,-.5,0)),(f+4,(0,.0,0))]);
+        cnt+=len(q);S=Soup();S.rivets(q,(0,-1,0),.062,n=16 if E[i]<2 else (10 if E[i]<5 else 6));o=S.obj('rv',m,True,.7)
+        if i:f=3+int(i*n*.66/14);show(o,f);key(o,'location',[(f,(0,-.25,0)),(f+4,(0,.0,0))]);
     print('RIVETS',cnt);S=Soup();S.box(x+1.2,y-1.0,z-.09,9,1.9,.09)
     for q in(-3,0,3,6):S.box(x+q,y-.9,z-.35,.15,2.0,.26)
     S.obj('plk',K.wood());man('worker',(x+1.15,y-1.05,z),-42,281,'point',(1,n),kw=dict(target=(x+.1,y,z+1.6)));man('villager_man',(x+2.6,y-1.1,z),-20,282,K.act,(1,n),kw=dict(fn=lambda p,i,n:(p.clav('L',9*H.S01((i-n*.45)/9)),p.clav('R',9*H.S01((i-n*.45)/9)),[K.reach(p,S,V((a*.27,-.08,.93)).lerp(V((a*.40,-.30,1.12)),H.S01((i-n*.45)/9)),(a*.8,.1,.35),(a*.35,-.9,.1),V((a*.4,.9,-.6)),.10,False) for S,a in H.SD],p.face(0,0,0,jaw=3,brow=5),None)[-1]),shawl=None)

@@ -85,7 +85,7 @@ def steel(name='steel',cols=('#66788a','#8fa0ae','#bcc7cf'),rough=.42,metal=.25)
     if name in B._M:return B._M[name]
     m=B.ground(name,cols,.55,.12,.02,rough=rough,fine=5);nt=m.node_tree;b=nt.nodes['Principled BSDF'];b.inputs['Metallic'].default_value=metal;b.inputs['Specular IOR Level'].default_value=.5;L=nt.links.new
     g=B._n(nt,'ShaderNodeNewGeometry');sp=B._n(nt,'ShaderNodeSeparateXYZ');L(g.outputs['Position'],sp.inputs[0]);a=B._n(nt,'ShaderNodeMath',operation='ABSOLUTE');L(sp.outputs[0],a.inputs[0]);d=B._n(nt,'ShaderNodeMath',operation='SUBTRACT');L(a.outputs[0],d.inputs[0]);d.inputs[1].default_value=-900;d.name='pulse'
-    e=B._n(nt,'ShaderNodeMapRange');e.inputs[1].default_value=-95;e.inputs[2].default_value=0;L(d.outputs[0],e.inputs[0]);c=B._n(nt,'ShaderNodeMath',operation='LESS_THAN');c.inputs[1].default_value=3;L(d.outputs[0],c.inputs[0]);q=B._n(nt,'ShaderNodeMath',operation='MULTIPLY');L(e.outputs[0],q.inputs[0]);L(c.outputs[0],q.inputs[1]);w=B._n(nt,'ShaderNodeMath',operation='MULTIPLY');L(q.outputs[0],w.inputs[0]);w.inputs[1].default_value=.6;b.inputs['Emission Color'].default_value=B.rgb('#ff4a00');L(w.outputs[0],b.inputs['Emission Strength']);return m
+    e=B._n(nt,'ShaderNodeMapRange');e.inputs[1].default_value=-95;e.inputs[2].default_value=0;L(d.outputs[0],e.inputs[0]);c=B._n(nt,'ShaderNodeMath',operation='LESS_THAN');c.inputs[1].default_value=3;L(d.outputs[0],c.inputs[0]);q=B._n(nt,'ShaderNodeMath',operation='MULTIPLY');L(e.outputs[0],q.inputs[0]);L(c.outputs[0],q.inputs[1]);w=B._n(nt,'ShaderNodeMath',operation='MULTIPLY');L(q.outputs[0],w.inputs[0]);w.inputs[1].default_value=.35;b.inputs['Emission Color'].default_value=B.rgb('#ff8408');L(w.outputs[0],b.inputs['Emission Strength']);old=b.inputs['Base Color'].links[0].from_socket;mx=B._n(nt,'ShaderNodeMix',data_type='RGBA');L(q.outputs[0],mx.inputs[0]);L(old,mx.inputs[6]);mx.inputs[7].default_value=B.rgb('#ff8408');L(mx.outputs[2],b.inputs['Base Color']);return m
 def pulse(frames,name='steel'):nkey(B._M[name].node_tree.nodes['pulse'].inputs[1],frames)
 P_=lambda n,c,r=.7,**k:B.plain('hw_'+n,c,r,**k)
 def concrete():return B.ground('concrete',('#a79f8d','#c5bda9','#ddd6c4'),.5,.35,.03,streak=.35)
@@ -99,7 +99,7 @@ def glow(n,c,e):
     k='hw_'+n
     if k not in B._M:m=P_(n,c,.6,emit=e);m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.02,.004,.0,1)
     return B._M[k]
-def hot():return glow('hot','#ff4e00',.95)
+def hot():return glow('hot','#ff7208',1.0)
 def orange():return P_('orange','#e87a1e',.65)
 def strata():
     """the cut face of the ground: dark top soil, grey river silt, then yellow clay with thin bands"""
@@ -672,14 +672,14 @@ def brazier():
     S=Soup();S.part(B.lathe(0,0,[(.20,.42),(.34,.55),(.36,.80),(.33,.80),(.30,.62)],20),0);r=random.Random(2)
     for i in range(3):a=i*TAU/3;S.tube((math.cos(a)*.24,math.sin(a)*.24,.5),(math.cos(a)*.36,math.sin(a)*.36,0),.025,m=0)
     for i in range(46):a=r.uniform(0,6.28);q=.28*math.sqrt(r.random());S.part(B.ball(math.cos(a)*q,math.sin(a)*q,.76+r.uniform(-.03,.05),r.uniform(.04,.065),n=7,m=5),1 if i%3 else 2)
-    return S.obj('brazier',[P_('dark','#3a3f46',.5),glow('coal','#ff4600',.8),P_('coal2','#2a2220',.9)])
+    return S.obj('brazier',[P_('dark','#3a3f46',.5),glow('coal','#ff6a08',.85),P_('coal2','#2a2220',.9)])
 def rivet(r=.045,L=.16,mat=None):
     """one loose rivet, head up, base of the head at z=0"""
     S=Soup();S.rivets([(0,0,0)],(0,0,1),r,n=16);S.part(B.tube((0,0,-L),(0,0,.0),r*.56,n=14));return S.obj('rivet',mat or hot(),True,.7)
 def lantern(lit=True):
     S=Soup();S.part(B.lathe(0,0,[(.10,0),(.11,.03),(.08,.07)],16),0);S.part(B.lathe(0,0,[(.065,.07),(.085,.13),(.06,.22)],16),1);S.part(B.lathe(0,0,[(.08,.22),(.05,.27),(.02,.29)],16),0);S.part(ring((0,0,.27),.10,.008),0);return S.obj('lantern',[P_('dark','#3a3f46',.5),P_('lampglass','#ffb648',.3,emit=14 if lit else .3)],True,.6)
 def teaglass():
-    S=Soup();S.part(B.lathe(0,0,[(.026,0),(.030,.01),(.036,.085),(.033,.085),(.028,.012)],18),0);S.part(B.lathe(0,0,[(.028,.012),(.032,.066)],18),1);g=P_('glassy','#dfe9e4',.05);g.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.32;blended(g);return S.obj('tea',[g,P_('tea','#a8501c',.2)],True,.6)
+    S=Soup();S.part(B.lathe(0,0,[(.026,0),(.030,.01),(.036,.085),(.033,.085),(.028,.012)],18),0);S.part(B.lathe(0,0,[(.028,.012),(.032,.066)],18),1);g=P_('glassy','#dfe9e4',.05);g.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.32;blended(g);return S.obj('tea',[g,P_('tea','#c8641c',.2,emit=.22)],True,.6)
 # =====================================================================  moving bits: smoke, sparks, clay
 def puffs(name,colr,a=.13):
     k='puff_'+name
@@ -709,7 +709,7 @@ def dust(pos,f0,f1,n=14,r0=1.2,seed=3,colr='#d8c6a8',a=.14,flat=1.):
         o.scale=(.001,)*3;o.keyframe_insert('scale',frame=s+L+1)
 def sparks(pos,frames,n=16,seed=1,s=.012,v=3.2,dirn=(0,-.4,.5),spread=1.,life=14,mat=None,g=9.8):
     """orange sparks thrown from pos at every strike; pos may be a function of the frame"""
-    r=random.Random(seed);m=mat or glow('spark','#ff6a08',1.5);v_,f_=B.ball(0,0,0,1,n=6,m=4);me=B._hide(B.mesh('spk',v_,f_,m)).data
+    r=random.Random(seed);m=mat or glow('spark','#ff8c1c',1.7);v_,f_=B.ball(0,0,0,1,n=6,m=4);me=B._hide(B.mesh('spk',v_,f_,m)).data
     for f in frames:
         for i in range(n):
             o=B.link(bpy.data.objects.new('sp',me));d=(V((r.gauss(0,1),r.gauss(0,1),r.gauss(0,1)))*spread*.55+V(dirn)).normalized()*v*r.uniform(.35,1.25);p0=V(pos(f) if callable(pos) else pos);S=s*r.uniform(.5,1.3);L=int(life*r.uniform(.5,1));o.rotation_mode='QUATERNION'
