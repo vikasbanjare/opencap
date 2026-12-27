@@ -107,7 +107,7 @@ def hill(detail=1.0,tree=1.0,far=True,rimmed=True,near=None):
         for _ in range(n):
             a=r.uniform(0,6.28);d=R*math.sqrt(r.random());x,y=cx+math.cos(a)*d,cy+math.sin(a)*d
             if h(x,y)<.02 or B.fbm(x,y,.05,3,70)>-.25:q.append((x,y,h(x,y)-.02))
-        B.scatter(B.tufts(),q,'tufts',.7,1.7,4)
+        B.scatter(B.tufts(),q,'tufts',.28,.72,4)
     return P
 def intact(P):
     """untouched hill: same grass everywhere, no outline of the coming pit"""

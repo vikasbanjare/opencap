@@ -140,7 +140,7 @@ def tubes(C,r,n=6,closed=False,up=None,sec=None,flat=1.):
         f=np.concatenate([f]+[c[:,::-1] for c in cap_])
     return v,f
 def sph(c,r,n=12,m=8,R=None):
-    r=[r]*3 if isinstance(r,(int,float)) else r;t=np.linspace(.02,np.pi-.02,m+1)[:,None];a=np.arange(n)[None,:]*2*np.pi/n;v=np.stack(np.broadcast_arrays(np.sin(t)*np.cos(a)*r[0],np.sin(t)*np.sin(a)*r[1],np.cos(t)*r[2]),-1).reshape(-1,3)
+    r=[r]*3 if isinstance(r,(int,float)) else r;t=np.linspace(.002,np.pi-.002,m+1)[:,None];a=np.arange(n)[None,:]*2*np.pi/n;v=np.stack(np.broadcast_arrays(np.sin(t)*np.cos(a)*r[0],np.sin(t)*np.sin(a)*r[1],np.cos(t)*r[2]),-1).reshape(-1,3)
     if R is not None:v=v@np.array(R).T
     i=np.arange(m)[:,None]*n;j=np.arange(n)[None,:];f=np.stack(np.broadcast_arrays(i+j,i+n+j,i+n+(j+1)%n,i+(j+1)%n),-1).reshape(-1,4);return (v+np.array(c)).astype(np.float32),f.astype(np.int32)
 def balls(P,r,n=8,m=6):
@@ -193,6 +193,13 @@ class Body:
                 for k in range(3):E.append((f'{q}{k}{S}',T(s.fg[q][k]),T(s.fg[q][k+1]),.009))
         return E
     def weights(s,P,f=None,it=10,soft=.012,only=None):
+        w=s._weights(P,f,it,soft,only)
+        if only is None and f is not None:           # hands: tight weights, so fingers do not pull on each other
+            h=0
+            for S,x in SD:a=np.array(s.J['fore'+S]);d=np.array(s.J['hand'+S])-a;h=h+ss((P-a)@d/(d@d),.99,1.16)*(P[:,0]*x>.3)
+            w=w*(1-h)[:,None]+s._weights(P,f,2,.0028,None)*h[:,None]
+        return w
+    def _weights(s,P,f,it,soft,only):
         E=[e for e in s.env() if only is None or e[0].rstrip('LR') in only];D=np.empty((len(P),len(E)),np.float32)
         for i,(n,a,b,r) in enumerate(E):
             a=np.array(a,np.float32);d=np.array(b,np.float32)-a;q=P-a;t=np.clip(q@d/(d@d),0,1);D[:,i]=np.linalg.norm(q-t[:,None]*d,axis=1)-r
@@ -317,7 +324,7 @@ def skinparts(s,L,lod=0):
             lash=rgb('#140a08') if fem else sk*.32
             prof=[(0,1.004,1),(0,1.075,1),(.05,1.095,.9),(.13,1.10,.15),(.3,1.11,0),(.55,1.12,0),(.8,1.12,0),(1,1.10,0)] if not lod else [(0,1.0,1),(0,1.09,1),(.3,1.11,0),(1,1.1,0)]
             for t,r,dk in prof:
-                el=ed+(np.radians(78*up_)-ed)*t;rows.append(np.stack([np.sin(az)*np.cos(el),-np.cos(az)*np.cos(el),np.sin(el)],1)*(s.er*r));cr.append(np.tile(sk*np.array([.86,.74,.70])*(1-dk*(.8 if up_>0 else .3))+lash*dk*(.8 if up_>0 else .3),(na,1)))
+                el=ed+(np.radians(128 if up_>0 else -100)-ed)*t;rows.append(np.stack([np.sin(az)*np.cos(el),-np.cos(az)*np.cos(el),np.sin(el)],1)*(s.er*r));cr.append(np.tile(sk*np.array([.86,.74,.70])*(1-dk*(.8 if up_>0 else .3))+lash*dk*(.8 if up_>0 else .3),(na,1)))
             vv=np.concatenate(rows)+e;m=len(rows);i=np.arange(m-1)[:,None]*na;j=np.arange(na-1)[None,:];ff=np.stack(np.broadcast_arrays(i+j,i+j+1,i+na+j+1,i+na+j),-1).reshape(-1,4)
             if (up_<0)!=(sg<0):ff=ff[:,::-1]
             out.append(Part(vv,ff,SKIN,np.concatenate(cr),s.one(len(vv),bn+S)))
@@ -372,7 +379,7 @@ def onskin(ops,P,off=0.,it=6):
     P=np.asarray(P,np.float32).copy()
     for _ in range(it):d=evp(ops,P)-off;g=grad(ops,P);P-=np.clip(d/np.maximum((g*g).sum(1),.25),-.03,.03)[:,None]*g
     g=grad(ops,P);return P,g/(np.linalg.norm(g,axis=1,keepdims=True)+1e-9)
-def cloth(ops,lo,hi,h,lod=0,relax=2):
+def cloth(ops,lo,hi,h,lod=0,relax=3):
     h=h*(2.7 if lod else 1);return nets(ops,[axis((lo[i]-.012,hi[i]+.012,h)) for i in range(3)],relax,False)
 def shell(base,grow,clips,disp=None,k=.006):
     g=grp(base,grow=grow,k=.01);o=[g]
@@ -424,7 +431,7 @@ def diag(s,ops,p0,ang,hw,grow,seed=0.,fr=.021,zmin=.98):
     n=(math.cos(ang),-math.sin(ang));q=lambda X,Z:(X-p0[0])*n[0]+(Z-p0[1])*n[1]
     def disp(X,Y,Z):
         u=q(X,Z);return -(.0044*np.sin(u*2*np.pi/fr+1.1*np.sin(Z*9+Y*14+seed))+.0022*np.sin(u*2*np.pi/fr*.43+seed+Y*20))+.022*(1-ss(Z,1.02,1.10))
-    return shell(ops,grow,[lambda X,Y,Z:np.abs(q(X,Z)-.12*(Y*0))-hw,lambda X,Y,Z:zmin-Z],disp,.010)
+    return shell(ops,grow+.003,[lambda X,Y,Z:np.abs(q(X,Z)-.12*(Y*0))-hw,lambda X,Y,Z:zmin-Z],disp,.010)
 def backfall(s,ops,x0,hw,z0,z1,grow):
     return shell(ops,grow,[lambda X,Y,Z:np.abs(X-x0+.15*(1.4-Z)*0)-hw,lambda X,Y,Z:np.maximum(z0-Z,Z-z1),lambda X,Y,Z:-.02-Y],lambda X,Y,Z:-.0045*np.sin((X-x0)*2*np.pi/.024+.8*np.sin(Z*11))+.026*(1-ss(Z,1.02,1.10)),.008)
 def tail(s,col,x0=-.075,w=.036,L=.36,seed=0.,edge=None):
@@ -610,7 +617,7 @@ def _build(s,L,lod):
             t=np.linspace(0,1,12);C=np.stack([.012*np.sin(t*4),.115+.055*np.sin(t*2.2)+.0*t,1.675-.27*t],1);v,f=tubes(C[None],.034*np.sin(np.clip(t*.9+.12,0,1)*3.0)[None]+.004,18,up=(0,1,0),sec=lambda p,q:1+.10*math.sin(p*6+q*5));par.append(Part(v,f,HAIR,rgb(L['hair']),s.one(len(v),{'head':.75,'neck':.25})));v,f=ring((0,.128,1.672),(0,1,-.5),.017,.007,16,6);par.append(Part(v,f,CLOTH,rgb(L['shirt']),s.one(len(v),'head')))
         else:par+=bun(s,L)
     k=np.ones(len(body.v),bool)
-    for o in hide:k&=evp(o,body.v)>-.0065
+    for o in hide:k&=evp(o,body.v)>-.003
     k&=~((body.v[:,2]>(.60 if kind[:7]!='visitor' else .0))&(body.v[:,2]<.96)&(np.abs(body.v[:,0])<.25))          # never skin under the hip cloth
     if kind[:7]=='visitor':k[(body.v[:,2]<.07)]=False
     keep(body,k);ps+=cl;hp=par
@@ -948,7 +955,7 @@ def chisel(P,f0,f1,work=(0.,-.48,0.),every=16):
         p=_kneel(P,lean+2.6*j-2.2*u+.6*math.sin(T*br),sway=.004*math.sin(T*max(1,br//2)));p.add('chest',Rz(-7*u+3),Ry(-3.*u));p.add('spine',Rz(-3*u))
         cj=c*(.006*j);wob=Rx(1.2*math.sin(T*2))@Ry(1.5*math.sin(T*3));cc=wob@c;g=w-cc*tipoff+cj;Q=p.handq('L',-cc,V((-.80,-.62,0)));p.arm('L',p.gripwr('L',g,Q),Q,V((.9,.35,-.05)));p.curl('L',.93,thumb=.75)
         R=Quaternion(ax,rad(82*u));a=R@a0;sd=R@c;top=w-cc*CHI_L+cj;hd=(top-c*.062);hand=(top-c*.062)-a0*HAM_L+V((-.075,.085,.235))*u;Q=p.handq('R',a,Quaternion(a,-HAM_R*HSG)@sd);p.arm('R',p.gripwr('R',hand,Q),Q,V((-.55,.85,-.2)));p.curl('R',.92,thumb=.75)
-        p.look(w+V((0,0,.10)),.92);p.add('head',Rx(1.6*j));p.face(max(bl[i],.45*j),0,-9,brow=-3);ps.append(p)
+        p.look(w+V((0,0,.12)),.70);p.add('head',Rx(1.6*j));p.face(max(bl[i],.45*j),0,-9,brow=-3);ps.append(p)
     _show(P,f0,('hammer','chisel'));_apply(P,f0,ps);return hits
 def listen_rock(P,f0,f1,z=.42):
     """kneel at a rock whose top is z metres high, ear on the stone, tapping with a small hammer. Returns tap frames; P.touch = where the ear meets the rock (P.root space). Put the rock's near edge about 0.25 m in front of P."""
