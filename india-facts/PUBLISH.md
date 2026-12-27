@@ -1012,7 +1012,7 @@ Source: https://en.wikipedia.org/wiki/Sohgaura_copper_plate_inscription
 
 **Style in the test:** shadow
 
-**Title:** चंडीगढ़ का वो राज जो सालों जंगल में छुपा रहा | Nek Chand, Rock Garden #shorts
+**Title:** चंडीगढ़ का वो राज़ जो सालों जंगल में छुपा रहा | Nek Chand, Rock Garden #shorts
 
 **Description:**
 

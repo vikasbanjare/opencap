@@ -1,6 +1,6 @@
 # Season 6 scripts: written with the new story rules (draft, for the owner to read)
 
-## चंडीगढ़ का वो राज जो सालों जंगल में छुपा रहा | Nek Chand, Rock Garden
+## चंडीगढ़ का वो राज़ जो सालों जंगल में छुपा रहा | Nek Chand, Rock Garden
 
 चंडीगढ़ के एक सड़क इंस्पेक्टर ने, जंगल में छुपकर एक राज्य बनाया।  
 ज़मीन सरकारी थी। और इजाज़त, किसी से नहीं ली।  
