@@ -213,7 +213,7 @@ def s29(n):
         o=B.join_mesh('cube%d'%i,[B.box(0,0,0,ft,ft,ft)],m);md=o.modifiers.new('b','BEVEL');md.width=.012;md.segments=2;x,q=(.05+(i%2)*(ft+.02),(i//2)*(ft+.01));f=int(n*(.36+i*.09))
         for g,s in((1,0),(f,0),(f+5,1.12),(f+8,1)):o.scale=(max(s,.001),)*3;o.keyframe_insert('scale',frame=g)
         o.location=(x,y-.35,E.h(.2,y-.35)+q)
-    c=B.cam(40,4);B.move(c,[(0,(-.9,y-4.6,z+1.35),(-.15,y,z+1.25)),(1,(-.1,y-3.2,z+1.05),(-.15,y,z+.85))],1,n)
+    c=B.cam(40,4);B.move(c,[(0,(-.7,y-4.9,z+1.35),(-.08,y,z+1.2)),(1,(0,y-3.7,z+1.05),(-.06,y,z+.85))],1,n)
 def s30(n):
     P=world(az=165,elev=42);done(P);pt=[]
     for i in range(250):

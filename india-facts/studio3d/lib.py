@@ -180,6 +180,6 @@ OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'out')
 def still(name,frame=1,pct=50):
     s=bpy.context.scene;s.frame_set(frame);s.render.resolution_percentage=pct;s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=90;os.makedirs(OUT,exist_ok=True);s.render.filepath=f'{OUT}/{name}.jpg';bpy.ops.render.render(write_still=True);print('STILL',name)
 def film(name,f0,f1):
-    """frames as high-quality JPEG: OUT/<name>/0001.jpg; frames already there are skipped, so a stopped render can go on"""
+    """frames as high-quality JPEG: OUT/<name>/0001.jpg; frames already there are SKIPPED, so a stopped render can go on. To redo a shot, first move its old folder away"""
     s=bpy.context.scene;s.frame_start=f0;s.frame_end=f1;s.render.resolution_percentage=100;s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=93;s.render.use_overwrite=False;s.render.use_placeholder=True;os.makedirs(f'{OUT}/{name}',exist_ok=True);s.render.filepath=f'{OUT}/{name}/';bpy.ops.render.render(animation=True);print('FILM',name,f0,f1)
 args=lambda:sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
