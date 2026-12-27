@@ -1,0 +1,259 @@
+"""Kailasa, how it was cut. Blender -b --factory-startup -P kailasa_film.py -- still|film <shot> [<shot> ...]
+Shot times are raw narration seconds; the film runs at TEMPO."""
+import sys,os,math,random,time;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import bpy,lib as B,ellora as E,temple as TM
+from lib import V
+TEMPO=1.12;FPS=24
+T=[('s01',0),('s02',2.94),('s03',4.70),('s04',7.58),('s05',11.17),('s06',14.90),('s07',16.30),('s08',18.80),('s09',21.02),('s10',24.14),('s11',26.70),('s12',29.26),('s13',32.33),('s14',36.01),('s15',38.14),('s16',40.60),('s17',45.10),('s18',48.12),('s19',51.98),('s20',54.30),('s21',58.94),('s22',62.38),('s23',65.82),('s24',69.31),('s25',72.30),('s26',75.34),('s27',80.22),('s28',82.94),('s29',87.74),('s30',93.00),('s31',98.78),('s32',103.95),('s33',107.98),('s34',110.86),('s35',115.95),('s36',119.42),('s37',122.0),('end',126.0)]
+F={a:(round(t/TEMPO*FPS),round(T[i+1][1]/TEMPO*FPS)) for i,(a,t) in enumerate(T[:-1])}
+N=lambda s:F[s][1]-F[s][0]
+SUN=dict(elev=46,az=152,strength=5.0,fill=.5)
+def world(temple=True,plaster=False,**k):
+    q={**SUN,**k};B.day(**q);P=E.hill();P['t']=TM.build(mat=B.plaster() if plaster else TM.stone()) if temple else {};return P
+def parts(P,show):
+    for k,o in P['t'].items():
+        for x in(o if isinstance(o,(list,tuple)) else [o]):
+            if hasattr(x,'hide_render'):x.hide_render=k not in show
+ALL=('shikhara','roof','walls','plinth','nandi','gate','pillars','elephants');BODY=ALL[:5]+('pillars','elephants')
+def done(P):E.set_levels(P,0,0);P['block'].hide_render=True;parts(P,ALL)
+def chips(pos,frames,n=9,seed=1,s=.05,v=2.6,mat=None,dirn=(0,-1,0)):
+    """stone chips thrown from pos at each strike frame"""
+    r=random.Random(seed);st=B.stones(4,seed,mat or TM.stone(),1.0)
+    for f in frames:
+        for i in range(n):
+            o=B.link(bpy.data.objects.new('chip',r.choice(st).data));a=r.uniform(-1.2,1.2);d=V((math.sin(a),0,0))+V(dirn)*r.uniform(.3,1);d=d.normalized()*v*r.uniform(.5,1.2);up=r.uniform(1.2,3);S=s*r.uniform(.35,1.1);o.scale=(0,0,0);o.keyframe_insert('scale',frame=f-1);o.scale=(S,)*3;o.keyframe_insert('scale',frame=f)
+            for k in range(0,15,2):
+                t=k/24;p=V(pos)+d*t+V((0,0,up*t-4.9*t*t));o.location=p;o.rotation_euler=(t*9*r.random(),t*12,t*7);o.keyframe_insert('location',frame=f+k);o.keyframe_insert('rotation_euler',frame=f+k)
+            o.scale=(0,0,0);o.keyframe_insert('scale',frame=f+15)
+def dust(pos,f0,f1,n=14,r0=1.2,seed=3,colr='#d8c6a8',a=.35):
+    """soft dust: growing, thinning puffs"""
+    r=random.Random(seed);m,nt,b=B._nt('dust%d'%seed);b.inputs['Base Color'].default_value=B.rgb(colr);b.inputs['Roughness'].default_value=1;lw=B._n(nt,'ShaderNodeLayerWeight');lw.inputs[0].default_value=.35;mr=B._n(nt,'ShaderNodeMapRange');mr.inputs[1].default_value=0;mr.inputs[2].default_value=.8;mr.inputs[3].default_value=a;mr.inputs[4].default_value=0;nt.links.new(lw.outputs['Facing'],mr.inputs[0]);nt.links.new(mr.outputs[0],b.inputs['Alpha'])
+    try:m.surface_render_method='BLENDED'
+    except Exception:pass
+    v,f=B.ball(0,0,0,1,n=16,m=10);q=B._hide(B.mesh('puff',v,f,m,True))
+    for i in range(n):
+        o=B.link(bpy.data.objects.new('puff',q.data));s=f0+int((f1-f0)*r.random()*.8);p=V(pos)+V((r.uniform(-1,1)*r0*2,r.uniform(-1,1)*r0*2,0));L=r.randint(20,40)
+        try:o.visible_shadow=False
+        except Exception:pass
+        for k,(e,z) in enumerate(((0,0),(.35,.7),(1,1.25))):o.scale=(max(.001,e*r0*(1 if k<2 else 1.5)),)*3;o.location=p+V((0,0,z*r0));o.keyframe_insert('scale',frame=s+int(L*k/2));o.keyframe_insert('location',frame=s+int(L*k/2))
+        o.scale=(.001,)*3;o.keyframe_insert('scale',frame=s+L+1)
+def truck():
+    c=[B.plain('trk%d'%i,h,.45) for i,h in enumerate(('#e8a020','#c23a28','#2a6fb0','#3a9a58'))];dk=B.plain('tyre','#1c1a1a',.9);gl=B.plain('glass','#20303c',.15);out=[]
+    for i,m in enumerate(c):
+        ob=B.join_mesh('truck%d'%i,[B.box(0,-2.6,1.0,2.4,1.7,2.0,.96),B.box(0,1.2,1.0,2.5,5.6,.25),B.box(-1.2,1.2,1.2,.1,5.6,1.5),B.box(1.2,1.2,1.2,.1,5.6,1.5),B.box(0,3.95,1.2,2.5,.1,1.5),B.box(0,-1.6,1.2,2.5,.1,1.9)],m)
+        g=B.join_mesh('tw',[B.box(0,-3.47,1.9,2.0,.06,.85)],gl);w=B.join_mesh('tt',[B.tube((x-.22,y,.5),(x+.22,y,.5),.5,n=14) for x in(-1.0,1.0) for y in(-2.6,1.4,2.7)],dk);st=B.join_mesh('tl',[B.ball(random.Random(k*7+i).uniform(-.8,.8),random.Random(k*3+i).uniform(-1,3.4),2.4,.6,.7,.55,n=7,m=5) for k in range(16)],TM.stone())
+        for q in(g,w,st):
+            q.data.materials;q.select_set(True)
+        ob.select_set(True);bpy.context.view_layer.objects.active=ob;bpy.ops.object.join();ob.select_set(False);out.append(B._hide(ob))
+    return out
+def tower10():
+    """a ten-storey block of flats, 30 m"""
+    P=[];W=[];
+    for i in range(10):
+        z=i*3.0;P.append(B.box(0,0,z,5.4,7.0,2.86));P.append(B.box(0,0,z+2.86,5.9,7.6,.14))
+        for y in(-2.2,0,2.2):W+= [B.box(-2.71,y,z+.8,.06,1.2,1.4),B.box(2.71,y,z+.8,.06,1.2,1.4)]
+        for x in(-1.5,1.5):W.append(B.box(x,-3.51,z+.8,1.3,.06,1.5))
+    a=B.join_mesh('flats',P,B.plain('flat','#f3e6cf',.7));w=B.join_mesh('win',W,B.plain('win','#ffcf70',.3,emit=2.2));w.parent=a;return a
+def scaffold(z1,w=16,d=22,y=0):
+    P=[]
+    for i in range(7):
+        for s in(-1,1):P.append(B.tube((s*w/2,y-d/2+i*d/6,0),(s*w/2,y-d/2+i*d/6,z1),.13))
+    for i in range(6):P+=[B.tube((-w/2+i*w/5,y-d/2,0),(-w/2+i*w/5,y-d/2,z1),.13)]
+    for k in range(int(z1/3)+1):
+        z=k*3+.4
+        for s in(-1,1):P+=[B.tube((s*w/2,y-d/2-.6,z),(s*w/2,y+d/2+.6,z),.11),B.box(s*(w/2-.5),y,z,1.1,d,.09)]
+        P+=[B.tube((-w/2-.6,y-d/2,z),(w/2+.6,y-d/2,z),.11),B.box(0,y-d/2+.5,z,w,1.1,.09)]
+    return B.join_mesh('scaf',P,B.plain('bamboo','#b98a4c',.8,bump=.4,scale=6))
+def clip_grow(obs,z0,z1,f0,f1,below=True):
+    """show a model only below (or above) a rising (or falling) height, by a boolean-free trick: a holdout in the material"""
+    for o in obs:
+        for sl in o.material_slots:
+            m=sl.material
+            if not m or m.get('clip'):continue
+            nt=m.node_tree;b=nt.nodes['Principled BSDF'];g=B._n(nt,'ShaderNodeNewGeometry');s=B._n(nt,'ShaderNodeSeparateXYZ');nt.links.new(g.outputs['Position'],s.inputs[0]);q=B._n(nt,'ShaderNodeMath',operation='LESS_THAN' if below else 'GREATER_THAN');nt.links.new(s.outputs[2],q.inputs[0]);nt.links.new(q.outputs[0],b.inputs['Alpha']);m['clip']=1
+            for f,z in((f0,z0),(f1,z1)):q.inputs[1].default_value=z;q.inputs[1].keyframe_insert('default_value',frame=f)
+try:import people as H
+except Exception as e:H=None;print('NO PEOPLE',e)
+def folk(kind,loc,rz=0,seed=0,anim=None,f=(1,100),**k):
+    p=H.person(kind,seed,**{a:b for a,b in k.items() if a in('build','beard','skin')});p.root.location=loc;p.root.rotation_euler=(0,0,math.radians(rz));r=None
+    if anim:r=getattr(H,anim)(p,f[0],f[1],**k.get('kw',{}))
+    return p,r
+def top_z(x,y,L):return min(E.h(x,y),max(0,L+E.rough(x+7,y-3,0)*.9))
+def floor_z(x,y,L):return min(E.h(x,y),max(0,L+E.rough(x,y,0)*.8))
+# ================= shots: each builds its scene, keys 1..n and returns nothing =================
+def s01(n):
+    P=world();done(P);c=B.cam(24);B.move(c,[(0,(-34,-46,58),(0,40,20)),(1,(-20,-52,30),(0,34,10))],1,n)
+def s02(n):
+    P=world();parts(P,ALL);a=max(3,n-7);E.set_levels(P,40,40,1)
+    for f,l,k in((1,40,40),(int(n*.35),2,36),(a,0,0),(n,0,0)):E.set_levels(P,l,k,f)
+    for q in('gate',):
+        o=P['t'][q]
+        for f,h in((1,True),(int(n*.62),False)):o.hide_render=h;o.keyframe_insert('hide_render',frame=f)
+    c=B.cam(24);B.move(c,[(0,(-46,-50,52),(0,34,12)),(1,(-38,-50,46),(0,34,12))],1,n)
+def s03(n):
+    P=world(az=118);done(P);c=B.cam(38,8);B.move(c,[(0,(-20,20,5),(-10,30,5)),(1,(-20.5,36,13),(-10,44,14))],1,n)
+def s04(n):
+    P=world();done(P);c=B.cam(26);B.move(c,[(0,(-6,8,34),(0,46,22)),(1,(-44,-58,72),(0,38,8))],1,n)
+def heap(cx,cy,R,H_,n,seed=4,s=(.5,1.8)):
+    r=random.Random(seed);m=TM.stone()
+    def z(x,y):
+        q=math.hypot(x-cx,y-cy)/R;return H_*max(0,1-q)**.9*(1+.16*B.fbm(x,y,.12,3,8))-.3
+    st=int(R*2);v=[];f=[]
+    for j in range(st+1):
+        for i in range(st+1):x=cx-R+2*R*i/st;y=cy-R+2*R*j/st;v.append((x,y,z(x,y)))
+    for j in range(st):
+        for i in range(st):a=j*(st+1)+i;f.append((a,a+1,a+st+2,a+st+1))
+    B.mesh('heap',v,f,m,True);S=B.stones(8,seed,m);pt=[]
+    for i in range(n):
+        q=R*math.sqrt(r.random());a=r.uniform(0,6.28);x,y=cx+math.cos(a)*q,cy+math.sin(a)*q;pt.append((x,y,z(x,y)+.05))
+    B.scatter(S,pt,'heapst',s[0],s[1],seed);return z
+def s05(n):
+    P=world();done(P);heap(-4,-52,24,21,5200);c=B.cam(26);B.move(c,[(0,(-30,-96,6),(-3,-50,10)),(1,(-14,-104,17),(-2,-40,12))],1,n)
+def s06(n):
+    P=world();done(P);c=B.cam(24);B.move(c,[(0,(-14,-104,17),(-2,-40,8)),(1,(-14,-104,17),(-40,-60,4))],1,n)
+def s07(n):
+    P=world(az=165,elev=38);done(P);c=B.cam(22);B.move(c,[(0,(-9,-30,2.2),(0,20,16)),(1,(0,-33,3.4),(0,30,15))],1,n)
+def s08(n):
+    P=world();done(P);c=B.cam(26);B.move(c,[(0,(150,-330,300),(0,40,0)),(1,(24,-70,60),(0,34,8))],1,n)
+def s09(n):
+    P=world(temple=False,az=165,elev=36);E.set_levels(P,40,40);y=-24
+    folk('king',(0,y,E.h(0,y)),200,1,'point',(1,n),kw=dict(target=(4,30,20)));folk('master',(-2.0,y+.5,E.h(-2,y+.5)),165,2,'stand',(1,n))
+    for i,x in enumerate((-4.6,-3.4,2.3,3.6,4.9)):folk('worker',(x,y-1.0-(i%2),E.h(x,y-1-(i%2))),170+i*7,10+i,'stand',(1,n))
+    c=B.cam(34,5.6);B.move(c,[(0,(-3.4,y-7,E.h(0,y)+1.5),(0,y,E.h(0,y)+1.7)),(1,(-1.6,y-7.6,E.h(0,y)+1.2),(.4,y+6,E.h(0,y)+3.6))],1,n)
+def model(P,x,y,s,keep=('shikhara','roof','walls','plinth')):
+    e=B.link(bpy.data.objects.new('m',None));o2=[]
+    for k in keep:
+        o=B.link(bpy.data.objects.new('c'+k,P['t'][k].data));o.parent=e;o2.append(o)
+    e.location=(x,y,0);e.scale=(s,)*3;return e,o2
+def flat(col_='#d9b98a'):
+    B.mesh('g',[(-400,-400,0),(400,-400,0),(400,400,0),(-400,400,0)],[(0,1,2,3)],B.ground('sand',('#b98f5c','#d8b27c','#ecd0a0'),.12,.4,.05))
+def s10(n):
+    B.day(46,150,5,fill=.5);flat();P={'t':TM.build(mat=TM.stone())}
+    for k in P['t']:P['t'][k].hide_render=k not in('shikhara','roof','walls','plinth')
+    clip_grow([P['t'][k] for k in('shikhara','roof','walls','plinth')],33,33,1,2)
+    c=B.cam(26);B.move(c,[(0,(-52,-34,34),(0,42,14)),(1,(-60,-20,30),(0,42,16))],1,n)
+def s11(n):
+    P=world(temple=False,az=200,elev=24);E.set_levels(P,40,40);y=-30;z=E.h(0,y);folk('queen',(0,y,z),160,1,'stand',(1,n));c=B.cam(50,3.2);B.move(c,[(0,(-1.5,y-3.4,z+1.6),(0,y,z+1.45)),(1,(-1.1,y-2.7,z+1.6),(0,y,z+1.5))],1,n)
+def s12(n):
+    P=world(temple=False,az=200,elev=24);E.set_levels(P,40,40);y=-30;z=E.h(0,y);folk('queen',(0,y,z),10,1,'look_up',(1,n));folk('king',(1.7,y-.4,z),-14,3,'stand',(1,n));c=B.cam(30,5.6);B.move(c,[(0,(-3.4,y-5.4,z+1.5),(0,y+4,z+2.4)),(1,(-2.6,y-7.4,z+1.7),(0,y+12,z+5.4))],1,n)
+def s13(n):
+    B.day(46,150,5,fill=.5);flat();P={'t':TM.build(mat=TM.stone())};K=('shikhara','roof','walls','plinth')
+    for k in P['t']:P['t'][k].hide_render=k not in K
+    clip_grow([P['t'][k] for k in K],.2,31.5,1,int(n*.86));s=scaffold(30,31,49,40);clip_grow([s],3,33,1,int(n*.86));c=B.cam(26);B.move(c,[(0,(-52,-26,20),(0,40,8)),(1,(-58,-20,34),(0,42,18))],1,n)
+def s14(n):
+    P=world(temple=False,az=190,elev=34);E.set_levels(P,40,40);y=-30;z=E.h(0,y);folk('master',(0,y,z),-14,2,'talk',(1,n));folk('king',(2.1,y-1.7,z),130,3,'stand',(1,n));folk('queen',(3.0,y-1.1,z),120,1,'stand',(1,n));c=B.cam(46,4);B.move(c,[(0,(-1.2,y-4.0,z+1.6),(.3,y,z+1.45)),(1,(-.8,y-3.3,z+1.6),(.2,y,z+1.5))],1,n)
+def s15(n):
+    P=world(temple=False,az=170,elev=40);E.set_levels(P,40,40);y=50;z=E.h(0,y);_,st=folk('master',(0,y,z),0,2,'chisel',(1,n));chips((-.1,y-.75,z+.1),st or [12],10,s=.04);c=B.cam(28,6);B.move(c,[(0,(-3.4,y-4.2,z+1.5),(0,y,z+.8)),(1,(-6.5,y-8.5,z+4.2),(1,y+4,z+.6))],1,n)
+def onrock(P,L,pts,f,anims=('chisel','dig'),seed=0):
+    out=[]
+    for i,(x,y,r) in enumerate(pts):
+        z=top_z(x,y,L);_,s=folk('worker',(x,y,z),r,seed+i,anims[i%len(anims)],f);out.append((x,y,z,r,s))
+    return out
+def s16(n):
+    P=world(az=150);L=25.0;E.set_levels(P,20,L);parts(P,('shikhara',));q=onrock(P,L,[(-8,42,140),(-9.5,49,95),(8,43,215),(6.8,39,180),(-3,38,170),(9,51,260),(-11,56,60),(0,34,180)],(1,n),seed=20);c=B.cam(28);B.move(c,[(0,(-26,12,44),(0,48,26)),(1,(-20,22,36),(0,49,27))],1,n)
+def s17(n):
+    P=world(az=150);L=24.0;E.set_levels(P,16,L);parts(P,('shikhara',));q=onrock(P,L,[(-7.4,45,110),(-7.2,51,85),(7.5,44,250),(-4,40.5,175),(3.4,40.6,190),(8,52,265)],(1,n),('chisel',),seed=30);c=B.cam(30,7);z=top_z(-12,34,L);B.move(c,[(0,(-15,32,z+2.2),(-2,47,z+2.4)),(1,(-14,30,z+5.4),(0,48,z+2.6))],1,n)
+def s18(n):
+    P=world(az=175,elev=42);L=22.0;E.set_levels(P,12,L);parts(P,('shikhara',));x,y=-6,38;z=top_z(x,y,L);_,st=folk('worker',(x,y,z),20,41,'chisel',(1,n));chips((x+.25,y-.7,z+.1),st or [10,26,42],12,s=.045);folk('worker',(x+3.6,y+3.2,top_z(x+3.6,y+3.2,L)),60,43,'dig',(1,n));c=B.cam(40,4);B.move(c,[(0,(x-2.2,y-3.6,z+.8),(x,y,z+.55)),(1,(x-3.4,y-3.2,z+1.7),(x+.4,y+.4,z+.7))],1,n)
+def s19(n):
+    P=world(temple=False);E.set_levels(P,40,40);c=B.cam(24);B.move(c,[(0,(-30,-70,60),(0,30,14)),(1,(-20,-52,74),(0,36,16))],1,n)
+    w=B.plain('chalk','#fffaf0',.8,emit=1.2)
+    def strip(a,b,k0,k1):
+        m=60;v=[];
+        for i in range(m+1):
+            x=a[0]+(b[0]-a[0])*i/m;y=a[1]+(b[1]-a[1])*i/m;dx,dy=((.45,0) if a[0]==b[0] else (0,.45));v+=[(x-dx,y-dy,E.h(x-dx,y-dy)+.22),(x+dx,y+dy,E.h(x+dx,y+dy)+.22)]
+        o=B.mesh('ln',v,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(m)],w);md=o.modifiers.new('b','BUILD');md.frame_start=1+int(n*k0);md.frame_duration=max(2,int(n*(k1-k0)));md.use_random_order=False
+    X=E.BX;strip((-23,6),(-23,82),.05,.3);strip((-23,82),(23,82),.3,.45);strip((23,82),(23,6),.45,.7);strip((-X,7),(-X,65),.15,.4);strip((-X,65),(X,65),.4,.5);strip((X,65),(X,7),.5,.75)
+def s20(n):
+    P=world(temple=False)
+    for f,l in((1,38),(int(n*.9),3),(n,2)):E.set_levels(P,l,40,f)
+    c=B.cam(24);B.move(c,[(0,(-22,-52,76),(0,36,14)),(1,(-58,-30,58),(0,38,10))],1,n)
+def s21(n):
+    P=world(temple=False,az=165,elev=58);E.set_levels(P,0,40);a=tower10();a.location=(-19.4,34,62)
+    for f,z in((1,62),(int(n*.40),0),(int(n*.46),.8),(int(n*.52),0),(n,0)):a.location.z=z;a.keyframe_insert('location',frame=f)
+    if H:H.crowd(26,('worker',),[(random.Random(i).uniform(-22,-16.8),4+i*1.1+(12 if 4+i*1.1>26 else 0),0) for i in range(26)],'carry',4)
+    dust((-19.4,30,0),int(n*.4),n,16,1.6);c=B.cam(20);B.move(c,[(0,(-19.4,-3,3),(-19.4,36,22)),(1,(-19.4,2,5),(-19.4,36,17))],1,n)
+def s22(n):
+    P=world(temple=False);E.set_levels(P,0,40);c=B.cam(24);B.move(c,[(0,(-56,-34,50),(0,36,12)),(.5,(-20,-58,44),(0,36,12)),(1,(24,-56,46),(0,36,12))],1,n)
+def s23(n):
+    P=world();E.set_levels(P,0,40);parts(P,BODY)
+    for f,b in((1,36),(n,26)):E.set_levels(P,None,b,f)
+    if H:H.crowd(40,('worker',),[(x,y,top_z(x,y,30)) for x,y in [(random.Random(i).uniform(-14,14),random.Random(i+90).uniform(12,40)) for i in range(40)]],'chisel',6)
+    c=B.cam(26);B.move(c,[(0,(-40,-30,52),(0,44,24)),(1,(-32,-6,46),(0,48,25))],1,n)
+def s24(n):
+    P=world();E.set_levels(P,0,26);parts(P,BODY);t=lambda r:max(1,min(n,int((r-69.31)/TEMPO*FPS)))
+    for f,b in((1,26),(t(70.3),17.5),(t(70.7),16.2),(t(71.3),14.2),(n,8.6)):E.set_levels(P,None,b,f)
+    c=B.cam(26);B.move(c,[(0,(-34,4,42),(0,46,23)),(1,(-38,-8,30),(0,40,13))],1,n)
+def s25(n):
+    P=world(az=112,elev=36);done(P);parts(P,BODY);c=B.cam(36,8);B.move(c,[(0,(-24,34,9),(-13,40,7)),(1,(-20.6,27,1.7),(-13.4,33,2.6))],1,n)
+def s26(n):
+    P=world(az=150);L=16.0;E.set_levels(P,5,L);parts(P,('shikhara','roof'));q=onrock(P,L-1.8,[(-13.5,30,110),(-13.2,36,95),(-13.8,25,120)],(1,n),('chisel',),seed=60)
+    for i in range(8):
+        x,y=-20+(i%3)*1.7-.6,14+i*3.4;folk('worker',(x,y,floor_z(x,y,5)),150+i*23,70+i,('dig','carry')[i%2] if i%2==0 else 'dig',(1,n))
+    c=B.cam(24);B.move(c,[(0,(-21,0,12),(-15,34,11)),(1,(-20.5,5,16),(-13,38,14))],1,n)
+def s27(n):
+    P=world(az=175,elev=40);L=14;E.set_levels(P,4,L);parts(P,('shikhara','roof'));x,y=-14.2,22;z=top_z(x,y,L);_,st=folk('worker',(x,y,z),15,81,'chisel',(1,n));chips((x+.2,y-.72,z+.12),st or [8,24,40],16,s=.05);c=B.cam(62,2.8);B.move(c,[(0,(x-1.2,y-2.3,z+.75),(x+.05,y-.45,z+.45)),(1,(x-.9,y-1.9,z+.62),(x+.1,y-.5,z+.36))],1,n)
+def s28(n):
+    P=world(az=128,elev=40);done(P);parts(P,BODY);x,y=-16.4,30.5;folk('worker',(x,y,0),255,91,'stand',(1,n));folk('master',(x-1.5,y-1.1,0),235,2,'point',(1,n),kw=dict(target=(-13,30.5,2.6)));c=B.cam(34,5);B.move(c,[(0,(-21,23.5,1.7),(-14.5,30.4,2.2)),(1,(-20.4,25.2,1.9),(-14,30.6,2.6))],1,n)
+def s29(n):
+    B.day(44,150,5,fill=.5);flat();_,st=folk('worker',(-1.1,0,0),12,95,'stand',(1,n));m=TM.stone();ft=.3048*1.75
+    for i in range(4):
+        o=B.join_mesh('cube%d'%i,[B.box(0,0,0,ft,ft,ft)],m);md=o.modifiers.new('b','BEVEL');md.width=.02;md.segments=2;x,z=(.45+(i%2)*(ft+.03),(i//2)*(ft+.02));f=int(n*(.42+i*.09))
+        for g,s in((1,0),(f,0),(f+5,1.12),(f+8,1)):o.scale=(max(s,.001),)*3;o.keyframe_insert('scale',frame=g)
+        o.location=(x,-.2,z)
+    c=B.cam(40,5);B.move(c,[(0,(-.6,-5.2,1.5),(0,0,1.0)),(1,(.2,-4.4,1.3),(.1,0,.95))],1,n)
+def s30(n):
+    B.day(44,150,5,fill=.5);flat();pt=[((i%16-7.5)*2.1,(i//16)*2.3,0) for i in range(250)]
+    if H:H.crowd(250,('worker',),pt,'stand',9)
+    s=bpy.data.objects['sun']
+    c=B.cam(26);B.move(c,[(0,(-5,-7,2.4),(0,8,1)),(1,(-14,-26,26),(0,17,0))],1,n)
+def s31(n):
+    P=world();done(P);tr=truck();pt=[]
+    for j in range(84):
+        for i in range(120):
+            x=-178+i*3.0;y=-66-j*8.6
+            if abs(x)<7:continue
+            pt.append((x,y,E.h(max(-150,min(150,x)),max(-90,y))+.02 if y>-90 else 0.0))
+    flat2=B.mesh('g2',[(-900,-900,-.15),(900,-900,-.15),(900,-60,-.15),(-900,-60,-.15)],[(0,1,2,3)],B.dirt());r=random.Random(3);C=B.col('trk')
+    for p in pt:
+        o=bpy.data.objects.new('tr',r.choice(tr).data);o.location=p;o.rotation_euler=(0,0,math.pi);C.objects.link(o)
+    print('TRUCKS',len(pt));c=B.cam(24);B.move(c,[(0,(-8,-92,3),(0,-40,8)),(1,(-40,-560,150),(0,-150,0))],1,n)
+def s32(n):
+    P=world(temple=False);E.set_levels(P,14,40);r=random.Random(8);S=B.stones(7,3,TM.stone())
+    for i in range(130):
+        o=B.link(bpy.data.objects.new('roll',r.choice(S).data));o.scale=(r.uniform(.8,3.2),)*3;x=r.uniform(-20,20);y=r.uniform(-4,6);s=r.randint(-50,n-10);v=r.uniform(4,8);px=x
+        for k in range(0,130,3):
+            t=k/24;yy=y-v*t-1.6*t*t;xx=x+math.sin(t*2+i)*.8;z=E.h(xx,max(-88,yy))+o.scale.x*.32+abs(math.sin(t*5+i))*1.1*max(0,1-t/4);o.location=(xx,yy,z);o.rotation_euler=(-t*v*1.4,t*2,i);o.keyframe_insert('location',frame=s+k);o.keyframe_insert('rotation_euler',frame=s+k)
+    dust((0,-14,3),1,n,26,3.2,5);heap(0,-40,15,5,900,6,(.6,2));c=B.cam(26);B.move(c,[(0,(-26,-52,8),(2,-12,8)),(1,(-20,-58,11),(2,-10,9))],1,n)
+def s33(n):
+    P=world(elev=30,az=200);done(P);folk('visitor_man',(-3,-62,E.h(-3,-62)),176,5,'stand',(1,n));c=B.cam(26,8);B.move(c,[(0,(-5.4,-68,E.h(-5,-68)+1.9),(0,-20,6)),(1,(-6.4,-71,E.h(-6,-71)+3),(0,-10,7))],1,n)
+def s34(n):
+    P=world(az=150);done(P);w={}
+    for k,o in list(P['t'].items()):
+        q=B.link(bpy.data.objects.new('w'+k,o.data.copy()));q.data.materials.clear();q.data.materials.append(B.plaster());md=q.modifiers.new('d','DISPLACE');md.strength=.03;md.mid_level=0;w[k]=q
+    clip_grow(list(w.values()),32,-1,int(n*.35),int(n*.95),False);c=B.cam(26);B.move(c,[(0,(-34,-40,44),(0,38,13)),(1,(-28,-30,38),(0,40,14))],1,n)
+def s35(n):
+    B.day(30,140,4.6,sky=('#1f66c0','#9fcdf0'),fill=.6);P={'t':TM.build(mat=B.plaster())}
+    def hk(x,y):
+        q=math.hypot(x*.9,(y-420)*.8);r=B.fbm(x,y,.009,6,5);rd=1-abs(B.fbm(x,y,.014,5,9));return max(0,300*max(0,1-q/330)**1.35*(1+.22*rd)+26*r*(1-max(0,1-q/330)))-6
+    B.terrain(hk,-620,620,80,900,5,B.ground('snow',('#9fb0c4','#e6eef6','#ffffff'),.02,.8,1.2,rough=.6,slope=(.42,.62),slope_cols=('#3f4654','#6a7486','#98a4b6')));B.mesh('g',[(-900,-300,-.1),(900,-300,-.1),(900,900,-.1),(-900,900,-.1)],[(0,1,2,3)],B.ground('snowfield',('#c9d6e4','#eef4fa','#ffffff'),.05,.4,.1));c=B.cam(26);B.move(c,[(0,(-30,-66,14),(0,60,40)),(1,(-24,-58,20),(0,60,44))],1,n)
+def s36(n):
+    P=world(az=196,elev=26);done(P);ps=((-3.2,-14),(-1.1,-16),(1.4,-13.6),(3.4,-15.6),(5.2,-13.2))
+    for i,(x,y) in enumerate(ps):folk('master' if i==1 else 'worker',(x,y,E.h(x,y)),0,100+i,'walk',(1,n),kw=dict(path=[(x,y,E.h(x,y)),(x*1.2,y-6.5,E.h(x*1.2,y-6.5))]))
+    c=B.cam(26,8);B.move(c,[(0,(-3,-29,E.h(-3,-29)+1.4),(0,0,8)),(1,(-1,-32,E.h(-1,-32)+1.8),(0,4,10))],1,n)
+def s37(n):
+    P=world(az=205,elev=22,strength=5.4);done(P)
+    for i,(x,y,k) in enumerate(((-2,-20,'visitor_man'),(-.6,-20.6,'visitor_woman'),(.9,-19.8,'visitor_man'))):folk(k,(x,y,E.h(x,y)),180+i*6-6,120+i,'look_up' if i==1 else 'stand',(1,n))
+    c=B.cam(24);B.move(c,[(0,(-3,-27,E.h(-3,-27)+1.7),(0,10,12)),(.35,(-4,-34,14),(0,20,12)),(1,(-34,-92,92),(0,40,4))],1,n)
+if __name__=='__main__':
+    a=B.args();mode=a[0]
+    for s in a[1:]:
+        t=time.time();B.reset(3);n=N(s)
+        try:
+            globals()[s](n);B.setup(16 if mode=='still' else 24,blur=mode!='still')
+            if mode=='still':
+                for i,k in enumerate((.15,.9)):B.still(f'k-{s}-{i}',max(1,int(n*k)),40)
+            else:B.film('kf/'+s,1,n)
+            print('SHOT',s,n,'frames',round(time.time()-t,1),'s')
+        except Exception as e:
+            import traceback;traceback.print_exc();print('FAILED',s,e)

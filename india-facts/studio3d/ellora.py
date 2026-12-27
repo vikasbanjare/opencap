@@ -9,7 +9,7 @@ BX,BY0,BY1=16.0,7.0,65.0           # central rock left standing
 LV=[40,30,26,22,18,14,10,6,3,0]    # absolute shape-key steps
 def h(x,y):
     n=B.fbm(x,y,.018,5,3);f=B.fbm(x,y,.11,4,9)
-    up=S(y,-14,2)*12+S(y,-2,84)*21+S(y,80,230)*16
+    up=S(y,-14,2)*16+S(y,-2,46)*18.5+S(y,80,230)*16
     side=1-.35*S(abs(x),60,190)
     z=up*side+n*(1.2+5*S(y,-10,30))+f*(.25+.7*S(y,-16,0))
     if y>-14:z+=max(0,B.fbm(x,y*.4,.05,3,21))*4*S(y,-14,-2)
