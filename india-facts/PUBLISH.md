@@ -1008,3 +1008,115 @@ Source: https://en.wikipedia.org/wiki/Sohgaura_copper_plate_inscription
 
 **Cover:** `covers/uttarpradesh-04-sohgaura.jpg`
 
+## Video 39: chandigarh-01-nekchand
+
+**Style in the test:** shadow
+
+**Title:** चंडीगढ़ का वो राज जो सालों जंगल में छुपा रहा | Nek Chand, Rock Garden #shorts
+
+**Description:**
+
+```
+नेक चंद, रॉक गार्डन, चंडीगढ़। सड़क इंस्पेक्टर ने टूटी चूड़ियों और मलबे से जंगल में छुपाकर एक राज्य बनाया। 1976 में यह सबके लिए खुला।
+
+Source: https://thewire.in/culture/the-man-who-gave-chandigarh-its-soul
+
+#Chandigarh #RockGarden #NekChand #IndiaShadowTales
+```
+
+**Tags:** chandigarh, rock garden, nek chand, indian history, india
+
+**Instagram caption:**
+
+```
+जिसे शहर ने कूड़ा कहा, वही शहर की पहचान बना।
+
+#Chandigarh #RockGarden #NekChand #IndiaShadowTales
+```
+
+**Cover:** `covers/chandigarh-01-nekchand.jpg`
+
+## Video 40: goa-01-faria
+
+**Style in the test:** shadow
+
+**Title:** गोवा के पादरी का डर एक सब्ज़ी ने कैसे भगाया? | Abbé Faria #shorts
+
+**Description:**
+
+```
+अब्बे फ़ारिया, गोवा। लिस्बन के मंच पर जमी ज़ुबान से पेरिस में सम्मोहन की नई सोच तक। सब्ज़ियों वाली बात परंपरा से सुनाई जाने वाली कहानी है।
+
+Source: https://en.wikipedia.org/wiki/Abb%C3%A9_Faria
+
+#Goa #AbbeFaria #IndiaShadowTales
+```
+
+**Tags:** goa, abbe faria, hypnosis, stage fright, india
+
+**Instagram caption:**
+
+```
+उस दोस्त को भेजो, जिसे स्टेज से डर लगता है।
+
+#Goa #AbbeFaria #IndiaShadowTales
+```
+
+**Cover:** `covers/goa-01-faria.jpg`
+
+## Video 41: sikkim-02-kinthup
+
+**Style in the test:** shadow
+
+**Title:** सिक्किम के इस जासूस को बेच दिया गया, फिर भी वो नहीं रुका | Kinthup #shorts
+
+**Description:**
+
+```
+किंथुप, सिक्किम। जिस जासूस को साथी ने बेच दिया, उसने फिर भी तिब्बत की नदी का राज़ नहीं छोड़ा।
+
+Source: https://en.wikipedia.org/wiki/Kinthup
+
+#Sikkim #Kinthup #Brahmaputra #IndiaShadowTales
+```
+
+**Tags:** sikkim, kinthup, brahmaputra, indian history, india
+
+**Instagram caption:**
+
+```
+जो पढ़ नहीं सकता था, उसने पूरी नदी याद रखी।
+
+#Sikkim #Kinthup #Brahmaputra #IndiaShadowTales
+```
+
+**Cover:** `covers/sikkim-02-kinthup.jpg`
+
+## Video 42: mizoram-01-mautam
+
+**Style in the test:** shadow
+
+**Title:** मिज़ोरम में फूल खिलते ही लोग क्यों डर जाते हैं? | Mautam #shorts
+
+**Description:**
+
+```
+मौतम, मिज़ोरम। करीब 48 साल में एक बार बाँस पर फूल आते हैं, फिर चूहे, फिर अकाल। 1959 के अकाल से एक नए राज्य तक की कहानी।
+
+Source: https://india.mongabay.com/2026/03/rodents-boom-when-bamboo-blooms-with-no-solution-in-sight/
+
+#Mizoram #Mautam #Northeast #IndiaShadowTales
+```
+
+**Tags:** mizoram, mautam, bamboo flowering, northeast india, india
+
+**Instagram caption:**
+
+```
+बुज़ुर्गों ने पहले ही बता दिया था। किसी ने माना नहीं।
+
+#Mizoram #Mautam #Northeast #IndiaShadowTales
+```
+
+**Cover:** `covers/mizoram-01-mautam.jpg`
+

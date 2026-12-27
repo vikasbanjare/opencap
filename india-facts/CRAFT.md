@@ -67,3 +67,15 @@ Rules for a deep film
 - Glows need a soft falloff, or they turn into flat discs. Shots that look sideways need `skyRing`, or the sky ends in a hard edge.
 - A pot or bowl modelled from few points looks faceted: run the profile through a spline and draw both sides.
 - Theory stays theory on screen too: "वैज्ञानिकों का अंदाज़ा", "एक विद्वान का पाठ".
+
+## Season 6: new story rules, shadow look
+What each film tried for the first time
+- Nek Chand: colour lives only in broken bangle glass; the glass builds a face, a doll, then a crowd that looks back.
+- Kinthup: one river drawn three ways (real, on a map, as a line of light from memory).
+- Faria: comedy. The heads change, the bodies do not, and the last shot points the joke at the viewer.
+- Mautam: a swarm as the antagonist, and one flower carried from the first frame to the map.
+
+Kept
+- Shot times are read from `film.js` when writing `episode.json`, so the two cannot drift.
+- `engine/finish.sh` now limits peaks before loudness, because a sharp thud pushed the file over the peak limit.
+- Props must be held by a hand. Floating handcuffs read as an infinity sign.
