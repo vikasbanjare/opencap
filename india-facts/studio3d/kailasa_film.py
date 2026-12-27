@@ -255,7 +255,7 @@ def s36(n):
     for i,(x,y) in enumerate(ps):folk('master' if i==1 else 'worker',(x,y,E.h(x,y)),0,100+i,'walk',(1,n),kw=dict(path=[(x,y,E.h(x,y)),(x*1.2,y-6.5,E.h(x*1.2,y-6.5))]))
     c=B.cam(26,8);B.move(c,[(0,(-.6,-22.5,E.h(-1,-22)+1.4),(1,-8,3.2)),(1,(0,-28,E.h(0,-28)+1.7),(1,0,5))],1,n)
 def s37(n):
-    P=world(az=205,elev=28,strength=5.4,near=(-1,-22,9,2600));done(P)
+    P=world(az=160,elev=44,strength=5.4,near=(-1,-22,9,2600));done(P)
     for i,(x,y,k) in enumerate(((-2,-20,'visitor_man'),(-.6,-20.6,'visitor_woman'),(.9,-19.8,'visitor_man'))):folk(k,(x,y,E.h(x,y)),180+i*6-6,120+i,'look_up' if i==1 else 'stand',(1,n))
     c=B.cam(24);B.move(c,[(0,(-1.6,-26.6,E.h(-1.6,-26.6)+1.6),(0,0,6.4)),(.35,(-4,-34,14),(0,20,12)),(1,(-34,-92,92),(0,40,4))],1,n)
 if __name__=='__main__':
