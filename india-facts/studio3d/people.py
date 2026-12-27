@@ -488,9 +488,9 @@ def brows(s,L,ops,lod):
     for S,sg in SD:
         u=np.linspace(0,1,n);w=(.0036-.0014*f_)*np.sin(np.clip(u*1.05+.2,0,1)*3.0)*1.;P=np.stack([(.013+u*.045)*sg,np.full(n,-.10)+u*.022,1.6335+.0075*np.sin(u*2.5)-.003*u+w*r.uniform(-1,1,n)+.004*f_],1);P,g=onskin(ops,P);D=np.stack([sg*np.ones(n),.25*np.ones(n)*u,.55*(1-u*1.6)],1)+g*.12;v,q=strands(P,D,.0125,(.0021-.0005*f_)*(2 if lod else 1),(0,0,-.1),5,5);out.append(Part(v,q,HAIR,hc,s.one(len(v),'brow'+S)))
     return out
-def necklace(s,ops,zf,zb,w,r,n,body,bead=True,col=None,mat=GOLD,pend=0):
+def necklace(s,ops,zf,zb,w,r,n,body,bead=True,col=None,mat=GOLD,pend=0,lift=0.):
     """a string round the neck lying on the chest; zf front height, zb back height"""
-    a=np.arange(n)*2*np.pi/n;fr=(1+np.cos(a))/2;P=np.stack([np.sin(a)*w*(1-.35*fr**3),-.02-np.cos(a)*np.where(np.cos(a)>0,.115,.075),zb+(zf-zb)*fr**1.25],1);P,g=onskin(ops,P,r*.8,14);q=np.concatenate([P,P[:1]]);t=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(q,axis=0),axis=1))]);P,g=onskin(ops,np.stack([np.interp(np.arange(n)/n*t[-1],t,q[:,i]) for i in range(3)],1),r*.8)
+    a=np.arange(n)*2*np.pi/n;fr=(1+np.cos(a))/2;P=np.stack([np.sin(a)*w*(1-.35*fr**3),-.02-np.cos(a)*np.where(np.cos(a)>0,.115,.075),zb+(zf-zb)*fr**1.25],1);P,g=onskin(ops,P,r*.8+lift,14);q=np.concatenate([P,P[:1]]);t=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(q,axis=0),axis=1))]);P,g=onskin(ops,np.stack([np.interp(np.arange(n)/n*t[-1],t,q[:,i]) for i in range(3)],1),r*.8+lift)
     if bead:v,f=balls(P,r,8,6);k=len(v)//n;W=np.repeat(nearW(s,P,body.v,body.W),k,0)
     else:v,f=tubes(P[None],r,8,closed=True,up=g[None]);W=np.repeat(nearW(s,P,body.v,body.W),8,0)
     out=[Part(v,f,mat,col if col is not None else (1,.7,.2),W)]
@@ -561,16 +561,16 @@ def dress(kind,s,L,body,ops,lod):
     if kind in('villager_woman','queen'):
         qn=kind=='queen';ub=to+[o for o in limbs(s) if o.lo[2]>1.0];edge=L['border'];o,lo,hi=skirt(s,.028,seed=sd);add(o,lo,hi,CLOTH,lambda v:mix(np.tile(rgb(L['skirt']),(len(v),1)),rgb(edge),((v[:,2]<.075)|(qn and True)&(np.abs(v[:,2]-.115)<.008)|((np.sin(v[:,2]*70)>.965)&(v[:,2]<.80)&bool(L.get('stripe',1))))*1.),lambda v,f:skirtW(s,v),h=.0068)
         dv=lambda p,x:(p[0]*x,p[1],p[2]);sl=.115 if not qn else .05;d=(s.el-s.sh).normalized()
-        sleeve=lambda X,Y,Z:(np.abs(X)-s.sh.x)*d.x+(Y-s.sh.y)*d.y+(Z-s.sh.z)*d.z-sl
+        sleeve=lambda X,Y,Z:np.where(np.abs(X)>s.sw+.008,(np.abs(X)-s.sh.x)*d.x+(Y-s.sh.y)*d.y+(Z-s.sh.z)*d.z-sl,-.1)
         nk=lambda X,Y,Z:-(np.sqrt((X/.080)**2+((Z-1.425)/.105)**2)-1)*.08*np.where(Y<.02,1,.6)-np.where(Y<.02,0,.02)
-        zb=1.145
-        o=shell(ub,.007,[lambda X,Y,Z:zb-Z,sleeve,nk],lambda X,Y,Z:-.0016*np.sin(Z*110+X*40+Y*30),.004);bc=L['blouse'];add(o,A3(-.33,-.18,1.10),A3(.33,.18,1.46),CLOTH,lambda v:mix(np.tile(rgb(bc),(len(v),1)),rgb(edge),((v[:,2]<zb+.014)|0)*1.+ss(sleeve(v[:,0],v[:,1],v[:,2]),-.018,-.010)*(np.abs(v[:,0])>.17)),lambda v,f:s.weights(v,f,it=8,only=('hips','spine','chest','clav','neck','uparm')),h=.0055)
+        zb=1.115
+        o=shell(ub,.007,[lambda X,Y,Z:zb-Z,sleeve,nk],lambda X,Y,Z:-.0016*np.sin(Z*110+X*40+Y*30),.004);bc=L['blouse'];add(o,A3(-.33,-.18,1.07),A3(.33,.18,1.46),CLOTH,lambda v:mix(np.tile(rgb(bc),(len(v),1)),rgb(edge),((v[:,2]<zb+.014)|0)*1.+ss(sleeve(v[:,0],v[:,1],v[:,2]),-.018,-.010)*(np.abs(v[:,0])>.17)),lambda v,f:s.weights(v,f,it=8,only=('hips','spine','chest','clav','neck','uparm')),h=.0055)
         w=.098 if not qn else .066;pc=L['pallu'];q=lambda v:(v[:,0])*math.cos(.60)-(v[:,2]-1.215)*math.sin(.60);o=diag(s,to,(0,1.215),.60,w,.020,sd,.026,.955);band(o,pc,edge,q=q,hw=w);o=backfall(s,to,.105,.075,.98,1.43,.027);band(o,pc,edge,q=lambda v:np.maximum(np.abs(v[:,0]-.105),0*v[:,2]),hw=.075)
         o,lo,hi=sash(s,.995,.030,.026,sd);add(o,lo,hi,CLOTH,pc if not qn else edge,lambda v,f:s.weights(v,f,it=8,soft=.03,only=('hips','spine')),h=.005)
         out+=bangles(s,'wrist',.0265,.0026 if not qn else .0034,5,.0068,mat=GOLD if qn else EYE,col=(1,1,1) if qn else rgb(L['bangle']),lod=lod);out+=earrings(s,.010 if not qn else .014);out+=bangles(s,'ankle',.037,.0038,1,lod=lod)
         if qn:
             v,f=ring((0,.008,.975),(0,0,1),.158*b,.010,44,8);v[:,1]=.008+(v[:,1]-.008)*.82;out.append(Part(v,f,GOLD,(1,1,1),s.one(len(v),'hips')));P=[(math.sin(a)*.162*b,.008-math.cos(a)*.133*b,.958-.012*(k%2)) for k,a in enumerate(np.linspace(-2,2,34))];v,f=balls(P,.0065,8,6);out.append(Part(v,f,GOLD,(1,1,1),s.one(len(v),'hips')))
-            out+=necklace(s,ops,1.355,1.44,.078,.0066,38,body,pend=.010);out+=necklace(s,ops,1.265,1.435,.085,.0052,56,body,col=rgb('#f3ead8'),mat=EYE);out+=bangles(s,'arm',.040,.0055,2,.012,lod=lod);out+=crown(s,L,False)
+            out+=necklace(s,ops,1.355,1.44,.078,.0066,38,body,pend=.010);out+=necklace(s,ops,1.265,1.435,.085,.0052,56,body,col=rgb('#f3ead8'),mat=EYE,lift=.0075);out+=bangles(s,'arm',.040,.0055,2,.012,lod=lod);out+=crown(s,L,False)
         else:out+=necklace(s,ops,1.345,1.44,.075,.0040,48,body,col=rgb('#1c1412'),mat=EYE,pend=.0085)
         P,g=onskin(ops,[(0,-.10,1.640)]);v,f=sph(P[0]+g[0]*.0004,(.0052,.0018,.0052),12,8);out.append(Part(v,f,CLOTH,rgb('#b3121c'),s.one(len(v),'head')))
         v,f=sph(onskin(ops,[(.0125,-.118,1.571)])[0][0],.0022,8,6);out.append(Part(v,f,GOLD,(1,1,1),s.one(len(v),'head')))
