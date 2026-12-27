@@ -33,6 +33,18 @@ Numbers marked † are our own working limits, not platform rules. Change them w
 5. [EYE] The state or city is inside the hook sentence, and its corner tag is on screen from the first frame. Never open with the name alone, and never stop the film for a full-screen map. The name also goes in the title, cover and hashtags.
 6. Every new film tries one thing the last one did not. Write it in `CRAFT.md`.
 
+## 1c. Story engine (season 6 onward, checked by `engine/script.py` before any voiceover)
+Built from our own YouTube numbers and checked research. Reasons and sources: `STORY.md`.
+1. [AUTO] The first line is one person doing something impossible, or a contradiction you can picture. It names the state, is 12 words or fewer, and keeps back the WHY or the HOW.
+2. [AUTO] The second line goes deeper into the first. No date, population, distance or place description in the second line. The place is already in the hook and the corner tag.
+3. [AUTO] One question runs the film. Write it in `story.question`. It opens in the first line and is answered at 75% or later. If the honest answer is "nobody knows", the film still ends on something new.
+4. [AUTO] Every beat is joined to the last by BUT or THEREFORE (`story.beats`). "And then" beats are cut.
+5. [EYE] Read it aloud with eyes closed. Any line you cannot see gets rewritten or cut. Never two numbers in one line.
+6. [AUTO] `story.retell`: the whole film in one sentence of 16 words or fewer, the way a viewer would tell a friend.
+7. [AUTO] `story.send_to`: which friend gets it, and why the sender looks good for sending it. The last feeling is awe, surprise, pride, laughter or anger at an injustice. Sadness may be in the middle, never the last note.
+8. [AUTO] `story.shape` must differ from the last two films, so the channel does not feel repeated.
+9. [AUTO] `story.test`: the one thing this film changes on purpose. One change at a time, read at 72 hours.
+
 ## 2. Style lock: "Shadow Theatre" (छाया)
 Backlit silhouettes on 5 or more depth planes, one light source, haze between planes.
 1. [EYE] One hero light per shot (moon, sun, lamp or lit parchment). Everything else is silhouette.
@@ -84,7 +96,7 @@ Season 1-2 films use the night table below. From season 3 each film gets its own
 3. Review at phone size. If any frame looks cheap, fix it before rendering again.
 
 ## Production order
-Research and sources, script, voiceover, word timings, animation, contact sheet, fixes, full render, `check.py`, frames from the MP4, publish.
+Research and sources, script, `engine/script.py`, voiceover, word timings, animation, contact sheet, fixes, full render, `check.py`, frames from the MP4, publish.
 
 For each episode: `episode.json` (facts, shots, sound cues), `words.txt` (word timings), `film.js` (animation, built on `engine/stage.js`), then
 `engine/words.py <ep>`, `engine/look.sh <ep> "<seconds>"` for a contact sheet, and `engine/make.sh <ep>` to render and gate it.
