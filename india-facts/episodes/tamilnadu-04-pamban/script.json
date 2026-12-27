@@ -1,0 +1,75 @@
+{
+ "state": "तमिलनाडु",
+ "title": "समंदर का ये रेल पुल हाथ से कैसे खुलता था? | Old Pamban Bridge",
+ "lines": [
+  "तमिलनाडु का ये पुल, जहाज़ आते ही बीच से खुल जाता था।",
+  "लोग हाथ से लीवर चलाते, और रेल की पटरी आसमान की तरफ़ उठ जाती।",
+  "पर समंदर में ये बना कैसे? और तूफ़ान ने तोड़ा, तो वापस खड़ा कैसे हुआ?",
+  "ये है पुराना पंबन पुल। भारत का पहला समुद्री पुल।",
+  "लंबाई, दो किलोमीटर से ज़्यादा। पैदल, क़रीब आधा घंटा।",
+  "पहला क़दम: सामान। कहते हैं, पत्थर ढाई सौ किलोमीटर दूर से आया।",
+  "दूसरा क़दम: समंदर में, कंक्रीट के खंभे। एक सौ चालीस से ज़्यादा।",
+  "तीसरा क़दम: दो खंभों के बीच, एक बस जितना लंबा लोहे का गर्डर। उसके ऊपर, पटरी।",
+  "लेकिन जहाज़ कहाँ से निकलें?",
+  "चौथा क़दम: बीच में, लोहे के दो पल्ले। सैकड़ों टन भारी।",
+  "हाथ से उठे कैसे? पीछे भारी वज़न था। जैसे सी-सॉ का दूसरा सिरा।",
+  "और पिछला सिरा गोल था। पल्ला, झूलती कुर्सी की तरह पीछे लुढ़कता... और आगे से उठ जाता।",
+  "उन्नीस सौ चौदह में, ट्रेनें चल पड़ीं।",
+  "फिर आई, दिसंबर उन्नीस सौ चौंसठ की एक रात।",
+  "धनुषकोडी के पास, लहरें एक पूरी ट्रेन बहा ले गईं।",
+  "और पुल के, क़रीब सवा सौ गर्डर, समंदर में समा गए।",
+  "रेलवे ने छह महीने तय किए। काम मिला, बत्तीस साल के ई श्रीधरन को।",
+  "नए गर्डर मँगाने की तैयारी थी। तभी मछुआरों ने बताया: गर्डर पास ही, पानी के नीचे पड़े हैं।",
+  "योजना बदल गई। अड़तालीस घंटे में, गर्डर उठाने वाली नाव बनी। गोताखोरों ने हुक फँसाए। चरखियों ने खींचा।",
+  "फिर पटरियों की ढलान से, गर्डर खंभों पर चढ़े। पहले में, एक हफ़्ता लगा। फिर, रोज़ दो-तीन।",
+  "छह महीने का काम... छियालीस दिन में पूरा।",
+  "पर खुलने वाला हिस्सा? उसे चोट लगी, मगर वो बहा नहीं। क्यों? पक्की वजह, हमें नहीं मिली।",
+  "आख़िरी ट्रेन, दो हज़ार बाईस में गुज़री। अब बग़ल में नया पुल है। और पुराना, टुकड़ा-टुकड़ा खोला जा रहा है।",
+  "जिस पुल को तूफ़ान नहीं मिटा पाया... उसे आख़िर में, ज़ंग ने हराया।"
+ ],
+ "story": {
+  "question": "समंदर का ये पुल कैसे बना, और टूटकर छियालीस दिन में कैसे लौटा?",
+  "answer_line": 19,
+  "beats": [
+   [
+    "but",
+    "जहाज़ों का रास्ता भी चाहिए था"
+   ],
+   [
+    "therefore",
+    "बीच में उठने वाले दो पल्ले"
+   ],
+   [
+    "but",
+    "तूफ़ान सवा सौ गर्डर ले गया"
+   ],
+   [
+    "therefore",
+    "छह महीने का काम तय हुआ"
+   ],
+   [
+    "but",
+    "मछुआरे ने डूबा गर्डर देखा"
+   ],
+   [
+    "therefore",
+    "पुराने गर्डर खींचकर छियालीस दिन में पुल खड़ा"
+   ]
+  ],
+  "retell": "तूफ़ान पुल ले गया और एक मछुआरे की ख़बर से वो छियालीस दिन में लौट आया",
+  "send_to": "उस दोस्त को जिसे ट्रेन का सफ़र सबसे प्यारा है",
+  "feeling": "awe",
+  "shape": "built, broken, brought back from the sea",
+  "test": "a machine explained with a see-saw and a rocking chair"
+ },
+ "sources": [
+  "https://indianexpress.com/article/explained/new-pamban-bridge-1964-cyclone-9920845/",
+  "https://www.newindianexpress.com/states/tamil-nadu/2025/Mar/31/sea-change-in-pamban-rail-bridge",
+  "https://www.thehindu.com/news/national/tamil-nadu/all-you-need-to-know-about-pamban-rail-bridge/article69407297.ece",
+  "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2118895",
+  "https://wiki.fibis.org/w/Pamban_Viaduct",
+  "https://gopasrivatsam.wordpress.com/2019/01/10/the-pamban-story/",
+  "https://en.wikipedia.org/wiki/Pamban_Bridge"
+ ],
+ "check": "Length 2,050 to 2,065 m. Piers given as 143, spans as 145 x 12.2 m plus the lift span, so 'more than 140'. Quarry distance 260 or 270 km (rounded to about 250 in speech) in secondary sources only: spoken as kehte hain. Each leaf is usually given as 415 tonnes, unclear whether that is one leaf or both, so 'hundreds of tonnes'. Crew size given as 12 or 16: left out. Girders lost: 124, 125 or 126, so 'about 125'. Night given as 22-23, 23 or 24 December. Train deaths 115 or about 200: no number is spoken because records differ. The train was on the island beyond the bridge, not on the bridge. Fisherman and salvage: Indian Express, which says all 126 were recovered; hooks and winches from a retelling of Sreedharan's account. Six months cut to three by his superior, done in 46 days. No engineering inquiry was found that explains why the lift span survived. 'First sea bridge in India' is the common description. Trains stopped 23 December 2022; new bridge opened 6 April 2025; dismantling of the old lift span was due from February 2026, current state not confirmed. METHOD: web pages could not be opened in this session; facts come from search-tool extracts of the pages listed (see research.md). REVISED after reading sources: a retelling (G. Srivatsan, 2019) says the opening span was damaged, others that it survived, so 'hurt but not washed away'. Barge made in 48 hours, rail ramps, one week for the first girder then two to three a day: same retelling, one source. Old bridge closed December 2022 because the opening span had weakened from corrosion; its dismantling began in 2026 (The Hindu, January 2026; Trinity Mirror)."
+}
