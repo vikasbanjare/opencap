@@ -86,9 +86,9 @@ def gz(x,y):
 def bounce(az=270,e=1.6,elev=30):
     """sunlight thrown back by the pale rock: lifts deep shade, casts no shadow"""
     d=bpy.data.lights.new('bounce','SUN');d.energy=e;d.use_shadow=False;d.color=(1,.94,.86);o=B.link(bpy.data.objects.new('bounce',d));a,q=math.radians(az),math.radians(elev);o.rotation_euler=V((math.sin(a)*math.cos(q),math.cos(a)*math.cos(q),math.sin(q))).to_track_quat('Z','Y').to_euler()
-def slab(cx,cy,R=3.2,H_=.5,seed=3):
+def slab(cx,cy,R=3.2,H_=.5,seed=3,g=None):
     """a bare rock outcrop on the grass; returns its height function"""
-    z=lambda x,y:gz(x,y)-.25+(H_+.25)*max(0,1-(math.hypot(x-cx,(y-cy)*1.15)/R)**4)*(1+.10*B.fbm(x,y,.7,4,seed))
+    g=g or E.h;z=lambda x,y:g(x,y)-.25+(H_+.25)*max(0,1-(math.hypot(x-cx,(y-cy)*1.15)/R)**4)*(1+.10*B.fbm(x,y,.7,4,seed))
     k=56;v=[(cx-R+2*R*i/k,cy-R+2*R*j/k) for j in range(k+1) for i in range(k+1)];B.mesh('slab',[(x,y,z(x,y)) for x,y in v],[(j*(k+1)+i,j*(k+1)+i+1,(j+1)*(k+1)+i+1,(j+1)*(k+1)+i) for j in range(k) for i in range(k)],TM.stone(),True);return z
 def clear_trees(x0,x1,y0,y1):
     for o in bpy.data.objects:
@@ -220,24 +220,33 @@ def s26(n):
         x,y=-20+(i%3)*1.7-.6,14+i*3.4;folk('worker',(x,y,floor_z(x,y,5)),150+i*23,70+i,('dig','carry')[i%2] if i%2==0 else 'dig',(1,n))
     c=B.cam(28);B.move(c,[(0,(-20.6,4.5,9.6),(-18.6,20,5.6)),(1,(-20.4,7,10.4),(-18.4,22,6.2))],1,n)
 def s26b(n):
-    P=world(az=212,elev=58,fill=.8);L=8.2;E.set_levels(P,3,L);bounce(262,1.5,28);parts(P,('shikhara','roof','walls'));q=[]
-    for i,(x,y,k) in enumerate(((-14.75,30.4,1),(-14.75,33.0,2),(-14.7,36.2,3))):
-        z=top_z(x,y,L);p=H.person('worker',60+k);p.root.location=(x,y,z);p.root.rotation_euler=(0,0,math.radians(90));st=H.chisel_wall(p,1,n);chips((x+.5,y,z+1.25),st or [8,24],9,20+i,s=.018,v=1.6,dirn=(-1,0,0))
-    c=B.cam(36,4.5);B.move(c,[(0,rk(-19.6,27.4,L+1.9,L,1.0),(-14.4,32.2,L+1.5)),(1,rk(-18.9,28.4,L+1.8,L,1.0),(-14.3,32.6,L+1.6))],1,n)
+    P=world(az=212,elev=58,fill=.8);L=8.2;E.set_levels(P,3,L);bounce(262,1.5,28);parts(P,('shikhara','roof','walls'));bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();best=[]
+    walls=P['t']['walls'];inv=walls.matrix_world.inverted()
+    def wall(y,z):
+        ok,loc,nr,_=walls.ray_cast(inv@V((-17,y,z)),(inv.to_3x3()@V((1,0,0))).normalized());return (walls.matrix_world@loc).x if ok else None
+    for i in range(60):  # flat stretches of wall where a carver can stand
+        y=26+i*.5;z=top_z(-15,y,L)+1.25;h_=[wall(y+d,z) for d in(-.3,0,.3)]
+        if all(v is not None and v<-9 for v in h_) and max(h_)-min(h_)<.35:best.append((y,h_[1]))
+    print('CARVE SPOTS',[(round(a,1),round(b,1)) for a,b in best]);base=min(best,key=lambda q:abs(q[0]-36));pick=[base]
+    for q in best:
+        if len(pick)<3 and all(abs(q[0]-w[0])>=1.7 for w in pick) and abs(q[0]-base[0])<5 and abs(q[1]-base[1])<1.2:pick.append(q)
+    for i,(y,wx) in enumerate(pick):
+        x=wx-.60;z=top_z(x,y,L);p=H.person('worker',61+i);p.root.location=(x,y,z);p.root.rotation_euler=(0,0,math.radians(90));st=H.chisel_wall(p,1,n);chips((x+.53,y,z+1.25),st or [8,24],10,20+i,s=.018,v=1.6,dirn=(-1,0,0))
+    y,wx=base;z=top_z(wx-.6,y,L);c=B.cam(38,3.6);B.move(c,[(0,rk(wx-3.9,y-3.4,z+1.55,L,.9),(wx-.5,y+.5,z+1.15)),(1,rk(wx-3.3,y-2.9,z+1.5,L,.9),(wx-.45,y+.4,z+1.2))],1,n)
 def s27(n):
-    P=world(az=175,elev=42);L=14;E.set_levels(P,4,L);parts(P,('shikhara','roof'));x,y=-14.2,22;z=top_z(x,y,L);_,st=folk('worker',(x,y,z),-15,81,'chisel',(1,n));chips((x-.12,y-.46,z+.06),st or [8,24,40],20,s=.022);c=B.cam(52,2.9);B.move(c,[(0,rk(x-1.5,y-2.6,z+.62,L,.35),(x,y-.25,z+.52)),(1,rk(x-1.15,y-2.1,z+.5,L,.35),(x-.02,y-.35,z+.36))],1,n)
+    P=world(az=175,elev=42);L=14;E.set_levels(P,4,L);parts(P,('shikhara','roof'));x,y=-14.2,22;z=top_z(x,y,L);_,st=folk('worker',(x,y,z),-15,81,'chisel',(1,n));chips((x-.12,y-.46,z+.06),st or [8,24,40],20,s=.022);c=B.cam(52,2.9);B.move(c,[(0,rk(x-1.5,y-3.3,z+.85,L,.4),(x-.16,y-.2,z+.60)),(1,rk(x-1.2,y-2.75,z+.72,L,.4),(x-.14,y-.25,z+.52))],1,n)
 def s28(n):
     P=world(az=214,elev=62,fill=.8);done(P);bounce(262,1.6,28);parts(P,BODY);folk('master',(-17.2,31.0,0),58,2,'point',(1,n),kw=dict(target=(-13.2,32.6,2.5)));folk('worker',(-18.3,28.8,0),66,91,'stand',(1,n))
     r=random.Random(4);S=B.stones(5,6,TM.stone());B.scatter(S,[(-15.4+r.uniform(-.8,.8),33+r.uniform(-1.2,1.2),.04) for _ in range(26)],'broken',.12,.7,5)
     c=B.cam(36,5);B.move(c,[(0,(-21.3,26.2,1.7),(-15.9,31.4,1.75)),(1,(-20.7,27.0,1.7),(-15.4,31.7,1.8))],1,n)
 def s29(n,near=False):
-    P=world(az=168,elev=44);done(P);y=-13;f=slab(-.75,y+.3,2.0,.35,5);z=f(-.75,y);p=H.person('worker',95);p.root.location=(-.75,y,z);p.root.rotation_euler=(0,0,math.radians(14));st=H.dig(p,1,n);chips((-.55,y-.76,z+.05),st or [24,64],14,s=.03);m=TM.stone();ft=.3048
+    P=world(az=168,elev=44);done(P);y=-13;f=slab(-.75,y+.3,2.0,.35,5,gz);z=f(-.75,y);p=H.person('worker',95);p.root.location=(-.75,y,z);p.root.rotation_euler=(0,0,math.radians(14));st=H.dig(p,1,n);chips((-.55,y-.76,z+.05),st or [24,64],14,s=.03);m=TM.stone();ft=.3048
     for i in range(4):
         o=B.join_mesh('cube%d'%i,[B.box(0,0,0,ft,ft,ft)],m);md=o.modifiers.new('b','BEVEL');md.width=.012;md.segments=2;x,q=(.62+(i%2)*(ft+.02),(i//2)*(ft+.01));k=int(n*(.12+i*.12)) if near else 10**5
         for g,q2 in((1,0),(k,0),(k+5,1.12),(k+8,1)):o.scale=(max(q2,.001),)*3;o.keyframe_insert('scale',frame=g)
         o.location=(x,y-1.0,max(gz(x,y-1),f(x,y-1) if math.hypot(x+.75,-1.3)<2 else -9)+q)
     c=B.cam(38,4.6)
-    if near:B.move(c,[(0,(1.7,y-4.6,z+1.15),(.3,y-.3,z+.72)),(1,(1.2,y-4.0,z+1.05),(.3,y-.4,z+.68))],1,n)
+    if near:B.move(c,[(0,(.9,y-5.7,z+1.3),(-.05,y-.2,z+.80)),(1,(.7,y-5.1,z+1.2),(-.02,y-.3,z+.76))],1,n)
     else:B.move(c,[(0,(-2.6,y-4.2,z+1.4),(-.6,y,z+.95)),(1,(-2.0,y-3.5,z+1.3),(-.6,y,z+.9))],1,n)
 def s29b(n):s29(n,True)
 def s30(n):
