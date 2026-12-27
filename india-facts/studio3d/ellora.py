@@ -4,7 +4,7 @@ import sys,os,math,random;sys.path.insert(0,os.path.dirname(os.path.abspath(__fi
 import lib as B,bpy
 from lib import V
 S=lambda x,a,b:(lambda t:t*t*(3-2*t))(max(0,min(1,(x-a)/(b-a))))
-X0,Y0,Y1=23.0,-6.0,82.0            # pit
+X0,Y0,Y1=23.0,-16.0,82.0            # pit
 BX,BY0,BY1=16.0,7.0,65.0           # central rock left standing
 LV=[40,30,26,22,18,14,10,6,3,0]    # absolute shape-key steps
 def h(x,y):
@@ -39,7 +39,7 @@ def _orig(o,vals):
 def rough(x,y,L):
     """broken, stepped cutting surface"""
     return B.fbm(x,y,.16,4,5)*1.1+math.floor((B.fbm(x,y,.07,2,31)+1)*3)*.55-.9
-def hill(detail=1.0,tree=1.0,far=True):
+def hill(detail=1.0,tree=1.0,far=True,rimmed=True,near=None):
     P={};st=1.0/detail
     P['land']=B.terrain(h,-150,150,-90,190,st*1.0,B.hill(),pit)
     if far:
@@ -95,14 +95,25 @@ def hill(detail=1.0,tree=1.0,far=True):
         rim=[]
         for x,y in pts:
             if y>2 and r.random()<.5:rim.append((x*1.03+r.uniform(-.4,.6)*(1 if x>0 else -1),y+(1.1 if y>=Y1-.01 else 0),h(x,y)-.5))
-        B.scatter(T,rim,'rim',.14,.34,11)
+        if rimmed:B.scatter(T,rim,'rim',.14,.34,11)
         if far:
             pt=[]
             while len(pt)<int(900*tree):
                 a=r.uniform(0,6.28);q=r.uniform(170,520);x,y=math.cos(a)*q,40+math.sin(a)*q
                 pt.append((x,y,hf(x,y)-.3))
             B.scatter(T,pt,'fartrees',1.2,2.4,6)
+    if near:
+        cx,cy,R,n=near;r=random.Random(12);q=[]
+        for _ in range(n):
+            a=r.uniform(0,6.28);d=R*math.sqrt(r.random());x,y=cx+math.cos(a)*d,cy+math.sin(a)*d
+            if h(x,y)<.02 or B.fbm(x,y,.05,3,70)>-.25:q.append((x,y,h(x,y)-.02))
+        B.scatter(B.tufts(),q,'tufts',.7,1.7,4)
     return P
+def intact(P):
+    """untouched hill: same grass everywhere, no outline of the coming pit"""
+    set_levels(P,40,40)
+    for k in('floor','block'):P[k].data.materials.clear();P[k].data.materials.append(B.hill())
+    P['block'].hide_render=True;P['wall'].hide_render=True
 def set_levels(P,floor=None,block=None,frame=None):
     for L,k in((floor,'fk'),(block,'bk')):
         if L is None:continue

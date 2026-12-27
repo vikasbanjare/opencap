@@ -79,13 +79,13 @@ def plain(name,hexc,rough=.7,metal=0.0,emit=0.0,sss=0.0,bump=0.0,scale=40):
     if bump:
         t=_n(nt,'ShaderNodeTexNoise');t.inputs['Scale'].default_value=scale;t.inputs['Detail'].default_value=6;c=_n(nt,'ShaderNodeTexCoord');nt.links.new(c.outputs['Object'],t.inputs['Vector']);q=_n(nt,'ShaderNodeBump');q.inputs['Strength'].default_value=bump;q.inputs['Distance'].default_value=.02;nt.links.new(t.outputs[0],q.inputs['Height']);nt.links.new(q.outputs[0],b.inputs['Normal'])
     _M[name]=m;return m
-def ground(name,cols,scale=.35,bump=.5,dist=.15,rough=.95,streak=0.0,slope=None,slope_cols=None,fine=6.0):
+def ground(name,cols,scale=.35,bump=.5,dist=.15,rough=.95,streak=0.0,slope=None,slope_cols=None,fine=6.0,mixf=.28):
     """noisy natural surface. cols = 3 hex colours dark to light. streak>0 adds vertical weather streaks and chisel lines.
     slope=(a,b): steeper faces (normal z below a..b) take slope_cols: grass on top, bare rock on the sides"""
     if name in _M:return _M[name]
     m,nt,b=_nt(name);L=nt.links.new;b.inputs['Roughness'].default_value=rough;b.inputs['Specular IOR Level'].default_value=.25;g=_n(nt,'ShaderNodeNewGeometry')
     def layer(cs,sc):
-        t=_n(nt,'ShaderNodeTexNoise');t.inputs['Scale'].default_value=sc;t.inputs['Detail'].default_value=9;t.inputs['Roughness'].default_value=.62;L(g.outputs['Position'],t.inputs['Vector']);t2=_n(nt,'ShaderNodeTexNoise');t2.inputs['Scale'].default_value=sc*fine*2;t2.inputs['Detail'].default_value=6;L(g.outputs['Position'],t2.inputs['Vector']);mx=_n(nt,'ShaderNodeMath',operation='MULTIPLY_ADD');L(t.outputs[0],mx.inputs[0]);mx.inputs[1].default_value=.72;ml=_n(nt,'ShaderNodeMath',operation='MULTIPLY');L(t2.outputs[0],ml.inputs[0]);ml.inputs[1].default_value=.28;L(ml.outputs[0],mx.inputs[2]);r=_n(nt,'ShaderNodeValToRGB');e=r.color_ramp.elements;e[0].position=.34;e[0].color=rgb(cs[0]);e[1].position=.68;e[1].color=rgb(cs[2]);q=e.new(.5);q.color=rgb(cs[1]);L(mx.outputs[0],r.inputs[0]);return r.outputs[0],mx.outputs[0]
+        t=_n(nt,'ShaderNodeTexNoise');t.inputs['Scale'].default_value=sc;t.inputs['Detail'].default_value=9;t.inputs['Roughness'].default_value=.62;L(g.outputs['Position'],t.inputs['Vector']);t2=_n(nt,'ShaderNodeTexNoise');t2.inputs['Scale'].default_value=sc*fine*2;t2.inputs['Detail'].default_value=6;L(g.outputs['Position'],t2.inputs['Vector']);mx=_n(nt,'ShaderNodeMath',operation='MULTIPLY_ADD');L(t.outputs[0],mx.inputs[0]);mx.inputs[1].default_value=1-mixf;ml=_n(nt,'ShaderNodeMath',operation='MULTIPLY');L(t2.outputs[0],ml.inputs[0]);ml.inputs[1].default_value=mixf;L(ml.outputs[0],mx.inputs[2]);r=_n(nt,'ShaderNodeValToRGB');e=r.color_ramp.elements;e[0].position=.34;e[0].color=rgb(cs[0]);e[1].position=.68;e[1].color=rgb(cs[2]);q=e.new(.5);q.color=rgb(cs[1]);L(mx.outputs[0],r.inputs[0]);return r.outputs[0],mx.outputs[0]
     c,h=layer(cols,scale)
     if streak:
         mp=_n(nt,'ShaderNodeMapping');mp.inputs['Scale'].default_value=(1.6,1.6,.06);L(g.outputs['Position'],mp.inputs['Vector']);w=_n(nt,'ShaderNodeTexNoise');w.inputs['Scale'].default_value=1.1;w.inputs['Detail'].default_value=7;L(mp.outputs[0],w.inputs['Vector']);r=_n(nt,'ShaderNodeValToRGB');r.color_ramp.elements[0].position=.36;r.color_ramp.elements[0].color=(.32,.3,.3,1);r.color_ramp.elements[1].position=.62;r.color_ramp.elements[1].color=(1,1,1,1);L(w.outputs[0],r.inputs[0]);mx=_n(nt,'ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY');mx.inputs[0].default_value=streak;L(c,mx.inputs[6]);L(r.outputs[0],mx.inputs[7]);c=mx.outputs[2]
@@ -95,10 +95,10 @@ def ground(name,cols,scale=.35,bump=.5,dist=.15,rough=.95,streak=0.0,slope=None,
     if bump:
         q=_n(nt,'ShaderNodeBump');q.inputs['Strength'].default_value=bump;q.inputs['Distance'].default_value=dist;L(h,q.inputs['Height']);L(q.outputs[0],b.inputs['Normal'])
     _M[name]=m;return m
-BASALT=('#5a4f47','#8a7a6a','#b3a08a');CUT=('#6f6052','#a08b74','#cdb798');GRASS=('#46552a','#74803a','#b0a45c');DIRT=('#7a5632','#a87a48','#cda06a')
+BASALT=('#5a4f47','#8a7a6a','#b3a08a');CUT=('#6f6052','#a08b74','#cdb798');GRASS=('#3b4a26','#66733a','#a3965a');DIRT=('#7a5632','#a87a48','#cda06a')
 def rock():return ground('rock',BASALT,.5,.8,.18,streak=.55)
 def cutstone():return ground('cutstone',CUT,.9,.55,.05,streak=.5)
-def hill():return ground('hill',GRASS,.12,.6,.3,slope=(.62,.8),slope_cols=BASALT)
+def hill():return ground('hill',GRASS,.12,.9,.22,slope=(.62,.8),slope_cols=BASALT,fine=16,mixf=.45)
 def dirt():return ground('dirt',DIRT,.3,.6,.08)
 def plaster():return ground('plaster',('#e9e2d2','#f6f1e6','#ffffff'),.6,.25,.03,rough=.8)
 # ---------- light ----------
@@ -128,6 +128,15 @@ def scatter(protos,pts,name='sc',smin=.7,smax=1.3,seed=2):
     return c
 def _hide(o):
     o.hide_render=True;o.hide_viewport=True;o.location=(0,0,-500);return o
+def tufts(n=5,seed=9):
+    """small clumps of grass blades for near ground"""
+    r=random.Random(seed);out=[]
+    for k in range(n):
+        v=[];f=[]
+        for i in range(26):
+            a=r.uniform(0,6.28);q=r.uniform(0,.22);x,y=math.cos(a)*q,math.sin(a)*q;h=r.uniform(.14,.42);b=r.uniform(-.16,.16);c=r.uniform(-.16,.16);w=.012;j=len(v);d=r.uniform(0,3.14);dx,dy=math.cos(d)*w,math.sin(d)*w;v+=[(x-dx,y-dy,0),(x+dx,y+dy,0),(x+dx*.7+b*.4,y+dy*.7+c*.4,h*.6),(x-dx*.7+b*.4,y-dy*.7+c*.4,h*.6),(x+b,y+c,h)];f+=[(j,j+1,j+2,j+3),(j+3,j+2,j+4)]
+        out.append(_hide(mesh('tuft%d'%k,v,f,plain('blade%d'%(k%3),('#5f7030','#7d8840','#9c9450')[k%3],.8))))
+    return out
 def trees(n=4,seed=5):
     """round leafy trees, about 5 m tall. returns prototypes for scatter()"""
     r=random.Random(seed);out=[]
@@ -142,7 +151,7 @@ def trees(n=4,seed=5):
 def stones(n=6,seed=8,mat=None,r0=.5):
     r=random.Random(seed);out=[]
     for k in range(n):
-        v,f=ball(0,0,0,r0,r0*r.uniform(.7,1),r0*r.uniform(.55,.85),n=9,m=6);v=[tuple(V(p)*(1+noise.noise(V(p)*2.6/r0*.5+V((k*3.1,0,0)))*.55)) for p in v];out.append(_hide(mesh('stone%d'%k,v,f,mat or cutstone(),False)))
+        v,f=ball(0,0,0,r0,r0*r.uniform(.7,1),r0*r.uniform(.55,.85),n=13,m=9);v=[tuple(V(p)*(1+noise.noise(V(p)*1.3/r0+V((k*3.1,0,0)))*.5+noise.noise(V(p)*4.5/r0+V((0,k*2.2,0)))*.14)) for p in v];out.append(_hide(mesh('stone%d'%k,v,f,mat or cutstone(),False)))
     return out
 # ---------- camera and render ----------
 def cam(lens=32,fstop=None):
@@ -160,7 +169,7 @@ def move(o,keys,f0,f1,e=ease):
         while i<len(keys)-2 and k>keys[i+1][0]:i+=1
         a,b=keys[i],keys[i+1];u=e(max(0,min(1,(k-a[0])/(b[0]-a[0]))));look(o,V(a[1]).lerp(V(b[1]),u),V(a[2]).lerp(V(b[2]),u));o.keyframe_insert('location',frame=f);o.keyframe_insert('rotation_quaternion',frame=f)
         if o.data.dof.use_dof:o.data.dof.keyframe_insert('focus_distance',frame=f)
-def setup(samples=24,blur=True,exposure=0.0,look_='AgX - Medium High Contrast',pct=100):
+def setup(samples=24,blur=True,exposure=.42,look_='AgX - Medium High Contrast',pct=100):
     s=bpy.context.scene;s.render.engine='BLENDER_EEVEE';s.eevee.taa_render_samples=samples;s.eevee.use_raytracing=True;s.render.resolution_x=1080;s.render.resolution_y=1920;s.render.resolution_percentage=pct;s.render.fps=24;s.view_settings.view_transform='AgX'
     try:s.view_settings.look=look_
     except Exception as e:print('look',e)
