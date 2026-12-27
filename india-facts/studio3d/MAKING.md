@@ -1,0 +1,21 @@
+# Making a 3D film (what Kailasa taught us)
+Files: `lib.py` (materials, daylight, terrain, trees, camera, render), `people.py` (rigged people and crowds), `kailasa_film.py` (the model to copy: one function per shot, `T` = start times in raw narration seconds, `F` = frames after tempo).
+One film = `studio3d/<name>_film.py` + its models in `studio3d/<name>.py`. Same command line: `-- still <shots>` and `-- film <shots>`.
+
+## Rules for every shot
+1. The picture shows the exact words being spoken. Cut on the first word of the line, from `episodes/<ep>/words.txt`.
+2. Something changes in every shot: people work, a thing is built, water moves. No shot is only a camera move, except a first wide view.
+3. No shot longer than 4.4 s of final time. Something new at least every 3 s.
+4. People face the camera or stand in three-quarter view, close enough that the face reads on a phone. Never only backs. Nobody cut off at the edge. Keep the main subject between 15% and 62% of the height and inside the middle 80% of the width: captions sit low, titles sit near 330 px from the top.
+5. Sizes are real metres. A comparison with a wrong size is a lie: check every "as big as" object.
+6. Light: `day()` with elev 40-66, strength about 5, fill .5-.75, exposure .42 in `setup`. Put the sun on the side we look at. A subject in full shadow goes back.
+7. Ground near the camera needs detail (tufts, stones, ripples); plain noise looks cheap. Grass stays below the knee.
+8. The camera never enters rock, water or a tree. Clamp its height to the ground.
+9. No empty desert or grey void as a background. Put comparisons in the real place of the story.
+10. Own colours for every film. Look at the last two films first and do not repeat their main colour.
+11. No text, letters, numbers or logos inside the 3D scene. Titles are added later.
+12. No real person's likeness. Tragedy is shown through objects, never bodies.
+13. Render cost: under 4 s a frame on the Mac. Instance repeated things (`B.scatter`, `H.crowd`).
+
+## Order of work
+Models, then stills of every shot at 15% and 90%, look at every still at full size, fix, then full frames. Never start full frames with a known fault.
