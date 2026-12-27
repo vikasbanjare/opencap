@@ -50,7 +50,7 @@ for y in range(6):
 g('4.7 <=3 flashes per second',worst<=3,f'worst {worst}')
 bx=json.load(open(O+'boxes.json'));out={(b['s']) for q in bx.values() for b in q if b['x0']<110 or b['x1']>970 or b['y0']<200 or b['y1']>1540}
 g('5.1 text in safe area',not out,', '.join(out))
-subprocess.run(['node',R+'/engine/render.js',ep,'bg']+[str(round((c[0][1]+c[-1][2])/2,2)) for c in ch],check=True)
+os.path.exists(O+'src') or subprocess.run(['node',R+'/engine/render.js',ep,'bg']+[str(round((c[0][1]+c[-1][2])/2,2)) for c in ch],check=True)
 lin=lambda a:np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4)@np.array([.2126,.7152,.0722]);cr=[]
 for f,b in json.load(open(O+'bg.json')):
     if not b: continue
@@ -59,7 +59,9 @@ for f,b in json.load(open(O+'bg.json')):
 g('5.2 caption contrast >=4.5',min(cr)[0]>=4.5,f'lowest {min(cr)[0]:.1f}:1 at {min(cr)[1][:-4]}s')
 v=O+ep+'.mp4'
 if os.path.exists(v):
-    p=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',v]))['streams'];q={s['codec_type']:s for s in p}
+    if subprocess.run(['which','ffprobe'],capture_output=True).returncode:
+        z=subprocess.run(['ffmpeg','-hide_banner','-i',v],capture_output=True,text=True).stderr;k=re.search(r'Video: (\w+).*?, (\d+)x(\d+).*?, ([\d.]+) fps',z);q={'video':dict(codec_name=k[1],width=int(k[2]),height=int(k[3]),r_frame_rate=k[4]+'/1'),'audio':dict(codec_name=re.search(r'Audio: (\w+)',z)[1])}
+    else:p=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',v]))['streams'];q={s['codec_type']:s for s in p}
     g('7.1 1080x1920 24fps H.264 AAC',(q['video']['width'],q['video']['height'],q['video']['r_frame_rate'],q['video']['codec_name'],q.get('audio',{}).get('codec_name'))==(1080,1920,'24/1','h264','aac'))
     e=subprocess.run(['ffmpeg','-hide_banner','-i',v,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr.split('Summary')[-1]
     I=float(re.search(r'I:\s+(-?[\d.]+)',e)[1]);T=float(re.search(r'Peak:\s+(-?[\d.]+)',e)[1]);g('6.1 -14 LUFS +-1, peak <= -1',abs(I+14)<=1 and T<=-1,f'{I} LUFS, {T} dBTP')
