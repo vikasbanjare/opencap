@@ -121,3 +121,7 @@ Status: **done** = passed every gate. Everything else is a story idea from gener
 | 113 | Madhya Pradesh | Dhar, the pillar that ignored an emperor (3D) | in test |
 | 114 | Jammu and Kashmir | Burzahom, the stone with two suns (3D) | in test |
 | 115 | Uttar Pradesh | Sohgaura, the plate that ordered grain (3D) | in test |
+| 116 | Chandigarh | Nek Chand, the kingdom hidden in the forest | script ready |
+| 117 | Sikkim | Kinthup, the spy who was sold | script ready |
+| 118 | Goa | Abbe Faria, the fear that vegetables cured | script ready |
+| 119 | Mizoram | Mautam, the flower that brings an army | script ready |

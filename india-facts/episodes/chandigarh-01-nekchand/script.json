@@ -1,0 +1,60 @@
+{
+ "state": "चंडीगढ़",
+ "title": "चंडीगढ़ का वो राज जो सालों जंगल में छुपा रहा | Nek Chand, Rock Garden",
+ "lines": [
+  "चंडीगढ़ के एक सड़क इंस्पेक्टर ने, जंगल में छुपकर एक राज्य बनाया।",
+  "ज़मीन सरकारी थी। और इजाज़त, किसी से नहीं ली।",
+  "नेक चंद दिन में नौकरी करते। फिर चुपचाप, मलबा बटोरते।",
+  "टूटी चूड़ियाँ। टूटे प्याले।",
+  "सबको कूड़ा दिखता। पर उन्हें, चेहरे।",
+  "तो चूड़ियों से, गुड़ियाँ बनीं। पत्थरों से, पहरेदार।",
+  "साल बीतते गए। किसी को भनक तक नहीं लगी।",
+  "लेकिन एक दिन, सरकारी लोग वहाँ पहुँच गए।",
+  "और सामने... सैकड़ों मूर्तियाँ, उन्हें देख रही थीं।",
+  "क़ानून साफ़ था। ये सब टूटना चाहिए।",
+  "पर ख़बर फैली, तो शहर देखने उमड़ पड़ा।",
+  "इसलिए सज़ा नहीं, तनख़्वाह मिली। और पचास मज़दूर।",
+  "जिसे शहर ने कूड़ा समझकर फेंका था... वही, शहर की पहचान बन गया।"
+ ],
+ "story": {
+  "question": "पकड़े जाने पर नेक चंद के साथ क्या हुआ?",
+  "answer_line": 11,
+  "beats": [
+   [
+    "but",
+    "ज़मीन सरकारी थी"
+   ],
+   [
+    "therefore",
+    "छुपकर बनाया"
+   ],
+   [
+    "but",
+    "सबको मलबा दिखा, उन्हें चेहरे"
+   ],
+   [
+    "but",
+    "एक दिन पकड़े गए"
+   ],
+   [
+    "but",
+    "लोग उमड़ पड़े"
+   ],
+   [
+    "therefore",
+    "सज़ा की जगह तनख़्वाह"
+   ]
+  ],
+  "retell": "उसने जंगल में छुपकर बग़ीचा बनाया, पकड़ा गया, तो सरकार ने तनख़्वाह दे दी",
+  "send_to": "उस दोस्त को जिसका शौक़ लोग बेकार समझते हैं",
+  "feeling": "pride",
+  "shape": "secret",
+  "test": "person doing something impossible in line one, no date in the film"
+ },
+ "sources": [
+  "https://thewire.in/culture/the-man-who-gave-chandigarh-its-soul",
+  "https://www.slate.com/blogs/atlas_obscura/2014/02/03/nek_chand_s_rock_garden_in_chandigarh_was_built_illegally_and_in_secret.html",
+  "https://www.liverpool.ac.uk/~ijackson/rockgarden/pages/rockgarden.htm"
+ ],
+ "check": "Start year differs by source (1957, 1958, early 1960s), so the script says only \"years\". Confirm the bicycle and the first discovery scene before voiceover."
+}
