@@ -95,7 +95,7 @@ def ground(name,cols,scale=.35,bump=.5,dist=.15,rough=.95,streak=0.0,slope=None,
     if bump:
         q=_n(nt,'ShaderNodeBump');q.inputs['Strength'].default_value=bump;q.inputs['Distance'].default_value=dist;L(h,q.inputs['Height']);L(q.outputs[0],b.inputs['Normal'])
     _M[name]=m;return m
-BASALT=('#5a4f47','#8a7a6a','#b3a08a');CUT=('#6f6052','#a08b74','#cdb798');GRASS=('#2f5a20','#558a2c','#93b64a');DIRT=('#7a5632','#a87a48','#cda06a')
+BASALT=('#5a4f47','#8a7a6a','#b3a08a');CUT=('#6f6052','#a08b74','#cdb798');GRASS=('#46552a','#74803a','#b0a45c');DIRT=('#7a5632','#a87a48','#cda06a')
 def rock():return ground('rock',BASALT,.5,.8,.18,streak=.55)
 def cutstone():return ground('cutstone',CUT,.9,.55,.05,streak=.5)
 def hill():return ground('hill',GRASS,.12,.6,.3,slope=(.62,.8),slope_cols=BASALT)
@@ -105,7 +105,7 @@ def plaster():return ground('plaster',('#e9e2d2','#f6f1e6','#ffffff'),.6,.25,.03
 def day(elev=42,az=130,strength=4.2,sky=('#2f7fd8','#a9d4f2'),fill=.9,haze=None):
     """bright sunny day. elev, az in degrees: az 90 = sun from +x, 180 = from -y (behind the camera when it looks to +y)"""
     s=bpy.context.scene;w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;nt=w.node_tree;L=nt.links.new;bg=nt.nodes['Background'];c=_n(nt,'ShaderNodeTexCoord');sp=_n(nt,'ShaderNodeSeparateXYZ');L(c.outputs['Generated'],sp.inputs[0]);r=_n(nt,'ShaderNodeValToRGB');e=r.color_ramp.elements;e[0].position=0.0;e[0].color=rgb(haze or '#dfeaf0');e[1].position=.75;e[1].color=rgb(sky[0]);q=e.new(.16);q.color=rgb(sky[1]);L(sp.outputs[2],r.inputs[0])
-    mp=_n(nt,'ShaderNodeMapping');mp.inputs['Scale'].default_value=(1.4,3.6,7);mp.inputs['Rotation'].default_value=(0,.2,.5);L(c.outputs['Generated'],mp.inputs['Vector']);t=_n(nt,'ShaderNodeTexNoise');t.inputs['Scale'].default_value=1.7;t.inputs['Detail'].default_value=9;t.inputs['Roughness'].default_value=.6;L(mp.outputs[0],t.inputs['Vector']);k=_n(nt,'ShaderNodeMapRange');k.inputs[1].default_value=.52;k.inputs[2].default_value=.78;k.inputs[4].default_value=.85;L(t.outputs[0],k.inputs[0]);mx=_n(nt,'ShaderNodeMix',data_type='RGBA');L(k.outputs[0],mx.inputs[0]);L(r.outputs[0],mx.inputs[6]);mx.inputs[7].default_value=(1,1,1,1);L(mx.outputs[2],bg.inputs[0]);bg.inputs[1].default_value=fill
+    mp=_n(nt,'ShaderNodeMapping');mp.inputs['Scale'].default_value=(1.4,3.6,7);mp.inputs['Rotation'].default_value=(0,.2,.5);L(c.outputs['Generated'],mp.inputs['Vector']);t=_n(nt,'ShaderNodeTexNoise');t.inputs['Scale'].default_value=1.7;t.inputs['Detail'].default_value=9;t.inputs['Roughness'].default_value=.6;L(mp.outputs[0],t.inputs['Vector']);k=_n(nt,'ShaderNodeMapRange');k.inputs[1].default_value=.52;k.inputs[2].default_value=.78;k.inputs[4].default_value=.85;L(t.outputs[0],k.inputs[0]);mx=_n(nt,'ShaderNodeMix',data_type='RGBA');L(k.outputs[0],mx.inputs[0]);L(r.outputs[0],mx.inputs[6]);mx.inputs[7].default_value=(1,1,1,1);lp=_n(nt,'ShaderNodeLightPath');m2=_n(nt,'ShaderNodeMix',data_type='RGBA');L(lp.outputs['Is Camera Ray'],m2.inputs[0]);m2.inputs[6].default_value=(.66,.72,.82,1);L(mx.outputs[2],m2.inputs[7]);L(m2.outputs[2],bg.inputs[0]);bg.inputs[1].default_value=fill
     d=bpy.data.lights.new('sun','SUN');d.energy=strength;d.angle=math.radians(.8);d.color=(1,.93,.82);o=link(bpy.data.objects.new('sun',d));a=math.radians(az);el=math.radians(elev);o.rotation_euler=V((math.sin(a)*math.cos(el),-(-math.cos(a))*math.cos(el),math.sin(el))).to_track_quat('Z','Y').to_euler();return o
 def haze(density=.0016,colr='#cfe0ec'):
     """distance haze as a large thin volume; keep it small"""
@@ -135,7 +135,7 @@ def trees(n=4,seed=5):
         P=[];h=r.uniform(4,6.4)
         for i in range(r.randint(9,14)):
             a=r.uniform(0,6.28);q=r.uniform(0,1.7);v,f=ball(math.cos(a)*q,math.sin(a)*q,h*.62+r.uniform(-.9,1.4),r.uniform(.8,1.5),n=12,m=9);v=[tuple(V(p)+V(p).normalized()*noise.noise(V(p)*1.9)*.42) for p in v];P.append((v,f))
-        o=join_mesh('tree%d'%k,P,ground('leaf%d'%k,[('#1f4a18','#3f7a26','#7aa83c'),('#2a5a1c','#5a8f2c','#9aba48'),('#24501e','#46702a','#86a344'),('#355f1a','#6d9430','#b3bf54')][k%4],1.6,1.0,.25),True);v,f=tube((0,0,0),(r.uniform(-.2,.2),0,h*.62),.2,.12);t=len(o.data.vertices);o.data.materials.append(plain('bark','#5a4130',.95,bump=.6,scale=9));me=o.data
+        o=join_mesh('tree%d'%k,P,ground('leaf%d'%k,[('#22401c','#446228','#7d8f42'),('#2b4a20','#56702e','#8f9a4a'),('#263f20','#48602c','#7f8c48'),('#3a5120','#6a7a34','#a59c50')][k%4],1.6,1.0,.25),True);v,f=tube((0,0,0),(r.uniform(-.2,.2),0,h*.62),.2,.12);t=len(o.data.vertices);o.data.materials.append(plain('bark','#5a4130',.95,bump=.6,scale=9));me=o.data
         import bmesh
         bm=bmesh.new();bm.from_mesh(me);vv=[bm.verts.new(p) for p in v];[setattr(bm.faces.new([vv[i] for i in q]),'material_index',1) for q in f];bm.to_mesh(me);bm.free();out.append(_hide(o))
     return out

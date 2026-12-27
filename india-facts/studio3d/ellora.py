@@ -4,7 +4,7 @@ import sys,os,math,random;sys.path.insert(0,os.path.dirname(os.path.abspath(__fi
 import lib as B,bpy
 from lib import V
 S=lambda x,a,b:(lambda t:t*t*(3-2*t))(max(0,min(1,(x-a)/(b-a))))
-X0,Y0,Y1=23.5,-6.0,82.0            # pit
+X0,Y0,Y1=23.0,-6.0,82.0            # pit
 BX,BY0,BY1=16.0,7.0,65.0           # central rock left standing
 LV=[40,30,26,22,18,14,10,6,3,0]    # absolute shape-key steps
 def h(x,y):
@@ -32,7 +32,7 @@ def cutmat():
     if 'cuthill' in B._M:return B._M['cuthill']
     m=B.ground('cuthill',B.CUT,.7,.7,.12,streak=.35);nt=m.node_tree;L=nt.links.new;b=nt.nodes['Principled BSDF'];old=b.inputs['Base Color'].links[0].from_socket
     g=B.hill().node_tree;a=B._n(nt,'ShaderNodeAttribute',attribute_name='orig');ge=B._n(nt,'ShaderNodeNewGeometry');sp=B._n(nt,'ShaderNodeSeparateXYZ');L(ge.outputs['Position'],sp.inputs[0]);d=B._n(nt,'ShaderNodeMath',operation='SUBTRACT');L(a.outputs['Fac'],d.inputs[0]);L(sp.outputs[2],d.inputs[1]);mr=B._n(nt,'ShaderNodeMapRange');mr.inputs[1].default_value=.15;mr.inputs[2].default_value=.7;L(d.outputs[0],mr.inputs[0])
-    t=B._n(nt,'ShaderNodeTexNoise');t.inputs['Scale'].default_value=.5;t.inputs['Detail'].default_value=9;L(ge.outputs['Position'],t.inputs['Vector']);r=B._n(nt,'ShaderNodeValToRGB');e=r.color_ramp.elements;e[0].position=.36;e[0].color=B.rgb(B.GRASS[0]);e[1].position=.66;e[1].color=B.rgb(B.GRASS[2]);q=e.new(.5);q.color=B.rgb(B.GRASS[1]);L(t.outputs[0],r.inputs[0])
+    t=B._n(nt,'ShaderNodeTexNoise');t.inputs['Scale'].default_value=.13;t.inputs['Detail'].default_value=13;t.inputs['Roughness'].default_value=.68;L(ge.outputs['Position'],t.inputs['Vector']);r=B._n(nt,'ShaderNodeValToRGB');e=r.color_ramp.elements;e[0].position=.36;e[0].color=B.rgb(B.GRASS[0]);e[1].position=.66;e[1].color=B.rgb(B.GRASS[2]);q=e.new(.5);q.color=B.rgb(B.GRASS[1]);L(t.outputs[0],r.inputs[0])
     mx=B._n(nt,'ShaderNodeMix',data_type='RGBA');L(mr.outputs[0],mx.inputs[0]);L(r.outputs[0],mx.inputs[6]);L(old,mx.inputs[7]);L(mx.outputs[2],b.inputs['Base Color']);return m
 def _orig(o,vals):
     a=o.data.attributes.new('orig','FLOAT','POINT');a.data.foreach_set('value',vals)
@@ -53,13 +53,13 @@ def hill(detail=1.0,tree=1.0,far=True):
         for i in range(k):u=i/k;pts.append((a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u))
     edge((-X0,Y0),(-X0,Y1));edge((-X0,Y1),(X0,Y1));edge((X0,Y1),(X0,Y0));pts.append((X0,Y0));m=int(30*detail);vs=[];cx,cy=0,(Y0+Y1)/2
     for x,y in pts:
-        top=h(x,y)+.25
+        top=h(x,y)-.02
         for j in range(m+1):
-            z=top*j/m;d=B.fbm(x+y*.3,z*1.4,.13,4,12)*.9+math.sin((x+y)*5.2)*.035;nx=0 if abs(x)<X0-.01 and y>Y1-.5 else (1 if x>0 else -1);ny=1 if y>Y1-.5 and abs(x)<X0-.01 else 0;out=(z/top)**3*.5
+            z=top*j/m;d=B.fbm(x+y*.3,z*1.4,.13,4,12)*.9+math.sin((x+y)*5.2)*.035;nx=0 if abs(x)<X0-.01 and y>Y1-.5 else (1 if x>0 else -1);ny=1 if y>Y1-.5 and abs(x)<X0-.01 else 0;out=0;d*=1-(z/top)**5
             vs.append((x+nx*(max(0,d)+out),y+ny*(max(0,d)+out),z))
     fs=[(i*(m+1)+j,(i+1)*(m+1)+j,(i+1)*(m+1)+j+1,i*(m+1)+j+1) for i in range(len(pts)-1) for j in range(m)];P['wall']=B.mesh('wall',vs,fs,B.rock(),True)
     # trench floor over the whole pit
-    s=.8/detail;nx=int(2*X0/s)+1;ny=int((Y1-Y0)/s)+1;g=[(-X0+i*2*X0/(nx-1),Y0+j*(Y1-Y0)/(ny-1)) for j in range(ny) for i in range(nx)];H=[h(x,y) for x,y in g];fq=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)]
+    s=.8/detail;nx=int(2*X0/s)+1;ny=int((Y1-Y0)/s)+1;E=1.3;g=[(-X0-E+i*2*(X0+E)/(nx-1),Y0+j*(Y1+E-Y0)/(ny-1)) for j in range(ny) for i in range(nx)];H=[h(x,y)-(.6 if abs(x)>X0+.05 or y>Y1+.05 else 0) for x,y in g];fq=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)]
     o=B.mesh('floor',[(x,y,z) for (x,y),z in zip(g,H)],fq,cutmat(),True);_orig(o,H);R=[rough(x,y,0) for x,y in g];q={(round(p[0],3),round(p[1],3)):r for p,r in zip(g,R)}
     P['fk']=_keys(o,lambda p,L:(p.x,p.y,min(p.z,max(0,L+q[(round(p.x,3),round(p.y,3))]*(.12 if L<=0 else .8)))));P['floor']=o
     # central rock: rough top and sides in one skin
@@ -92,6 +92,10 @@ def hill(detail=1.0,tree=1.0,far=True):
             if B.fbm(x,y,.03,3,70)<-.02+(.25 if y<-14 else 0):continue
             pt.append((x,y,h(x,y)-.15))
         B.scatter(T,pt,'trees',.55,1.25);sh=[(r.uniform(-120,120),r.uniform(-50,150)) for _ in range(int(900*tree))];B.scatter(T,[(x,y,h(x,y)-.9) for x,y in sh if not(abs(x)<X0+1.5 and Y0-18<y<Y1+1.5)],'bush',.16,.3,3)
+        rim=[]
+        for x,y in pts:
+            if y>2 and r.random()<.5:rim.append((x*1.03+r.uniform(-.4,.6)*(1 if x>0 else -1),y+(1.1 if y>=Y1-.01 else 0),h(x,y)-.5))
+        B.scatter(T,rim,'rim',.14,.34,11)
         if far:
             pt=[]
             while len(pt)<int(900*tree):
