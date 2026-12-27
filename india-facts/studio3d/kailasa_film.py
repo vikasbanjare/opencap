@@ -87,9 +87,9 @@ def s01(n):
 def s02(n):
     P=world();parts(P,ALL);a=max(3,n-7);E.set_levels(P,40,40,1)
     for f,l,k in((1,40,40),(int(n*.35),2,36),(a,0,0),(n,0,0)):E.set_levels(P,l,k,f)
-    for q in('gate',):
+    for q,u in(('gate',.62),('nandi',.6),('pillars',.6),('elephants',.7)):
         o=P['t'][q]
-        for f,h in((1,True),(int(n*.62),False)):o.hide_render=h;o.keyframe_insert('hide_render',frame=f)
+        for f,h in((1,True),(int(n*u),False)):o.hide_render=h;o.keyframe_insert('hide_render',frame=f)
     c=B.cam(24);B.move(c,[(0,(-46,-50,52),(0,34,12)),(1,(-38,-50,46),(0,34,12))],1,n)
 def s03(n):
     P=world(az=228,elev=52);done(P);c=B.cam(38,8);B.move(c,[(0,(-20,20,5),(-10,30,5)),(1,(-20.5,36,13),(-10,44,14))],1,n)
@@ -128,17 +128,25 @@ def model(P,x,y,s,keep=('shikhara','roof','walls','plinth')):
     e.location=(x,y,0);e.scale=(s,)*3;return e,o2
 def flat(col_='#d9b98a'):
     B.mesh('g',[(-400,-400,0),(400,-400,0),(400,400,0),(-400,400,0)],[(0,1,2,3)],B.ground('sand',('#b98f5c','#d8b27c','#ecd0a0'),.12,.4,.05))
+def meadow():
+    """green valley floor with trees and low hills, for the two building methods"""
+    r=random.Random(5);h=lambda x,y:max(0,(math.hypot(x,y-40)-95)*.16)*(1+.7*B.fbm(x,y,.012,4,3))+.12*B.fbm(x,y,.08,3,8)
+    B.terrain(h,-330,330,-150,520,4,B.hill());pt=[]
+    while len(pt)<420:
+        x,y=r.uniform(-300,300),r.uniform(-60,480);d=math.hypot(x,y-40)
+        if d>46 and not(x<-30 and y<70 and y>-70) and r.random()<min(1,d/170):pt.append((x,y,h(x,y)-.1))
+    B.scatter(B.trees(),pt,'mtrees',.7,1.5,6)
 def s10(n):
-    B.day(46,150,5,fill=.5);flat();P={'t':TM.build(mat=TM.stone())}
+    B.day(46,150,5,fill=.5);meadow();P={'t':TM.build(mat=TM.stone())}
     for k in P['t']:P['t'][k].hide_render=k not in('shikhara','roof','walls','plinth')
-    clip_grow([P['t'][k] for k in('shikhara','roof','walls','plinth')],31.5,-.5,1,int(n*.9),False)
+    clip_grow([P['t'][k] for k in('shikhara','roof','walls','plinth')],25.5,-.5,1,int(n*.9),False)
     c=B.cam(26);B.move(c,[(0,(-52,-34,34),(0,42,14)),(1,(-60,-20,30),(0,42,16))],1,n)
 def s11(n):
     y=-30;P=world(temple=False,rim=False,az=215,elev=40,near=(4,y,13,5200));E.intact(P);z=E.h(0,y);folk('queen',(0,y,z),-58,1,'talk',(1,n));c=B.cam(52,3.2);B.move(c,[(0,(-3.0,y-1.5,z+1.5),(.1,y,z+1.28)),(1,(-2.35,y-1.1,z+1.52),(.1,y,z+1.36))],1,n)
 def s12(n):
     y=-30;P=world(temple=False,rim=False,az=212,elev=42,near=(0,y+2,12,4200));E.intact(P);z=E.h(0,y);folk('queen',(0,y,z),160,1,'look_up',(1,n));folk('king',(1.2,y+.2,E.h(1.2,y+.2)),200,3,'stand',(1,n));c=B.cam(32,4.6);B.move(c,[(0,(.3,y-3.3,z+1.3),(.6,y+3,z+2.2)),(1,(.1,y-4.6,z+1.2),(.8,y+7,z+4.2))],1,n)
 def s13(n):
-    B.day(46,150,5,fill=.5);flat();P={'t':TM.build(mat=TM.stone())};K=('shikhara','roof','walls','plinth')
+    B.day(46,150,5,fill=.5);meadow();P={'t':TM.build(mat=TM.stone())};K=('shikhara','roof','walls','plinth')
     for k in P['t']:P['t'][k].hide_render=k not in K
     clip_grow([P['t'][k] for k in K],.2,31.5,1,int(n*.86));s=scaffold(30,31,49,40);clip_grow([s],3,33,1,int(n*.86));c=B.cam(26);B.move(c,[(0,(-52,-26,20),(0,40,8)),(1,(-58,-20,34),(0,42,18))],1,n)
 def s14(n):
