@@ -10,9 +10,10 @@ Z=m.get('tempo',1);ch=[[[w,a/Z,b/Z] for w,a,b in c] for c in ch]
 for k in('duration','turn','hook_end'):m[k]=round(m[k]/Z,2)
 m['shots']=[x/Z for x in m['shots']];m['blackouts']=[[a/Z,b/Z] for a,b in m['blackouts']]
 words=[w for c in ch for w in c];D=m['duration']
-g('1.1 length 25-60 s',25<=D<=60,f'{D}s')
+X=m.get('format')=='explain'
+g('1.1 length '+('75-118 s' if X else '25-60 s'),75<=D<=118 if X else 25<=D<=60,f'{D}s')
 first=[w for w in words if w[2]<=m['hook_end']+.01];g('1.2 hook <=12 words, done by 4.5 s',len(first)<=12 and first[-1][0][-1]=='।' and m['hook_end']<=4.5,f"{len(first)} words, {m['hook_end']}s")
-g('1.3 turn at 35-60%',.35<=m['turn']/D<=.6,f"{m['turn']/D:.0%}")
+X or g('1.3 turn at 35-60%',.35<=m['turn']/D<=.6,f"{m['turn']/D:.0%}")
 g('1.4 sources and claim labels',len(m['sources'])>=2 and all(c['status'] in('documented','estimate','theory','legend') for c in m['claims']),f"{len(m['sources'])} sources, {len(m['claims'])} claims")
 sh=np.diff(m['shots']);g('4.4 no shot over 4.5 s',sh.max()<=4.5 and abs(m['shots'][-1]-D)<.02,f'longest {sh.max():.2f}s of {len(sh)}')
 g('5.3 captions <=4 words',max(map(len,ch))<=4)
@@ -27,6 +28,10 @@ for a in A:
     a=a.astype(float)/255;mx=a.max(2);sat=np.where(mx>0,(mx-a.min(2))/np.maximum(mx,1e-6),0)
     neon.append(((sat>.85)&(mx>.85)).mean());lum.append(mx.mean());lin=np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4);L=lin@[.2126,.7152,.0722]
     S.append(L.reshape(6,40,5,27).mean((1,3)));mot.append(1 if prev is None else np.abs(a-prev).max(2).mean());prev=a
+near=np.mean([(a.max(2)<51).mean() for a in A]);col=[]
+for a in A[::24]:
+    q=a.reshape(-1,3).astype(float)/255;mx=q.max(1);c=mx-q.min(1);k=(mx>.2)&(c>.22*mx);col.append(k.mean())
+if X:g('3.4 not dark, colourful (explain films)',near<.2 and np.mean(col)>.4,f'near-black {near:.0%}, colour {np.mean(col):.0%}')
 g('3.1 no neon (<2%)',max(neon)<.02,f'max {max(neon):.2%}')
 br=[l for i,l in enumerate(lum) if not bl(i/24)];g('3.2 brightness 4-75%',min(br)>.04 and max(br)<.75,f'{min(br):.0%}-{max(br):.0%}')
 run=mr=0
