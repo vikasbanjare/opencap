@@ -21,7 +21,7 @@ class Op:
         if s.m=='i':return -_smin(-F,-d,s.k)
         return F+d
 def _bb(ps,r,k):
-    ps=np.array(ps);e=r+max(.03,k*1.6);return ps.min(0)-e,ps.max(0)+e
+    ps=np.array(ps);e=r+k+.035;return ps.min(0)-e,ps.max(0)+e
 def cap(a,b,r1,r2=None,k=.02,m='u'):
     r2=r1 if r2 is None else r2;a=[float(q) for q in a];b=[float(q) for q in b];d=[b[i]-a[i] for i in range(3)];L=sum(q*q for q in d)+1e-12
     def fn(X,Y,Z):
@@ -322,12 +322,13 @@ def skinparts(s,L,lod=0):
         for up_,bn in((1,'lidU'),(-1,'lidD')):
             shp=np.clip(1-u*u,0,1)**.62;ed=np.radians(((28.+3*fem)*op if up_>0 else -17.5)*shp+np.clip(3.5*u*sg,-4,5)*(1 if up_>0 else .7)-1.);rows=[];rr=[];cr=[]
             lash=rgb('#140a08') if fem else sk*.32
-            prof=[(0,1.004,1),(0,1.075,1),(.05,1.095,.9),(.13,1.10,.15),(.3,1.11,0),(.55,1.12,0),(.8,1.12,0),(1,1.10,0)] if not lod else [(0,1.0,1),(0,1.09,1),(.3,1.11,0),(1,1.1,0)]
+            prof=[(0,1.004,1),(0,1.075,1),(.05,1.095,.9),(.13,1.103,.15),(.22,1.108,0),(.32,1.11,0),(.45,1.11,0),(.6,1.107,0),(.8,1.095,0),(1,1.066,0)] if not lod else [(0,1.0,1),(0,1.09,1),(.25,1.12,0),(.5,1.14,0),(.75,1.14,0),(1,1.1,0)]
             for t,r,dk in prof:
-                el=ed+(np.radians(128 if up_>0 else -100)-ed)*t;rows.append(np.stack([np.sin(az)*np.cos(el),-np.cos(az)*np.cos(el),np.sin(el)],1)*(s.er*r));cr.append(np.tile(sk*np.array([.86,.74,.70])*(1-dk*(.8 if up_>0 else .3))+lash*dk*(.8 if up_>0 else .3),(na,1)))
+                el=ed+(np.radians(76 if up_>0 else -100)-ed)*t;rows.append(np.stack([np.sin(az)*np.cos(el),-np.cos(az)*np.cos(el),np.sin(el)],1)*(s.er*r));cr.append(np.tile(sk*np.array([.86,.74,.70])*(1-dk*(.8 if up_>0 else .3))+lash*dk*(.8 if up_>0 else .3),(na,1)))
             vv=np.concatenate(rows)+e;m=len(rows);i=np.arange(m-1)[:,None]*na;j=np.arange(na-1)[None,:];ff=np.stack(np.broadcast_arrays(i+j,i+j+1,i+na+j+1,i+na+j),-1).reshape(-1,4)
             if (up_<0)!=(sg<0):ff=ff[:,::-1]
             out.append(Part(vv,ff,SKIN,np.concatenate(cr),s.one(len(vv),bn+S)))
+        nt=9 if not lod else 5;t=np.radians(np.linspace(.5,96,nt))[:,None];a=np.arange(n)[None,:]*2*np.pi/n;q=np.stack(np.broadcast_arrays(np.sin(t)*np.cos(a),np.sin(t)*np.sin(a),np.cos(t)),-1).reshape(-1,3)@np.array(Matrix.Rotation(rad(-45),3,'X')).T;i=np.arange(nt-1)[:,None]*n;j=np.arange(n)[None,:];ff=np.stack(np.broadcast_arrays(i+j,i+n+j,i+n+(j+1)%n,i+(j+1)%n),-1).reshape(-1,4);out.append(Part(q*s.er*1.078+e,ff,SKIN,sk*np.array([.86,.74,.70]),s.one(len(q),'lidU'+S)))      # the lid's hidden half: no white above it when the eye shuts
         for aa,ee,rr in((-20,17,.0027),(16,-13,.0013)):
             aa,ee=rad(aa),rad(ee);d=np.array([math.sin(aa)*math.cos(ee),-math.cos(aa)*math.cos(ee),math.sin(ee)]);vv,ff=sph(e+d*s.er*1.0,(rr,rr*.35,rr),10,6,V(d).to_track_quat('-Y','Z').to_matrix());out.append(Part(vv,ff,EYE,(1,1,1),s.one(len(vv),'head')))
     if not lod:                                      # teeth
@@ -543,9 +544,10 @@ def dress(kind,s,L,body,ops,lod):
     def band(o,col,edge=None,lo=(-.27,-.24,.80),hi=(.27,.24,1.50),q=None,hw=0):
         cf=(lambda v:mix(np.tile(rgb(col),(len(v),1)),rgb(edge),ss(np.abs(q(v)),hw-.017,hw-.009))) if edge else col;return add(o,A3(*lo),A3(*hi),CLOTH,cf,tW,h=.0046)
     def sashes(col,z0=1.0,hw=.042,tl=True,edge=None):
-        o,lo,hi=sash(s,z0,hw,seed=sd);add(o,lo,hi,CLOTH,col,lambda v,f:s.weights(v,f,it=8,soft=.03,only=('hips','spine')),h=.0045)
+        o,lo,hi=sash(s,z0,hw,seed=sd);belt=add(o,lo,hi,CLOTH,col,lambda v,f:s.weights(v,f,it=8,soft=.03,only=('hips','spine')),h=.0045)
         if tl:
-            k,q=sph((-.075,-.142*b,z0-.004),(.026,.018,.024),14,10);out.append(Part(k,q,CLOTH,rgb(col)*.95,s.one(len(k),'hips')));out.append(tail(s,rgb(col),seed=sd,edge=rgb(edge) if edge else None));out.append(tail(s,rgb(col)*.86,x0=-.055,w=.028,L=.27,seed=sd+2))
+            kn=belt.v[(np.abs(belt.v[:,0]+.075)<.012)&(np.abs(belt.v[:,2]-z0)<.02)&(belt.v[:,1]<0)][:,1].min()-.006;kW=nearW(s,np.array([[-.075,kn,z0]],np.float32),belt.v,belt.W);k,q=sph((-.075,kn,z0-.004),(.026,.020,.024),14,10);out.append(Part(k,q,CLOTH,rgb(col)*.95,np.repeat(kW,len(k),0)))
+            for T_ in(tail(s,rgb(col),seed=sd,edge=rgb(edge) if edge else None),tail(s,rgb(col)*.86,x0=-.055,w=.028,L=.27,seed=sd+2)):h_=T_.W[:,s.ix['hips']].copy();T_.W[:,s.ix['hips']]=0;T_.W+=h_[:,None]*kW;out.append(T_)      # knot and ends move with the belt
     def dh(hem,r2,r3,col,border=None,amp=1.,r1=.108):
         o,lo,hi=legcloth(s,hem,r2,r3,amp,sd,r1=r1);cf=(lambda v:mix(np.tile(rgb(col),(len(v),1)),rgb(border),((v[:,2]<hem+.028)|((lambda w:(np.abs(v[:,0])>w*.84)&(np.abs(v[:,0])<w*1.12))(.05*(.62+.55*np.clip((.99-v[:,2])/(.99-max(hem+.07,.30)),0,1)))&(v[:,1]<-.108)&(v[:,2]<.95)))*1.)) if border else col;add(o,lo,hi,CLOTH,cf,lambda v,f:dhotiW(s,v,f),h=.0066)
     if kind in('worker','villager_man'):
@@ -670,13 +672,13 @@ def _lathe(pr,n=14,mat=WOOD,col='#8a5a2c',ax='z',c=(0,0,0),sq=(1,1)):
 def _gripM(P,S,ft=None):
     """tool space: z = shaft towards the thumb side, x = the way the fingers point"""
     s=P.s;x=1 if S=='L' else -1;mr=lambda p:V((p[0]*x,p[1],p[2]));t=mr(s.ht);f=mr(s.hf);y=t.cross(f);M=Matrix((f,y,t)).transposed().to_4x4();M.translation=mr(s.grip-s.wr);return M
-HSG=1.
-HAM_L,CHI_L,HAM_R=.225,.40,rad(52)
+HAM_L,CHI_L,CHS_L,HAM_R=.225,.40,.265,rad(52)
 def tool(P,name,S='R'):
     if name in P.tools:return P.tools[name]
     if name=='hammer':p=[_lathe([(.0125,-.085),(.0145,-.07),(.0125,0),(.0115,.1),(.0125,.235),(.010,.24)]),_lathe([(.021,-.062),(.026,-.056),(.026,-.034),(.019,-.024),(.022,0),(.019,.024),(.026,.034),(.026,.056),(.021,.062)],16,STEEL,ax='x',c=(0,0,HAM_L))]
     if name=='tapper':p=[_lathe([(.0085,-.07),(.010,-.06),(.0085,0),(.0075,.2),(.007,.205)]),_lathe([(.010,-.036),(.0135,-.032),(.0135,-.016),(.010,-.008),(.010,.008),(.0135,.016),(.0135,.032),(.010,.036)],14,STEEL,ax='x',c=(0,0,.19))]
     if name=='chisel':p=[_lathe([(.0125,.115),(.0175,.110),(.0155,.098),(.0130,.08),(.0125,-.19),(.0135,-.235),(.013,-.25)],12,STEEL),_lathe([(.0135,-.248),(.0160,-.26),(.0175,-.283),(.0175,-.285)],12,STEEL,sq=(.25,1.2))]
+    if name=='chisel_short':p=[_lathe([(.0125,.105),(.0170,.100),(.0150,.088),(.0125,.07),(.0120,-.08),(.0130,-.115),(.0125,-.125)],12,STEEL),_lathe([(.0130,-.123),(.0155,-.135),(.0170,-.158),(.0170,-.16)],12,STEEL,sq=(.25,1.2))]
     if name=='pick':
         x=np.linspace(-1,1,15);C=np.stack([x*.25,0*x,.60-.055*x*x],1);v,f=tubes(C[None],(.0215*(1-.75*np.abs(x)**2.2)+.002)[None],10,up=(0,1,0));p=[_lathe([(.0135,-.42),(.0165,-.41),(.0145,-.37),(.0145,0),(.0140,.4),(.0165,.58),(.0165,.645),(.012,.65)]),Part(v,f,STEEL,(.5,.5,.5)),_lathe([(.026,-.028),(.029,-.02),(.029,.02),(.026,.028)],14,STEEL,ax='z',c=(0,0,.60))]
     if name=='basket':
@@ -943,21 +945,44 @@ def _fitlean(P,need,lo,hi,**k):
     a=lo
     while a<hi and not need(_kneel(P,a,**k)):a+=2.5
     return a
+def _strike(p,top,c,u,a0,a1,s1,h1,bulge,pole):
+    """right arm and hammer. u=0: the hammer face sits exactly on `top`, striking along c, shaft along a0 (hand to head). u=1: hand at h1, shaft along a1, face towards s1. bulge pushes the middle of the swing clear of the body"""
+    a0=a0-c*(a0.dot(c)/c.dot(c));A=_fr(a0,c).to_quaternion();Z=_fr(a1,s1).to_quaternion();Z=-Z if A.dot(Z)<0 else Z;k=max(0,min(1,u));M=A.slerp(Z,k).to_matrix();a=M.col[0].copy();sd=M.col[1].copy();h0=top-c*.062-_fr(a0,c).col[0]*HAM_L;hand=h0.lerp(h1,1-(1-k)**LEAD)+bulge*math.sin(math.pi*k)
+    Q=p.handq('R',a,Quaternion(a,-HAM_R)@sd);p.arm('R',p.gripwr('R',hand,Q),Q,pole);p.curl('R',.92,thumb=.75)
+LEAD=1.4       # the hand moves out before the hammer turns up
+def _beat(every):
+    """hammer curve u(t) and push curve j(t) of one blow: lift, short wait, fast drop, two frames on the chisel, rebound"""
+    hit=int(every*.62);e=every/16;return hit,curve([(0,.50),(3*e,.90),(5*e,1.0),(7.2*e,1.0),(8.6*e,.55),(hit,0),(hit+1,0),(hit+3*e,.13),(every,.50)]),curve([(0,0),(hit,0),(hit+1,1),(hit+2.5*e,.3),(hit+4.5*e,0),(every,0)])
 def chisel(P,f0,f1,work=(0.,-.48,0.),every=16):
     """kneel and carve: hammer in the right hand, chisel in the left. work = where the chisel meets the rock, in P's own space (metres, before root scale). Returns the frames of the blows; P.touch = work point in P.root space."""
-    tool(P,'hammer','R');tool(P,'chisel','L');w=V(work)/P.h;P.touch=V(work);n=f1-f0+1;c=V((-.10,-.34,-.93)).normalized();s=P.s;top0=w-c*CHI_L;reach=(s.el-s.sh).length+(s.wr-s.el).length;tipoff=.285
+    tool(P,'hammer','R');tool(P,'chisel','L');w=V(work)/P.h;P.touch=V(work);n=f1-f0+1;c=V((-.10,-.34,-.93)).normalized();s=P.s;reach=(s.el-s.sh).length+(s.wr-s.el).length;tipoff=.285
     gl=w-c*tipoff;qf=lambda p:p.handq('L',-c,V((-.80,-.62,0)))
-    lean=_fitlean(P,lambda p:(p.gripwr('L',gl,qf(p))-p.g('uparmL')[1]).length<reach*.93,18,80);hit=int(every*.62)
-    e=every/16;q=curve([(0,.34),(3*e,.86),(5*e,1.0),(7*e,1.05),(8.5*e,.62),(hit,0),(hit+1.2*e,.10),(hit+2.6*e,.09),(every,.34)]);jolt=curve([(0,0),(hit-1,0),(hit,1),(hit+2*e,.25),(hit+4*e,0),(every,0)]);bl=_blinks(P,n);ps=[];hits=[]
-    a0=V((.93,-.18,.08));a0=(a0-c*a0.dot(c)).normalized();ax=a0.cross(-c).normalized();br=max(1,round(n/60))
+    lean=_fitlean(P,lambda p:(p.gripwr('L',gl,qf(p))-p.g('uparmL')[1]).length<reach*.955,18,80);hit,q,jolt=_beat(every)
+    bl=_blinks(P,n);ps=[];hits=[];a0=V((.90,-.30,.02));br=max(1,round(n/60))
+    r=_kneel(P,lean);r.add('chest',Rz(3));h1=r.g('uparmR')[1]+V((-.235,-.135,.075))
     for i in range(n):
         t=i%every;u=q(t);j=jolt(t);T=2*math.pi*i/max(1,n-1)
         if t==hit:hits.append(f0+i)
-        p=_kneel(P,lean+2.6*j-2.2*u+.6*math.sin(T*br),sway=.004*math.sin(T*max(1,br//2)));p.add('chest',Rz(-7*u+3),Ry(-3.*u));p.add('spine',Rz(-3*u))
+        p=_kneel(P,lean+2.2*j-1.5*u+.6*math.sin(T*br),sway=.004*math.sin(T*max(1,br//2)));p.add('chest',Rz(-5*u+3),Ry(-3.*u));p.add('spine',Rz(-3*u))
         cj=c*(.006*j);wob=Rx(1.2*math.sin(T*2))@Ry(1.5*math.sin(T*3));cc=wob@c;g=w-cc*tipoff+cj;Q=p.handq('L',-cc,V((-.80,-.62,0)));p.arm('L',p.gripwr('L',g,Q),Q,V((.9,.35,-.05)));p.curl('L',.93,thumb=.75)
-        R=Quaternion(ax,rad(82*u));a=R@a0;sd=R@c;top=w-cc*CHI_L+cj;hd=(top-c*.062);hand=(top-c*.062)-a0*HAM_L+V((-.075,.085,.235))*u;Q=p.handq('R',a,Quaternion(a,-HAM_R*HSG)@sd);p.arm('R',p.gripwr('R',hand,Q),Q,V((-.55,.85,-.2)));p.curl('R',.92,thumb=.75)
-        p.look(w+V((0,0,.12)),.70);p.add('head',Rx(1.6*j));p.face(max(bl[i],.45*j),0,-9,brow=-3);ps.append(p)
+        _strike(p,w-cc*CHI_L+cj,cc,u,a0,V((-.30,.05,.95)),V((.30,-.93,.10)),h1,V((-.15,-.02,-.11)),V((-.65,.75,-.35)))
+        p.look(w+V((0,0,.16)),.52);p.add('head',Rx(1.4*j));p.face(max(bl[i],.45*j),0,-9,brow=-3);ps.append(p)
     _show(P,f0,('hammer','chisel'));_apply(P,f0,ps);return hits
+def chisel_wall(P,f0,f1,work=(0.,-.55,1.25),every=16):
+    """stand and carve a wall in front. work = where the chisel meets the wall, in P's own space; the wall's face is the plane y = work y. Returns the frames of the blows; P.touch as in chisel()"""
+    tool(P,'hammer','R');tool(P,'chisel_short','L');w=V(work)/P.h;P.touch=V(work);n=f1-f0+1;c=V((.66,-.66,-.30)).normalized();s=P.s;tipoff=.16;hit,q,jolt=_beat(every);bl=_blinks(P,n);ps=[];hits=[];br=max(1,round(n/60))
+    a0=V((.12,-.18,.96));f_=V((-.55,-.75,.25));dz=w.z-1.25
+    def base(u,j,T):
+        p=Pose(P);p.loc=p.J['hips']+V((-.015,-.045+.01*math.sin(T*br)*.3,-.035-min(0,dz)*-.12));p.set('hips',Rx(5-8*dz),Rz(-12));p.set('spine',Rx(5+1.2*j-1.*u-9*dz),Rz(-8-3*u));p.set('chest',Rx(3+.8*math.sin(T*br)-6*dz),Rz(-7-4*u))
+        p.leg('L',V((.13,-.17,p.J['footL'].z)),Rz(6),V((.15,-1,0)));p.leg('R',V((-.13,.13,p.J['footR'].z)),Rz(-24),V((-.35,-1,0)));return p
+    h1=base(0,0,0).g('uparmR')[1]+V((-.27,-.12,.02))
+    for i in range(n):
+        t=i%every;u=q(t);j=jolt(t);T=2*math.pi*i/max(1,n-1)
+        if t==hit:hits.append(f0+i)
+        p=base(u,j,T);cj=c*(.005*j);cc=Rx(1.0*math.sin(T*2))@Rz(1.2*math.sin(T*3))@c;g=w-cc*tipoff+cj;Q=p.handq('L',-cc,f_);p.arm('L',p.gripwr('L',g,Q),Q,V((.6,.25,-1.)));p.curl('L',.93,thumb=.75)
+        _strike(p,w-cc*CHS_L+cj,cc,u,a0,V((-.45,.12,.88)),V((.75,-.62,.10)),h1,V((-.03,-.02,0)),V((-.45,.55,-1.)))
+        p.look(w,.85);p.add('head',Rx(1.2*j));p.face(max(bl[i],.4*j),0,-3,brow=-3);ps.append(p)
+    _show(P,f0,('hammer','chisel_short'));_apply(P,f0,ps);return hits
 def listen_rock(P,f0,f1,z=.42):
     """kneel at a rock whose top is z metres high, ear on the stone, tapping with a small hammer. Returns tap frames; P.touch = where the ear meets the rock (P.root space). Put the rock's near edge about 0.25 m in front of P."""
     tool(P,'tapper','R');zr=z/P.h;n=f1-f0+1;s=P.s;per=48;taps=(10,18,26);u=V((-.30,-.95,.12)).normalized();lf=V((.0,.0,-1.));lf=(lf-u*lf.dot(u)).normalized();Hq=(Matrix((lf,-(lf.cross(u)),u)).transposed()).to_quaternion();ear=V((.105*P.look['hs'],.012,s.J['head'].z+.105))-s.J['head']
@@ -1049,13 +1074,13 @@ def sit(P,f0,f1,seat=0.):
         for S,x in SD:k=p.g('thigh'+S)[1].lerp(p.g('shin'+S)[1],.66);Q=p.handq(S,V((-x*.85,-.35,.10)),V((-x*.18,-.90,-.30)));p.arm(S,k+V((x*.004,.085,.150+.002*b)),Q,V((x*.85,.6,-.3)));p.curl(S,.20,thumb=.1)
         p.face(bl[i],2*sw,0);ps.append(p)
     _show(P,f0,());_apply(P,f0,ps)
-ANIM=dict(walk=walk,carry=carry,chisel=chisel,dig=dig,stand=stand,talk=talk,sit=sit,listen_rock=listen_rock,look_up=look_up)
+ANIM=dict(walk=walk,carry=carry,chisel=chisel,chisel_wall=chisel_wall,dig=dig,stand=stand,talk=talk,sit=sit,listen_rock=listen_rock,look_up=look_up)
 # =====================================================================  many people far away
 def crowd(n,kinds,points,anim='stand',seed=0,f0=1,f1=240,face=None,variants=8,scale=1.):
     """n far-away people as instances of a few light, really moving people.
     points: list of (x,y,z) or (x,y,z,yaw), or paths [[(x,y,z),...],...] for walk and carry (they then move along them, back to the start when done).
     anim: one name or a list ('chisel','dig','carry','walk','stand','talk','sit'). face: world point everybody turns to. Returns the list of empties."""
-    r=random.Random(seed);kinds=[kinds] if isinstance(kinds,str) else list(kinds);an=[anim] if isinstance(anim,str) else list(anim);protos=[];combo=[(k,a) for a in an for k in kinds];m=max(variants,len(combo));per=dict(chisel=48,dig=40,walk=52,carry=52).get
+    r=random.Random(seed);kinds=[kinds] if isinstance(kinds,str) else list(kinds);an=[anim] if isinstance(anim,str) else list(anim);protos=[];combo=[(k,a) for a in an for k in kinds];m=max(variants,len(combo));per=dict(chisel=48,chisel_wall=48,dig=40,walk=52,carry=52).get
     for i in range(m):
         k,a=combo[i%len(combo)];c=bpy.data.collections.new(f'crowd{seed}_{i}');P=person(k,seed*100+i,lod=1,col=c);L=per(a) or 96;L=min(L,max(12,f1-f0+60));off=r.randrange(L);ANIM[a](P,1,1+L)
         for fc in _chan(P.arm).fcurves:fc.modifiers.new('CYCLES')
