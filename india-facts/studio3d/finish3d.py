@@ -35,6 +35,9 @@ def work(k,n,out):
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path=CH,headless=True);g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto(f'http://127.0.0.1:{srv.server_port}/engine/index.html?ep={ep}');g.wait_for_function('window.ready',timeout=60000)
         js='async t=>[await jpg(t),JSON.parse(JSON.stringify(boxes))]'
+        c3=json.load(open(W+'covers.json')).get(ep)
+        if out in('look','bg') and isinstance(c3,dict):
+            os.makedirs(W+'covers',exist_ok=True);open(W+f'covers/{ep}.jpg','wb').write(base64.b64decode(g.evaluate('([t,L,s])=>cover(t,L,s)',[c3['t'],c3['lines'],c3.get('small','')]).split(',')[1]))
         if out=='look':
             os.makedirs(O+'look',exist_ok=True)
             for t in look:open(O+f'look/{t:06.2f}.jpg','wb').write(base64.b64decode(g.evaluate(js,t)[0].split(',')[1]))
