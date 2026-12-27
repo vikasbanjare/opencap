@@ -19,7 +19,8 @@ sh=np.diff(m['shots']);g('4.4 no shot over 4.5 s',sh.max()<=4.5 and abs(m['shots
 g('5.3 captions <=4 words',max(map(len,ch))<=4)
 F=sorted(glob.glob(O+'frames/*.jpg'));g('7.1 frame count',abs(len(F)-D*24)<=1.5,str(len(F)))
 bl=lambda t:any(a<=t<=b for a,b in m['blackouts'])
-from multiprocessing import Pool
+from multiprocessing import get_context  # fork: on a Mac the default start method would run this whole file again in every helper
+Pool=get_context('fork').Pool
 def load(f):
     im=Image.open(f);im.draft('RGB',(270,480));return np.asarray(im.convert('RGB').resize((135,240),Image.BOX))
 neon=[];lum=[];mot=[];S=[];prev=None
