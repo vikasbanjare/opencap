@@ -49,7 +49,7 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 | Pamban Bridge | scheduled 31 December, 6 pm, both |
 | Dholavira | scheduled 1 January, 6 pm, both |
 | Thanjavur | scheduled 2 January, 6 pm, both; its YouTube thumbnail still has to be set (daily limit, after 1:30 pm on 29 December: `ytcover.py`) |
-| Ramappa | rendering; thumbnail done; for 3 January |
+| Ramappa | 3 January, 6 pm: scheduled on Instagram; YouTube upload on 29 December after 1:30 pm (daily limit) |
 | Imambara | scenes being built; for 4 January |
 | Nain Singh Rawat | voice done, scenes being built; first film made from what the numbers taught us |
 | Chand Baori | on hold: needs better sources |
