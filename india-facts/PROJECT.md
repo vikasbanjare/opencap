@@ -43,12 +43,14 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 ## Now (28 December 2026)
 | Film | State |
 |---|---|
-| Kailasa | scheduled 28 December, 6 pm, both |
+| Kailasa | posted 28 December, 6 pm, both |
 | Howrah Bridge | scheduled 29 December, 6 pm, both |
 | Ice stupas | scheduled 30 December, 6 pm, both |
 | Pamban Bridge | scheduled 31 December, 6 pm, both |
-| Dholavira | scenes being built, cut to 89 s; for 1 January, 6 pm |
-| Thanjavur, Imambara, Chand Baori, Ramappa | scripts written, need shortening; Chand Baori needs better sources |
+| Dholavira | scheduled 1 January, 6 pm, both |
+| Ramappa, Thanjavur | voices done, scenes being built; for 2 and 3 January |
+| Imambara | voice done, scenes next |
+| Chand Baori | on hold: needs better sources |
 
 Thumbnails: all 42 shadow films done on YouTube, and all scheduled Reels on Instagram. Reels already posted keep their old covers.
 Compare 3D with shadow films at 24 and 72 hours after posting.
