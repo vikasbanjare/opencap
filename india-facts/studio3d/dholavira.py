@@ -176,11 +176,11 @@ def day(elev=48,az=215,strength=6.2,fill=.42,top='#3f68c4',mid='#aab6e6',low='#f
     """hot clear day over the salt: lavender horizon, thin high cloud"""
     AIR.update(D=13000,col='#e6dae6',e=1.);q=_world(fill);z=q.z;c=q.ramp(z,(0.,low),(.09,'#e2d6ea'),(.26,mid),(.80,top));d=z.max(.03)+.10;u,v=q.x/d,q.y/d
     n=q.noise(q.vec(u*.9+rot,v*.32,1.7),1.5,9,.62,.5);m=n.ss(.50,.74)*cloud*z.ss(.02,.16);c=q.mix(m,c,'#fffaf6');_wset(q,c,(.74,.72,.80,1));return sun(elev,az,strength)
-def storm(elev=44,az=215,strength=2.6,fill=.95,gap=.30,t=0.,speed=None,n=100,glow='#ffe3b4',col=(1,.86,.68)):
+def storm(elev=44,az=215,strength=2.6,fill=.95,gap=.30,t=0.,speed=None,n=100,glow='#ffcf8e',col=(1,.86,.68)):
     """grey-violet monsoon cloud with breaks of light. keys on the world tree: 'gap' (0 closed .. 1 open), 'fill', 'mt' (cloud drift)"""
     AIR.update(D=3200,col='#8d86a4',e=.62);q=_world(fill);z=q.z;g=q.val('gap',gap);mt=q.val('mt',t);d=z.max(.02)+.16;u,v=q.x/d,q.y/d
     a=q.noise(q.vec(u*.55+mt,v*.55,mt*.6),1.25,10,.60,.35);b=q.noise(q.vec(u*1.5+mt*1.7,v*1.5,3.+mt),1.6,8,.62,.6);h_=a*.68+b*.32;c=q.ramp(h_,(.30,'#38334d'),(.42,'#5d5674'),(.52,'#8a81a0'),(.62,'#bdb2c2'),(.74,'#eee0da'))
-    op=(b*.45+a*.55+(z*-.10)).ss(.62-g*.42+.0,.70-g*.36);sky_=q.ramp(z,(0.,'#ffeccd'),(.25,'#f7dcc6'),(.8,'#8ea5da'));c=q.mix(op*g.ss(.02,.25),c,sky_);c=q.mix(z.ss(.13,-.02)*(.35+g*.5),c,glow);_wset(q,c,(.66,.64,.78,1))
+    op=(b*.45+a*.55+(z*-.10)).ss(.62-g*.42+.0,.70-g*.36);sky_=q.ramp(z,(0.,'#ffd79c'),(.14,'#f3bf98'),(.34,'#c3a9c0'),(.8,'#6f88c8'));c=q.mix(op*g.ss(.02,.25),c,sky_);c=q.mix(z.ss(.13,-.02)*(.35+g*.5),c,glow);_wset(q,c,(.66,.64,.78,1))
     if speed:keyval(q.m,'mt',[(1,t),(n,t+speed*n/24)])
     return sun(elev,az,strength,col)
 def skykey(name,ks):keyval(bpy.context.scene.world,name,ks)
@@ -221,6 +221,7 @@ STAGE=[]                                       # extra height functions of a sho
 def isle(x,y):e=rdist(x,y,(-1500,470,-335,1500))+70*fb(x*.006,y*.006,o=4,s=12);return 1-S(e,40,190)
 def hz(x,y):
     x=np.asarray(x,float);y=np.asarray(y,float);z=fall(x,y);out=rdist(x,y,(XA,XB,YA,YB));k=S(out,10,90);z=z+k*(1.3*fb(x*.012,y*.012,o=4,s=5))+.10*fb(x*.3,y*.3,o=3,s=9)*(.3+.7*k);z=z+S(y,480,1150)*24*(.65+.7*fb(x*.0032,y*.0032,o=5,s=31))+S(-x,560,1300)*13*(.6+.7*fb(x*.004+4,y*.004,o=5,s=33))
+    rp=np.clip((y-52)/33.,0,1)*8.*np.where((np.abs(x-8)<3.4)&(y<86.5)&(y>50),1,0);z=z+np.where(inr(x,y,CAS),0,rp)
     d=np.minimum(sdist(x,y,'N'),sdist(x,y,'S')+0*x);z=z-(2.3+.2*fb(x*.08,y*.08,o=2,s=3))*(1-S(d,4.,10.));m=isle(x,y);z=SALT+(z-SALT)*m+(1-m)*.05*fb(x*.05,y*.05,o=3,s=8)
     z=z+8.*np.where(inr(x,y,CAS),1,0)+4.*np.where(inr(x,y,BAI),1,0)
     for r in RES.values():z=np.where(inr(x,y,r,2.6),np.minimum(z,fall(np.clip(x,r[0],r[1]),np.clip(y,r[2],r[3]))-r[4]-1.2),z)
@@ -268,11 +269,12 @@ def tankwater(name='tank',scale=1.,rain=0.,deep=WAT[0],mid=WAT[1],sky_='#2f7f80'
     l=s.node('ShaderNodeLayerWeight');l.inputs[0].default_value=.5;f=N(s.nt,l.outputs['Facing']);c=s.ramp(f*.75+a*.35,(.12,deep),(.62,mid),(1.,sky_));c=s.mix(rg*.55,c,WAT[2]);s.set(Base_Color=c,Roughness=.07+rn*.05,Specular_IOR_Level=.28)
     if alpha<1:s.set(Alpha=f*(1-alpha)+alpha)
     s.bump(a*.6+b*.35+rg*1.2,.5,.05);return s.done()
-def flowmat(name='flow',scale=1.,foam=.5,cols=WAT,emit=0.,soft=.6,alpha=1.,solid=False):
+def flowmat(name='flow',scale=1.,foam=.5,cols=WAT,emit=0.,soft=.6,alpha=1.,solid=False,edge=0.):
     """running water on a ribbon: keyval 't' (metres run) and 'front' (how far it has come)"""
     if name in B._M:return B._M[name]
     s=Sh(name);u=s.attr('u');v=s.attr('v');t=s.val('t',0.);fr=s.val('front',1e5);tl=s.val('tail',-1e5);a=(u-t)*scale;p=s.vec(a,v*1.3*scale,t*.25);n1=s.noise(p,1.5,5,.6,.8);n2=s.noise(s.vec(a*.45,v*2.6*scale,t*.4),2.6,6,.65,1.);fm=(n2+v.abs()*.10).ss(.57,.70)*foam;c=s.ramp(n1,(.30,cols[0]),(.68,cols[1]));c=s.mix(fm,c,cols[2]);head=((fr-u).abs()/soft).ss(1.,.0)*.8;c=s.mix(head,c,cols[2]);w=(n2-.5)*soft;s.set(Base_Color=c,Roughness=.09+fm*.4,Specular_IOR_Level=.4)
-    if not solid:s.set(Alpha=(u+w).lt(fr)*(u-w).gt(tl)*alpha)
+    if edge:s.set(Alpha=(u+w).lt(fr)*((1.-v.abs())*1.4+(n2-.5)*2.2-u/edge).gt(.22))
+    elif not solid:s.set(Alpha=(u+w).lt(fr)*(u-w).gt(tl)*alpha)
     if emit:s.set(Emission_Color=c,Emission_Strength=emit)
     s.bump(n1+n2*.7,.5,.05/scale);return s.done()
 def run(m,n,speed=1.6,f0=1):keyval(m,'t',[(f0,0),(f0+n,speed*n/24)])
@@ -440,7 +442,7 @@ def city(live=True,walls=True,dens=1.,castle=True,sfx=''):
     if castle is True:n+=quarter(big,r,(CAS[0]+6,CAS[1]-6,CAS[2]+5,CAS[3]-4),G['castle'],street=8.);n+=quarter(pr,r,(BAI[0]+5,BAI[1]-5,BAI[2]+5,BAI[3]-4),G['castle'],street=150.)
     print('HOUSES',n)
     if not walls:return G
-    def ring_(rc,H_,wt,wb,par,gates=(),tw=38,**k):
+    def ring_(rc,H_,wt,wb,par,gates=(),tw=38,lt=.62,**k):
         x0,x1,y0,y1=rc;c=[(x0,y0),(x1,y0),(x1,y1),(x0,y1),(x0,y0)]
         for i in range(4):
             a,b=c[i],c[i+1];L=math.dist(a,b);cut=sorted(u for s_,u in gates if s_==i);u0=0.;d=((b[0]-a[0])/L,(b[1]-a[1])/L);P=lambda u:(a[0]+d[0]*u,a[1]+d[1]*u)
@@ -451,7 +453,7 @@ def city(live=True,walls=True,dens=1.,castle=True,sfx=''):
                     for s_ in(-1,1):
                         o=tower(*P(u+s_*6.2),7.2 if d[0] else wb+2.2,wb+2.2 if d[0] else 7.2,(H_+2.2)*q,st);o.parent=par
                     if live:
-                        x,y=P(u);z=float(fall(x,y));o=B.mesh('lintel',*B.box(x,y,z+H_*.62,6.4 if d[0] else wt+1,wt+1 if d[0] else 6.4,.5),wood());o.parent=par;o=B.mesh('lintelw',*B.box(x,y,z+H_*.62+.5,6.4 if d[0] else wt+.4,wt+.4 if d[0] else 6.4,H_*.38+.4),st);o.parent=par
+                        x,y=P(u);z=float(fall(x,y));o=B.mesh('lintel',*B.box(x,y,z+H_*lt,6.4 if d[0] else wt+1,wt+1 if d[0] else 6.4,.5),wood());o.parent=par;o=B.mesh('lintelw',*B.box(x,y,z+H_*lt+.5,6.4 if d[0] else wt+.4,wt+.4 if d[0] else 6.4,H_*(1-lt)+.4),st);o.parent=par
                     u0=u+2.6
             if tw:
                 m=int(L/tw)
@@ -459,7 +461,7 @@ def city(live=True,walls=True,dens=1.,castle=True,sfx=''):
                     u=j*L/m
                     if all(abs(u-g)>14 for g in cut):o=tower(*P(u),wb*1.5,wb*1.5,(H_+.8)*q,st,.88);o.parent=par
     ring_((XA,XB,YA,YB),8.5,5.2,9.,G['outer'],[(0,400.),(1,330.),(3,300.)],52);ring_(MID,6.2,3.4,5.6,G['middle'],[(0,STREET-MID[0]),(2,MID[1]-STREET)],0);ring_(LOWT,4.6,2.6,4.,G['lower'],[(0,109.),(1,150.)],0)
-    if castle:ring_(CAS,16.6,5.,11.1,G['castle'],[(0,70.)],34);ring_(BAI,11.6,4.,7.,G['castle'],[(0,58.)],40)
+    if castle:ring_(CAS,16.6,5.,11.1,G['castle'],[(0,70.)],34,.78);live and [setattr(B.mesh('rampw',*B.box(8+s*3.9,69,float(fall(8,69))-1.5,1.0,33,3.),st),'parent',G['castle']) for s in(-1,1)];ring_(BAI,11.6,4.,7.,G['castle'],[(0,58.)],40)
     return G
 # =====================================================================  reservoirs
 def notch(a,b):
@@ -499,10 +501,10 @@ def spill(a,b,n,ks=None,speed=5.,w=2.6,mat=None,drop=.75):
         e=V((-d.y,d.x,0))*s_*(w/2+.25)
         for a_,b_,z_ in((P,M,za),(M,Q,zb)):c=(a_+b_)/2+e;k.add(B.xf(B.box(0,0,0,(b_-a_).length,.42,1.4),(c.x,c.y,z_-1.18),an),st)
     k.build('kerb');return o,m,L
-def dam(k,x,L=46,H_=3.2,w=9.,mat=None,open_=0.,name='dam'):
+def dam(k,x,L=46,H_=3.2,w=9.,mat=None,face=False,name='dam'):
     """low plain bank of earth and rubble across a stream at x. open_ = width of the gap still left in the middle"""
     p=stream(k);i=int(np.argmin(abs(p[:,0]-x)));c=p[i];t=p[min(i+2,len(p)-1)]-p[i-2];t/=np.linalg.norm(t);nr=np.array([-t[1],t[0]]);nu,nv=160,26;u=np.linspace(-L/2,L/2,nu);v=np.linspace(-1,1,nv);U,Vv=np.meshgrid(u,v);X=c[0]+nr[0]*U+t[0]*Vv*w;Y=c[1]+nr[1]*U+t[1]*Vv*w;zt=float(np.mean(fall(*c)))+H_-1.6
-    Z=zt-np.maximum(np.abs(Vv)-.28,0)*w*.62+.16*fb(X*1.1,Y*1.1,o=4,s=4)+.08*fb(X*4,Y*4,o=3,s=6);o=fastmesh(name,np.stack([X,Y,Z],-1).reshape(-1,3),gridf(nu,nv)[:,::-1],mat or B.ground('damearth',('#8a5c36','#b98650','#d9ad74'),.7,1.,.12));return o,V((c[0],c[1],zt)),V((t[0],t[1],0)),V((nr[0],nr[1],0))
+    Z=zt-np.maximum(np.abs(Vv)-.28,0)*w*.62+.16*fb(X*1.1,Y*1.1,o=4,s=4)+.08*fb(X*4,Y*4,o=3,s=6);Z=np.where(face&(Vv*w>2.35),Z-6.,Z);o=fastmesh(name,np.stack([X,Y,Z],-1).reshape(-1,3),gridf(nu,nv)[:,::-1],mat or B.ground('damearth',('#8a5c36','#b98650','#d9ad74'),.7,1.,.12));return o,V((c[0],c[1],zt)),V((t[0],t[1],0)),V((nr[0],nr[1],0))
 def flood(k,n,w=9.,speed=5.,x0=-1500,x1=1000,ks=None,name='flood',mat=None,lift=1.25,scale=.35,foam=.8):
     """water in a stream bed; ks=[(frame,x of the front)]"""
     p=stream(k);p=p[(p[:,0]>=x0)&(p[:,0]<=x1)];q=np.array([p[0]]+[p[i] for i in range(1,len(p))]);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(q,axis=0),axis=1))];u=np.linspace(0,d[-1],max(8,int(d[-1]/4)));X=np.interp(u,d,q[:,0]);Y=np.interp(u,d,q[:,1]);z=hz(X,Y);z=np.minimum.accumulate(np.convolve(np.pad(z,4,'edge'),np.ones(9)/9,'valid'));pts=[V(a) for a in zip(X,Y,z)];m=mat or flowmat(name,scale=scale,foam=foam,soft=6.);o=ribbon(name,pts,w,m,lift,7);o.visible_shadow=False;run(m,n,speed)
@@ -613,7 +615,7 @@ def rain(cx,cy,z0,R=9.,eye=None,n=100,count=5200,hh=11.,speed=9.5,size=.0030,L_=
     s=B._M.get('rainm')
     if not s:q=Sh('rainm');q.set(Base_Color=col,Emission_Color=col,Emission_Strength=.45,Roughness=.3);s=q.done()
     rg=np.random.default_rng(seed);T=hh+speed*n/24+1;m=int(count*T/hh);P=np.stack([cx+rg.uniform(-R,R,m),cy+rg.uniform(-R,R,m),rg.uniform(0,T,m)],1);
-    if eye:P=P[np.hypot(P[:,0]-eye[0],P[:,1]-eye[1])>eye[2]];m=len(P)
+    if eye:P=P[np.min([np.hypot(P[:,0]-a,P[:,1]-b) for a,b in eye[0]],0)>eye[1]];m=len(P)
     d=np.array([wind[0],wind[1],-speed]);d/=np.linalg.norm(d);l=L_*rg.uniform(.6,1.3,m);w=size*rg.uniform(.6,1.3,m);A=P;E_=P-d*l[:,None];c=np.array([[1,0,0],[-.5,.87,0],[-.5,-.87,0]])
     v=np.concatenate([A[:,None]+c[None]*w[:,None,None],E_[:,None]+c[None]*w[:,None,None]*.35],1).reshape(-1,3);f=(np.arange(m)[:,None,None]*6+np.array([(0,1,4,3),(1,2,5,4),(2,0,3,5)])[None]).reshape(-1,4);o=fastmesh('rain',v,f,s,False);o.visible_shadow=False;k0=0.
     for g in(1,n):t=(g-1)/24;o.location=(wind[0]*t,wind[1]*t,z0-speed*t);o.keyframe_insert('location',frame=g)
@@ -645,11 +647,11 @@ def spray(p0,n,size=.03,count=60,v=(0,0,1.8),spread=1.,f0=1,seed=1,g=9.81,life=1
             o=B.link(bpy.data.objects.new(name,q.data));o.visible_shadow=False;w=V((v[0]+r.gauss(0,.45)*spread,v[1]+r.gauss(0,.45)*spread,v[2]*r.uniform(.4,1.15)));a=s0+r.randint(0,(every or 4)-1);S_=size*r.uniform(.35,1.)
             for f_,k in((max(0,a-1),.001),(a,S_),(a+life-3,S_*.7),(a+life,.001)):o.scale=(k,)*3;o.keyframe_insert('scale',frame=f_)
             for k in range(0,life+1,3):t=k/24;o.location=V(p0)+w*t+V((0,0,-.5*g*t*t));o.keyframe_insert('location',frame=a+k)
-def dust(pos,f0,f1,n=14,r0=1.2,seed=3,colr='#e0c094',a=.13,drift=(0,0),rise=1.):
+def dust(pos,f0,f1,n=14,r0=1.2,seed=3,colr='#e0c094',a=.13,drift=(0,0),rise=1.,life=(20,40)):
     """soft dust: growing, thinning puffs"""
     r=random.Random(seed);s=Sh('dust%d'%seed);l=s.node('ShaderNodeLayerWeight');l.inputs[0].default_value=.35;f=N(s.nt,l.outputs['Facing']);s.set(Base_Color=colr,Roughness=1.,Emission_Color=colr,Emission_Strength=.15,Alpha=(1-f.ss(0.,.85))*a);s.m.surface_render_method='BLENDED';q=B._hide(B.mesh('puff',*B.ball(0,0,0,1,n=16,m=10),s.done(),True))
     for i in range(n):
-        o=B.link(bpy.data.objects.new('puff',q.data));o.visible_shadow=False;st=f0+int((f1-f0)*r.random()*.8);p=V(pos)+V((r.uniform(-1,1)*r0*2,r.uniform(-1,1)*r0*2,0));L=r.randint(20,40)
+        o=B.link(bpy.data.objects.new('puff',q.data));o.visible_shadow=False;st=f0+int((f1-f0)*r.random()*.8);p=V(pos)+V((r.uniform(-1,1)*r0*2,r.uniform(-1,1)*r0*2,0));L=r.randint(*life)
         for k,(e,z) in enumerate(((0,0),(.35,.7),(1,1.25))):o.scale=(max(.001,e*r0*(1 if k<2 else 1.5)),)*3;o.location=p+V((drift[0]*k,drift[1]*k,z*r0*rise));o.keyframe_insert('scale',frame=st+int(L*k/2));o.keyframe_insert('location',frame=st+int(L*k/2))
         o.scale=(.001,)*3;o.keyframe_insert('scale',frame=st+L+1)
 def chips(pos,frames,n=9,seed=1,s=.05,v=2.6,mat=None,dirn=(0,-1,0)):
@@ -720,7 +722,7 @@ def oxcart(path,n,v=1.0,load='pots',seed=1,driver='man2',cols=('#e9dcc8','#a5633
         s=min(L,v*(f-f0)/24);p=at(s);y=yw(s,1.2);y=y if py is None else py+((y-py+math.pi)%(TAU)-math.pi);py=y;d=V((math.sin(y),-math.cos(y),0));z0,z1=h(p.x,p.y),h(p.x+d.x*2.7,p.y+d.y*2.7);c.location=(p.x,p.y,z0);c.rotation_euler=(math.atan2(z1-z0,2.7)*-1.,0,y);c.keyframe_insert('location',frame=f);c.keyframe_insert('rotation_euler',frame=f)
         for w in W:w.rotation_euler.x=s/.54;w.keyframe_insert('rotation_euler',frame=f)
     if driver:
-        p=body(driver,SEED[driver]);p.root.parent=c;p.root.location=(0,-.95,.83);act(p,f0,f0+n,_drive)
+        p=body(driver,SEED[driver],lod=1);p.root.parent=c;p.root.location=(0,-.95,.83);act(p,f0,f0+n,_drive)
     return c
 def _drive(p,i,n,T_):
     kneel(p,10+1.5*math.sin(i*.35),.245,.16);both(p,(.14,-.36,.62),(-.14,-.36,.62),.85);p.look(V((.3*math.sin(i*.05),-3,1.1)),.6)
@@ -833,7 +835,7 @@ def east(n,old=False,near=True,crack=False):
     nx,ny=int((x1-x0+1)/.16),int((y1-y0+1)/.16);X,Y=np.meshgrid(np.linspace(x0-.5,x1+.5,nx),np.linspace(y0-.5,y1+.5,ny));d=EDEEP;e=np.maximum(np.maximum(d[0]-X,X-d[1]),np.maximum(d[2]-Y,Y-d[3]))+.35*fb(X*.35,Y*.35,o=3,s=6);t=S(e,-.55,.25);Z=z0*t+(R-ED)*(1-t)+.10*fb(X*.8,Y*.8,o=5,s=2)*(.5+.5*(1-t));wx,wy=EWELL;q=np.hypot(X-wx,Y-wy);Z=np.where(q<1.42,R-ED-3.4,Z)
     fm=crackm() if crack else rk;o=fastmesh('efloor',np.stack([X,Y,Z],-1).reshape(-1,3),gridf(nx,ny),fm);
     for i in range(5):                          # rock-cut steps beside the mouth
-        rbox(wx-1.75-.0*i,wy-.9+i*.40,R-ED-.9,.95,.42,.92-.17*i+.02,i+9,.02,rk,'wstep')
+        a_=math.radians(200+i*30);rbox(wx+math.cos(a_)*1.02,wy+math.sin(a_)*1.02,R-ED-.42-.24*i,.62,.60,.36,i+9,.015,rk,'wstep',a_)
     ringwall(wx,wy,1.30,R-ED-3.2,R-ED+.10,rk,9)
     if near or True:
         flight(x0+1.35,y1-.1,R,30,2.3,.34,EF/30,0,-1,1,m);flight(x1-1.35,y1-.1,R,30,2.3,.34,EF/30,0,-1,2,m);flight(x0+1.35,y0+.1,R,30,2.3,.34,EF/30,0,1,3,m)
@@ -846,10 +848,10 @@ def ewater(level,n,ks=None,rain=0.):
     for a in('ash','rockcut'):
         if a in B._M and not ks:B._M[a].node_tree.nodes['wl'].outputs[0].default_value=R-level+.22
     return w
-def crackm(name='crack',cols=('#8f6a45','#b8926a','#d8bd98'),sc=1.15):
+def crackm(name='crack',cols=('#7f5c3a','#a9825a','#cdb088'),sc=1.5):
     """dried mud: curling plates"""
     if name in B._M:return B._M[name]
-    s=Sh(name);p=s.pos();x,y,z=s.xyz(p);n=s.noise(p,.6,6,.6);g=s.noise(p,9,5,.6);wp=s.vec(x+n*.7,y+g*.10,z*.3);v=s.node('ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE');s.nt.links.new(wp,v.inputs['Vector']);v.inputs['Scale'].default_value=sc*2.2;e=N(s.nt,v.outputs[0]);cr=e.ss(.055,.012);c=s.ramp(n*.6+g*.4,(.36,cols[0]),(.5,cols[1]),(.64,cols[2]));c=s.mix(e.ss(.20,.05)*.35,c,cols[2]);c=s.mix(cr,c,'#3d2718');s.set(Base_Color=c,Roughness=.95);s.bump(cr*-1.6+e.ss(.22,.05)*.5+g*.25,1.,.05);return s.done()
+    s=Sh(name);p=s.pos();x,y,z=s.xyz(p);n=s.noise(p,.6,6,.6);g=s.noise(p,9,5,.6);wp=s.vec(x+n*.7,y+g*.10,z*.3);v=s.node('ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE');s.nt.links.new(wp,v.inputs['Vector']);v.inputs['Scale'].default_value=sc*2.2;e=N(s.nt,v.outputs[0]);fl_=s.xyz(s.g.outputs['Normal'])[2].ss(.60,.85);cr=e.ss(.055,.012)*fl_;c=s.ramp(n*.6+g*.4,(.36,cols[0]),(.5,cols[1]),(.64,cols[2]));c=s.mix(e.ss(.20,.05)*.35,c,cols[2]);c=s.mix(cr,c,'#3d2718');s.set(Base_Color=c,Roughness=.95);s.bump(cr*-1.6+e.ss(.22,.05)*.5+g*.25,1.,.05);return s.done()
 def ringwall(x,y,R_,z0,z1,mat=None,n=24,bh=.30,dep=.35,seed=1,top=True):
     """round well lining of wedge-shaped stones, seen from inside and on top"""
     rg=np.random.default_rng(seed);v=[];f=[];rn=[];k=0;z=z0;row=0;n=max(n,int(TAU*R_/.55))
@@ -885,7 +887,7 @@ def storeytower(k_,seed=1,w=8.,d=7.):
     return k.build('storey%d'%k_)
 def tunnel(x,y0,y1,z,w=1.5,hh=2.35,shafts=(),old=False):
     """the great storm drain: paved floor, stone walls, capstones, air shafts. runs along y"""
-    m=ashm();cap_=[];ashlar((x-w/2,y1),(x-w/2,y0),z,z+hh,.75,.27,.3,3,m);ashlar((x+w/2,y0),(x+w/2,y1),z,z+hh,.75,.27,.3,4,m);y=y0;r=random.Random(5)
+    m=ashm();cap_=[];ashlar((x-w/2,y0),(x-w/2,y1),z,z+hh,.75,.27,.3,3,m,gap=.007);ashlar((x+w/2,y1),(x+w/2,y0),z,z+hh,.75,.27,.3,4,m,gap=.007);y=y0;r=random.Random(5)
     while y<y1:
         L=r.uniform(.6,.95)
         if not any(abs(y+L/2-s_)<.62 for s_ in shafts):rbox(x,y+L/2,z+hh,w+.9,L-.02,.32,r.randint(0,99),.02,m,'capst')
@@ -896,7 +898,7 @@ def tunnel(x,y0,y1,z,w=1.5,hh=2.35,shafts=(),old=False):
         for s_ in(-1,1):rbox(x+s_*w/4,y+L/2,z-.30,w/2-.01,L-.012,.30+r.uniform(-.012,.012),r.randint(0,99),.008,m,'pave')
         y+=L
     for s_ in shafts:
-        for a,b in(((x-w/2,s_-.62),(x-w/2,s_+.62)),((x+w/2,s_+.62),(x+w/2,s_-.62)),((x-w/2,s_+.62),(x+w/2,s_+.62)),((x+w/2,s_-.62),(x-w/2,s_-.62))):ashlar(b,a,z+hh,z+hh+1.7,.6,.27,.3,int(s_*7)%50,m)
+        for a,b in(((x-w/2,s_-.62),(x-w/2,s_+.62)),((x+w/2,s_+.62),(x+w/2,s_-.62)),((x-w/2,s_+.62),(x+w/2,s_+.62)),((x+w/2,s_-.62),(x-w/2,s_-.62))):ashlar(a,b,z+hh,z+hh+1.7,.6,.27,.3,int(s_*7)%50,m)
     for q in(-1,1):B.mesh('tb',*B.box(x+q*(w/2+.45),(y0+y1)/2,z-.4,.25,y1-y0,hh+.5),B.plain('mortar','#7d5230',.95))
 def shaftlight(x,y,z0,z1,r0=.42,a=.16,col='#ffe9c4'):
     """a visible beam in an air shaft"""
@@ -944,3 +946,6 @@ def mounts(X,Y,s=3):
     a=0.;b=1.;x,y=X/2600.,Y/2600.
     for i in range(8):q=1-np.abs(2*noise3(x,y,0*x,s+i)-1);a=a+b*q**1.6;b*=.5;x,y=x*1.62-y*1.18+3.1,x*1.18+y*1.62+1.7
     return a/1.5
+
+def torus(R_=1.,r=.03,n=44,m=6):
+    v=[((R_+r*math.cos(b))*math.cos(a),(R_+r*math.cos(b))*math.sin(a),r*math.sin(b)) for a in np.arange(n)*TAU/n for b in np.arange(m)*TAU/m];return v,[(i*m+j,((i+1)%n)*m+j,((i+1)%n)*m+(j+1)%m,i*m+(j+1)%m) for i in range(n) for j in range(m)]

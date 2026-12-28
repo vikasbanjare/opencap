@@ -135,7 +135,7 @@ def wake(R,L=11,W=2.3,len_=26,sp=.32):
     v=[];f=[];fa=[]
     for s in(-1,1):
         for i in range(15):
-            t=i/14;y=-L*.42+t*(L*.8+len_);x=s*(W*.12+W*.45*min(1,t*5)+max(0,y+L*.1)*sp*.42);w=(.12+.75*t)*max(1,W*.42);k=len(v);v+=[(x-w*.5,y,.05),(x+w*.5,y,.05)];fa+=[(1-t)**1.1]*2
+            t=i/14;y=-L*.42+t*(L*.8+len_);x=s*(W*.12+W*.45*min(1,t*5)+max(0,y+L*.1)*sp*.42);w=(.12+.75*t)*max(1,W*.20);k=len(v);v+=[(x-w*.5,y,.05),(x+w*.5,y,.05)];fa+=[(1-t)**1.1]*2
             if i:f.append((k-2,k-1,k+1,k))
     for i in range(9):
         t=i/8;y=L*.46+t*len_*.8;w=W*.34*(1-t*.55);k=len(v);v+=[(-w,y,.045),(w,y,.045)];fa+=[.6*(1-t)**1.6]*2
@@ -286,7 +286,7 @@ def storm(n,fill=.62,moon=1.9,elev=44,az=150,flash=(),sky=.75):
         if f>last:o.data.energy=v;o.data.keyframe_insert('energy',frame=f);last=f
     return o
 def mood(dist,colr,mx=.85):air(dist,colr,mx)
-def rain(c,n,m=420,speed=16.,wind=(5.,2.),box_=(7,16,9),seed=4,w=.0032,L=.5,a=.30):
+def rain(c,n,m=420,speed=16.,wind=(5.,2.),box_=(7,16,9),seed=4,w=.0032,L=.5,a=.21):
     """slanting rain in front of the camera; loops without a jump"""
     r=random.Random(seed);S=Soup();h=box_[2];d=V((wind[0],wind[1],-speed)).normalized();A=[];C=[]
     for i in range(m):
@@ -393,14 +393,14 @@ def spraymat(colr,a):
     if k in B._M:return B._M[k]
     m,nt,b=B._nt(k);L=nt.links.new;b.inputs['Base Color'].default_value=B.rgb(colr);b.inputs['Roughness'].default_value=1;b.inputs['Emission Color'].default_value=B.rgb(colr);b.inputs['Emission Strength'].default_value=.10;lw=B._n(nt,'ShaderNodeLayerWeight');lw.inputs[0].default_value=.5;c=B._n(nt,'ShaderNodeTexCoord');oi=B._n(nt,'ShaderNodeObjectInfo');ad=B._n(nt,'ShaderNodeVectorMath',operation='MULTIPLY_ADD');L(oi.outputs['Random'],ad.inputs[0]);ad.inputs[1].default_value=(37,19,53);L(c.outputs['Object'],ad.inputs[2]);t=B._n(nt,'ShaderNodeTexNoise');t.inputs['Scale'].default_value=1.5;t.inputs['Detail'].default_value=6;t.inputs['Roughness'].default_value=.68;L(ad.outputs[0],t.inputs['Vector'])
     q=B._n(nt,'ShaderNodeMath',operation='MULTIPLY_ADD');L(lw.outputs['Facing'],q.inputs[0]);q.inputs[1].default_value=-1.75;q.inputs[2].default_value=-.62;p=B._n(nt,'ShaderNodeMath',operation='MULTIPLY_ADD');L(t.outputs[0],p.inputs[0]);p.inputs[1].default_value=2.6;L(q.outputs[0],p.inputs[2]);r=B._n(nt,'ShaderNodeMapRange',interpolation_type='SMOOTHSTEP');r.inputs[1].default_value=0;r.inputs[2].default_value=.85;r.inputs[4].default_value=a;L(p.outputs[0],r.inputs[0]);L(r.outputs[0],b.inputs['Alpha']);blended(m);B._M[k]=m;return m
-def splash(pos,f0,h=3.,w=1.6,n=26,seed=1,dirn=(0,.5),life=22,colr='#f4fffc',drops=True,a=.8):
+def splash(pos,f0,h=3.,w=1.6,n=26,seed=1,dirn=(0,.5),life=22,colr='#f4fffc',drops=True,a=.52):
     """a wave breaks: white water shoots up and falls back"""
     r=random.Random(seed*31+f0);me=_puffmesh(spraymat(colr,a));dm=B._hide(B.mesh('drop',*B.ball(0,0,0,1,n=6,m=4),P_('drop',colr,.3,emit=.12))).data if drops else None;p0=V(pos);out=[]
     for i in range(int(n*2.)):
-        dr=drops and i%3==0;o=B.link(bpy.data.objects.new('spl',dm if dr else me));out.append(o);d=r.uniform(-1,1);t0=r.randint(0,4);vz=math.sqrt(2*9.8*h)*r.uniform(.45,1.0)*(1.1 if dr else .9);vx=d*w*1.5+dirn[0]*2;vy=r.uniform(-.6,.6)*w+dirn[1]*3;s0=(r.uniform(.018,.05) if dr else r.uniform(.26,.52)*min(1.,1.5/w))*w*.7;q=p0+V((d*w*.6,r.uniform(-.4,.4)*w*.4,-.2));T=min(life,int(2*vz/9.8*24*.95));o.visible_shadow=False
+        dr=drops and i%3==0;o=B.link(bpy.data.objects.new('spl',dm if dr else me));out.append(o);d=r.uniform(-1,1);t0=r.randint(0,4);vz=math.sqrt(2*9.8*h)*r.uniform(.45,1.0)*(1.1 if dr else .9);vx=d*w*1.5+dirn[0]*2;vy=r.uniform(-.6,.6)*w+dirn[1]*3;s0=(r.uniform(.018,.05) if dr else r.uniform(.28,.60)*min(1.,2.3/w))*w*.7;q=p0+V((d*w*.6,r.uniform(-.4,.4)*w*.4,-.2));T=min(life,int(2*vz/9.8*24*.95));o.visible_shadow=False
         o.scale=(0,0,0);o.location=q;o.keyframe_insert('scale',frame=f0+t0-1);o.keyframe_insert('location',frame=f0+t0-1)
         for k in range(0,7):
-            t=k/6*T/24;o.location=q+V((vx*t,vy*t,vz*t-4.9*t*t));u=k/6;s=s0*((1-.6*u) if dr else (.6+1.7*u**.7)*(1 if u<.99 else .01));o.scale=(s,s,s*(1.5 if dr else 1.1));o.keyframe_insert('location',frame=f0+t0+int(k/6*T));o.keyframe_insert('scale',frame=f0+t0+int(k/6*T))
+            t=k/6*T/24;o.location=q+V((vx*t,vy*t,vz*t-4.9*t*t));u=k/6;s=s0*((1-.6*u) if dr else (.6+1.7*u**.7)*(1 if u<.99 else .01));o.scale=(s,s,s*(1.5 if dr else 1.45-.5*u));o.keyframe_insert('location',frame=f0+t0+int(k/6*T));o.keyframe_insert('scale',frame=f0+t0+int(k/6*T))
         o.scale=(0,0,0);o.keyframe_insert('scale',frame=f0+t0+T+2)
     return out
 def collar(rects,n,z=.12,w=.9,seed=1):
@@ -581,7 +581,7 @@ def platform(x0,x1,y0,y1,z,mat=None,seed=1,rail_=True):
         for x in np.arange(x0+.1,x1+.1,1.9):S.tube((x,y0+.05,z-.1),(x,y0+.05,z+1.0),.03,m=1)
         for h in(.55,1.0):S.tube((x0,y0+.05,z+h),(x1,y0+.05,z+h),.022,m=1)
     return S.obj('platform',[mat or plank(),wood()])
-def leverstand(x,y,z,n,rz=0,period=34,men=True,seed=1,amp=15.5,who=4):
+def leverstand(x,y,z,n,rz=0,period=34,men=True,seed=1,amp=11.5,who=4):
     """hand gear: a toothed wheel in an iron frame, turned by two long levers that men pull down in turn. Returns root and crew"""
     R=empty('lever',(x,y,z),rz=rz);S=Soup()
     for s in(-1,1):
@@ -597,7 +597,7 @@ def leverstand(x,y,z,n,rz=0,period=34,men=True,seed=1,amp=15.5,who=4):
         for f in range(1,n+3):e.rotation_euler=(0,ang(f,s),0);e.keyframe_insert('rotation_euler',frame=f)
         for q in(-1,1):
             if not men or len(crew)>=who:continue
-            i=len(crew);loc,yaw=V((q*(LL+.36),s*.72,0)),-90 if q>0 else 90;P=man('worker',loc,yaw,seed+i*3,parent=R);to=near_(P,loc,yaw);sd=1 if q>0 else -1
+            i=len(crew);loc,yaw=V((q*(LL+.30),s*.72,0)),-90 if q>0 else 90;P=man('worker',loc,yaw,seed+i*3,parent=R);to=near_(P,loc,yaw);sd=1 if q>0 else -1
             def hz(f,h,s=s,q=q):a=ang(f,s);return V((q*LL*math.cos(a),s*.72+h,1.25-q*LL*math.sin(a)))
             work(P,1,n,lambda f,hz=hz,sd=sd,to=to:to(hz(f,.24*sd)),lambda f,hz=hz,sd=sd,to=to:to(hz(f,-.24*sd)),thumb='in',look=to((0,s*.3,1.3)),strain=1.,local=True);crew.append(P)
     return R,crew
@@ -703,7 +703,7 @@ BOATCOL=[('#e8432a','#ffd034','#1f7fb0'),('#1b74b8','#ffffff','#e2452c'),('#ffc2
 def vallam(ci=0,L=8.2,sail=False,seed=0):
     """bright fishing boat. The floor for standing people is at z=R['deck']"""
     R=empty('vallam');c=BOATCOL[ci%5];W=L*.235;o=hull(L,W,1.15,1.0,.45,[P_('bt%d'%(ci%5),c[0],.45),P_('bm%d'%(ci%5),c[1],.45),P_('bb%d'%(ci%5),c[2],.5),plank(),P_('brim','#f7efda',.5)],R);R['deck']=o['deck'];S=Soup()
-    for y in(-L*.24,L*.02,L*.27):S.box(0,y,R['deck']+.22,W*.93,.26,.06,m=0)
+    for y in(-L*.24,L*.02,L*.27):S.box(0,y,R['deck']+.22,W*.90*(1-abs(2*y/L)**2.3),.26,.06,m=0)
     r=random.Random(seed);nm=1
     for i in range(16):S.ball(r.uniform(-.3,.3)*W,L*.36+r.uniform(-.4,.4),R['deck']+.12+r.uniform(0,.2),r.uniform(.12,.2),n=7,m=5,mat=1)
     for s in(-1,1):S.part(B.tube((s*W*.30,-L*.375,.62),(s*W*.345,-L*.375,.62),.10,n=14),2);S.part(B.tube((s*W*.31,-L*.375,.62),(s*W*.352,-L*.375,.62),.05,n=12),3)
@@ -747,7 +747,7 @@ def barge(L=17,W=7.5):
     S.obj('bargeh',[wood(),plank(),P_('bstripe','#f2b21c',.55),black()],parent=R);A=empty('aframe',(0,-L/2+1.0,.85),R);S=Soup()
     for s in(-1,1):S.tube((s*2.7,0,0),(s*.35,-2.4,7.0),.17,.13,m=0);S.tube((s*2.4,5.8,0),(s*.3,-2.35,6.9),.035,m=1)
     S.tube((-1.75,-.98,2.9),(1.75,-.98,2.9),.10,m=0);S.tube((-.75,-2.42,6.95),(.75,-2.42,6.95),.13,m=2);S.part(ring((0,-2.42,6.6),.24,.06,ax='x'),2);S.obj('afr',[wood(),rope_m(),black()],parent=A);R['deck']=.86;return R
-def winch(n,turns=1.,men=True,seed=5,parent=None,loc=(0,0,0),rz=0,crank=.36,z0=1.02,dirn=1,flip=False):
+def winch(n,turns=1.,men=True,seed=5,parent=None,loc=(0,0,0),rz=0,crank=.30,z0=1.04,dirn=1,flip=False):
     """hand winch: rope drum along x, a crank handle at each end, one man at each handle. The rope leaves towards -y. Returns root, crew"""
     R=empty('winch',loc,parent,rz);S=Soup()
     for s in(-1,1):S.beams([(s*.62,-.5,0),(s*.62,.5,0)],[(s*.62,0,z0+.12),(s*.62,0,z0+.12)],.10,.10,0,up=(1,0,0));S.box(s*.62,0,0,.16,1.3,.10,m=0)
@@ -759,7 +759,7 @@ def winch(n,turns=1.,men=True,seed=5,parent=None,loc=(0,0,0),rz=0,crank=.36,z0=1
     S.obj('drm',[black(),bright(),rope_m(),wood()],True,.6,D);w=lambda f:dirn*TAU*turns*(f/24);key(D,'rotation_euler',[(0,(w(0),0,0)),(n+2,(w(n+2),0,0))],lin=True);crew=[]
     if men:
         for s in(-1,1):
-            fl=-1 if flip else 1;loc=V((s*1.09,.66*fl,0));P=man('worker',loc,180 if flip else 0,seed+(0 if s<0 else 4),parent=R);to=near_(P,loc,180 if flip else 0);a=0 if s<0 else math.pi
+            fl=-1 if flip else 1;loc=V((s*1.09,.60*fl,0));P=man('worker',loc,180 if flip else 0,seed+(0 if s<0 else 4),parent=R);to=near_(P,loc,180 if flip else 0);a=0 if s<0 else math.pi
             g=lambda f,dx,a=a,s=s:V((s*1.09+dx,math.cos(a+w(f))*crank,z0+math.sin(a+w(f))*crank))
             work(P,1,n,lambda f,g=g,to=to,fl=fl:to(g(f,-.11*fl)),lambda f,g=g,to=to,fl=fl:to(g(f,.11*fl)),thumb='in',look=to((0,-3*fl,1.1)),strain=1.,local=True);crew.append(P)
     return R,crew
@@ -914,7 +914,7 @@ def work(P,f0,f1,R=None,L=None,thumb='up',look=None,strain=0.,local=False,step=.
     for f in range(f0,f1+1,max(1,(f1-f0)//12)):mid+=[x for x in(q(R,f),q(L,f)) if x is not None]
     avg=sum(mid,V())/max(1,len(mid));tw=max(-26,min(26,math.degrees(math.atan2(avg.x,-avg.y))*.5)) if avg.y<-.05 else 0
     def fn(p,i,n):
-        f=i+f0;a,b=q(R,f),q(L,f);pts=[x for x in(a,b) if x is not None];m=sum(pts,V())/len(pts);fw=max(0,-m.y);low=max(0,1.02-m.z);d=min(.42,low*.52)*crouch;ln=min(62,low*52+max(0,fw-.42)*62+4*strain)-back;hi=max(0,m.z-1.45);ln-=hi*12;p.loc=p.J['hips']+V((0,.0045*max(0,ln)+.02,-d-.02-.03*strain));p.set('hips',Rx(ln*.40),Rz(tw*.3));p.set('spine',Rx(ln*.34),Rz(tw*.35));p.set('chest',Rx(ln*.26),Rz(tw*.35));p.leg('L',V((.13,-step,p.J['footL'].z)),Rz(10),V((.18,-1,0)));p.leg('R',V((-.14,step,p.J['footR'].z)),Rz(-20),V((-.3,-1,0)))
+        f=i+f0;a,b=q(R,f),q(L,f);pts=[x for x in(a,b) if x is not None];m=sum(pts,V())/len(pts);fw=max(0,-m.y);low=max(0,1.02-m.z);d=min(.42,low*.52)*crouch;ln=min(62,low*62+max(0,fw-.42)*62+4*strain)-back;hi=max(0,m.z-1.45);ln-=hi*12;p.loc=p.J['hips']+V((0,.0045*max(0,ln)+.02,-d-.02-.03*strain));p.set('hips',Rx(ln*.40),Rz(tw*.3));p.set('spine',Rx(ln*.34),Rz(tw*.35));p.set('chest',Rx(ln*.26),Rz(tw*.35));p.leg('L',V((.13,-step,p.J['footL'].z)),Rz(10),V((.18,-1,0)));p.leg('R',V((-.14,step,p.J['footR'].z)),Rz(-20),V((-.3,-1,0)))
         for S,t,x in(('R',a,-1),('L',b,1)):
             if t is None:continue
             th,fi={'up':((0,-.1,1),(x*-.35,-.95,0)),'in':((-x,0,.05),(0,-.8,-.6))}.get(thumb) if isinstance(thumb,str) else ((thumb[0],(x*-.2,-1,0)) if S=='R' else (thumb[1],(x*-.2,-1,0)));fi=fing or fi;reach(p,S,t,th,fi,V((x*.75,.45,-.6)),.92)

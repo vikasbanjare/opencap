@@ -43,8 +43,8 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 | Film | State |
 |---|---|
 | Kailasa | scheduled 28 December, 6 pm, both |
-| Howrah Bridge | finished; schedule for 29 December, 6 pm |
-| Ice stupas | rendered; final checks; for 30 December |
+| Howrah Bridge | scheduled 29 December, 6 pm, both |
+| Ice stupas | scheduled 30 December, 6 pm, both |
 | Pamban, Dholavira | scenes being built, cut to 89 s |
 | Thanjavur, Imambara, Chand Baori, Ramappa | scripts written, need shortening; Chand Baori needs better sources |
 
