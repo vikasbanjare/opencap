@@ -37,7 +37,8 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 
 ## How posting works
 - YouTube: `upload.command` on the Mac. It has a daily limit that resets about 1:30 pm. `ytcover.py` changes thumbnails.
-- Instagram: `reels.py` schedules through Meta Business Suite in a separate Chrome window on the Mac. `igswap.py` changes the cover of a scheduled Reel. The owner does not have to open or click anything, but the Mac must be on and the window signed in.
+- Instagram: `reels.py` schedules through Meta Business Suite in a separate browser on the Mac. `igswap.py` changes the cover of a scheduled Reel (the old copy goes to Drafts and may show "Failed to publish"; that is normal).
+- That browser runs **without a window**, so it never appears in front of the owner's work. If it is not running: `open -gj -na "/Applications/Google Chrome.app" --args --headless=new --user-data-dir=<uploader folder>/chrome-profile --remote-debugging-port=9333 --remote-debugging-address=127.0.0.1 --no-first-run --no-default-browser-check --lang=en-US --window-size=1200,842 --force-device-scale-factor=2`. Never open a visible window without asking first. YouTube Studio does not work in it; uploads use `upload.command`, which needs no browser.
 
 ## Now (28 December 2026)
 | Film | State |
@@ -45,8 +46,9 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 | Kailasa | scheduled 28 December, 6 pm, both |
 | Howrah Bridge | scheduled 29 December, 6 pm, both |
 | Ice stupas | scheduled 30 December, 6 pm, both |
-| Pamban, Dholavira | scenes being built, cut to 89 s |
+| Pamban Bridge | scheduled 31 December, 6 pm, both |
+| Dholavira | scenes being built, cut to 89 s; for 1 January, 6 pm |
 | Thanjavur, Imambara, Chand Baori, Ramappa | scripts written, need shortening; Chand Baori needs better sources |
 
-Thumbnails: all 42 shadow films done on YouTube; scheduled Reels on Instagram partly done.
+Thumbnails: all 42 shadow films done on YouTube, and all scheduled Reels on Instagram. Reels already posted keep their old covers.
 Compare 3D with shadow films at 24 and 72 hours after posting.
