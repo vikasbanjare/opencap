@@ -5,7 +5,7 @@ import bpy,numpy as np,lib as B,icestupa as I
 from lib import V
 from icestupa import H,P3,h
 TEMPO=1.12;FPS=24
-T=[('s01',0),('s02',1.88),('s03',5.12),('s04',8.08),('s05',10.72),('s06',13.16),('s07',16.88),('s08',19.28),('s09',22.64),('s10',26.88),('s11',30.28),('s12',32.587),('s13',36.08),('s14',38.96),('s15',43.52),('s16',46.96),('s17',49.64),('s18',52.24),('s19',55.12),('s20',56.88),('s21',58.64),('s22',61.84),('s23',64.48),('s24',67.36),('s25',71.20),('s26',74.0),('s27',78.08),('s28',81.44),('s29',84.08),('s30',87.68),('s31',89.92),('s32',92.72),('s33',94.24),('s34',98.24),('s35',101.44),('s36',103.16),('s37',105.24),('s38',109.04),('s39',113.36),('s40',117.84),('s41',122.08),('s42',126.08),('end',130.3)]
+T=[('s01',0),('s02',1.88),('s03',5.12),('s04',8.08),('s05',10.72),('s06',13.16),('s07',16.88),('s08',19.28),('s09',22.64),('s10',26.88),('s11',30.28),('s12',32.587),('s13',36.08),('s14',38.96),('s15',43.52),('s16',46.96),('s17',49.64),('s18',52.24),('s19',55.12),('s20',56.88),('s21',58.64),('s22',61.84),('s23',64.48),('s24',67.36),('s25',71.20),('s26',74.0),('s27',78.08),('s28',81.44),('s29',84.08),('s30',87.68),('s31',89.92),('s32',92.72),('s33',94.24),('s34',98.24),('s35',101.44),('s36',103.16),('s37',105.24),('s38',109.04),('s39',113.36),('s40',117.84),('s41',122.08),('s42n',126.08),('end',130.3)]
 F={a:(round(t/TEMPO*FPS),round(T[i+1][1]/TEMPO*FPS)) for i,(a,t) in enumerate(T[:-1])}
 N=lambda s:F[s][1]-F[s][0]
 RAW=dict(T)
@@ -491,6 +491,15 @@ def s42(n):
     sp=sp.build('spk');sp.parent=d
     for q,sc in((1,.3),(f2,.3),(min(n-3,f2+14),1.)):sp.scale=(sc,)*3;sp.keyframe_insert('scale',frame=q)
     folk('woman2',P3(2.5,3.4,.05),-24,fn=lambda q,i,m,T_:(q.look(V((-1.2,-1.6,2.3)),.5),q.face(0,0,0,3,6)),f=(1,n));c=cam(27,3.5);B.move(c,[(0,(-1.5,-6.0,1.5),(.15,0,1.75)),(.42,(-1.0,-3.0,2.1),(.04,0,2.25)),(1,(-.28,-.52,zt+.10),(-.035,0,zt+.035))],1,n)
+def s42n(n):
+    """the right night: water rises in the dark, falls on the finished cone and stays; replaces s42 (a dusk field), which a reviewer found did not match the last words"""
+    world(n,snow=.8,near=26,lit='night',light=dict(moon=(-11,30),az=214,elev=44));o=I.stupa(0,9,0,((.5,.8),(4,2.2),(8,4.),(12,5.6)),seed=1);I.stagekeys(o,[(1,2.7),(int(n*.9),3),(n+1,3)])
+    e=empty();p=I.pipestand(0,9,-5,1.1);j,co=I.fountain(0,9,1.35,2.6,.8,9000,.022)
+    for q in(p,j,co):q.parent=e
+    for g,z in((1,10.6),(int(n*.9),11.7),(n,11.7)):e.location.z=z;e.keyframe_insert('location',frame=g)
+    folk('boy',P3(-1.05,-1.2),30,anim='look_up',f=(1,n),kw=dict(shade=False,pitch=20));folk('elder',P3(1.35,-.8),-28,fn=lambda q,i,m,T_:q.look(V((-1.2,-1.6,2.6)),.5),f=(1,n));folk('woman2',P3(2.1,-.2),-34,fn=lambda q,i,m,T_:q.look(V((-1.2,-1.6,2.6)),.5),f=(1,n))
+    la=I.K();lm=B.plain('lamp2','#ffb04a',.5,emit=9.);la.add(B.box(0,0,0,.13,.13,.20),lm);la.add(B.box(0,0,.21,.18,.18,.03),B.plain('iron','#2a2420',.5));la=la.build('lantern');la.location=P3(.35,-1.5,.02);pl=bpy.data.lights.new('lan','POINT');pl.energy=40;pl.color=(1,.62,.28);pl.shadow_soft_size=.08;q=B.link(bpy.data.objects.new('lan',pl));q.location=P3(.35,-1.7,.45)
+    c=cam(23);B.move(c,[(0,(-3.0,-3.5,8.5),(0,9,12.0)),(.45,(-2.2,-8.2,2.6),(.1,8,6.6)),(1,(-1.4,-9.6,1.5),(.1,8,5.9))],1,n)
 if __name__=='__main__':
     a=B.args();mode=a[0]
     for s in a[1:]:
