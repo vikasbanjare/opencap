@@ -19,3 +19,13 @@ One film = `studio3d/<name>_film.py` + its models in `studio3d/<name>.py`. Same 
 
 ## Order of work
 Models, then stills of every shot at 15% and 90%, look at every still at full size, fix, then full frames. Never start full frames with a known fault.
+
+## Added after the Kailasa review
+14. Every close-up shows the exact action being spoken, with real contact between hand, tool and material. Look at the strike frame and the frames beside it.
+15. No tool or hand passes through a body. Check three frames inside every action.
+16. A man standing still for more than 2 s is a dead shot. Give him the work the line talks about.
+17. Do not repeat the same high wide view more than three times in a film.
+18. The last picture stays at least 1.5 s after the last word and shows the change the story was about.
+19. Estimates, legends and guesses carry a small label on screen (अनुमान, लोककथा).
+20. Captions lie at about 74% of the height: keep faces, hands and tools above 66%.
+21. A shot already rendered is skipped by `film`. Move its folder away before rendering it again.
