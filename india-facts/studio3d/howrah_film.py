@@ -5,7 +5,7 @@ import bpy,numpy as np,lib as B,people as H,howrah as K
 from lib import V
 from howrah import HALF,LAND,DK,YT,BOXW,BOXD,NC,NS,NA,CA,AA,X,node,ztop,zbot,Soup,P_,key,show,man,empty,TAU
 TEMPO=1.12;FPS=24
-T=[('s01',0),('s02',2.48),('s03',4.40),('s04',6.04),('s05',9.60),('s06',11.36),('s07',14.72),('s08',16.60),('s09',19.12),('s10',21.96),('s11',25.44),('s12',27.68),('s13',29.88),('s14',32.08),('s15',33.60),('s16',36.48),('s17',38.48),('s18',41.16),('s19',43.44),('s20',45.52),('s21',47.68),('s22',51.48),('s23',53.80),('s24',56.12),('s25',57.72),('s26',60.80),('s27',64.00),('s28',66.36),('s29',68.48),('s30',71.92),('s31',74.00),('s32',78.00),('s33',81.20),('s34',83.20),('s35',85.80),('s36',89.00),('s37',92.32),('s38',94.48),('s39',97.20),('s40',100.04),('s41',102.80),('s42',105.24),('s43',107.44),('s44',110.04),('s45',112.72),('s46',115.52),('s47',119.08),('s48',122.90),('end',127.0)]
+T=[('s01',0),('s02',2.48),('s03',4.40),('s04',6.04),('s05',9.60),('s06',11.36),('s07',14.72),('s08',16.60),('s09',19.12),('s10',21.96),('s11',25.44),('s12',27.68),('s13',29.88),('s14',32.08),('s15',33.60),('s16',36.48),('s17',38.48),('s18',41.16),('s19',43.44),('s20',45.52),('s21',47.68),('s22',51.48),('s23',53.80),('s24',56.12),('s25',57.72),('s26',60.80),('s27',64.00),('s28',66.36),('s29',68.48),('s30',71.92),('s31',74.00),('s32',78.00),('s33',81.20),('s34',83.20),('s35',85.80),('s36',89.00),('s37',92.32),('s38',94.48),('s39',97.20),('s40',100.04),('s41',102.80),('s42',105.24),('s43',107.44),('s44',110.04),('s45',112.72),('s46',115.52),('s47',119.08),('s47b',120.8),('s48',122.90),('end',127.0)]
 F={a:(round(t/TEMPO*FPS),round(T[i+1][1]/TEMPO*FPS)) for i,(a,t) in enumerate(T[:-1])}
 N=lambda s:F[s][1]-F[s][0]
 def cam(lens,fstop=None,near=.1):
@@ -341,7 +341,7 @@ def s26(n):
     b=K.world(n,deck=False,az=215,elev=50);b.upto(16);b2=b;x,y,z=-40,-48,64;gang(n,(x,y,z));A=man('worker',(x-.42,y+.28,z+.04),14,131);h=H.chisel(A,1,n,(0.,-.50,.05));p=A.root.matrix_world@V((0,-.50,.05));hr=K.rivet(.045);hr.location=p;C=man('villager_man',(x+.62,y-.30,z+.04),-104,132,shawl=None);h2=H.chisel(C,5,n,(0.,-.62,.05));K.sparks(tuple(p+V((0,0,.05))),h or [10,26,42],34,2,.017,3.6,(-.1,-.7,.55),1.1,15)
     q=C.root.matrix_world@V((0,-.62,.05));o=K.rivet(.045);o.location=q;K.sparks(tuple(q+V((0,0,.05))),h2 or [14,30],18,5,.015,2.9,(-.3,-.6,.5),1.1,13)
     zp=z-.02;D=man('worker',(x+2.9,y+2.6,zp),-52,133);K.thrower(D,1,n,14);br=K.brazier();br.location=(x+3.25,y+1.75,zp);K.lamp((x+3.25,y+1.75,zp+1.1),40);Q=man('worker',(x-.9,y+2.5,zp),52,134);cf=fly(D,Q,14,34,n);K.catcher(Q,1,n,cf,wp(D,(0,-.3,1.4)))
-    cr=K.Crane();cr.R.rotation_euler=(0,0,math.pi);S=Soup();S.beams([(x+30,y+30+s*YT,z+3) for s in(-1,1)],[(x-60,y+30+s*YT,z+3) for s in(-1,1)],1.2,1.6);S.obj('chords',K.steel());key(cr.R,'location',[(1,(x+9,y+30,z+3.8)),(n,(x-3,y+30,z+3.8))]);g=K.girder(9);cr.hang(g,-1.6);cr.run([(0,20,42,10),(1,-10,36,13)],1,n);boats(n,[('sail',(-60,-10),(-62,10),2),('launch',(-20,-30),(-24,40),4)]);K.air()
+    cr=K.Crane();cr.R.rotation_euler=(0,0,math.pi);S=Soup();S.beams([(x+30,y+30+s*YT,z+3) for s in(-1,1)],[(x-60,y+30+s*YT,z+3) for s in(-1,1)],1.2,1.6);S.obj('chords',K.steel());key(cr.R,'location',[(1,(x+15,y+30,z+3.8)),(n,(x+6.5,y+30,z+3.8))]);g=K.girder(9);cr.hang(g,-1.6);cr.run([(0,20,42,10),(1,-10,36,13)],1,n);boats(n,[('sail',(-60,-10),(-62,10),2),('launch',(-20,-30),(-24,40),4)]);K.air()
     c=cam(33,6.5);go(c,n,(0,(x-2.5,y-4.4,z+1.85),(x+.35,y+.7,z+.75)),(1,(x-2.0,y-4.0,z+1.75),(x+.12,y+.7,z+.76)))
 def s27(n):
     K.day(48,205);K.steel();K.river(n);K.banks(holes=False);K.city(near=300,y0=-60);K.farshore();x0,y0=262,-150;R=empty('train',(x0,y0,LAND));q=math.radians(96);R.rotation_euler=(0,0,q);S=Soup()
@@ -614,8 +614,9 @@ def s46(n):
 def s47(n):
     K.world(n,az=165,elev=44);R,=boats(n,[('sail',(-7,-84),(-1,-66),2)]);boats(n,[('steamer',(56,30),(54,-22),1),('sail',(-64,20),(-60,40),3),('row',(20,-58),(17,-46),5),('launch',(-30,70),(-28,-8),4)]);ghatfolk(1,14,3,(44,118),n);K.air()
     c=cam(23);go(c,n,(0,(16,-132,4.2),(-2,0,24)),(1,(6,-112,3.0),(-2,0,21)))
+def s47b(n):raise SystemExit('s47b is the second part of s47: copy its frames')
 def s48(n):
-    """down past the bank: both feet stand deep in the clay; then up into the first picture of the film, so it loops.
+    """down past the bank: both feet stand deep in the clay; first one, then a cut to the other, both large to the end.
     The near half of river and land is taken away only while the camera is below the water line, so the change is never seen"""
     Y=-28.2;K.CLEAR[:]=[(s*221,-98,16) for s in(-1,1)];K.day(44,165);K.steel();K.river(n,y0=Y);K.banks(y0=Y,holes=True);K.city(y0=-20);K.farshore();K.Bridge();K.piers();K.section(Y,deep=-900);near=[K.river(n,y1=Y),*K.banks(y1=Y,holes=True)]
     R=K.countryboat(True,'sail',2,n);R.scale=(1.15,)*3;K.sail_to(R,(-26.2,-127.6,0),(-9,-103,0),1,n);K.wake(R,11,2.3,14);near+=[R,*R.children_recursive]
@@ -623,8 +624,8 @@ def s48(n):
     for s,z in((1,-26.4),(-1,-22.4)):
         x=s*HALF;S.beams([(x-12.4,Y-.5,z),(x+12.4,Y-.5,z),(x-12.4,Y-.5,z+.0),(x-12.4,Y-.5,LAND)],[(x-12.4,Y-.5,LAND),(x+12.4,Y-.5,LAND),(x+12.4,Y-.5,z),(x+12.4,Y-.5,LAND)],1.3,1.3)
         for i in range(3):S.beams([(x-12.4,Y-.4,z+(LAND-z)*(i+1)/4)],[(x+12.4,Y-.4,z+(LAND-z)*(i+1)/4)],.5,.5)
-    e=S.obj('edge',m);show(e,f1);K.pulse([(1,-900),(fr(n,.40)-1,-900),(fr(n,.40),-20),(fr(n,.70),340),(fr(n,.71),-900)]);K.air(5200)
-    c=cam(21);go(c,n,(0,(168,-108,8),(196,0,24)),(.20,(HALF-26,-108,-8),(HALF-5,-28,-6)),(.38,(HALF-40,-114,-8),(HALF-8,-28,-6)),(.70,(0,-548,-4),(0,0,4)),(.76,(0,-540,-4),(0,0,4)),(1,(4,-134,2.6),(-6,-20,17)));old=False
+    e=S.obj('edge',m);show(e,f1);K.air(5200)
+    c=cam(21);go(c,n,(0,(168,-108,8),(196,0,24)),(.20,(HALF-14,-108,-7),(HALF-3,-28,-4)),(.52,(HALF-7,-98,-7),(HALF,-28,-6)),(.52+1/n,(-HALF+14,-108,-7),(-HALF+3,-28,-4)),(1,(-HALF+7,-98,-7),(-HALF,-28,-5)));old=False
     for q in near:q.hide_render=False;q.keyframe_insert('hide_render',frame=0)
     for f in range(1,n+1):
         bpy.context.scene.frame_set(f);u=c.location.z<.4
