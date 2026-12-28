@@ -61,7 +61,7 @@ def s02(n):
     def rp(f):
         t=(f-f0)/24;tf=math.sqrt(2*.24/9.81);z=ZB.z if t<0 else ZB.z-4.905*t*t if t<tf else max(TZ+.02+R.BH/2,zs-(t-tf)*.95);return (V((ZB.x+.02*max(0,t),ZB.y,z)),(0,.25*S01((t-tf)*3)*(z>TZ+.03+R.BH/2),math.radians(-10)))
     follow(lb,lp,n);follow(rb,rp,n);keyval(B._M['spongy'],'wet',[(1,0),(f0+3,0),(f0+9,1),(n+1,1)])
-    for x,s in((ZA.x,1),(ZB.x,2)):D.spray((x,ZA.y,zs+.01),n,.010,34,(0,0,1.7),1.,f0+4,s,life=13)
+    for x,s in((ZA.x,1),(ZB.x,2)):D.spray((x,ZA.y,zs+.01),n,.0065,34,(0,0,1.7),1.,f0+4,s,life=13)
     R.bubbles(lambda f:rp(f)[0],n,f0+6,n-4,zs-.004,2,3,.007,.55,3);R.bubbles(lambda f:lp(f)[0],n,f0+6,f0+16,zs-.004,2,4,.006,.5,2)
     def fn(p,i,L):
         k=S01((i+1-f0)/7);lean(p,7)
@@ -97,7 +97,7 @@ def s05(n):
     man('en',X-.95,Y+.22,.27,42,n,fn);man('sc',X+1.40,Y+.55,.12,-30,n,lambda p,i,L:(look(p,L,V((X,Y-.8,.7)).lerp(V((X-1.5,Y+.2,3.4)),S01((i-n*.62)/9)),.75),p.face(0,0,0,4,5)))
     c=cam(27);go(c,n,(0,(X-.35,Y-4.1,1.35),(X+.1,Y,1.35)),(.45,(X-.25,Y-3.9,1.30),(X+.15,Y,1.30)),(1,(X+.2,Y-5.0,1.25),(X+.55,Y,2.35)))
 def s06(n):
-    world(cy=-34,near=24,light=dict(az=222,elev=44));H.crowd(12,('wa','mb2','wb','en2x'),[[(-1.,-46-i*1.6,0),(-.6,-24+i,0)] for i in range(4)]+[(-7-i*1.3,-26-.7*(i%3),0) for i in range(4)]+[(6+i*1.4,-16,2) for i in range(4)],['walk','stand','talk'],5,1,n,(0,-60,0));man('wa',-14.2,-29.5,h(-14,-29),-18,n,None,anim='walk',f=(1,n),kw=dict(path=[(-14.7,-33.0,0),(-13.2,-35.6,0)]));man('mb2',-12.4,-28.8,h(-12,-29),0,n,None,anim='walk',f=(1,n),kw=dict(path=[(-13.8,-32.4,0),(-12.2,-34.8,0)]));c=cam(33);go(c,n,(0,(-30,-36,2.6),(-2.5,-1,7.2)),(1,(-15.5,-41,3.6),(-2.0,-1,6.8)))
+    world(cy=-34,near=24,light=dict(az=222,elev=44));H.crowd(12,('wa','mb2','wb','en2x'),[[(-1.,-46-i*1.6,0),(-.6,-24+i,0)] for i in range(4)]+[(-3-i*1.3,-25-.7*(i%3),0) for i in range(4)]+[(6+i*1.4,-16,2) for i in range(4)],['walk','stand','talk'],5,1,n,(0,-60,0));man('wa',-14.2,-29.5,h(-14,-29),-18,n,None,anim='walk',f=(1,n),kw=dict(path=[(-14.0,-29.6,0),(-12.6,-32.2,0)]));man('mb2',-12.4,-28.8,h(-12,-29),0,n,None,anim='walk',f=(1,n),kw=dict(path=[(-12.9,-29.0,0),(-11.4,-31.4,0)]));c=cam(33);go(c,n,(0,(-30,-36,2.6),(-2.5,-1,7.2)),(1,(-15.5,-41,3.6),(-2.0,-1,6.8)))
 def s07(n):
     w=world(cy=-24,near=12,light=dict(az=196,elev=40),trees=.6);su=[o for o in bpy.data.objects if o.name=='sun'][0]
     for f,a,e in((1,-150,24),(n,-206,44)):a,e=math.radians(a),math.radians(e);su.rotation_mode='QUATERNION';su.rotation_quaternion=V((math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),math.sin(e))).to_track_quat('Z','Y');su.keyframe_insert('rotation_quaternion',frame=f)
