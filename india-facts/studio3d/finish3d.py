@@ -19,7 +19,10 @@ def sync():
     open(b+'/python3','w').write(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n');os.chmod(b+'/python3',0o755);os.environ['PATH']=b+':'+os.environ['PATH']
 sync();O=W+'out/'+ep+'/';os.makedirs(O,exist_ok=True);m=json.load(open(W+f'episodes/{ep}/episode.json'));N=round(m['duration']/m.get('tempo',1)*24)
 fr=[]
-for d in sorted(glob.glob(R+'out/'+kf+'/s*')):fr+=sorted(glob.glob(d+'/*.jpg'))
+KP=W+f'episodes/{ep}/keep.json';KP=json.load(open(KP)) if os.path.exists(KP) else None
+for d in sorted(glob.glob(R+'out/'+kf+'/s*')):
+    if not KP or os.path.basename(d) in KP['keep']:fr+=sorted(glob.glob(d+'/*.jpg'))
+if KP:fr=fr[:KP['frames']]
 print('frames',len(fr),'needed',N);assert look or len(fr)==N,'frame count differs'
 shutil.rmtree(O+'src',ignore_errors=True);os.makedirs(O+'src')
 for i,f in enumerate(fr):os.symlink(f,O+f'src/{i:05d}.jpg')
