@@ -1,6 +1,6 @@
 """Finish a 3D film on the Mac: rendered shots -> captions, titles, sound, encode, checks.
 .venv/bin/python render/finish3d.py <episode> <folder of shot folders> [look t1 t2 ...]   (look = only stills with captions, times in final seconds)"""
-import sys,os,glob,json,subprocess,shutil,threading,http.server,functools,base64
+import time,sys,os,glob,json,subprocess,shutil,threading,http.server,functools,base64
 R='/Users/vikasbanjare/Downloads/zinda-naksha-uploader/render/';W=R+'build/india-facts/';ep,kf=sys.argv[1:3];look=[float(x) for x in sys.argv[4:]] if len(sys.argv)>3 else None
 def sync():
     os.makedirs(R+'build',exist_ok=True);t=R+'build/src.tgz';subprocess.run('gh api repos/vikasbanjare/opencap/tarball/claude/bold-brahmagupta-nkt070 > '+t,shell=True,check=True)
@@ -33,7 +33,7 @@ from playwright.sync_api import sync_playwright
 CH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 def work(k,n,out):
     with sync_playwright() as p:
-        b=p.chromium.launch(executable_path=CH,headless=True);g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto(f'http://127.0.0.1:{srv.server_port}/engine/index.html?ep={ep}');g.wait_for_function('window.ready',timeout=60000)
+        b=p.chromium.launch(executable_path=CH,headless=True);g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto(f'http://127.0.0.1:{srv.server_port}/engine/index.html?ep={ep}');g.wait_for_function('window.ready',timeout=300000)
         js='async t=>[await jpg(t),JSON.parse(JSON.stringify(boxes))]'
         c3=json.load(open(W+'covers.json')).get(ep)
         if out in('look','bg') and isinstance(c3,dict):
@@ -51,6 +51,6 @@ def work(k,n,out):
                 d,x=g.evaluate(js,(i+.01)/24);open(O+f'frames/{i:05d}.jpg','wb').write(base64.b64decode(d.split(',')[1]));out[i]=x
         b.close()
 if look:work(0,1,'look');print('stills in',O+'look');sys.exit()
-shutil.rmtree(O+'frames',ignore_errors=True);os.makedirs(O+'frames');bx={};T=[threading.Thread(target=work,args=(k,5,bx)) for k in range(5)];[t.start() for t in T];[t.join() for t in T]
+shutil.rmtree(O+'frames',ignore_errors=True);os.makedirs(O+'frames');bx={};T=[threading.Thread(target=work,args=(k,5,bx)) for k in range(5)];[(t.start(),time.sleep(3)) for t in T];[t.join() for t in T]
 json.dump({str(k):v for k,v in bx.items()},open(O+'boxes.json','w'));assert len(bx)==N;work(0,1,'bg')
 env={**os.environ,'CRF':'17','PRE':'medium'};a=subprocess.run([W+'engine/finish.sh',ep],env=env,capture_output=True,text=True);print(a.stdout[-1500:],a.stderr[-1500:]);c=subprocess.run(['python3',W+'engine/check.py',ep],env=env,capture_output=True,text=True);print(c.stdout,c.stderr[-1500:])
