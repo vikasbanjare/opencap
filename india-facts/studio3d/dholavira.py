@@ -229,7 +229,7 @@ def hz(x,y):
 h=lambda x,y:float(hz(x,y))
 def P3(x,y,dz=0.):return (x,y,h(x,y)+dz)
 # =====================================================================  materials
-OCH=('#7a4a22','#b67a38','#dfae66');HON=('#b57a36','#dba552','#f2cf8c');PNK=('#b98d74','#dbb89c','#f3dcc2');MUDC=('#a5652f','#cd8f4a','#e6b774')
+OCH=('#7f5a34','#bd9360','#e4cda4');HON=('#b98544','#dcb066','#f3d8a0');PNK=('#b98d74','#dbb89c','#f3dcc2');MUDC=('#a5652f','#cd8f4a','#e6b774')
 def landmat():
     if 'land' in B._M:return B._M['land']
     s=Sh('land');p=s.pos();x,y,z=s.xyz(p);n=s.noise(p,.030,8,.62);f=s.noise(p,.9,7,.65);g=s.noise(p,11,4,.62);nz=s.xyz(s.g.outputs['Normal'])[2];c=s.ramp(n*.45+f*.38+g*.17,(.36,OCH[0]),(.50,OCH[1]),(.64,OCH[2]));scr=s.noise(p,.055,7,.7).ss(.52,.66)*z.ss(SALT+1.2,SALT+3.);c=s.mix(scr*.38,c,'#8c8448')
@@ -244,7 +244,7 @@ def masonry(name='stone',cols=HON,bw=.85,bh=.32,joint=.05,bump=.9,rough=.88,dirt
     """coursed dressed stone from a shader, for walls seen from a few metres to a kilometre away"""
     if name in B._M:return B._M[name]
     s=Sh(name);p=s.pos();u,w,tp,z=_uv(s,p);n=s.noise(p,.35,7,.6);g=s.noise(p,8,5,.6);r=w/bh+(g-.5)*.12;row=r._('FLOOR');q=u/bw+(row*.5).fr()+(row*17.31).sin()*.4;cel=q._('FLOOR');fq=q.fr();fr_=r.fr();e=((fq.min(1.-fq))*bw).min((fr_.min(1.-fr_))*bh);wn=s.node('ShaderNodeTexWhiteNoise',noise_dimensions='2D');s.nt.links.new(s.vec(cel,row,0.),wn.inputs['Vector']);rd=N(s.nt,wn.outputs[0]);jt=e.ss(joint*.75,joint*.15)
-    c=s.ramp(rd*.50+n*.32+g*.18,(.24,cols[0]),(.50,cols[1]),(.76,cols[2]));c=s.mix(jt*.62,c,'#6a4427');st=s.noise(s.vec(u*.9,z*.10,0.),.8,7,.65);c=s.mix(st.ss(.52,.72)*dirt,c,s.mix(1.,c,'#a07c5e','MULTIPLY'));s.set(Base_Color=c,Roughness=rough,Specular_IOR_Level=.25);s.bump(jt*-1.+g*.35+rd*.25,bump,.045);return s.done()
+    c=s.ramp(rd*.26+n*.46+g*.28,(.32,cols[0]),(.50,cols[1]),(.66,cols[2]));c=s.mix(jt*.50,c,'#7a5230');st=s.noise(s.vec(u*.9,z*.10,0.),.8,7,.65);c=s.mix(st.ss(.52,.72)*dirt,c,s.mix(1.,c,'#a07c5e','MULTIPLY'));s.set(Base_Color=c,Roughness=rough,Specular_IOR_Level=.25);s.bump(jt*-1.+g*.35+rd*.25,bump,.045);return s.done()
 def ashm(name='ash',cols=HON):
     """for real modelled blocks: colour from the attribute rnd; 'wl' = height below which the stone is wet"""
     if name in B._M:return B._M[name]
@@ -259,13 +259,13 @@ def rockm(name='rockcut',cols=('#a9714c','#d2a07a','#eccdaa')):
     s=Sh(name);p=s.pos();u,w,tp,z=_uv(s,p);n=s.noise(p,.45,8,.62);g=s.noise(p,7,6,.62);b=s.noise(s.vec(u*.12,z*2.6,n),1.5,7,.6);k=s.noise(s.vec(u*5.,z*1.3+u*.9,0.),2.2,4,.6);wl=s.val('wl',-99.);c=s.ramp(b*.45+n*.30+g*.25,(.36,cols[0]),(.50,cols[1]),(.62,cols[2]));w_=(z+(n-.5)*.5).ss(wl+.06,wl-.05);c=s.mix(w_,c,s.mix(1.,c,'#7d7264','MULTIPLY'));s.set(Base_Color=c,Roughness=.9-w_*.5,Specular_IOR_Level=.3);s.bump(k*.8+g*.5+b*.6,.8,.05);return s.done()
 def wood(n='wood0',c='#6b4527'):return B.plain(n,c,.75,bump=.5,scale=14)
 def reed():return B.plain('reed','#c79a55',.95,bump=1.,scale=30)
-def terra(n='terra',c='#b4552c'):return B.plain(n,c,.72,bump=.25,scale=18)
+def terra(n='terra',c='#a04c28'):return B.plain(n,c,.72,bump=.25,scale=18)
 WAT=('#032b33','#0b6468','#e9f4ea')
-def tankwater(name='tank',scale=1.,rain=0.,deep=WAT[0],mid=WAT[1],sky_='#8fc3bd',alpha=1.):
+def tankwater(name='tank',scale=1.,rain=0.,deep=WAT[0],mid=WAT[1],sky_='#4f9f9c',alpha=1.):
     """standing water: deep blue-green, small moving ripples; 'rain' 0..1 adds rings of falling drops, 't' moves it"""
     if name in B._M:return B._M[name]
     s=Sh(name);p=s.pos();x,y,z=s.xyz(p);t=s.val('t',0.);rn=s.val('rain',rain);a=s.noise(s.vec(x*scale+t*.35,y*scale*1.6,t*.5),.9,5,.6,.4);b=s.noise(s.vec(x*scale-t*.2,y*scale,t*.6),3.2,5,.62,.5);v=s.node('ShaderNodeTexVoronoi',feature='F1');s.nt.links.new(s.vec(x,y,0.),v.inputs['Vector']);v.inputs['Scale'].default_value=2.4;d=N(s.nt,v.outputs['Distance']);cr=s.node('ShaderNodeSeparateColor');s.nt.links.new(v.outputs['Color'],cr.inputs[0]);ph=(t*1.5+N(s.nt,cr.outputs[0])).fr();rg=((d-ph*.42).abs()).ss(.045,.0)*(1.-ph)*rn
-    l=s.node('ShaderNodeLayerWeight');l.inputs[0].default_value=.5;f=N(s.nt,l.outputs['Facing']);c=s.ramp(f*.75+a*.35,(.12,deep),(.62,mid),(1.,sky_));c=s.mix(rg*.55,c,WAT[2]);s.set(Base_Color=c,Roughness=.07+rn*.05,Specular_IOR_Level=.55)
+    l=s.node('ShaderNodeLayerWeight');l.inputs[0].default_value=.5;f=N(s.nt,l.outputs['Facing']);c=s.ramp(f*.75+a*.35,(.12,deep),(.62,mid),(1.,sky_));c=s.mix(rg*.55,c,WAT[2]);s.set(Base_Color=c,Roughness=.07+rn*.05,Specular_IOR_Level=.28)
     if alpha<1:s.set(Alpha=f*(1-alpha)+alpha)
     s.bump(a*.6+b*.35+rg*1.2,.42,.05);return s.done()
 def flowmat(name='flow',scale=1.,foam=.5,cols=WAT,emit=0.,soft=.6,alpha=1.):
@@ -283,7 +283,7 @@ def land(cx=0,cy=0,near=26,fine=.4,mid=True,deco=1.,seed=1,far=True,scrub=True):
     for i,(a,b,c,d,st) in enumerate(lv):
         nx,ny=int((b-a)/st)+1,int((d-c)/st)+1;X,Y=np.meshgrid(np.linspace(a,b,nx),np.linspace(c,d,ny));Z=hz(X,Y)
         if i:
-            q=lv[i-1];g=st*1.05;ins=(X>q[0]+g)&(X<q[1]-g)&(Y>q[2]+g)&(Y<q[3]-g);Z=np.where(ins,Z-(.4 if st<3 else 2.6 if st<10 else 30.),Z)
+            q=lv[i-1];g=st*1.05;ins=(X>q[0]+g)&(X<q[1]-g)&(Y>q[2]+g)&(Y<q[3]-g);Z=np.where(ins,Z-(.16 if st<3 else 2.6 if st<10 else 30.),Z)
         out.append(fastmesh('land%d'%i,np.stack([X,Y,Z],-1).reshape(-1,3),gridf(nx,ny),m))
     if deco:
         r=random.Random(seed);st=B.stones(6,8,ston(),.5);bz=[inr]
@@ -357,7 +357,7 @@ def rampart(pts,H_,wt,wb,mat,name='wall',step=5.,para=.9,wob=0.,seed=1,z0=None,r
     return o
 def tower(x,y,w,d,H_,mat,taper=.86,rz=0.,name='tower'):
     g=min(float(fall(x-w/2,y-d/2)),float(fall(x+w/2,y+d/2)));o=B.mesh(name,*B.box(0,0,0,w,d,H_+2.,taper),mat);o.location=(x,y,g-2.);o.rotation_euler=(0,0,rz);return o
-CLOTHC=('#27356f','#9c2f28','#e9dfc8','#c98d3a')
+CLOTHC=('#1c2a58','#7f2a22','#e9dfc8','#b57c34')
 def jar(H_=.55,R=.21,mat=None,n=22):return B.lathe(0,0,[(R*.42,0),(R*.75,H_*.12),(R,H_*.42),(R*.93,H_*.64),(R*.55,H_*.83),(R*.48,H_*.89),(R*.62,H_),(R*.52,H_*1.0),(R*.40,H_*.88)],n)
 def house(w=9.,d=8.,fl=1,seed=1,mt=0,court=False,hide=True,cloth=True,full_=True):
     """flat-roofed house: stone footing, mud plaster, parapet, roof beams, stairs to the roof, jars, a reed shade, cloth drying. Front to -y"""
@@ -427,13 +427,14 @@ def quarter(pr,r,rect,par,lanes=(4.5,3.2),street=None,keep=None,seed=1,dens=1.):
             p=r.choice(pr);w=p[1];cx=x+w/2
             if street and abs(cx-street)<w/2+3.6:x=street+3.7 if cx<=street+w/2+3.6 else x+1;x=max(x,street+3.7);cx=x+w/2
             if cx+w/2>x1-5:break
-            if (keep is None or keep(cx,y)) and r.random()<dens:place(p,cx,y,0 if row%2==0 else math.pi,par);n+=1
+            if (keep is None or keep(cx,y)) and not any(cx+w/2>c[0] and cx-w/2<c[1] and y+5>c[2] and y-5<c[3] for c in CLEAR) and r.random()<dens:place(p,cx,y,0 if row%2==0 else math.pi,par);n+=1
             x+=w+(1.4 if r.random()<.72 else 4.4)
         y+=9.6 if row%2==0 else 13.6;row+=1
     return n
-def city(live=True,streetprops=True,walls=True,dens=1.,castle=True):
+CLEAR=[]                                       # rectangles (x0,x1,y0,y1) a shot needs free of houses
+def city(live=True,walls=True,dens=1.,castle=True,sfx=''):
     """the whole walled city on its slope. live=False: the excavated ruin of today"""
-    r=random.Random(5);pr=protos(live);st=masonry('citywall',HON,1.1,.42,.05) if live else masonry('stoneold',('#a87a4e','#c99c6a','#e2c194'),.55,.22,.05);rg=0. if live else 1.;q=1. if live else .42;G={k:grp('g'+k) for k in('castle','middle','lower','outer')}
+    r=random.Random(5);pr=protos(live);st=masonry('citywall',HON,1.1,.42,.05) if live else masonry('stoneold',('#a87a4e','#c99c6a','#e2c194'),.55,.22,.05);rg=0. if live else 1.;q=1. if live else .42;G={k:grp('g'+k+sfx) for k in('castle','middle','lower','outer')}
     n=quarter(pr,r,(MID[0],MID[1],MID[2],GRD[2]-3),G['middle'],street=STREET,dens=dens);n+=quarter(pr,r,(LOWT[0],LOWT[1],LOWT[2],LOWT[3]),G['lower'],street=-226.,dens=.88*dens);big=[p for p in pr if p[1]>9]
     if castle:n+=quarter(big,r,(CAS[0]+6,CAS[1]-6,CAS[2]+5,CAS[3]-4),G['castle'],street=8.);n+=quarter(pr,r,(BAI[0]+5,BAI[1]-5,BAI[2]+5,BAI[3]-4),G['castle'],street=150.)
     print('HOUSES',n)
@@ -492,8 +493,10 @@ def spill(a,b,n,ks=None,speed=5.,w=2.6,mat=None,drop=.75):
     pts=smooth(s,8);m=mat or flowmat('sp%s%s'%(a,b),scale=.7,foam=.95,emit=.12);o=ribbon('spill',pts,w,m,.03,5);run(m,n,speed);L=o['len']
     if ks:keyval(m,'front',[(f,-1+k*(L+2)) for f,k in ks])
     k=K();st=masonry('tankst')
+    an=math.atan2(d.y,d.x);M=P.lerp(Q,.5)
     for s_ in(-1,1):
-        e=V((-d.y,d.x,0))*s_*(w/2+.35);a_,b_=P-d*.3+e,Q+d*.3+e;c=(a_+b_)/2;L_=(b_-a_).length;bx=B.box(0,0,0,L_,.55,.8);an=math.atan2(d.y,d.x);k.add(B.xf(bx,(c.x,c.y,max(za,zb)-.35),an),st)
+        e=V((-d.y,d.x,0))*s_*(w/2+.25)
+        for a_,b_,z_ in((P,M,za),(M,Q,zb)):c=(a_+b_)/2+e;k.add(B.xf(B.box(0,0,0,(b_-a_).length,.42,1.4),(c.x,c.y,z_-1.18),an),st)
     k.build('kerb');return o,m,L
 def dam(k,x,L=46,H_=3.2,w=9.,mat=None,open_=0.,name='dam'):
     """low plain bank of earth and rubble across a stream at x. open_ = width of the gap still left in the middle"""
@@ -518,7 +521,7 @@ def waters(n,lv=None,rain=0.,names=ORDER,detail=()):
 import people as H
 if not hasattr(H,'person0'):H.person0=H.person;H.dress0=H.dress;H.bun0=H.bun
 from people import np as _np,A3,Op,cap as Cp,ell,Part,CLOTH,LEATHER,HAIR,EYE,shell,cloth as _cl,torso,legcloth,dhotiW,skirt,skirtW,sash as _sash,ring,sph,rgb,mix,ss,tubes,necklace,bangles,diag,backfall,tail as _tail
-_VER=5;SHELL='#f3e9d6';CARN='#a63a1e'
+_VER=6;SHELL='#f3e9d6';CARN='#93351f'
 def dress_h(s,L,body,ops,lod):
     """one length of cotton wrapped at the waist, held by a twisted band; a shawl over the left shoulder; shell bangles, stone beads, a band round the hair. Nothing is sewn."""
     out=[];hide=[];b=s.b;sd=L['seed']*1.7;to=torso(s);wc,ec=rgb(L['wrap']),rgb(L['edge'])
@@ -542,12 +545,12 @@ def dress_h(s,L,body,ops,lod):
     if not L.get('nobangle'):
         out+=bangles(s,'wrist',.0275*b if s.fem<.5 else .0262,.0040,L.get('nb',2 if s.fem<.5 else 6),.0095,mat=EYE,col=sh,lod=lod)
         if s.fem>.5:out+=bangles(s,'arm',.0385,.0046,3,.012,mat=EYE,col=sh,lod=lod)
-    n=40 if not lod else 16;a=np.arange(n)*TAU/n;e=.018 if s.fem<.5 else .013;C=np.stack([np.cos(a)*(.0885+e),.017+np.sin(a)*(.1035+e),1.652-np.sin(a)*-.016],1);v,f=tubes(C[None],.0085,8,closed=True,up=(0,0,1),flat=.42);out.append(Part(v,f,CLOTH,np.tile(rgb(L['hband']),(len(v),1)),s.one(len(v),'head')))
+    n=40 if not lod else 16;a=np.arange(n)*TAU/n;e=.0165 if s.fem<.5 else .0125;C=np.stack([np.cos(a)*(.0885+e),.017+np.sin(a)*(.1035+e),1.676-np.sin(a)*.020],1);v,f=tubes(C[None],.0085,8,closed=True,up=(0,0,1),flat=.42);out.append(Part(v,f,CLOTH,np.tile(rgb(L['hband']),(len(v),1)),s.one(len(v),'head')))
     if s.fem<.5 and L.get('knot',1):v,f=sph((0,.128,1.602),(.034,.030,.034),18,12);d=v-np.array((0,.128,1.602));v=v+d*(.06*np.sin(d[:,2]*240+d[:,0]*120))[:,None];out.append(Part(v,f,HAIR,rgb(L['hair']),s.one(len(v),'head')))
     return out,hide
 H.dress=lambda kind,s,L,body,ops,lod:dress_h(s,L,body,ops,lod) if L.get('outfit')=='harappa' else H.dress0(kind,s,L,body,ops,lod)
 H.bun=lambda s,L,flowers=True:H.bun0(s,L,flowers and L.get('outfit')!='harappa')
-IND,MAD,RAW_,OCR,BRN,SKY_='#25367a','#9c2c24','#efe4cc','#c8862f','#7a4a2c','#6f8fb4'
+IND,MAD,RAW_,OCR,BRN,SKY_='#1d2b5c','#7f2a22','#e9dec6','#b57a34','#6d4329','#6f8fb4'
 SKN=('#95623f','#83513a','#a26d48','#774733')
 _m=dict(outfit='harappa',turban=None,moustache='thin',stubble=.2);_w=dict(outfit='harappa')
 LOOKS=dict(
@@ -696,7 +699,7 @@ def cart(load='pots',seed=1):
     if load=='pots':
         for i in range(9):v,f=jar(r.uniform(.5,.62),r.uniform(.19,.23),n=16);x,y=(-.33,0,.33)[i%3],-.75+(i//3)*.62;k.add(([(a+x+r.uniform(-.02,.02),b+y,c+.83) for a,b,c in v],f),terra())
     elif load=='goods':
-        for i in range(7):k.add(B.ball(r.uniform(-.32,.32),-.9+i*.3,1.0+r.uniform(0,.12),.26,.24,.22,n=14,m=9),B.plain('sack%d'%(i%3),('#d8c39a','#27356f','#9c2f28')[i%3],.95,bump=.6,scale=20))
+        for i in range(7):k.add(B.ball(r.uniform(-.32,.32),-.9+i*.3,1.0+r.uniform(0,.12),.26,.24,.22,n=14,m=9),B.plain('sack%d'%(i%3),('#d8c39a','#1c2a58','#7f2a22')[i%3],.95,bump=.6,scale=20))
         v,f=jar(.6,.22,n=16);k.add(([(a+.25,b+.9,c+.83) for a,b,c in v],f),terra())
     o=k.build('cart');W=[]
     for x in(-.76,.76):
@@ -726,7 +729,7 @@ def boat(seed=0):
         for j in range(ny):a=math.pi*j/(ny-1);v.append((-math.cos(a)*w,t*3.4,.62+up-math.sin(a)*.72*(1-.35*abs(t)**3)))
     f=[(i*ny+j,(i+1)*ny+j,(i+1)*ny+j+1,i*ny+j+1) for i in range(nx-1) for j in range(ny-1)];k.add((v,f),w1);k.add((v,[tuple(reversed(q)) for q in f]),w2)
     for y in(-1.6,0,1.6):k.add(B.box(0,y,.45,1.6,.25,.06),w2)
-    k.add(B.tube((0,-.2,0),(0,-.2,4.6),.06,.04,8),w2);k.add(B.tube((-1.5,-.25,4.3),(1.5,-.25,4.3),.04,n=6),w2);c=B.plain('sail%d'%(seed%3),('#f1e6cf','#c98d3a','#9c2f28')[seed%3],.9);g=9;v=[(-1.45+2.9*i/(g-1),-.30-.55*math.sin(math.pi*i/(g-1))*math.sin(math.pi*min(1,.25+j/g)),4.25-j*.36) for j in range(g) for i in range(g)];fa=[(j*g+i,j*g+i+1,(j+1)*g+i+1,(j+1)*g+i) for j in range(g-1) for i in range(g-1)];k.add((v,fa),c)
+    k.add(B.tube((0,-.2,0),(0,-.2,4.6),.06,.04,8),w2);k.add(B.tube((-1.5,-.25,4.3),(1.5,-.25,4.3),.04,n=6),w2);c=B.plain('sail%d'%(seed%3),('#f1e6cf','#c08a3e','#8a3028')[seed%3],.9);g=9;v=[(-1.45+2.9*i/(g-1),-.30-.55*math.sin(math.pi*i/(g-1))*math.sin(math.pi*min(1,.25+j/g)),4.25-j*.36) for j in range(g) for i in range(g)];fa=[(j*g+i,j*g+i+1,(j+1)*g+i+1,(j+1)*g+i) for j in range(g-1) for i in range(g-1)];k.add((v,fa),c)
     return k.build('boat%d'%seed,True)
 # =====================================================================  the ten signs: outlines only, no reading
 def _sign(k):
@@ -770,3 +773,170 @@ def potobj(H_=.42,R=.17,water=True,mat=None,name='pot'):
     w=None
     if water:w=B.mesh(name+'w',*B.lathe(0,0,[(R*.455,0),(.001,.001)],28),tankwater('potw',3.),True);w.parent=o;w.location=(0,0,H_*.86)
     return o,w
+# =====================================================================  carried pots instead of baskets
+if not hasattr(H,'tool0'):H.tool0=H.tool
+def _tool2(P,name,S_='R'):
+    if name=='basket' and name not in P.tools and P.look.get('outfit')=='harappa' and not P.look.get('basket'):
+        R=.165;p=[H._lathe([(R*.45,0),(R*.85,.05),(R,.14),(R*.92,.22),(R*.58,.29),(R*.52,.32),(R*.74,.37),(R*.60,.375),(R*.45,.32)],26,H.WOOD,'#a04c28'),H._lathe([(R*1.005,.165),(R*.985,.195)],26,H.WOOD,'#3a221a'),H._lathe([(.075,-.035),(.095,-.02),(.075,.0)],20,H.WOOD,'#e9dec6')];return H._tool(P,name,'head',Matrix.Translation(V((0,.012,P.top+.012))-P.s.J['head']),p)
+    return H.tool0(P,name,S_)
+H.tool=_tool2
+# =====================================================================  sets for the close shots
+def ghat(k,x,nst=9,w=5.,run_=.40,rise=.27,seed=2,mat=None):
+    """broad stone steps from the far bank of tank k down into the water, coming towards the camera. returns [(y centre, top z)] from the top step down"""
+    y1=RES[k][3];R=rim(k);m=mat or ashm();r=random.Random(seed);out=[]
+    for i in range(nst):
+        y=y1-.05-(i+.5)*run_;z=R-(i+.35)*rise;out.append((y,z));u=-w/2
+        while u<w/2-.05:
+            L=min(r.uniform(.8,1.5),w/2-u);L=L if w/2-u-L>.4 else w/2-u;rbox(x+u+L/2,y-.01,z-rise-.35,L-.015,run_+.05,rise+.35,r.randint(0,999),.010,m,'step');u+=L
+    for s_ in(-1,1):
+        for i in range(0,nst,2):rbox(x+s_*(w/2+.28),y1-(i+1)*run_,R-(i+1.2)*rise-1.6,.50,run_*2+.03,1.85,i+77,.014,m,'cheek')
+    bz=B.mesh('gb',*B.box(x,y1-nst*run_/2,R-nst*rise-3.5,w+.3,nst*run_,3.2),masonry('tankst',HON,.9,.34,.05));return out
+def bank(k,side='y1',n=1.,seed=3,z=0.,off=.0,mat=None,skip=None):
+    """real blocks over the upper part of one inner wall of a tank"""
+    x0,x1,y0,y1,dp=RES[k];R=rim(k);a,b=dict(y1=((x1,y1),(x0,y1)),y0=((x0,y0),(x1,y0)),x0=((x0,y1),(x0,y0)),x1=((x1,y0),(x1,y1)))[side];q=dict(y1=(0,-.10),y0=(0,.10),x0=(.10,0),x1=(-.10,0))[side];a=(a[0]+q[0],a[1]+q[1]);b=(b[0]+q[0],b[1]+q[1]);return ashlar(b,a,R-dp*.32,R+.03,1.0,.30,.5,seed,mat,skip)
+def channel(pts,w=.55,wall=.30,d=.34,seed=1,mat=None,n=100,front=None,speed=1.6,wat=True,scale=None,name='chan',lift=.10,foam=.6,soft=None):
+    """open stone-lined channel along points (z = floor). returns (water ribbon, material, length)"""
+    p=smooth(pts,8);m=mat or ashm();r=random.Random(seed);d_=[0.]
+    for a,b in zip(p,p[1:]):d_.append(d_[-1]+(b-a).length)
+    L=d_[-1];X=[np.array([tuple(q) for q in p])[:,i] for i in range(3)];at_=lambda u:V([float(np.interp(u,d_,X[i])) for i in range(3)]);fl=ribbon(name+'f',p,w+wall*1.2,masonry('chanfloor',HON,.55,.40,.04),.0,3)
+    for s_ in(-1,1):
+        u=0.
+        while u<L-.1:
+            l=min(r.uniform(.45,.95),L-u);a,b=at_(u),at_(u+l);c=(a+b)/2;t=(b-a);an=math.atan2(t.y,t.x);nr=V((-math.sin(an),math.cos(an),0));q=c+nr*s_*(w/2+wall/2);o=rbox(q.x,q.y,c.z-.25,l+.01,wall*r.uniform(.92,1.08),d+.25+r.uniform(-.025,.025),r.randint(0,999),.010,m,name+'k',an);o.rotation_euler.y=-math.atan2(t.z,math.hypot(t.x,t.y));u+=l
+    if not wat:return None,None,L
+    wm=flowmat('w'+name,scale or 1.1/w**.5,foam,soft=soft or .35);o=ribbon(name,p,w+.03,wm,lift,5);run(wm,n,speed)
+    if front:keyval(wm,'front',front)
+    return o,wm,L
+def ERIM():return rim('E')
+EF,ED=8.2,10.6                                 # depth of the main floor and of the deepest cutting
+EDEEP=(-142.,-125.,139.,179.);EWELL=(-132.6,158.)
+def flight(x,y,z,n=30,w=2.2,run_=.34,rise=.2733,dx=0,dy=-1,seed=1,mat=None):
+    """a straight flight of dressed steps going down from (x,y,z) along (dx,dy)"""
+    m=mat or ashm();rg=np.random.default_rng(seed);vs=[];fs=[];rn=[];k=0
+    for i in range(n):
+        for j in range(2):
+            c=.5+(i);u=(j-.5)*w/2+.0;L=w/2-.012;cx,cy=x+dx*c*run_-dy*u,y+dy*c*run_+dx*u;a,b=(L,run_+.03) if dy else (run_+.03,L);v,f=B.box(cx,cy,z-(i+1)*rise-1.2,a,b,1.2+rise*0,1.);v=[(p[0]+rg.uniform(-.008,.008),p[1]+rg.uniform(-.008,.008),p[2]+(rg.uniform(-.008,.008) if p[2]>z-(i+1)*rise-.1 else 0)) for p in v];vs+=v;fs+=[[q+k for q in g] for g in f];rn+=[rg.random()]*8;k+=8
+        v,f=B.box(x+dx*(i+.5)*run_,y+dy*(i+.5)*run_,z-n*rise-3,(w-.1) if dy else run_,run_ if dy else (w-.1),(n-i)*rise+2.,1.);vs+=v;fs+=[[q+k for q in g] for g in f];rn+=[.2]*8;k+=8
+    o=fastmesh('flight',np.array(vs),np.array(fs),m,False,dict(rnd=np.array(rn)));md=o.modifiers.new('b','BEVEL');md.width=.018;md.segments=1;return o
+def east(n,old=False,near=True,crack=False):
+    """the eastern reservoir in full: 73.4 x 29.3 m, walls of dressed stone, 30 steps in three corners, a deeper cutting in the rock, the well in its floor"""
+    x0,x1,y0,y1,_=RES['E'];R=rim('E');m=ashm();rk=rockm();z0=R-EF
+    for i,(a,b) in enumerate((((x0,y1),(x1,y1)),((x1,y1),(x1,y0)),((x1,y0),(x0,y0)),((x0,y0),(x0,y1)))):
+        if not near and i==2:continue
+        zt=R if not old else (lambda u,i=i:R-.15-.9*np.clip(fb(u*.16,u*0+i*3.,o=3,s=4),0,1));ashlar(a,b,z0-.1,zt,1.05,.34,.55,i+2,m,rough=.035 if not old else .06);backing(a,b,z0-.2,R-(.0 if not old else 1.2),.42)
+    # bank round it
+    b=BUND;bk=B.plain('banktop','#d3a468',.95,bump=.7,scale=1.2);bt=masonry('tankst',HON,.9,.34,.05);lp=lambda o,z:[(x0-o,y0-o,z),(x1+o,y0-o,z),(x1+o,y1+o,z),(x0-o,y1+o,z)];v=lp(.05,R-1.2 if old else R-.01)+lp(b,R+.02)+lp(b+3.4,R-3.);B.mesh('ebank',v,[(i*4+j,i*4+(j+1)%4,(i+1)*4+(j+1)%4,(i+1)*4+j) for i in range(2) for j in range(4)],bk)
+    # floor with the deep cutting and the well as a height field
+    nx,ny=int((x1-x0+1)/.16),int((y1-y0+1)/.16);X,Y=np.meshgrid(np.linspace(x0-.5,x1+.5,nx),np.linspace(y0-.5,y1+.5,ny));d=EDEEP;e=np.maximum(np.maximum(d[0]-X,X-d[1]),np.maximum(d[2]-Y,Y-d[3]))+.35*fb(X*.35,Y*.35,o=3,s=6);t=S(e,-.55,.25);Z=z0*t+(R-ED)*(1-t)+.10*fb(X*.8,Y*.8,o=5,s=2)*(.5+.5*(1-t));wx,wy=EWELL;q=np.hypot(X-wx,Y-wy);Z=np.where(q<1.42,R-ED-3.4,Z)
+    fm=crackm() if crack else rk;o=fastmesh('efloor',np.stack([X,Y,Z],-1).reshape(-1,3),gridf(nx,ny),fm);
+    for i in range(5):                          # rock-cut steps beside the mouth
+        rbox(wx-1.75-.0*i,wy-.9+i*.40,R-ED-.9,.95,.42,.92-.17*i+.02,i+9,.02,rk,'wstep')
+    ringwall(wx,wy,1.30,R-ED-3.2,R-ED+.10,rk,9)
+    if near or True:
+        flight(x0+1.35,y1-.1,R,30,2.3,.34,EF/30,0,-1,1,m);flight(x1-1.35,y1-.1,R,30,2.3,.34,EF/30,0,-1,2,m);flight(x0+1.35,y0+.1,R,30,2.3,.34,EF/30,0,1,3,m)
+    return R
+def ewater(level,n,ks=None,rain=0.):
+    """water of the detailed eastern reservoir; level and keys in metres below the rim"""
+    x0,x1,y0,y1,_=RES['E'];R=rim('E');m=tankwater('tank',.6,rain);run(m,n,1.);w=B.mesh('wE',[(x0,y0,0),(x1,y0,0),(x1,y1,0),(x0,y1,0)],[(0,1,2,3)],m)
+    for f,d in(ks or [(1,level)]):w.location.z=R-d;w.keyframe_insert('location',frame=int(f));wl=[('ash',R-d+.25),('rockcut',R-d+.25)]
+    if ks:linear(w)
+    for a in('ash','rockcut'):
+        if a in B._M and not ks:B._M[a].node_tree.nodes['wl'].outputs[0].default_value=R-level+.22
+    return w
+def crackm(name='crack',cols=('#8f6a45','#b8926a','#d8bd98'),sc=1.15):
+    """dried mud: curling plates"""
+    if name in B._M:return B._M[name]
+    s=Sh(name);p=s.pos();x,y,z=s.xyz(p);n=s.noise(p,.6,6,.6);g=s.noise(p,9,5,.6);wp=s.vec(x+n*.7,y+g*.10,z*.3);v=s.node('ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE');s.nt.links.new(wp,v.inputs['Vector']);v.inputs['Scale'].default_value=sc*2.2;e=N(s.nt,v.outputs[0]);cr=e.ss(.055,.012);c=s.ramp(n*.6+g*.4,(.36,cols[0]),(.5,cols[1]),(.64,cols[2]));c=s.mix(e.ss(.20,.05)*.35,c,cols[2]);c=s.mix(cr,c,'#3d2718');s.set(Base_Color=c,Roughness=.95);s.bump(cr*-1.6+e.ss(.22,.05)*.5+g*.25,1.,.05);return s.done()
+def ringwall(x,y,R_,z0,z1,mat=None,n=24,bh=.30,dep=.35,seed=1,top=True):
+    """round well lining of wedge-shaped stones, seen from inside and on top"""
+    rg=np.random.default_rng(seed);v=[];f=[];rn=[];k=0;z=z0;row=0;n=max(n,int(TAU*R_/.55))
+    while z<z1-.02:
+        hh=min(bh*rg.uniform(.9,1.1),z1-z)
+        for i in range(n):
+            a0=(i+.5*(row%2)+.03)/n*TAU;a1=(i+1+.5*(row%2)-.03)/n*TAU;j=rg.uniform(-.018,.018);vs=[]
+            for zz in(z+.008,z+hh-.008):
+                for a,r_ in((a0,R_+j),(a1,R_+j),(a1,R_+dep),(a0,R_+dep)):vs.append((x+math.cos(a)*r_,y+math.sin(a)*r_,zz))
+            v+=vs;f+=[[q+k for q in g] for g in((0,1,5,4),(4,5,6,7),(2,3,7,6),(1,2,6,5),(3,0,4,7))];rn+=[rg.random()]*8;k+=8
+        z+=hh;row+=1
+    return fastmesh('ringw',np.array(v),np.array(f),mat or ashm(),False,dict(rnd=np.array(rn)))
+def pool(L=50.,W=25.,hide=True):
+    """an Olympic pool, 50 x 25 m, eight lanes; no marks"""
+    k=K();ti=B.plain('pooltile','#f3f3ee',.4);wm=B._M.get('poolw')
+    if not wm:s=Sh('poolw');p=s.pos();x,y,z=s.xyz(p);t=s.val('t',0.);n=s.noise(s.vec(x+t*.3,y,t),1.1,5,.6,.8);s.set(Base_Color=s.ramp(n,(.35,'#2c86c2'),(.6,'#58b3dd'),(.72,'#c9ecf6')),Roughness=.08,Specular_IOR_Level=.4);s.bump(n,.3,.05);wm=s.done()
+    for x,y,a,b in((0,-L/2-.6,W+2.4,1.2),(0,L/2+.6,W+2.4,1.2),(-W/2-.6,0,1.2,L),(W/2+.6,0,1.2,L)):k.add(B.box(x,y,-2.2,a,b,2.5),ti)
+    k.add(B.box(0,0,-2.2,W,L,2.1),wm);rp=[B.plain('rope0','#d8402c',.5),B.plain('rope1','#f4efe4',.5)]
+    for i in range(1,8):
+        x=-W/2+i*W/8
+        for j in range(20):k.add(B.box(x,-L/2+(j+.5)*L/20,-.12,.34,L/20-.02,.16),rp[j%2])
+    for i in range(8):k.add(B.box(-W/2+(i+.5)*W/8,-L/2-.5,.3,.7,.8,.65),B.plain('block','#2b5f92',.5))
+    o=k.build('pool');return B._hide(o) if hide else o
+def storeytower(k_,seed=1,w=8.,d=7.):
+    """one 3.25 m storey of a Harappan house, for stacking"""
+    k=K();m=mud('mud1',('#b5763f','#dda763','#f1cf96'),1);dk=B.plain('dark','#24140d',.95);wd=wood();k.add(B.box(0,0,0,w,d,3.05),m);k.add(B.box(0,0,3.05,w+.5,d+.5,.20),wd)
+    for s_ in(-1,1):
+        for x in(-2.4,0,2.4):
+            if k_==0 and x==0 and s_<0:k.add(B.box(0,-d/2-.01,0,1.2,.12,2.1),dk);k.add(B.box(0,-d/2-.05,2.1,1.7,.2,.16),wd);continue
+            k.add(B.box(x,s_*(d/2+.01),1.15,1.0,.12,1.05),dk);k.add(B.box(x,s_*(d/2+.05),2.2,1.4,.2,.13),wd)
+        for y in(-1.8,1.8):k.add(B.box(s_*(w/2+.01),y,1.15,.12,1.0,1.05),dk);k.add(B.box(s_*(w/2+.05),y,2.2,.2,1.4,.13),wd)
+    for i in range(8):x=-w/2+.5+i*(w-1)/7;k.add(B.tube((x,-d/2-.4,2.85),(x,-d/2+.2,2.85),.08,n=7),wd)
+    return k.build('storey%d'%k_)
+def tunnel(x,y0,y1,z,w=1.5,hh=2.35,shafts=(),old=False):
+    """the great storm drain: paved floor, stone walls, capstones, air shafts. runs along y"""
+    m=ashm();cap_=[];ashlar((x-w/2,y1),(x-w/2,y0),z,z+hh,.75,.27,.3,3,m);ashlar((x+w/2,y0),(x+w/2,y1),z,z+hh,.75,.27,.3,4,m);y=y0;r=random.Random(5)
+    while y<y1:
+        L=r.uniform(.6,.95)
+        if not any(abs(y+L/2-s_)<.62 for s_ in shafts):rbox(x,y+L/2,z+hh,w+.9,L-.02,.32,r.randint(0,99),.02,m,'capst')
+        y+=L
+    y=y0
+    while y<y1:
+        L=r.uniform(.5,.9)
+        for s_ in(-1,1):rbox(x+s_*w/4,y+L/2,z-.30,w/2-.01,L-.012,.30+r.uniform(-.012,.012),r.randint(0,99),.008,m,'pave')
+        y+=L
+    for s_ in shafts:
+        for a,b in(((x-w/2,s_-.62),(x-w/2,s_+.62)),((x+w/2,s_+.62),(x+w/2,s_-.62)),((x-w/2,s_+.62),(x+w/2,s_+.62)),((x+w/2,s_-.62),(x-w/2,s_-.62))):ashlar(b,a,z+hh,z+hh+1.7,.6,.27,.3,int(s_*7)%50,m)
+    for q in(-1,1):B.mesh('tb',*B.box(x+q*(w/2+.45),(y0+y1)/2,z-.4,.25,y1-y0,hh+.5),B.plain('mortar','#7d5230',.95))
+def shaftlight(x,y,z0,z1,r0=.42,a=.16,col='#ffe9c4'):
+    """a visible beam in an air shaft"""
+    s=B._M.get('raybeam')
+    if not s:q=Sh('raybeam');l=q.node('ShaderNodeLayerWeight');l.inputs[0].default_value=.3;f=N(q.nt,l.outputs['Facing']);q.set(Base_Color=col,Emission_Color=col,Emission_Strength=1.,Alpha=((1-f)**1.6)*a,Roughness=1.);q.m.surface_render_method='BLENDED';s=q.done()
+    o=B.mesh('beam',*B.tube((x+.55,y-.12,z0),(x,y,z1),r0*1.15,r0,n=28),s,True);o.visible_shadow=False;return o
+def rockpit(x0,x1,y0,y1,R,dp,step=.11,seed=4,m=3.,rough=.10,bench=0.,trough=True):
+    """a tank cut straight down into living rock; everything is rock, floor and rim"""
+    nx,ny=int((x1-x0+2*m)/step),int((y1-y0+2*m)/step);X,Y=np.meshgrid(np.linspace(x0-m,x1+m,nx),np.linspace(y0-m,y1+m,ny));e=np.maximum(np.maximum(x0-X,X-x1),np.maximum(y0-Y,Y-y1))+.10*fb(X*1.3,Y*1.3,o=4,s=seed);t=S(e,-.10,.12);fl=R-dp+rough*fb(X*.9,Y*.9,o=5,s=seed+1)+(-1.4*S(-X,-(x0+6.5),-(x0+5.9)) if trough else 0)
+    if bench:fl=fl+bench*np.floor(2.*np.clip(.5+.5*fb(X*.16,Y*.16,o=2,s=seed+5),0,.99))
+    Z=fl*(1-t)+(R+.05*fb(X*.7,Y*.7,o=4,s=3)-.6*S(np.maximum(np.abs(X-(x0+x1)/2)-(x1-x0)/2,np.abs(Y-(y0+y1)/2)-(y1-y0)/2),m*.55,m))*t;return fastmesh('pit',np.stack([X,Y,Z],-1).reshape(-1,3),gridf(nx,ny),rockm())
+def potwheel():
+    """low potter's wheel; returns the turning part"""
+    k=K();k.add(B.lathe(0,0,[(.30,0),(.31,.02),(.31,.06),(.29,.07)],36),wood('wood1','#8a5d36'))
+    for i in range(6):a=i*TAU/6;k.add(B.box(math.cos(a)*.22,math.sin(a)*.22,.068,.05,.05,.012),wood())
+    return k.build('wheelp',False)
+def bagobj(H_=.46,R=.19):
+    """leather water bag with a wooden ring mouth"""
+    k=K();le=B.plain('leath','#6d3f22',.55,bump=.5,scale=16);v,f=B.lathe(0,0,[(.02,0),(R*.72,.03),(R*1.03,H_*.30),(R*.98,H_*.55),(R*.72,H_*.82),(R*.80,H_),(R*.72,H_),(R*.62,H_*.84)],30);k.add(([(x*(1+.05*math.sin(5*math.atan2(y,x)+z*9)),y*(1+.05*math.sin(5*math.atan2(y,x)+z*9)),z) for x,y,z in v],f[:-1]),le)
+    for i in range(26):a,b=i*TAU/26,(i+1)*TAU/26;k.add(B.tube((math.cos(a)*R*.80,math.sin(a)*R*.80,H_),(math.cos(b)*R*.80,math.sin(b)*R*.80,H_),.016,n=7),wood())
+    k.add(B.tube((-R*.8,0,H_),(R*.8,0,H_),.014,n=7),wood());o=k.build('bag',True);w=B.mesh('bagw',*B.lathe(0,0,[(R*.66,H_*.90),(.001,H_*.905)],24),tankwater('potw',3.),True);w.parent=o;return o,w
+def ropem():return B.plain('rope','#b8965e',.95,bump=.6,scale=60)
+def rod(fa,fb_,n,r=.011,mat=None,name='rope'):
+    """a straight rope between two moving points fa(frame), fb_(frame)"""
+    o=B.mesh(name,*B.tube((0,0,0),(0,0,1),r,n=8),mat or ropem(),True);o.rotation_mode='QUATERNION'
+    for f in range(1,n+1):
+        a,b=V(fa(f)),V(fb_(f));o.location=a;o.rotation_quaternion=(b-a).to_track_quat('Z','Y');o.scale=(1,1,max(.001,(b-a).length))
+        for p in('location','rotation_quaternion','scale'):o.keyframe_insert(p,frame=f)
+    return o
+def key(o,f,loc=None,rot=None,sc=None,hide=None):
+    f=int(f)
+    if loc is not None:o.location=loc;o.keyframe_insert('location',frame=f)
+    if rot is not None:o.rotation_euler=rot;o.keyframe_insert('rotation_euler',frame=f)
+    if sc is not None:o.scale=(sc,)*3 if not hasattr(sc,'__len__') else sc;o.keyframe_insert('scale',frame=f)
+    if hide is not None:o.hide_render=hide;o.keyframe_insert('hide_render',frame=f)
+def pour(name,a,b,r,n,on,mat=None,speed=3.,arc=.0,foam=1.):
+    """a falling stream of water from a to b; on=[(frame, 0..1)] thickness"""
+    a,b=V(a),V(b);p=[a.lerp(b,t)+V((0,0,arc*4*t*(1-t))) for t in np.linspace(0,1,16)];g=[V((a.x+(b.x-a.x)*t**.75,a.y+(b.y-a.y)*t**.75,a.z+(b.z-a.z)*t**1.35)) for t in np.linspace(0,1,16)];m=mat or flowmat('pour'+name,3.,foam,cols=('#0d5f63','#5fb0a8','#f2faf0'),emit=.10);o=sweep(name,g,[r*(1.15-.45*t) for t in np.linspace(0,1,16)],m,10);run(m,n,speed);o.visible_shadow=False;c=(a+b)/2;fr=m.node_tree.nodes['front'];L=o['len']
+    ks=[(f,(L+1) if k>0 else -1.) for f,k in on];out=[]
+    for (f,k),(f2,k2) in zip(on,on[1:]+[(n+1,on[-1][1])]):out.append((f,(L+1)*(k>0)-1.*(k<=0)))
+    keyval(m,'front',out);return o
+# =====================================================================  the far river
+def mounts(X,Y,s=3):
+    a=0.;b=1.;x,y=X/2600.,Y/2600.
+    for i in range(8):q=1-np.abs(2*noise3(x,y,0*x,s+i)-1);a=a+b*q**1.6;b*=.5;x,y=x*1.62-y*1.18+3.1,x*1.18+y*1.62+1.7
+    return a/1.5

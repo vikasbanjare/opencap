@@ -194,6 +194,13 @@ def act(P,f0,f1,fn,tools=(),idle=.7):
 def reach(p,S,pt,thumb=(0,0,1),fing=(0,-1,0),pole=None,curl=.9,grip=True):
     """hand S takes hold at pt (person space, metres)"""
     x=1 if S=='L' else -1;Q=p.handq(S,V(thumb),V(fing));t=V(pt);w=p.gripwr(S,t,Q) if grip else t;p.arm(S,w,Q,pole or V((x*.6,.7,-.6)));p.curl(S,curl,thumb=.7*curl)
+def hold(P,f0,f1,a,b,amp=.0,sp=.11,look=None,lean=8):
+    """both hands on a pole or rope: a = right hand, b = left hand, pushed and pulled by amp"""
+    lk=H._loc(P,look,f0) if look else None
+    def fn(p,i,n):
+        w=math.sin(i*sp+P.seed)*amp;p.add('spine',Rx(lean+30*w));p.add('chest',Rx(lean*.5+18*w));d=(V(a)-V(b)).normalized();reach(p,'R',V(a)+V((0,-w,w*.35)),d,(.5,-.7,0));reach(p,'L',V(b)+V((0,-w,w*.35)),d,(-.5,-.7,0))
+        if lk:p.look(lk,.85)
+    return act(P,f0,f1,fn)
 def haul(P,f0,f1,z=1.05,every=26,back=.10):
     """pull a rope hand over hand, leaning back; the rope comes from -y"""
     def fn(p,i,n):
@@ -268,7 +275,7 @@ def storm(n,fill=.62,moon=1.9,elev=44,az=150,flash=(),sky=.75):
         if f>last:o.data.energy=v;o.data.keyframe_insert('energy',frame=f);last=f
     return o
 def mood(dist,colr,mx=.85):air(dist,colr,mx)
-def rain(c,n,m=420,speed=16.,wind=(5.,2.),box_=(7,16,9),seed=4,w=.006,L=.55,a=.34):
+def rain(c,n,m=420,speed=16.,wind=(5.,2.),box_=(7,16,9),seed=4,w=.0032,L=.5,a=.30):
     """slanting rain in front of the camera; loops without a jump"""
     r=random.Random(seed);S=Soup();h=box_[2];d=V((wind[0],wind[1],-speed)).normalized();A=[];C=[]
     for i in range(m):
@@ -321,7 +328,7 @@ class Sea:
         if s.bore:
             (dx,dy),c,p0,A,wd=s.bore;e=M('DIVIDE',M('SUBTRACT',dot((dx,dy,0)),M('MULTIPLY_ADD',t,c,p0)),wd);E=M('EXPONENT',M('MULTIPLY',M('MULTIPLY',e,e),-1.));wob=N('ShaderNodeTexNoise');wob.inputs['Scale'].default_value=.09;L(ps.outputs[0],wob.inputs['Vector']);E=M('MULTIPLY',E,M('MULTIPLY_ADD',wob.outputs[0],.7,.65));Z=M('MULTIPLY_ADD',E,A,Z);le=M('MULTIPLY',M('POWER',E,2.2),A*.75);X=M('MULTIPLY_ADD',le,dx,X);Y=M('MULTIPLY_ADD',le,dy,Y);cr=M('MULTIPLY_ADD',M('POWER',E,1.4),1.15,cr)
         c=N('ShaderNodeCombineXYZ');L(X,c.inputs[0]);L(Y,c.inputs[1]);L(Z,c.inputs[2]);sp=N('GeometryNodeSetPosition');L(i.outputs[0],sp.inputs['Geometry']);L(c.outputs[0],sp.inputs['Offset']);st=N('GeometryNodeStoreNamedAttribute');st.data_type='FLOAT';st.domain='POINT';st.inputs['Name'].default_value='crest';L(sp.outputs[0],st.inputs['Geometry']);L(cr,next(x for x in st.inputs if x.name=='Value' and x.enabled));L(st.outputs[0],o.inputs[0]);m=s.o.modifiers.new('waves','NODES');m.node_group=g
-SEACOL=dict(calm=('#04707f','#0a9a98','#22bfae','#7fe0c4'),swell=('#0a6f80','#0f959a','#2dbcae','#7fe0c8'),storm=('#04242b','#0a3f47','#125f64','#2b8a86'))
+SEACOL=dict(calm=('#04707f','#0a9a98','#22bfae','#7fe0c4'),swell=('#0a6f80','#0f959a','#2dbcae','#7fe0c8'),storm=('#031b27','#07303d','#0c4a57','#2a7d86'))
 def seamat(n,kind='calm',alpha=1.,piers=True,cols=None,caps=None,amp=1.,clearcol='#35c9bf'):
     cols=cols or SEACOL[kind];stm=kind=='storm';caps={'calm':.0,'swell':.35,'storm':1.}[kind] if caps is None else caps
     m,nt,b=B._nt('seawater');L=nt.links.new;N=lambda t,**k:B._n(nt,t,**k);g=N('ShaderNodeNewGeometry');cd=N('ShaderNodeCameraData');b.inputs['Roughness'].default_value=.10 if not stm else .16;b.inputs['Specular IOR Level'].default_value=.5
@@ -352,7 +359,7 @@ def seamat(n,kind='calm',alpha=1.,piers=True,cols=None,caps=None,amp=1.,clearcol
     tex=Mt('ADD',Mt('MULTIPLY',r1,.6),Mt('MULTIPLY',r2,.4));fdc=rng(cd.outputs['View Distance'],25,420,1,.12);dk=N('ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY');dk.inputs[0].default_value=1;L(col,dk.inputs[6]);sh=N('ShaderNodeMapRange');sh.inputs[1].default_value=.1;sh.inputs[2].default_value=1.;L(tex,sh.inputs[0]);cc=N('ShaderNodeMix',data_type='RGBA');cc.inputs[6].default_value=(.50,.72,.78,1);cc.inputs[7].default_value=(1.22,1.10,1.02,1);L(sh.outputs[0],cc.inputs[0]);c2=N('ShaderNodeMix',data_type='RGBA');c2.inputs[6].default_value=(.86,.93,.94,1);L(fdc,c2.inputs[0]);L(cc.outputs[2],c2.inputs[7]);L(c2.outputs[2],dk.inputs[7]);col=dk.outputs[2]
     lace=noise(1.15,(1,.55,1),-1.2*k,.5,5,.62);fo=None
     if caps:
-        big=noise(.13,(1,.45,1),-2.2,.3,2);fo=Mt('MULTIPLY',rng(Mt('ADD',cr,Mt('MULTIPLY',big,.55)),.62-.28*caps,1.0-.2*caps),rng(lace,.60-.16*caps,.74-.10*caps))
+        big=noise(.13,(1,.45,1),-2.2,.3,2);fo=Mt('MULTIPLY',rng(Mt('ADD',cr,Mt('MULTIPLY',big,.55)),.62-.10*caps,1.05-.10*caps),rng(lace,.60-.08*caps,.76-.06*caps))
     if piers:
         s=N('ShaderNodeSeparateXYZ');L(g.outputs['Position'],s.inputs[0]);ax=Mt('SUBTRACT',Mt('ABSOLUTE',s.outputs[0]),XP0);u=Mt('ABSOLUTE',Mt('SUBTRACT',Mt('FLOORED_MODULO',Mt('ADD',ax,PITCH/2),PITCH),PITCH/2));u=Mt('ADD',u,Mt('MULTIPLY',Mt('LESS_THAN',ax,-3.),50.));sw=Mt('MULTIPLY',noise(.35,(1,1,1),0,1.4,1),1.5 if not stm else 2.6);d=Mt('MAXIMUM',Mt('SUBTRACT',u,1.15),Mt('SUBTRACT',Mt('ABSOLUTE',s.outputs[1]),2.4));ringf=rng(Mt('SUBTRACT',d,sw),-.15,.75,1,0);ly=Mt('SUBTRACT',s.outputs[1],2.2);lee=Mt('MULTIPLY',rng(Mt('SUBTRACT',u,Mt('MULTIPLY',ly,.10)),.5,1.7,1,0),Mt('MULTIPLY',rng(ly,-.2,.6),rng(ly,2,20,.85,0)));pf=Mt('MULTIPLY',Mt('MAXIMUM',ringf,lee),rng(lace,.40,.56));fo=pf if fo is None else Mt('MAXIMUM',fo,pf)
     if fo is not None:
@@ -368,11 +375,15 @@ def ride(R,sea,path,f0,f1,yaw=None,L=8.,step=2,dz=0.,k=1.,roll=1.):
         i=0
         while i<len(P)-2 and f>P[i+1][0]:i+=1
         a,b=P[i],P[i+1];u=max(0,min(1,(f-a[0])/max(1,b[0]-a[0])));p=a[1].lerp(b[1],u);bx,by=math.sin(y0)*L*.35,-math.cos(y0)*L*.35;zb=sea.z(p.x+bx,p.y+by,f);zs=sea.z(p.x-bx,p.y-by,f);zl=sea.z(p.x-by*.4,p.y+bx*.4,f);zr=sea.z(p.x+by*.4,p.y-bx*.4,f);R.location=(p.x,p.y,(zb+zs)/2*k+dz);R.rotation_euler=(-math.atan2(zb-zs,L*.7)*k,-math.atan2(zr-zl,L*.28)*.5*k*roll,y0);R.keyframe_insert('location',frame=f);R.keyframe_insert('rotation_euler',frame=f)
-def splash(pos,f0,h=3.,w=1.6,n=26,seed=1,dirn=(0,.5),life=22,colr='#f4fffc',drops=True,a=.42):
+def spraymat(colr,a):
+    k='puffspray'+colr
+    if k in B._M:return B._M[k]
+    m,nt,b=B._nt(k);L=nt.links.new;b.inputs['Base Color'].default_value=B.rgb(colr);b.inputs['Roughness'].default_value=1;b.inputs['Emission Color'].default_value=B.rgb(colr);b.inputs['Emission Strength'].default_value=.12;lw=B._n(nt,'ShaderNodeLayerWeight');lw.inputs[0].default_value=.35;mr=B._n(nt,'ShaderNodeMapRange',interpolation_type='SMOOTHERSTEP');mr.inputs[1].default_value=.05;mr.inputs[2].default_value=.75;mr.inputs[3].default_value=1;mr.inputs[4].default_value=0;L(lw.outputs['Facing'],mr.inputs[0]);c=B._n(nt,'ShaderNodeTexCoord');oi=B._n(nt,'ShaderNodeObjectInfo');ad=B._n(nt,'ShaderNodeVectorMath',operation='MULTIPLY_ADD');L(oi.outputs['Random'],ad.inputs[0]);ad.inputs[1].default_value=(37,19,53);L(c.outputs['Object'],ad.inputs[2]);t=B._n(nt,'ShaderNodeTexNoise');t.inputs['Scale'].default_value=2.1;t.inputs['Detail'].default_value=5;t.inputs['Roughness'].default_value=.7;L(ad.outputs[0],t.inputs['Vector']);r=B._n(nt,'ShaderNodeMapRange');r.inputs[1].default_value=.44;r.inputs[2].default_value=.64;L(t.outputs[0],r.inputs[0]);q=B._n(nt,'ShaderNodeMath',operation='MULTIPLY');L(mr.outputs[0],q.inputs[0]);L(r.outputs[0],q.inputs[1]);w=B._n(nt,'ShaderNodeMath',operation='MULTIPLY');L(q.outputs[0],w.inputs[0]);w.inputs[1].default_value=a;L(w.outputs[0],b.inputs['Alpha']);blended(m);B._M[k]=m;return m
+def splash(pos,f0,h=3.,w=1.6,n=26,seed=1,dirn=(0,.5),life=22,colr='#f4fffc',drops=True,a=.95):
     """a wave breaks: white water shoots up and falls back"""
-    r=random.Random(seed*31+f0);me=_puffmesh(puffs('spray'+colr,colr,a));dm=B._hide(B.mesh('drop',*B.ball(0,0,0,1,n=6,m=4),P_('drop',colr,.3,emit=.12))).data if drops else None;p0=V(pos);out=[]
+    r=random.Random(seed*31+f0);me=_puffmesh(spraymat(colr,a));dm=B._hide(B.mesh('drop',*B.ball(0,0,0,1,n=6,m=4),P_('drop',colr,.3,emit=.12))).data if drops else None;p0=V(pos);out=[]
     for i in range(n):
-        dr=drops and i%3==0;o=B.link(bpy.data.objects.new('spl',dm if dr else me));out.append(o);d=r.uniform(-1,1);t0=r.randint(0,4);vz=math.sqrt(2*9.8*h)*r.uniform(.45,1.0)*(1.1 if dr else .9);vx=d*w*1.5+dirn[0]*2;vy=r.uniform(-.6,.6)*w+dirn[1]*3;s0=(r.uniform(.03,.07) if dr else r.uniform(.22,.5))*w*.7;q=p0+V((d*w*.6,r.uniform(-.4,.4)*w*.4,-.2));T=min(life,int(2*vz/9.8*24*.95));o.visible_shadow=False
+        dr=drops and i%2==0;o=B.link(bpy.data.objects.new('spl',dm if dr else me));out.append(o);d=r.uniform(-1,1);t0=r.randint(0,4);vz=math.sqrt(2*9.8*h)*r.uniform(.45,1.0)*(1.1 if dr else .9);vx=d*w*1.5+dirn[0]*2;vy=r.uniform(-.6,.6)*w+dirn[1]*3;s0=(r.uniform(.018,.05) if dr else r.uniform(.22,.5))*w*.7;q=p0+V((d*w*.6,r.uniform(-.4,.4)*w*.4,-.2));T=min(life,int(2*vz/9.8*24*.95));o.visible_shadow=False
         o.scale=(0,0,0);o.location=q;o.keyframe_insert('scale',frame=f0+t0-1);o.keyframe_insert('location',frame=f0+t0-1)
         for k in range(0,7):
             t=k/6*T/24;o.location=q+V((vx*t,vy*t,vz*t-4.9*t*t));u=k/6;s=s0*((1-.6*u) if dr else (.5+2.0*u**.7)*(1 if u<.99 else .01));o.scale=(s,s,s*(1.5 if dr else 1.1));o.keyframe_insert('location',frame=f0+t0+int(k/6*T));o.keyframe_insert('scale',frame=f0+t0+int(k/6*T))
@@ -474,7 +485,8 @@ def liftpiers():
         for x,a in((34.6,2.3),(XP0-.1,1.7)):stadium(S,s*x,0,[(a+.5,5.2,-4),(a+.45,5.1,-.9),(a+.1,4.5,-.9),(a-.1,4.2,ZT-2.2),(a+.15,4.5,ZT-2.1),(a+.15,4.5,ZT-1.55)],0)
         for y in(-2.7,2.7):
             S.box(s*39.6,y,ZT-1.55,15.2,.06,1.45,m=1);S.box(s*39.6,y,ZT-1.55,15.2,.62,.07,m=1);S.box(s*39.6,y,ZT-.12,15.2,.74,.08,m=1);S.box(s*39.6,y,ZT-.04,15.2,.56,.04,m=2)
-            xs=np.linspace(32.2,47,14);S.beams([(s*x,y+q*.15,ZT-1.5) for x in xs for q in(-1,1)],[(s*x,y+q*.15,ZT-.12) for x in xs for q in(-1,1)],.06,.24,1,up=(0,1,0));S.beams([(s*x,y-.16*np.sign(y)*0,ZT+.02) for x in np.arange(33.3,44.5,.62)],[(s*x+.001,y,ZT+.021) for x in np.arange(33.3,44.5,.62)],.001,.001,2)
+            xs=np.linspace(32.2,47,14);S.beams([(s*x,y+q*.15,ZT-1.5) for x in xs for q in(-1,1)],[(s*x,y+q*.15,ZT-.12) for x in xs for q in(-1,1)],.06,.24,1,up=(0,1,0));
+            for q in(-1,1):S.beams([(s*(33.3+i*.62)-.10,y+q*.17,ZT+.02) for i in range(19)],[(s*(33.3+i*.62)+.10,y+q*.17,ZT+.02) for i in range(19)],.10,.05,1)
         for x in np.linspace(33,46.5,6):S.beams([(s*x,-2.7,ZT-1.0)],[(s*x,2.7,ZT-1.0)],.2,.5,1)
         track(S,min(s*33.05,s*46.4),max(s*33.05,s*46.4),False,3,4)
     o=S.obj('liftpier',[concrete(),black(),bright(),wood(),rail()]);me=o.data;q=np.empty(len(me.vertices)*3,np.float32);me.vertices.foreach_get('co',q);q=q.reshape(-1,3);mi=np.empty(len(me.polygons),np.int32);me.polygons.foreach_get('material_index',mi)
@@ -507,6 +519,9 @@ class Leaf:
             S.part((v,f),0);b=ph[1::3];S.beams([(*pt(R_-1.42,a)[:1],y,pt(R_-1.42,a)[1]) for a in b],[(pt(R_-.14,a)[0],y,pt(R_-.14,a)[1]) for a in b],.10,.34,0,up=(0,1,0))
             for a in(5,35,65,95):x,z=pt(R_-1.4,math.radians(a));S.beams([(0,y,0)],[(x,y,z)],.42,.30,0,up=(0,1,0))
             S.part(B.tube((0,y-.28,0),(0,y+.28,0),.62,n=20),0);S.part(B.tube((0,y-.36,0),(0,y+.36,0),.26,n=16),1)
+            for i in range(19):
+                a=(.3+i*.62)/R_;x,z=pt(R_-.02,a);t=(math.cos(a)*-.11,-math.sin(a)*-.11)
+                for q in(-1,1):S.beams([(x-t[0],y+q*.17,z-t[1])],[(x+t[0],y+q*.17,z+t[1])],.12,.07,0,up=(math.sin(a),0,math.cos(a)))
             P=[]                                                # rivets on the web of the heel
             for a in np.linspace(0,math.radians(96),46):
                 for r in(R_-.30,R_-1.28):P.append((pt(r,a)[0],y,pt(r,a)[1]))
@@ -744,11 +759,11 @@ def palms(n,pts,storm=0.,seed=3,near=0):
         S.part(B.lathe(0,0,[(.36,-.1),(.24,.5)],10));T=S.obj('ptr',tr,True,.8);B._hide(T);S=Soup()
         for j in range(15):
             a=TAU*j/15+r.uniform(-.15,.15);L=r.uniform(3.0,3.9);up=r.uniform(.15,.95)-(j%3==0)*.6;m=j%2;d=V((math.cos(a),math.sin(a),0));d=(d*(1-.62*storm)+V((1,0,0))*1.0*storm);d.normalize();s_=d.cross(V((0,0,1))).normalized();q=[]
-            for t in np.linspace(0,1,9):q.append(d*L*t*(1-.10*t)+V((0,0,up*L*t*.75-1.12*L*t*t*(1-.45*storm))))
+            for t in np.linspace(0,1,15):q.append(d*L*t*(1-.10*t)+V((0,0,up*L*t*.75-1.12*L*t*t*(1-.45*storm))))
             v=[];f=[]
-            for i,(c,t) in enumerate(zip(q,np.linspace(0,1,9))):
+            for i,(c,t) in enumerate(zip(q,np.linspace(0,1,15))):
                 w=.62*math.sin(math.pi*min(1,.12+t*.92))**.7;v+=[tuple(c)]+[tuple(c+s_*w*e+V((0,0,-.30*w))+d*.28*w) for e in(-1,1)]
-            for i in range(8):
+            for i in range(14):
                 for e in(1,2):c=V(v[3*i+3])*.55+V(v[3*i])*.45;v.append(tuple(V(v[3*i+e])*.92+c*.08));g=len(v)-1;f.append((3*i,g,3*i+3) if e==1 else (3*i,3*i+3,g));v.append(tuple(V(v[3*i+3+e])*.7+V(v[3*i+e])*.3));f.append((3*i+3,g,len(v)-1) if e==1 else (3*i+3,len(v)-1,g))
             S.part((v,f),m)
         for j in range(6):a=TAU*j/6;S.ball(math.cos(a)*.24,math.sin(a)*.24,-.28,.15,n=8,m=6,mat=2)
@@ -860,11 +875,11 @@ def bubbles(src,n,every=3,seed=2,s=.03,rise=1.1,top=0.,life=60):
             for k in range(6):t=k*life/5/24;o.location=p+V((.10*math.sin(k*2+j+f),.08*math.cos(k*1.7+f),rise*t));o.scale=(q*(1+.12*k),)*3 if o.location.z<top else (0,0,0);o.keyframe_insert('location',frame=f+int(k*life/5));o.keyframe_insert('scale',frame=f+int(k*life/5))
 def undersea(n,elev=66,az=150,strength=4.2,col_='#1a9aa0',deep='#0b5a68',top='#8ff0e0',dist=13.,surf=0.):
     """light under water; call mood(dist, col_) at the end of the shot. Adds the bright moving surface seen from below"""
-    o=B.day(elev,az,strength,fill=.85);o.data.color=(.78,1,.92);_skyb(.85,.9);_ramp((0,deep),(.12,col_),(.5,top),(.9,'#d8fff4'))
+    o=B.day(elev,az,strength*.72,fill=.6);o.data.color=(.62,1,.90);_skyb(.6,.9);_ramp((0,col_),(.12,col_),(.5,top),(.9,'#d8fff4'))
     for q in bpy.context.scene.world.node_tree.nodes:
         if q.type=='MAP_RANGE' and abs(q.inputs[1].default_value-.52)<.01:q.inputs[4].default_value=0
         if q.type=='MIX' and not q.inputs[6].links and tuple(round(x,2) for x in q.inputs[6].default_value)[:3]==(.66,.72,.82):q.inputs[6].default_value=(.28,.66,.66,1)
-    m,nt,b=B._nt('undersurf');L=nt.links.new;g=B._n(nt,'ShaderNodeNewGeometry');t=B._n(nt,'ShaderNodeTexNoise',noise_dimensions='4D');t.inputs['Scale'].default_value=.9;t.inputs['Detail'].default_value=3;L(g.outputs['Position'],t.inputs['Vector']);nkey(t.inputs['W'],[(1,0),(n,1.2*n/24)]);r=B._n(nt,'ShaderNodeValToRGB');e=r.color_ramp.elements;e[0].position=.40;e[0].color=B.rgb('#2fb7b2');e[1].position=.62;e[1].color=B.rgb('#eafff6');L(t.outputs[0],r.inputs[0]);em=B._n(nt,'ShaderNodeEmission');L(r.outputs[0],em.inputs[0]);em.inputs[1].default_value=1.1;out=next(x for x in nt.nodes if x.type=='OUTPUT_MATERIAL');L(em.outputs[0],out.inputs[0]);p=B.mesh('undersurf',[(-90,-90,surf),(90,-90,surf),(90,90,surf),(-90,90,surf)],[(3,2,1,0)],m);p.visible_shadow=False;return o
+    m,nt,b=B._nt('undersurf');L=nt.links.new;g=B._n(nt,'ShaderNodeNewGeometry');t=B._n(nt,'ShaderNodeTexNoise',noise_dimensions='4D');t.inputs['Scale'].default_value=1.7;t.inputs['Detail'].default_value=3;L(g.outputs['Position'],t.inputs['Vector']);nkey(t.inputs['W'],[(1,0),(n,1.2*n/24)]);r=B._n(nt,'ShaderNodeValToRGB');e=r.color_ramp.elements;e[0].position=.47;e[0].color=B.rgb('#25a9a8');e[1].position=.66;e[1].color=B.rgb('#d6fff0');L(t.outputs[0],r.inputs[0]);em=B._n(nt,'ShaderNodeEmission');L(r.outputs[0],em.inputs[0]);em.inputs[1].default_value=1.1;out=next(x for x in nt.nodes if x.type=='OUTPUT_MATERIAL');L(em.outputs[0],out.inputs[0]);p=B.mesh('undersurf',[(-90,-90,surf),(90,-90,surf),(90,90,surf),(-90,90,surf)],[(3,2,1,0)],m);p.visible_shadow=False;return o
 def shafts_light(n,at=(0,0),k=7,R=5,top=0.,bot=BED,seed=3):
     """soft slanting beams of sunlight under water"""
     m=P_('beam','#d8fff2',1.,emit=.55);b=m.node_tree.nodes['Principled BSDF'];nt=m.node_tree
@@ -923,9 +938,101 @@ def engineer(seed=21,**k):
 def scroll(P,S='L'):
     """rolled drawings in one hand"""
     p=[H._lathe([(.030,-.30),(.032,-.29),(.032,.36),(.030,.37),(.018,.37)],16,H.CLOTH,'#f7f1dd'),H._lathe([(.034,-.02),(.034,.02)],16,H.CLOTH,'#b8301f')];return H._tool(P,'scroll','hand'+S,H._gripM(P,S),p)
-def diver(seed=31,**k):return H.person('worker',seed,turban=None,sash=('#c4321f','#f0a51e','#1f7fb0')[seed%3],dhoti='#efe7d6',border=None,shawl=None,hem=.56,beard=None,**k)
+def diver(seed=31,**k):return H.person('worker',seed,turban=None,sash=('#c4321f','#f0a51e','#1f7fb0')[seed%3],dhoti='#efe7d6',border=None,shawl=None,hem=.41,beard=None,**k)
 def fisher(seed=41,**k):return H.person('worker',seed,turban=('#f2efe2','#e8432a','#ffc21f','#1f8f8a')[seed%4],dhoti=('#2f6fb4','#c4452c','#2f8f6a','#efe7d6')[(seed//2)%4],sash='#f0e6cc',border='#f0e6cc',shawl=None,**k)
 def on(P,loc,rz=0,parent=None):
     P.root.location=loc;P.root.rotation_euler=(0,0,math.radians(rz))
     if parent:P.root.parent=parent
     bpy.context.view_layer.update();return P
+
+def shoulder(P,f0,f1,path,S='R',z=1.47):
+    """walk with a beam on one shoulder, that hand on the beam. The beam lies z*P.h above the ground, .19 m to that side"""
+    ps,ro,st=H._gait(P,f0,f1,path,load=1.);x=1 if S=='L' else -1;out=[]
+    for p,k in ps:Q=p.handq(S,V((-x*.2,-1,.2)),V((-x*.9,-.1,.5)));p.arm(S,p.gripwr(S,V((x*.21,-.17,z+.05)),Q),Q,V((x*.9,-.1,-.6)));p.curl(S,.55,thumb=.3);p.face(0,0,0,jaw=2,brow=-2);out.append(p)
+    H._show(P,f0,());H._apply(P,f0,out);H._roots(P,f0,ro);return P
+def seated(P,f0,f1,seat,hands=None,arms=0.):
+    """sitting pose for chairs, wagons, planks: seat height in the parent's space. arms 0..1 = both arms thrown up"""
+    z=seat/P.h
+    def fn(p,i,n):
+        b=math.sin(i*.16+P.seed);p.loc=V((0,.16,z+.118));p.set('hips',Rx(4));p.set('spine',Rx(5+b));p.set('chest',Rx(4))
+        for S,x in H.SD:a=p.J['foot'+S];p.leg(S,V((x*.13,-.29,max(a.z,a.z+z-.44))),Rz(8*x),V((x*.14,-1,.3)))
+        for S,x in H.SD:
+            if arms:reach(p,S,V((x*(.36+.05*b),-.18,1.02+z-.32+arms*(.62+.06*math.sin(i*.45+x)))),(-x*.5,0,1),(x*.2,-.2,1),V((x,.2,-.4)),.15,False)
+            else:k=p.g('thigh'+S)[1].lerp(p.g('shin'+S)[1],.66);reach(p,S,k+V((x*.03,.05,.10)),(-x*.85,-.35,.1),(-x*.1,-.95,-.25),V((x*.85,.6,-.3)),.3,False)
+        p.face(0,0,0,jaw=5+4*math.sin(i*.4) if arms else 2,brow=4)
+    return act(P,f0,f1,fn,idle=.2)
+def gulls(n,centre,k=7,R=14,seed=3,s=1.):
+    """white sea birds that circle and flap"""
+    r=random.Random(seed);m=[P_('gull','#fbfaf4',.7),P_('gullt','#5c666b',.7)];b=Soup();b.ball(0,0,0,.09,.30,.09,n=9,m=7);w=[]
+    bm=B._hide(b.obj('gb',m,True,None))
+    for x in(-1,1):q=Soup();q.part(([(0,-.10,0),(x*.42,-.16,.05),(x*.42,.08,.05),(0,.12,0)],[(0,1,2,3)]),0);q.part(([(x*.42,-.16,.05),(x*.92,.06,.0),(x*.42,.08,.05)],[(0,1,2)]),1);w.append(B._hide(q.obj('gw',m)))
+    for i in range(k):
+        e=empty('gull');a0=r.uniform(0,TAU);q=R*r.uniform(.5,1.2);z=r.uniform(-.25,.25)*R;v=r.uniform(.35,.55)*(1 if i%2 else -1);sc=s*r.uniform(.9,1.2);e.scale=(sc,)*3;o=B.link(bpy.data.objects.new('b',bm.data));o.parent=e;W=[]
+        for x in(0,1):o=B.link(bpy.data.objects.new('w',w[x].data));o.parent=e;W.append(o)
+        ph=r.uniform(0,6)
+        for f in range(1,n+3,2):
+            a=a0+v*f/24;e.location=(centre[0]+math.cos(a)*q,centre[1]+math.sin(a)*q*.7,centre[2]+z+.6*math.sin(f*.06+ph));e.rotation_euler=(0,.35*(1 if v<0 else -1),a+(math.pi if v>0 else 0));e.keyframe_insert('location',frame=f);e.keyframe_insert('rotation_euler',frame=f);g=.55*math.sin(f*.62+ph)*(.5+.5*math.sin(f*.07+ph))
+            W[0].rotation_euler=(0,g,0);W[1].rotation_euler=(0,-g,0);[x.keyframe_insert('rotation_euler',frame=f) for x in W]
+def landing(x0=74.,red=False,w=70,far=420):
+    """flat shore at rail level where the bridge ends (x>x0), with white (or red) sand. returns the height function"""
+    def h(x,y):
+        d=x-x0-5*math.sin(y*.09)-2*math.sin(y*.31);k=max(0,min(1,d/16)) if abs(y)>4.5 else max(0,min(1,(x-x0)/3));return -3.4+(ZR-.36+3.4)*k*k*(3-2*k)+(0 if abs(y)<3.2 else .14*B.fbm(x,y,.12,3,5))
+    B.terrain(h,x0-6,x0+far,-w,w,1.5,B.ground('redsoil',('#8a4a2a','#b96f40','#dba26c'),.3,.6,.06) if red else sand(),name='landing');return h
+def longtrack(x0,x1,z=ZR):
+    S=Soup();track(S,x0,x1,False,0,1);o=S.obj('ltrack',[wood(),rail()]);o.location.z=z;return o
+def flatcar(t,x,mat=None):
+    """bogie flat wagon with two new bridge girders side by side"""
+    L=12.8;c=x-L/2-.3;S=Soup();S.box(c,0,.72,L,2.1,.22,m=1);S.obj('flat',[rust(),black()],parent=t.R)
+    g=girder_only(True,mat or P_('newred','#d6402a',.45),'load');g.parent=t.R;g.location=(c,0,.94+1.40)
+    S=Soup()
+    for q in(-4.5,0,4.5):S.beams([(c+q,-1.0,.95)],[(c+q,1.0,.95)],.2,.02,0);S.tube((c+q,-1.0,.95),(c+q,-.95,2.1),.03,m=1);S.tube((c+q,-.95,2.1),(c+q,.95,2.1),.03,m=1);S.tube((c+q,1.0,.95),(c+q,.95,2.1),.03,m=1)
+    S.obj('chain',[wood(),black()],parent=t.R);t.wheels((c-4.8,c-3.5,c+3.5,c+4.8),.40);return L+.6
+def sheets(n,p0,p1,k=6,gone=(),z=0,size=(.46,.60),seed=2):
+    """k blank calendar leaves pegged on a line between two poles, moving in the wind. gone=[(index, frame),...] fly away"""
+    r=random.Random(seed);a,b=V(p0),V(p1);d=(b-a);u=d.normalized();S=Soup()
+    for q in(a,b):S.tube(q+V((0,0,-1.9)),q+V((0,0,.12)),.035,m=0)
+    S.tube(a,b,.010,m=1,n=6);S.obj('line',[wood(),rope_m()]);nx,nz=5,8;out=[]
+    for i in range(k):
+        c=a+d*((i+.5)/k);v=[];f=[];w,h=size
+        for j in range(nz+1):
+            for q in range(nx+1):v.append((-w/2+w*q/nx,0,-h*j/nz))
+        for j in range(nz):
+            for q in range(nx):g=j*(nx+1)+q;f.append((g,g+1,g+nx+2,g+nx+1))
+        o=B.mesh('leaf',v,f,P_('paper','#fffbee',.8),True);o.data.materials.append(P_('paperred','#d8402a',.7))
+        for p in o.data.polygons:p.material_index=1 if p.index<nx*1 else 0
+        o.shape_key_add(name='Basis');R=math.atan2(u.y,u.x);o.location=c;o.rotation_euler=(0,0,R);ks=[]
+        for m in range(2):
+            K=o.shape_key_add(name='w%d'%m)
+            for j,e in enumerate(v):t=-e[2]/h;K.data[j].co=(e[0],.17*t*math.sin(t*3.2+m*1.57+e[0]*3),e[2]*(1-.05*t))
+            ks.append(K)
+        g=dict(gone).get(i,10**6)
+        for fr_ in range(1,n+3,2):
+            ph=fr_*.42+i*.9;ks[0].value=.55+.45*math.sin(ph);ks[1].value=.5+.5*math.cos(ph);[K.keyframe_insert('value',frame=fr_) for K in ks]
+            if fr_<=g:o.rotation_euler=(.25+.22*math.sin(ph*.8),0,R);o.location=c
+            else:t=(fr_-g)/24;o.location=c+V((3.4*t+.5*math.sin(t*6),2.2*t,1.1*t*t+.5*math.sin(t*7)));o.rotation_euler=(.25+4*t,3*t,R+2.5*t)
+            o.keyframe_insert('location',frame=fr_);o.keyframe_insert('rotation_euler',frame=fr_)
+        out.append(o)
+    return out
+def hook(big=1.):
+    """iron hook with an eye; the inside of the bend is at the origin, the shank goes up"""
+    S=Soup();r=.11*big;p=[(0,0,.42*big),(0,0,.16*big)]+[(r*math.sin(a)-r*0,0,-r*math.cos(a)) for a in np.linspace(-math.pi*.62,math.pi*.60,13)]
+    p=[(0,0,.46*big),(-.02*big,0,.26*big)]+p[2:]
+    for i,(a,b) in enumerate(zip(p,p[1:])):S.tube(a,b,.030*big,.030*big if i<len(p)-3 else .018*big,n=10)
+    for a in p[1:-1]:S.ball(*a,.030*big,n=10,m=6)
+    S.part(ring((0,0,.52*big),.065*big,.020*big));return S.obj('hook',P_('hookm','#e0a02c',.35,metal=.55),True,.7)
+def stretch(o,frames):
+    """keys a unit rope (made along z, length 1) between two points: frames=[(f,a,b)]"""
+    o.rotation_mode='QUATERNION'
+    for f,a,b in frames:d=V(b)-V(a);o.location=a;o.scale=(1,1,max(.01,d.length));o.rotation_quaternion=d.to_track_quat('Z','Y');[o.keyframe_insert(q,frame=f) for q in('location','scale','rotation_quaternion')]
+def line(r=.03,mat=None):S=Soup();S.tube((0,0,0),(0,0,1),r,n=8);return S.obj('line',mat or rope_m())
+def ramp(p0,p1,half=.78):
+    """two steel rails with cross ties, a slope from p0 up to p1"""
+    S=Soup();a,b=V(p0),V(p1);d=(b-a).normalized();s_=d.cross(V((0,0,1))).normalized()
+    for q in(-1,1):S.beams([tuple(a+s_*q*half)],[tuple(b+s_*q*half)],.14,.20,0)
+    n=int((b-a).length/1.1)
+    for i in range(n):c=a.lerp(b,(i+.5)/n)-V((0,0,.14));S.tube(c-s_*(half+.35),c+s_*(half+.35),.07,m=1)
+    return S.obj('ramp',[rail(),wood()])
+def clipx(mats,frames):
+    """shows only what is farther than v from the middle of the opening: the leaves grow towards each other"""
+    for m in mats:
+        nt=m.node_tree;b=nt.nodes['Principled BSDF'];L=nt.links.new;g=B._n(nt,'ShaderNodeNewGeometry');s=B._n(nt,'ShaderNodeSeparateXYZ');L(g.outputs['Position'],s.inputs[0]);a=B._n(nt,'ShaderNodeMath',operation='ABSOLUTE');L(s.outputs[0],a.inputs[0]);q=B._n(nt,'ShaderNodeMath',operation='GREATER_THAN');L(a.outputs[0],q.inputs[0]);nkey(q.inputs[1],frames);L(q.outputs[0],b.inputs['Alpha'])
