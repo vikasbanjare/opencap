@@ -5,7 +5,7 @@ import bpy,numpy as np,lib as B,thanjavur as J
 from lib import V
 from thanjavur import H,I,Q,K,body,reach,lean,S01,ZT,ZP,TH,half
 TEMPO=1.15;FPS=24;DIR='kf-thanjavur'
-T=[('s01',0),('s02',2.08),('s03',5.20),('s04',8.44),('s05',10.20),('s07',14.32),('s08',17.36),('s09',19.40),('s10',21.48),('s11',23.92),('s12',26.80),('s13',29.04),('s14',31.44),('s15',33.36),('s16',35.68),('s17',38.52),('s18',40.56),('s19',42.64),('s20',44.32),('s21',47.44),('s22',49.84),('s24',52.44),('s25',54.52),('s26',57.04),('s27',59.36),('s28',62.24),('s29',65.92),('s31',68.80),('s32',71.92),('s33',73.44),('s34',75.76),('x35',78.08),('x36',81.40),('x37',84.70),('s38',88.00),('s40',91.92),('s41',94.20),('s42',96.88),('s43',98.52),('s44',101.04),('s45',104.56),('s46',106.28),('end',110.6)]
+T=[('s01',0),('s02',2.08),('s03',5.20),('s04',8.44),('s05n',10.20),('s07',14.32),('s08',17.36),('s09',19.40),('s10',21.48),('s11',23.92),('s12',26.80),('s13',29.04),('s14',31.44),('s15',33.36),('s16',35.68),('s17',38.52),('s18',40.56),('s19',42.64),('s20',44.32),('s21',47.44),('s22',49.84),('s24',52.44),('s25',54.52),('s26',57.04),('s27',59.36),('s28',62.24),('s29',65.92),('s31',68.80),('s32',71.92),('s33',73.44),('s34',75.76),('x35',78.08),('x36',81.40),('x37',84.70),('s38',88.00),('s40',91.92),('s41',94.20),('s42',96.88),('s43',98.52),('s44',101.04),('s45',104.56),('s46',106.28),('end',110.6)]
 F={a:(round(t/TEMPO*FPS),round(T[i+1][1]/TEMPO*FPS)) for i,(a,t) in enumerate(T[:-1])}
 N=lambda s:F[s][1]-F[s][0]
 RAW=dict(T)
@@ -208,6 +208,16 @@ def bookpose(p,i,n,T_,up=.3,o=None):
 def s22(n):
     courtyard(n,light=dict(az=232,elev=44));O=J.tower(hall=True);turn(O,35);y=-58;rz=10;p=folk('sch',(-.42,y,0),rz);hh=p.h if hasattr(p,'h') else 1.;I.act(p,1,n,lambda q,i,m,t:bookpose(q,i,m,t,.62));b=J.book(p);b.parent=p.arm;b.location=(0,-.41,1.17);b.rotation_euler=(math.radians(38),0,0);folk('sch2',(.78,y+.35,0),-22,fn=lambda q,i,m,t:(q.look(V((-.9,-.8,1.2)).lerp(V((-.35,-1.6,2.1)),S01((i-m*.7)/9)),.85),q.face(0,0,0,0,4)),f=(1,n));crowdon(8,rnd(8,-14,14,-44,-26,3),n=n,kinds=('vm','vw','wom','ryot'),face=(0,0,20))
     c=cam(27);B.move(c,[(0,(.15,y-3.0,1.72),(.05,y+4,1.72)),(1,(-.05,y-3.9,1.25),(.05,y+14,6.1))],1,n)
+def s05n(n):
+    # the heavy stone is the flat slab under the dome, not the dome (many joined stones): the slab alone hangs over the open top
+    world(n,site=(0,30,55,75),light=dict(az=220,elev=40),groves=dict(k=140,r0=90,r1=2200));O=J.tower(['base','w0','w1']+J.TIERS+['slab'],hall=True);f=at('s05n',11.6);e=Q.empty('lift');O['slab'].parent=e
+    key(e,'location',[(1,(0,0,2.75)),(f,(0,0,3.5)),(n,(0,0,3.8))])
+    wd=B.plain('deckwood','#a8743f',.9)
+    for i in range(13):o=B.box(-3.6+i*.6,0,ZT+.02,.56,7.3,.07);B.mesh('deck%d'%i,o[0],o[1],wd,False)
+    z=ZT+.09;a=folk('m0',(-1.05,-3.30,z),12);H.look_up(a,1,n,30,False);b=folk('m1',(1.15,-3.32,z),-16);H.point(b,1,n,(3.0,-4.6,z+3.4),'L');folk('m4',(2.7,-3.25,z),-30,'look_up',(1,n),kw=dict(pitch=30))
+    J.scaffold(-6,-4.6,-5.2,-3.2,ZT-10,ZT-.2,1.4,2)
+    c=cam(27);k=at('s05n',12.35)/n;B.move(c,[(0,(-3.6,-14.2,ZT+1.5),(.1,-1,ZT+2.1)),(k,(-2.6,-14.8,ZT+2.0),(.1,-1,ZT+2.3)),(1,(-19,-64,41),(0,0,37))],1,n)
+
 def s24(n):
     world(n,site=(0,30,55,75),light=dict(az=220,elev=48),groves=dict(k=140,r0=90,r1=2200));O=J.tower(['base','w0','w1']+J.TIERS+['slab']);z=ZT+.5
     ps=[(-3.92,-3.92,z+.03),(3.92,-3.92,z+.03),(3.92,3.92,z+.03),(-3.92,3.92,z+.03),(-3.92,-3.92,z+.03)];J.dashes(ps,.05,.6,.3,J.chalk('sl','#ffcf4a',1.5));J.dashes([(-3.95,-3.95,ZT+.02),(3.95,-3.95,ZT+.02)],.05,.6,.3,B._M['sl'],u0=8);I.keyval(B._M['sl'],'front',[(1,3),(int(n*.6),32),(n,33)])
