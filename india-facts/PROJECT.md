@@ -1,5 +1,7 @@
 # India Shadow Tales: the whole project in one place
 
+This repository is public: no names of other projects, no private links, no account details in any file.
+
 Read this first in any new session. It says what the project is, what the owner wants, where everything is and how each job is done.
 
 ## What it is
@@ -12,7 +14,7 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 - Thumbnails: one big subject, Poppins ExtraBold, white plus one key colour, words a stranger understands in one second. Rules: `studio3d/MAKING.md`.
 - Captions hold only the story line, the source (YouTube) and hashtags. No licence text, no map credit.
 - No paid tools, no AI pictures or video, no vidIQ for posting. Posts are scheduled, never "Share now".
-- Published posts are never deleted or replaced. Files that are not ours are never touched: "Mahadev" (Unreal), "new channel", clay-stories, Whole Story.
+- Published posts are never deleted or replaced. The owner's other projects, files and accounts are never touched.
 
 ## Where things are
 | What | Where |
