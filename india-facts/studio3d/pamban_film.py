@@ -56,7 +56,7 @@ def swingdrop(n,f0,f1,x,x0,y0,z0,land=ZR,yaw0=.5,seed=1,step=2):
     return o
 # ================= shots: each builds its scene, keys 1..n and returns nothing =================
 def s01(n):
-    P.day(52,205);sea=P.Sea(n,'swell',at=(-20,-70),amp=.6);b=P.Bridge(near=(0,-1));b.open([(1,16),(n,44)]);P.collar([(s*x,0,a+.45,5.1) for s in(-1,1) for x,a in((34.6,2.3),(46.2,1.7))],n);boats(n,sea,[('coaster',(4,-82),(3,-66),1),('sail',(-34,-54),(-37,-46),0),('row',(38,-60),(36,-52),2)]);P.gulls(n,(-12,-60,17),7,12);dayair()
+    P.day(52,205);sea=P.Sea(n,'swell',at=(-20,-70),amp=.6);b=P.Bridge(near=(0,-1));b.open([(1,16),(n,44)]);P.collar([(s*x,0,a+.45,5.1) for s in(-1,1) for x,a in((34.6,2.3),(46.2,1.7))],n);boats(n,sea,[('coaster',(-19,-90),(-16,-75),1),('sail',(-34,-44),(-37,-36),0),('row',(26,-66),(24,-58),2)]);P.gulls(n,(-12,-60,17),7,12);dayair()
     c=cam(24);go(c,n,(0,(-44,-140,13),(-1,0,13)),(1,(-34,-126,11),(0,0,14)))
 def s02(n):
     P.day(52,200);sea=P.Sea(n,'swell',at=(0,-30),amp=.6);b=P.Bridge(near=(0,-1));b.open([(1,40),(fr(n,.72),75),(n,75)]);P.collar([(s*x,0,a+.45,5.1) for s in(-1,1) for x,a in((34.6,2.3),(46.2,1.7))],n);boats(n,sea,[('coaster',(0,-58),(0,-10),1),('row',(-24,-52),(-21,-46),0)]);P.gulls(n,(6,-20,24),7,14)
@@ -66,8 +66,8 @@ def s03(n):
     P.day(54,215);sea=P.Sea(n,'swell',at=(40,-10),amp=.6);b=P.Bridge(near=(0,));b.open([(1,26),(n,40)]);P.platform(35.6,47.4,-8.0,-3.25,ZR-.15);P.leverstand(41.2,-5.5,ZR-.15,n,period=30,seed=3);dayair()
     c=cam(37,7);go(c,n,(0,(38.75,-9.3,ZR+2.0),(43.1,-5.55,ZR+.98)),(1,(39.3,-8.6,ZR+1.75),(43.3,-5.5,ZR+1.0)))
 def s04(n):
-    P.day(50,250);sea=P.Sea(n,'swell',at=(-30,-10),amp=.6);b=P.Bridge(near=(-1,));b.open([(1,5),(fr(n,.92),72),(n,73)]);P.platform(-47.4,-35.6,-8.2,-3.4,ZR-.15);p=man('worker',(-44.2,-6.4,ZR-.15),-20,71,'look_up',(1,n));P.gulls(n,(-20,14,26),6,12);dayair()
-    c=cam(22);go(c,n,(0,(-51.5,-8.6,ZR+2.6),(-34,2.5,ZR+4.6)),(1,(-51.8,-9.0,ZR+2.2),(-37,3,ZR+13)))
+    P.day(50,250);sea=P.Sea(n,'swell',at=(-30,-10),amp=.6);b=P.Bridge(near=(-1,));b.open([(1,5),(fr(n,.92),64),(n,65)]);P.platform(-47.4,-35.6,-8.2,-3.4,ZR-.15);p=man('worker',(-45.0,-6.0,ZR-.15),-12,71,'look_up',(1,n));P.gulls(n,(-20,14,26),6,12);dayair()
+    c=cam(22);go(c,n,(0,(-51.5,-8.6,ZR+2.6),(-34,2.5,ZR+4.6)),(1,(-53.4,-10.4,ZR+2.4),(-37,3,ZR+9.6)))
 def s05(n):
     P.day(52,205);sea=P.Sea(n,'swell',at=(70,-10),amp=.6);b=P.Bridge(False,False,(0,26))
     for i in range(3,27):b.pier[i].hide_render=i>12
@@ -77,7 +77,7 @@ def s05(n):
     x=px(1);man('worker',(x-2.4,-3.9,3.4),20,5,'dig',(1,n),kw=dict(work=(0,-.78,.0)));man('worker',(x+2.2,-4.2,3.4),-25,8,'talk',(1,n));q=man('worker',(x+2.6,3,3.4),0,12);H.carry(q,1,n,[(x+2.5,3.6,3.4),(x+2.5,-2.2,3.4)]);R,J,h=P.crane(13,9);R.location=(px(2)-1.6,1.5,3.45)
     sk=P.empty('skip');S=Soup();S.part(B.lathe(0,0,[(.45,0),(.62,.1),(.70,.95),(.62,.95),(.55,.2)],20));o=S.obj('skipm',P.rust(),True,.6,sk);top=lambda f:V((px(2)-1.6,1.5,3.45))+V((9*math.cos(ang(f)),9*math.sin(ang(f)),12.5));ang=lambda f:math.radians(200-26*S01((f-1)/n))
     for f in range(1,n+3,2):J.rotation_euler=(0,0,ang(f));J.keyframe_insert('rotation_euler',frame=f)
-    P.hoist(top,sk,[(f,top(f)+V((.35*math.sin(f*.17),.2*math.sin(f*.13),-8.4+2.0*S01((f-20)/30)*-1)),f*.01) for f in range(1,n+3,2)],1.9,.5);boats(n,sea,[('sail',(52,-14),(56,-13),1),('row',(84,-20),(81,-17),3)]);dayair()
+    P.hoist(top,sk,[(f,top(f)+V((.35*math.sin(f*.17),.2*math.sin(f*.13),-8.4+2.0*S01((f-20)/30)*-1)),f*.01) for f in range(1,n+3,2)],1.9,.5);boats(n,sea,[('sail',(84,22),(80,20),1),('row',(48.6,-10.5),(50.6,-9.6),3)]);dayair()
     c=cam(27);go(c,n,(0,(47,-23,7.5),(62,0,4.2)),(1,(50,-19,6.4),(63,0,4.4)))
 def wreck(n,falls,at_=(80,-10),bore=((0,1),13,-16,4.4,5.),amp=.6,flash=(),near=(0,1,2,3,4),splashes=()):
     """storm over the row of spans. falls=[(span, frame)]: that span is lifted, rolled over and thrown off the far side"""
@@ -98,13 +98,13 @@ def liftset(n,x,clear=False,gz=None,men=True,by=-9.5):
 def s07(n):
     P.day(50,205);sea=P.Sea(n,'calm',at=(66,-12),alpha=.25);P.seabed(n,(66,-4),44,step=.8);b=P.Bridge(near=(0,1,2));b.drop(range(1,30));x=sx(1);P.wood()
     R=P.barge();R.rotation_euler=(0,0,math.pi);R.location=(x,-13.2,0);P.winch(n,1.1,parent=R,loc=(-1.7,1.2,.86),seed=5);P.winch(n,1.1,parent=R,loc=(1.7,1.2,.86),seed=15,men=True)
-    g=P.girder_only(True,P.rust());zz=lambda f:2.1+5.6*S01((f+6)/(n+4));pos=lambda f:V((x+.25*math.sin(f*.13),-2.1+.15*math.sin(f*.1),zz(f)));top=(x,-13.2+7.6+2.4,7.6+.9)
-    top=lambda f:V((x,-2.0,13.6));P.hoist(top,g,[(f,pos(f),.10*math.sin(f*.09)) for f in range(1,n+3,2)],2.2,4.4);T_=P.crane(13.8,9.2);T_[0].location=(px(1)-.2,1.2,ZC);T_[1].rotation_euler=(0,0,math.atan2(-3.2,sx(1)-px(1)+.2));drip(pos,n,44,2,w=(5.8,.78));P.wet(.36)
+    g=P.girder_only(True,P.rust());zz=lambda f:2.1+5.6*S01((f+6)/(n+4));pos=lambda f:V((x+1.0+.25*math.sin(f*.13),-1.9+.15*math.sin(f*.1),zz(f)));top=(x,-13.2+7.6+2.4,7.6+.9)
+    base=V((px(1)-.2,1.2,ZC));aa=math.atan2(-3.2,sx(1)-px(1)+.2);tpp=base+V((9.2*math.cos(aa),9.2*math.sin(aa),13.4));top=lambda f:tpp;P.hoist(top,g,[(f,pos(f),.10*math.sin(f*.09)) for f in range(1,n+3,2)],2.2,4.4);T_=P.crane(13.8,9.2);T_[0].location=(px(1)-.2,1.2,ZC);T_[1].rotation_euler=(0,0,math.atan2(-3.2,sx(1)-px(1)+.2));drip(pos,n,44,2,w=(5.8,.78));P.wet(.36)
     for i,(q,rz,a) in enumerate(((px(2)-.1,20,'point'),(px(2)+.7,-10,'talk'))):p=man('worker',(q,-1.2+i*1.5,ZC),rz,33+i,a,(1,n),kw=dict(target=(x,-2,5)) if a=='point' else {})
     boats(n,sea,[('row',(74,-24),(72,-21),0)]);dayair();c=cam(25);go(c,n,(0,(82,-27,8.6),(66.5,-4,4.8)),(1,(79,-24,9.2),(66.8,-3,5.6)))
 def s08(n):
     P.day(54,205);sea=P.Sea(n,'swell',at=(80,-24),amp=.7);b=P.Bridge(near=(1,2,3,4));P.shores(n,near=6,palm=40);t=P.steam1914(1,6);t.run([(1,66),(n,92)]);P.smoke(lambda f:(66+26*(f-1)/n-1.75,0,ZR+3.6),n,2,.30,5,2.6,(-2.,1.),colr='#f0f2ee',seed=2,a=.28);boats(n,sea,[('sail',(70,-30),(76,-28),1),('sail',(120,-46),(124,-42),0),('row',(52,-24),(55,-22),3)]);P.gulls(n,(82,-16,14),6,10);dayair()
-    c=cam(25);go(c,n,(0,(120,-40,19),(66,0,6.5)),(1,(126,-31,13),(84,0,7.4)))
+    c=cam(25);go(c,n,(0,(108,-30,13.5),(72,0,7.0)),(1,(118,-22,10.5),(88,0,7.6)))
 def s09(n):
     P.day(48,215);sea=P.Sea(n,'swell',at=(68,-14),amp=1.25);b=P.Bridge(near=(0,1,2,3));t=P.steam1914(1,5);t.run([(1,48),(n,80)]);P.smoke(lambda f:(48+32*(f-1)/n-1.75,0,ZR+3.6),n,2,.30,5,2.2,(-2.,1.),colr='#f0f2ee',seed=2,a=.28)
     for j,(i,f) in enumerate(((1,2),(2,13),(1,26),(3,20),(2,37),(0,32),(1,46))):P.splash((px(i),-2.9,.4),f,4.2,2.0,34,j+1,(.1,.35),26)
@@ -455,12 +455,18 @@ def s55(n):
         for k in range(0,34,3):t=k/24;o.location=p+V((.25*math.sin(t*4+w)+.3*t,-.12-.15*t+.1*math.sin(t*5),-1.9*t-1.1*t*t));o.rotation_euler=(t*6+w,t*4,t*3);o.keyframe_insert('location',frame=f+k);o.keyframe_insert('rotation_euler',frame=f+k)
     boats(n,sea,[('row',(-58,-30),(-54,-27),0)]);P.collar([(s*x,0,a+.45,5.1) for s in(-1,1) for x,a in((34.6,2.3),(46.2,1.7))],n);P.gulls(n,(-30,-10,22),5,12);dayair();h=L.pt(16,-3.6,-2.9,-5.6)
     c=cam(26);go(c,n,(0,(h.x-1.0,-8.0,h.z+.3),(h.x+.3,-2.7,h.z+.3)),(.42,(h.x-1.6,-10.4,h.z+.4),(h.x+.8,-2.7,h.z+1.0)),(.86,(-66,-62,15),(-20,8,13)),(1,(-67,-64,15.6),(-20,8,13.2)))
+def setup(mode):
+    """render settings; the shadow maps are a little smaller than Blender's default, or the clear-water shots overflow its shadow memory"""
+    B.setup(16 if mode=='still' else 24,blur=mode!='still');e=bpy.context.scene.eevee
+    for a,v in(('shadow_resolution_scale',.6),('shadow_pool_size','1024')):
+        try:setattr(e,a,v)
+        except Exception as q:print('eevee',q)
 if __name__=='__main__':
     a=B.args();mode=a[0]
     for s in a[1:]:
         t=time.time();B.reset(3);n=N(s)
         try:
-            globals()[s](n);B.setup(16 if mode=='still' else 24,blur=mode!='still')
+            globals()[s](n);setup(mode)
             if mode=='still':
                 for i,k in enumerate((.15,.9)):B.still(f'p-{s}-{i}',max(1,int(n*k)),40)
             else:B.film('kf-pamban/'+s,1,n)

@@ -29,3 +29,7 @@ Models, then stills of every shot at 15% and 90%, look at every still at full si
 19. Estimates, legends and guesses carry a small label on screen (अनुमान, लोककथा).
 20. Captions lie at about 74% of the height: keep faces, hands and tools above 66%.
 21. A shot already rendered is skipped by `film`. Move its folder away before rendering it again.
+
+## Thumbnails (owner's rules, 28 December 2026)
+Use the thumbnail-improver skill. Its own scene, not a film frame: one hero object, a person doing the thing, plain dark area for words, the object is the brightest thing. Poppins ExtraBold, white plus one key colour, no outline, no gradient (`cover3d.py`).
+Words: plain spoken Hindi that a stranger understands in one second WITHOUT the title or the film ("पहाड़ से निकला मंदिर"). Test: read only the thumbnail to someone; if they ask "meaning what?", it fails ("पहले शिखर" failed). Show it to the owner before posting when there is time.
