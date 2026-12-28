@@ -1,16 +1,15 @@
-"""Cover art for the Howrah film (no text): Blender -b --factory-startup -P howrah_cover.py -- <name> ..."""
+"""Cover art for the Howrah film (no text), one scene and several cameras:
+Blender -b --factory-startup -P howrah_cover.py -- <percent> <name> ..."""
 import sys,os,math;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import bpy,lib as B,howrah_film as F,howrah as K,kailasa_cover as KC
-from lib import V
-YT=F.YT
-# camera and target relative to the joint (x, y from the near truss, z), lens, frame part of the shot
-V_={'a':((-3.2,-7.4,-1.0),(.15,0,2.3),30,.34),'b':((-1.2,-6.0,-1.6),(0,0,2.5),26,.34),'c':((-6.5,-10.5,-3.2),(.3,0,3.4),30,.34),'d':((0,-9.0,-2.2),(0,0,3.0),30,.36)}
+# camera, target, lens. The bridge runs along x; its towers stand at x = -229 and 229, 86 m tall
+V_={'a':((165,-120,3),(20,0,62),17),'b':((330,-190,34),(-60,0,64),30),'c':((95,-105,2.6),(-70,0,66),17),'d':((-150,-150,3),(40,0,72),20),
+    'e':((250,-330,20),(-30,0,95),30),'f':((40,-150,2.4),(-60,0,78),17)}
 if __name__=='__main__':
-    for n in B.args():
-        c0,t0,ln,k=V_[n];B.reset(3);N=F.N('s34');F.s34(N)
-        z=K.ztop(F.HALF)+1.6 if hasattr(F,'HALF') else K.ztop(K.HALF)+1.6
-        KC.plain_sky(top='#0a2238',mid='#1d5a78',low='#f2a15a')
-        for o in bpy.data.objects:
-            if o.type=='LIGHT' and o.data.type=='SUN':o.data.energy=2.6;o.data.color=(1,.78,.55)
-        KC.spot((-9,-YT-9,z+7),(0,-YT,z+.6),2600,(1,.58,.2),50,.8);KC.spot((8,-YT-7,z+5),(0,-YT,z+.6),900,(.55,.8,1),50,.8)
-        c=B.cam(ln,8);B.look(c,(c0[0],-YT+c0[1],z+c0[2]),(t0[0],-YT+t0[1],z+t0[2]));c.data.clip_end=6000;B.setup(48,blur=False,exposure=.35);B.still('hcover-'+n,max(1,int(N*k)),100)
+    a=B.args();pct=int(a[0]);B.reset(3);K.world(10,az=118,elev=17)
+    KC.plain_sky(top='#0a2238',mid='#1a5470',low='#f0a052')
+    for o in bpy.data.objects:
+        if o.type=='LIGHT' and o.data.type=='SUN':o.data.energy=6.5;o.data.color=(1,.66,.34)
+    B.setup(16 if pct<60 else 48,blur=False,exposure=.3)
+    for n in a[1:]:
+        p,t,ln=V_[n];c=B.cam(ln);c.data.clip_start=.5;c.data.clip_end=6000;B.look(c,p,t);bpy.context.scene.camera=c;B.still('hcover-'+n,5,pct)
