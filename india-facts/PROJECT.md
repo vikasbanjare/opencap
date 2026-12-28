@@ -1,0 +1,50 @@
+# India Shadow Tales: the whole project in one place
+
+Read this first in any new session. It says what the project is, what the owner wants, where everything is and how each job is done.
+
+## What it is
+Vertical Hindi films about Indian states for Instagram and YouTube (`@indiashadowtales`). Animation is code written here. ElevenLabs is used for the voice only.
+Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 pm) and the older **shadow films** (up to 6 January 2027).
+
+## What the owner has asked for (always applies)
+- Proper research, every step explained, a proper ending. Each film better than the last, with different colours and new topics.
+- 3D films are **89 seconds or less**: Instagram refuses Reels of 90 seconds and more.
+- Thumbnails: one big subject, Poppins ExtraBold, white plus one key colour, words a stranger understands in one second. Rules: `studio3d/MAKING.md`.
+- Captions hold only the story line, the source (YouTube) and hashtags. No licence text, no map credit.
+- No paid tools, no AI pictures or video, no vidIQ for posting. Posts are scheduled, never "Share now".
+- Published posts are never deleted or replaced. Files that are not ours are never touched: "Mahadev" (Unreal), "new channel", clay-stories, Whole Story.
+
+## Where things are
+| What | Where |
+|---|---|
+| Rules | `RULES.md`, `STORY.md`, `studio3d/MAKING.md`, `CRAFT.md` |
+| Films: script, voice, titles, facts | `episodes/<name>/` |
+| 3D scenes | `studio3d/<film>.py`, `studio3d/<film>_film.py` |
+| Titles, captions and order of every film | `publish.json` |
+| Thumbnails | `covers/`; made by `engine/cover2.js` (shadow) and `studio3d/cover3d.py` (3D) |
+| Rendering, posting and records | on the Mac: `Downloads/zinda-naksha-uploader/` (`render/`, `videos/`, `done/`) |
+| Backup of finished videos | private Google Drive folder |
+
+## How a 3D film is made
+1. `research.md`: at least three good sources. `script.json`: about 230 to 245 words.
+2. Voice, once: ElevenLabs, then word times. `engine/grab3d.py` saves both.
+3. Scenes in `studio3d/`. Cut first (`engine/cutdown.py`), then render only the shots that stay. About 45 minutes on the Mac at 12 samples.
+4. `plan.json` and `film.js` (titles), `engine/ep3d.py`, then `render/finish3d.py` on the Mac. All automatic checks must pass.
+5. A reviewer who has not seen the plan looks at the film. Fix real faults.
+6. Thumbnail, `render/queue3d.py`, then schedule on both platforms.
+
+## How posting works
+- YouTube: `upload.command` on the Mac. It has a daily limit that resets about 1:30 pm. `ytcover.py` changes thumbnails.
+- Instagram: `reels.py` schedules through Meta Business Suite in a separate Chrome window on the Mac. `igswap.py` changes the cover of a scheduled Reel. The owner does not have to open or click anything, but the Mac must be on and the window signed in.
+
+## Now (28 December 2026)
+| Film | State |
+|---|---|
+| Kailasa | scheduled 28 December, 6 pm, both |
+| Howrah Bridge | finished; schedule for 29 December, 6 pm |
+| Ice stupas | rendered; final checks; for 30 December |
+| Pamban, Dholavira | scenes being built, cut to 89 s |
+| Thanjavur, Imambara, Chand Baori, Ramappa | scripts written, need shortening; Chand Baori needs better sources |
+
+Thumbnails: all 42 shadow films done on YouTube; scheduled Reels on Instagram partly done.
+Compare 3D with shadow films at 24 and 72 hours after posting.

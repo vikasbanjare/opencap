@@ -40,7 +40,7 @@ The owner's reference: a 110-second Kailasa reel with 559K likes. Ours on the sa
 3. Every big number gets a comparison from daily life (100 feet = a ten-storey building).
 4. A proper ending: what they achieved, what happened next, what is proven and what nobody knows. A pretty line alone is not an ending.
 5. Legend, calculation and proof are told apart in the narration. Popular claims without evidence are left out or called claims.
-6. Length 75 to 118 s. Rules 1.1 and 1.3 (60 s, turn at 35-60%) do not apply to these films.
+6. Length 75 to 89 s (Instagram refuses Reels of 90 s and more; the first Kailasa film on YouTube is the one exception). Rules 1.1 and 1.3 (60 s, turn at 35-60%) do not apply to these films.
 7. Look: bright 3D daylight made in Blender with Python (`studio3d/`), natural colours, real sun and shadow. A new colour world for every film; never the same dominant colour as the last two.
 8. Each film is compared with the one before it by a reviewer who has not seen the plan. If story or picture is not better, it goes back.
 
