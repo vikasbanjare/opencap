@@ -2,7 +2,7 @@
 import sys,os,math;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import bpy,lib as B,dholavira_film as F,dholavira as D,kailasa_cover as KC
 # camera and target relative to the edge of the well (x, y, floor height), lens
-V_={'a':((-.9,-4.6,.75),(0,-.2,2.05),22),'b':((1.6,-4.9,1.1),(.1,-.2,2.2),22),'c':((-.4,-5.6,1.5),(0,-.3,2.3),24),'d':((-1.6,-3.9,.55),(.05,0,1.75),20),'e':((-.6,-5.2,2.4),(0,-.4,1.9),24)}
+V_={'a':((-.9,-4.6,.75),(0,-.2,2.05),22),'b':((1.6,-4.9,1.1),(.1,-.2,2.2),22),'c':((-.4,-5.6,1.5),(0,-.3,2.3),24),'d':((-1.6,-3.9,.55),(.05,0,1.75),20),'e':((-.6,-5.2,2.4),(0,-.4,1.9),24),'f':((1.15,-3.55,1.25),(.1,-.1,1.62),21),'g':((.75,-3.25,1.5),(.05,-.1,1.5),20),'h':((1.3,-3.9,1.5),(.12,-.1,1.72),23)}
 if __name__=='__main__':
     a=B.args();pct=int(a[0]);B.reset(3);N=F.N('s32');F.s32(N);wx,wy=D.EWELL;R=[o for o in bpy.data.objects if o.name.startswith('sill')][0];z=max((R.matrix_world@v.co).z for v in R.data.vertices)
     KC.plain_sky(top='#101a4a',mid='#2c4aa0',low='#ffc98a')
