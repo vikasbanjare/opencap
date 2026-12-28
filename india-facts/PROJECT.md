@@ -48,9 +48,14 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 | Ice stupas | scheduled 30 December, 6 pm, both |
 | Pamban Bridge | scheduled 31 December, 6 pm, both |
 | Dholavira | scheduled 1 January, 6 pm, both |
-| Ramappa, Thanjavur | voices done, scenes being built; for 2 and 3 January |
-| Imambara | voice done, scenes next |
+| Thanjavur | scheduled 2 January, 6 pm, both; its YouTube thumbnail still has to be set (daily limit, after 1:30 pm on 29 December: `ytcover.py`) |
+| Ramappa | rendering; thumbnail done; for 3 January |
+| Imambara | scenes being built; for 4 January |
+| Nain Singh Rawat | voice done, scenes being built; first film made from what the numbers taught us |
 | Chand Baori | on hold: needs better sources |
 
 Thumbnails: all 42 shadow films done on YouTube, and all scheduled Reels on Instagram. Reels already posted keep their old covers.
 Compare 3D with shadow films at 24 and 72 hours after posting.
+
+## Learning from the numbers
+Every morning the numbers of all published videos are reviewed. The routine (`REVIEW.md`), the lessons (`LESSONS.md`) and the saved numbers (`stats/`) are in the private repository. Read the lessons before writing a script: one person with a problem first, best picture within 10 seconds, 60 to 75 seconds long.
