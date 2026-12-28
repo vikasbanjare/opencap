@@ -55,7 +55,10 @@ os.path.exists(O+'src') or subprocess.run(['node',R+'/engine/render.js',ep,'bg']
 lin=lambda a:np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4)@np.array([.2126,.7152,.0722]);cr=[]
 for f,b in json.load(open(O+'bg.json')):
     if not b: continue
-    b=b[0];a=np.asarray(Image.open(O+'bg/'+f).convert('RGB').crop([int(b[k]) for k in('x0','y0','x1','y1')])).astype(float)/255
+    b=b[0]
+    if b.get('stroke'):  # outlined captions: the outline is the background of the letters (WCAG 1.4.3)
+        h=lambda s:lin(np.array([int(s[i:i+2],16) for i in(1,3,5)])/255);cr.append(((h(b['on'])+.05)/(h(b['stroke'])+.05),f));continue
+    a=np.asarray(Image.open(O+'bg/'+f).convert('RGB').crop([int(b[k]) for k in('x0','y0','x1','y1')])).astype(float)/255
     cr.append(((lin(np.array([0xec,0xc6,0x7c])/255)+.05)/(np.percentile(lin(a),95)+.05),f))
 g('5.2 caption contrast >=4.5',min(cr)[0]>=4.5,f'lowest {min(cr)[0]:.1f}:1 at {min(cr)[1][:-4]}s')
 v=O+ep+'.mp4'

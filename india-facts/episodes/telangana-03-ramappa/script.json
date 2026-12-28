@@ -1,0 +1,76 @@
+{
+ "state": "तेलंगाना",
+ "title": "पानी में तैरती ईंटें और रेत की नींव, मंदिर टिका कैसे? | Ramappa Temple",
+ "lines": [
+  "तेलंगाना में एक मंदिर है, जिसकी ईंट पानी में तैरती है।",
+  "और वो पूरा मंदिर, रेत पर खड़ा है।",
+  "ईंट डूबती क्यों नहीं? और रेत पर रखा भारी मंदिर, गिरा क्यों नहीं?",
+  "ये है पालमपेट का रामप्पा मंदिर। करीब आठ सौ साल पुराना। काकतीय सेनापति, रेचर्ल रुद्र ने बनवाया।",
+  "पहला क़दम: नींव। यहाँ की मिट्टी चिकनी है। मौसम के साथ बैठती है।",
+  "इसलिए गड्ढा खोदा गया। कहा जाता है, करीब तीन मीटर। एक मंज़िला घर जितना गहरा।",
+  "उसमें रेत भरकर दबाई गई। और चारों तरफ़ दीवार। जैसे, रेत का डिब्बा।",
+  "दूसरा क़दम: रेत के ऊपर पत्थर का चबूतरा। फिर खंभे। बोझ, पूरी रेत पर बँट गया।",
+  "तीसरा क़दम: शिखर। ये भी पत्थर का होता, तो नीचे बहुत बोझ आता।",
+  "तो कारीगरों ने, मिट्टी में शायद लकड़ी का बुरादा मिलाकर, हल्की ईंट बनाई।",
+  "भट्ठी में बुरादा जल गया। रह गए, अनगिनत नन्हे छेद। जैसे डबलरोटी में।",
+  "नतीजा? ये ईंट, बराबर नाप के पानी से भी हल्की है।",
+  "अब जाँच। करीब सौ साल पहले, ये ईंटें हैदराबाद की सरकारी लैब गईं। बुरादे का सुराग़, वहीं मिला।",
+  "दो हज़ार अठारह में, नींव का छोटा मॉडल हिलाया गया। गीली रेत ने, लाल मिट्टी से ज़्यादा कंपन सोखा।",
+  "पर यूनेस्को की सलाहकार टीम ने पाया: नीचे की रेत, धीरे-धीरे रिस रही है।",
+  "एक शोध के मुताबिक़, अंदर का फ़र्श, कहीं-कहीं करीब एक फ़ुट उठ चुका है।",
+  "फिर भी मुख्य मंदिर, कभी नहीं गिरा।",
+  "पक्का ये है: ईंट सच में तैरती है। और नींव में रेत ही है।",
+  "पर असली भूकंप में रेत कितना बचाती है, ये अभी साबित नहीं।",
+  "और रामप्पा? कहते हैं, वो इसके मूर्तिकार थे। पर उस दौर के शिलालेखों में, उनका नाम नहीं मिला।",
+  "कहावत है, रेत पर घर नहीं बनते। इन कारीगरों ने रेत पर... आठ सदियाँ टिका दीं।"
+ ],
+ "story": {
+  "question": "तैरती ईंट और रेत की नींव वाला मंदिर टिका कैसे है?",
+  "beats": [
+   [
+    "but",
+    "नीचे की मिट्टी खिसकती है"
+   ],
+   [
+    "therefore",
+    "रेत का बंद डिब्बा"
+   ],
+   [
+    "therefore",
+    "बोझ पूरी रेत पर बँटा"
+   ],
+   [
+    "but",
+    "पत्थर का शिखर बहुत भारी होता"
+   ],
+   [
+    "therefore",
+    "बुरादे वाली हल्की ईंट"
+   ],
+   [
+    "but",
+    "रेत रिस रही है"
+   ],
+   [
+    "but",
+    "भूकंप वाला दावा साबित नहीं"
+   ]
+  ],
+  "retell": "रेत पर खड़ा मंदिर, जिसकी ईंट पानी में तैरती है, आठ सौ साल से टिका है",
+  "send_to": "उस दोस्त को जो इंजीनियरिंग पढ़ रहा है",
+  "feeling": "awe",
+  "shape": "a lab test of an old building",
+  "test": "show what engineers found, including the damage",
+  "answer_line": 16
+ },
+ "sources": [
+  "https://whc.unesco.org/document/189214 (ICOMOS evaluation)",
+  "https://whc.unesco.org/document/177994 (measured drawings, brick density)",
+  "https://whc.unesco.org/document/188733 (World Heritage Committee)",
+  "https://en.wikipedia.org/wiki/Ramappa_Temple (quotes Yazdani and the chemist's report)",
+  "https://telanganatoday.com/floating-bricks-sandbox-technology-bag-unesco-tag-for-ramappa-temple",
+  "https://link.springer.com/chapter/10.1007/978-3-030-01765-1_20 (sandbox model test; abstract level)",
+  "https://www.jetir.org/papers/JETIR2111369.pdf (floor damage; read through search extracts)"
+ ],
+ "check": "Begun 1213 by inscription; '40 years' is only 'said to be', left out. Brick density 0.85-0.90 g/cc (nomination file), 0.9 (Prof Pandu Ranga Rao); ordinary brick 2.2, so about 41 percent. Chemist Habib Haman's report said apparently sawdust, and that the Bidar bricks were better made; other accounts say husk or resin, so 'shayad'. Sand pit 3 m: Wikipedia and popular accounts; a blog says 15 ft and one paper speaks of footings only 0.3-1 m deep, so 'bataya jata hai'. Sand with jaggery and haritaki: Culture Ministry portal says so, no test found, left out. 2018 test was a small model, sand with water beat dry sand and wet red soil. Sand leaking: ICOMOS says floor settlement from sand leaking, no risk to the structure, never collapsed. Floor heave about 30 cm and cracked floor beams: one paper, seen only in search extracts. ICOMOS also says light bricks and sandbox are NOT unique to this temple, so we never say first or only. 17th-century earthquake survival: news claim, no record found, left out. 'Main temple' because the Kameshwara hall in the same complex was dismantled for repair."
+}
