@@ -38,3 +38,11 @@ Words: plain spoken Hindi that a stranger understands in one second WITHOUT the 
 Film frames use 12 samples (half the time of 24, no visible loss). Every film is under 89 s so Meta accepts it as a Reel: about 230-245 words, `cutdown.py` for longer takes. Render only the shots that stay. One Blender lane when Unreal or other big programs are open.
 - Time passing (days, seasons, storms) is one smooth sweep, never several day-night turns in a shot: three films failed the flash limit that way. `render/flash.py <film.mp4>` on the Mac shows the exact second.
 - The first shot shows the promised thing large and at once (city, water and salt in one look), not a horizon line.
+
+## Before the full render (learned on 28 December 2026)
+Two films were nearly published with a wrong picture. Check these on stills, because a re-render costs an hour:
+1. **The shape of a real building** is compared with the exact words of the best source: plan (square, round, star), number of storeys, what stands on top. Ramappa's square tower had been built round.
+2. **The picture shows the same object the words name.** Thanjavur asked about the heavy flat stone and showed the whole dome.
+3. **Every factual sentence of the script has its own row in `research.md`.** A sentence without a source is cut before the voice is made, not after.
+4. The title, caption and thumbnail claim no more than the film: "the tower's bricks float", not "a temple of floating bricks".
+5. Frames that already exist are skipped by the renderer. To redo a shot, move its folder away first.
