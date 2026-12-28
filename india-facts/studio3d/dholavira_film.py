@@ -5,7 +5,7 @@ import bpy,numpy as np,lib as B,dholavira as D
 from lib import V
 from dholavira import H,P3,h,rim,RES,folk,act,reach,lean,kneel,squat,both,hold,local,keyval,key,smooth,S01
 TEMPO=1.13;FPS=24;DIR='kf-dholavira'
-T=[('s01',0),('s02',2.80),('s03',4.96),('s04',7.56),('s05',10.56),('s06',13.12),('s07',16.88),('s08',20.58),('s09',23.52),('s10',26.04),('s11',29.36),('s12',31.84),('s13',33.44),('s14',35.12),('s15',38.24),('s16',40.72),('s17',44.40),('s18',48.16),('s19',51.08),('s20',54.72),('s21',57.52),('s22',60.64),('s23',63.12),('s24',66.20),('s25',68.72),('s26',72.52),('s27',74.60),('s28',77.52),('s29',79.92),('s30',81.80),('s31',85.36),('s32',88.20),('s33',89.64),('s34',92.28),('s35',94.80),('s36',96.52),('s37',100.20),('s38',101.72),('s39',105.48),('s40',108.44),('s41',111.04),('s42',112.88),('s43',114.68),('s44',117.92),('s45',120.72),('s46',121.60),('s47',122.64),('s48',123.56),('s49',124.44),('s50',127.56),('s51',129.56),('end',131.6)]
+T=[('s01n',0),('s02',2.80),('s03',4.96),('s04',7.56),('s05',10.56),('s06',13.12),('s07',16.88),('s08',20.58),('s09',23.52),('s10',26.04),('s11',29.36),('s12',31.84),('s13',33.44),('s14',35.12),('s15',38.24),('s16',40.72),('s17',44.40),('s18',48.16),('s19',51.08),('s20',54.72),('s21',57.52),('s22',60.64),('s23',63.12),('s24',66.20),('s25',68.72),('s26',72.52),('s27',74.60),('s28',77.52),('s29',79.92),('s30',81.80),('s31',85.36),('s32',88.20),('s33',89.64),('s34',92.28),('s35',94.80),('s36',96.52),('s37',100.20),('s38n',101.72),('s39',105.48),('s40',108.44),('s41',111.04),('s42',112.88),('s43',114.68),('s44',117.92),('s45',120.72),('s46',121.60),('s47',122.64),('s48',123.56),('s49',124.44),('s50',127.56),('s51',129.56),('end',131.6)]
 F={a:(round(t/TEMPO*FPS),round(T[i+1][1]/TEMPO*FPS)) for i,(a,t) in enumerate(T[:-1])}
 N=lambda s:F[s][1]-F[s][0]
 RAW=dict(T)
@@ -63,6 +63,9 @@ def dipat(n,x,y,z,zw,kind,rz=0,up=.62,f0=0,look2=(.1,-2.,1.0)):
     def fn(p,i,m,T_):
         l,t=pos(i+1);v=S01((i+1-a-10)/(b-a-10));kneel(p,74-54*v,.27,.10);c=L(l+V((0,-.10*math.sin(t[0]),.31-.11*v)));hold(p,c,(.125+.04*v)/hh,.0,.30);er=max((p.g('hand'+S_)[1]-p.gripwr(S_,V((c.x+x_*(.125+.04*v)/hh,c.y+.02,c.z)),p.handq(S_,V((-x_*.25,-.25,1)),V((-x_*.55,-1.,.0))))).length for S_,x_ in H.SD);(i%6==0 and i<m*.7) and print('STEP reach miss',i,round(er*hh,3));p.look(V((c.x,c.y-.2,c.z+.05)).lerp(V(look2),S01((i-b+4)/10)),.8);p.face(0,0,-6*(1-v),3*v,5*v)
     folk(kind,(x,y+.06,z),rz,fn=fn,f=(1,n));return zw,pos,a,b
+def s01n(n):
+    """the hook: over the white salt, down to the town and its full blue tanks; replaces s01, where the town was a flat brown line"""
+    world(n,40,-420,22,.35,light=dict(az=214,elev=44),links=D.LINKS);c=cam(27);B.move(c,[(0,(170,-690,150),(20,-150,-20)),(1,(84,-560,176),(14,-90,-20))],1,n)
 def s02(n):
     world(n,0,-232,14,.18,light=dict(az=208,elev=50),lv=dict(N3=.80),detail=(),land=dict(deco=.6));R=rim('N3');lvl=.40+.2*4.1;st,zw,pos,a,b=dip(n,'N3',0,lvl,4,'wom1',-240,0,.70)
     l=pos(b)[0];D.spray((l.x,l.y-.1,zw+.02),n,.007,26,(0,-.2,.9),.6,a+16,3,life=9,every=6)
@@ -497,13 +500,13 @@ def s37(n):
     def fn(p,i,m,T_):
         kneel(p,50,.28,.10);g_=L_(tip(i+1)+dr*.14);Q=p.handq('R',V(dr),V((.7,-.6,-.2)));p.arm('R',p.gripwr('R',g_,Q),Q,V((-.8,.4,-.2)));p.curl('R',.85,thumb=.7);reach(p,'L',L_(V((cx+.27,cy+.10,z+.09))),(-.6,-.3,.3),(-.2,-1,-.2),.15);p.look(L_(V((cx-.05,cy-.25,z+.10))),.72);p.face(0,0,-10,0,2)
     folk('visitor_woman',(X,Y,z),0,2,fn=fn,f=(1,n),bag='#8a6a42',shirt='#e9dec6',shirt2='#e9dec6',height=1.);clearnear((cx,cy-.9),(cx-.3,cy-1.6),r=1.1);c=cam(48,4.);B.move(c,[(0,(cx-.42,cy-1.85,z+.86),(cx+.02,cy+.10,z+.38)),(1,(cx-.36,cy-1.62,z+.80),(cx-.01,cy+.06,z+.35))],1,n)
-def s38(n):
+def s38n(n):
     f1=int(n*.86);world(n,0,-228,16,.2,light=dict(az=140,elev=40),lv=dict(N3=[(1,.90),(f1,.0),(n+1,-.02)],N1=0,N2=0,N4=0),land=dict(deco=.6));R=rim('N3');dp=RES['N3'][4];st=D.ghat('N3',4,12);fl=bpy.data.objects['floorN3'];fl.data.materials[0]=D.crackm();x0,x1,y0,y1,_=RES['N3'];s=D.masonry('tankst')
     for i in range(6):                                             # a pale line left on the stone for every old level
         z=R-.62-i*.62;f=1+(f1-1)*(.62*i+.15)/(dp*.95);b=B.mesh('ringl',[(x0-.0-.10-i*.27,y1-.02+.10+i*.27,z),(x1+.10+i*.27,y1+.08+i*.27,z)]+[(x1+.10+i*.27,y1+.06+i*.27,z+.09),(x0-.10-i*.27,y1+.06+i*.27,z+.09)],[(0,1,2,3)],B.plain('scale','#f6eddc',.8));b.location.y=-.05
-    su=bpy.data.objects['sun'];d=4;ct=[]
+    su=bpy.data.objects['sun'];d=2;ct=[]
     for j in range(d*8+1):
-        u=(j%8)/8;f=1+int(j/(d*8)*(n-1));a=math.radians(112+150*u);e=math.radians(24+36*math.sin(math.pi*u));su.rotation_euler=V((math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),math.sin(e))).to_track_quat('Z','Y').to_euler();su.keyframe_insert('rotation_euler',frame=f);su.data.energy=2.4+4.6*math.sin(math.pi*u);su.data.keyframe_insert('energy',frame=f)
+        u=(j%8)/8;f=1+int(j/(d*8)*(n-1));a=math.radians(112+150*u);e=math.radians(24+36*math.sin(math.pi*u));su.rotation_euler=V((math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),math.sin(e))).to_track_quat('Z','Y').to_euler();su.keyframe_insert('rotation_euler',frame=f);su.data.energy=4.6+1.6*math.sin(math.pi*u);su.data.keyframe_insert('energy',frame=f)
     ds=B.mesh('sundisc',*B.ball(0,0,0,115,n=36,m=22),B.plain('noairsun','#fff4d6',1,emit=6.),True);ds.visible_shadow=False
     for f in range(1,n+1):
         u=((f-1)/(n-1)*d)%1.;a=math.radians(-17+34*u);e=math.radians(5+15*math.sin(math.pi*u));ds.location=V((math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),math.sin(e)))*5000;ds.keyframe_insert('location',frame=f)
