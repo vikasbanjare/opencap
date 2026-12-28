@@ -36,3 +36,5 @@ Words: plain spoken Hindi that a stranger understands in one second WITHOUT the 
 
 ## Speed and length (28 December 2026)
 Film frames use 12 samples (half the time of 24, no visible loss). Every film is under 89 s so Meta accepts it as a Reel: about 230-245 words, `cutdown.py` for longer takes. Render only the shots that stay. One Blender lane when Unreal or other big programs are open.
+- Time passing (days, seasons, storms) is one smooth sweep, never several day-night turns in a shot: three films failed the flash limit that way. `render/flash.py <film.mp4>` on the Mac shows the exact second.
+- The first shot shows the promised thing large and at once (city, water and salt in one look), not a horizon line.

@@ -5,7 +5,7 @@ import bpy,numpy as np,lib as B,dholavira as D
 from lib import V
 from dholavira import H,P3,h,rim,RES,folk,act,reach,lean,kneel,squat,both,hold,local,keyval,key,smooth,S01
 TEMPO=1.13;FPS=24;DIR='kf-dholavira'
-T=[('s01n',0),('s02',2.80),('s03',4.96),('s04',7.56),('s05',10.56),('s06',13.12),('s07',16.88),('s08',20.58),('s09',23.52),('s10',26.04),('s11',29.36),('s12',31.84),('s13',33.44),('s14',35.12),('s15',38.24),('s16',40.72),('s17',44.40),('s18',48.16),('s19',51.08),('s20',54.72),('s21',57.52),('s22',60.64),('s23',63.12),('s24',66.20),('s25',68.72),('s26',72.52),('s27',74.60),('s28',77.52),('s29',79.92),('s30',81.80),('s31',85.36),('s32',88.20),('s33',89.64),('s34',92.28),('s35',94.80),('s36',96.52),('s37',100.20),('s38n',101.72),('s39',105.48),('s40',108.44),('s41',111.04),('s42',112.88),('s43',114.68),('s44',117.92),('s45',120.72),('s46',121.60),('s47',122.64),('s48',123.56),('s49',124.44),('s50',127.56),('s51',129.56),('end',131.6)]
+T=[('s01n',0),('s02',2.80),('s03',4.96),('s04',7.56),('s05',10.56),('s06',13.12),('s07',16.88),('s08',20.58),('s09',23.52),('s10',26.04),('s11',29.36),('s12',31.84),('s13',33.44),('s14',35.12),('s15',38.24),('s16',40.72),('s17',44.40),('s18',48.16),('s19',51.08),('s20',54.72),('s21',57.52),('s22',60.64),('s23',63.12),('s24',66.20),('s25',68.72),('s26',72.52),('s27',74.60),('s28',77.52),('s29',79.92),('s30',81.80),('s31',85.36),('s32',88.20),('s33',89.64),('s34',92.28),('s35n',94.80),('s36',96.52),('s37',100.20),('s38n',101.72),('s39',105.48),('s40',108.44),('s41',111.04),('s42',112.88),('s43',114.68),('s44',117.92),('s45',120.72),('s46',121.60),('s47',122.64),('s48',123.56),('s49',124.44),('s50',127.56),('s51',129.56),('end',131.6)]
 F={a:(round(t/TEMPO*FPS),round(T[i+1][1]/TEMPO*FPS)) for i,(a,t) in enumerate(T[:-1])}
 N=lambda s:F[s][1]-F[s][0]
 RAW=dict(T)
@@ -457,10 +457,10 @@ def s34(n):
             q=bpy.data.objects.new('pl',o.data);q.location=(-112+i*31.,-560-j*57.,D.SALT+2.3);C.objects.link(q);g=int(f0+(f1-f0)*(i*.35+j)/12.5)
             for f,s in((1,.001),(g,.001),(g+5,1.06),(g+8,1.)):q.scale=(s,)*3;q.keyframe_insert('scale',frame=f)
     c=cam(22);B.move(c,[(0,(20,-900,190),(40,-300,-20)),(1,(28,-1370,470),(28,-560,-30))],1,n)
-def s35(n):
-    world(n,20,46,20,.3,light=dict(az=140,elev=40),water=False);su=bpy.data.objects['sun'];d=3
+def s35n(n):
+    world(n,20,46,20,.3,light=dict(az=140,elev=40),water=False);su=bpy.data.objects['sun'];d=1
     for j in range(d*8+1):
-        u=(j%8)/8;f=1+int(j/(d*8)*(n-1));a=math.radians(118+165*u);e=math.radians(20+38*math.sin(math.pi*u));su.rotation_euler=V((math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),math.sin(e))).to_track_quat('Z','Y').to_euler();su.keyframe_insert('rotation_euler',frame=f);su.data.energy=1.8+4.*math.sin(math.pi*u);su.data.keyframe_insert('energy',frame=f)
+        u=j/8;f=1+int(j/(d*8)*(n-1));a=math.radians(118+165*u);e=math.radians(20+38*math.sin(math.pi*u));su.rotation_euler=V((math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),math.sin(e))).to_track_quat('Z','Y').to_euler();su.keyframe_insert('rotation_euler',frame=f);su.data.energy=4.4+1.4*math.sin(math.pi*u);su.data.keyframe_insert('energy',frame=f)
     D.oxcart([(13,68),(11,40)],n,1.6,'pots');D.oxcart([(-6,34),(20,52)],n,1.6,'goods',3,'man5',('#b9804f','#e9dcc8'));r=random.Random(7);H.crowd(46,D.FOLK,[(lambda e,q:[(8+q,84,h(8,84)),(8+q,53,h(8,52)),(e,34+abs(q)*2,h(e,36))])(r.uniform(-6,30),r.uniform(-2.6,2.6))[::(1 if i%2 else -1)] for i in range(46)],['carry','walk'],3,1,n);[awning(x,y,i%4,1) for i,(x,y) in enumerate(((-6,62),(-7,68),(24,64)))]
     z=h(12,30);c=cam(26);B.move(c,[(0,(19,24,z+4.6),(8,84,z+4.0)),(1,(15,30,z+3.9),(8,84,z+6.0))],1,n)
 def s36(n):
