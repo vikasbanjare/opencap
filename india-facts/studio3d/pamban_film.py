@@ -5,7 +5,7 @@ import bpy,numpy as np,lib as B,people as H,pamban as P
 from lib import V
 from pamban import ZR,ZT,ZC,PITCH,GL,LX,R_,px,sx,Soup,P_,key,show,man,empty,TAU,on,Rx,Ry,Rz
 TEMPO=1.15;FPS=24
-T=[('s01',0),('s02',1.76),('s03',4.80),('s04',6.68),('s05',9.76),('s06',12.20),('s07',13.72),('s08',16.08),('s09',18.32),('s10',20.72),('s11',23.36),('s12',25.92),('s13',28.16),('s14',32.08),('s15',35.84),('s16',38.08),('s17',40.72),('s18',43.44),('s19',45.44),('s20',47.76),('s21',51.52),('s22',53.12),('s23',54.72),('s24',56.56),('s25',58.80),('s26',60.80),('s27',62.96),('s28',66.32),('s29',68.84),('s30',72.48),('s31',76.36),('s32',78.96),('s33',80.88),('s34',83.04),('s35',86.32),('s36',88.52),('s37',90.64),('s38',93.60),('s39',95.08),('s40',98.72),('s41',100.64),('s42',102.0),('s43',105.60),('s44',107.60),('s45',109.60),('s46',111.20),('s47',112.88),('s48',114.64),('s49',116.0),('s50',117.60),('s51',120.96),('s52',123.96),('s53',125.92),('s54',129.12),('s55',131.68),('end',135.4)]
+T=[('s01',0),('s02',1.76),('s03',4.80),('s04',6.68),('s05',9.76),('s06',12.20),('s07',13.72),('s08',16.08),('s09',18.32),('s10',20.72),('s11',23.36),('s12',25.92),('s13',28.16),('s14',32.08),('s15',35.84),('s16',38.08),('s17',40.72),('s18',43.44),('s19',45.44),('s20',47.76),('s21',51.52),('s22',53.12),('s23',54.72),('s24',56.56),('s25',58.80),('s26',60.80),('s27',62.96),('s28',66.32),('s29',68.84),('s30',72.48),('s31',76.36),('s32',78.96),('s33',80.88),('s34',83.04),('s35',86.32),('s36',88.52),('s37',90.64),('s38',93.60),('s39n',95.08),('s40',98.72),('s41',100.64),('s42',102.0),('s43',105.60),('s44',107.60),('s45',109.60),('s46',111.20),('s47',112.88),('s48',114.64),('s49',116.0),('s50',117.60),('s51',120.96),('s52',123.96),('s53',125.92),('s54',129.12),('s55',131.68),('end',135.4)]
 F={a:(round(t/TEMPO*FPS),round(T[i+1][1]/TEMPO*FPS)) for i,(a,t) in enumerate(T[:-1])}
 N=lambda s:F[s][1]-F[s][0]
 def cam(lens,fstop=None,near=.1):
@@ -314,12 +314,12 @@ def s38(n):
         S=Soup();S.box(0,0,-.09,L,.20,.18);o=S.obj('beam',m)
         for f in range(1,n+2):u=2.6*(f-1)/(n-1);xx,yy=x0+dx*u,y0+dy*u;o.location=(xx+.20*-dy,yy+.20*dx,h(xx,yy)+1.47*hh+.09+.012*math.sin(f*.5));o.rotation_euler=(0,0,yw);o.keyframe_insert('location',frame=f);o.keyframe_insert('rotation_euler',frame=f)
     P.wet(.4);dayair();c=cam(30);go(c,n,(0,(1.6,-9.4,h(2,-9)+1.75),(-.9,0,h(0,0)+1.2)),(1,(2.0,-9.0,h(2,-9)+1.75),(-.2,0,h(0,0)+1.15)))
-def s39(n):
+def s39n(n):
     """48 hours: two days and two nights pass while the barge grows on the beach"""
     sun=P.day(52,205);h=P.beach(n,(0,0),110,56,y0=8.6,sl=.07);sea=P.Sea(n,'swell',at=(0,20),amp=.5,piers=False);b=P.Bridge(spans=False,rng=(-30,30));[setattr(o.location,'y',o.location.y+46) for o in list(b.pier.values())+[b.base]+[l.base for l in b.leaf]]
     bg=bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].links[0].from_node
     for i in range(0,n+3,2):
-        u=2*(i/n)*.94+.03;ph=(u%1);d=.5-.5*math.cos(TAU*ph);d=S01(d*1.35);az=math.radians(110+190*ph);el=math.radians(24+36*d);sun.rotation_euler=V((math.sin(az)*math.cos(el),math.cos(az)*math.cos(el),math.sin(el))).to_track_quat('Z','Y').to_euler();sun.keyframe_insert('rotation_euler',frame=i);sun.data.energy=1.1+4.0*d;sun.data.keyframe_insert('energy',frame=i);sun.data.color=(.55+.45*d,.74+.225*d,1-.1*d);sun.data.keyframe_insert('color',frame=i)
+        u=2*(i/n)*.94+.03;ph=(u%1);d=.5-.5*math.cos(TAU*ph);d=.45+.55*S01(d*1.35);az=math.radians(110+190*ph);el=math.radians(24+36*d);sun.rotation_euler=V((math.sin(az)*math.cos(el),math.cos(az)*math.cos(el),math.sin(el))).to_track_quat('Z','Y').to_euler();sun.keyframe_insert('rotation_euler',frame=i);sun.data.energy=1.1+4.0*d;sun.data.keyframe_insert('energy',frame=i);sun.data.color=(.55+.45*d,.74+.225*d,1-.1*d);sun.data.keyframe_insert('color',frame=i)
         for k,v0,v1 in((3,.20,.62),(4,.22,1.35)):bg.inputs[k].default_value=v0+(v1-v0)*d;bg.inputs[k].keyframe_insert('default_value',frame=i)
     P.linear(sun);y0=1.2;z=h(0,y0)+.35;W,L=6.2,12.;S=Soup()
     for q in(-2.4,0,2.4):S.box(q,y0,z-.25,.34,L,.34)
