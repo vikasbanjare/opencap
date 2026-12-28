@@ -272,7 +272,7 @@ def tankwater(name='tank',scale=1.,rain=0.,deep=WAT[0],mid=WAT[1],sky_='#2f7f80'
 def flowmat(name='flow',scale=1.,foam=.5,cols=WAT,emit=0.,soft=.6,alpha=1.,solid=False,edge=0.):
     """running water on a ribbon: keyval 't' (metres run) and 'front' (how far it has come)"""
     if name in B._M:return B._M[name]
-    s=Sh(name);u=s.attr('u');v=s.attr('v');t=s.val('t',0.);fr=s.val('front',1e5);tl=s.val('tail',-1e5);a=(u-t)*scale;p=s.vec(a,v*1.3*scale,t*.25);n1=s.noise(p,1.5,5,.6,.8);n2=s.noise(s.vec(a*.45,v*2.6*scale,t*.4),2.6,6,.65,1.);fm=(n2+v.abs()*.10).ss(.57,.70)*foam;c=s.ramp(n1,(.30,cols[0]),(.68,cols[1]));c=s.mix(fm,c,cols[2]);head=((fr-u).abs()/soft).ss(1.,.0)*.8;c=s.mix(head,c,cols[2]);w=(n2-.5)*soft;s.set(Base_Color=c,Roughness=.09+fm*.4,Specular_IOR_Level=.4)
+    s=Sh(name);u=s.attr('u');v=s.attr('v');t=s.val('t',0.);fr=s.val('front',1e5);tl=s.val('tail',-1e5);a=(u-t)*scale;p=s.vec(a,v*1.3*scale,t*.25);n1=s.noise(p,1.5,5,.6,.8);n2=s.noise(s.vec(a*.45,v*2.6*scale,t*.4),2.6,6,.65,1.);fm=(n2+v.abs()*.10).ss(.57,.70)*foam;c=s.ramp(n1,(.30,cols[0]),(.68,cols[1]));c=s.mix(fm,c,cols[2]);head=((fr-u).abs()/soft).ss(1.,.0)*.8;c=c if edge else s.mix(head,c,cols[2]);w=(n2-.5)*soft;s.set(Base_Color=c,Roughness=.09+fm*.4,Specular_IOR_Level=.4)
     if edge:s.set(Alpha=(u+w).lt(fr)*((1.-v.abs())*1.4+(n2-.5)*2.2-u/edge).gt(.22))
     elif not solid:s.set(Alpha=(u+w).lt(fr)*(u-w).gt(tl)*alpha)
     if emit:s.set(Emission_Color=c,Emission_Strength=emit)
@@ -524,7 +524,7 @@ def waters(n,lv=None,rain=0.,names=ORDER,detail=()):
 import people as H
 if not hasattr(H,'person0'):H.person0=H.person;H.dress0=H.dress;H.bun0=H.bun
 from people import np as _np,A3,Op,cap as Cp,ell,Part,CLOTH,LEATHER,HAIR,EYE,shell,cloth as _cl,torso,legcloth,dhotiW,skirt,skirtW,sash as _sash,ring,sph,rgb,mix,ss,tubes,necklace,bangles,diag,backfall,tail as _tail
-_VER=7;SHELL='#f3e9d6';CARN='#93351f'
+_VER=8;SHELL='#f3e9d6';CARN='#93351f'
 def dress_h(s,L,body,ops,lod):
     """one length of cotton wrapped at the waist, held by a twisted band; a shawl over the left shoulder; shell bangles, stone beads, a band round the hair. Nothing is sewn."""
     out=[];hide=[];b=s.b;sd=L['seed']*1.7;to=torso(s);wc,ec=rgb(L['wrap']),rgb(L['edge'])
@@ -548,7 +548,7 @@ def dress_h(s,L,body,ops,lod):
     if not L.get('nobangle'):
         out+=bangles(s,'wrist',.0275*b if s.fem<.5 else .0262,.0040,L.get('nb',2 if s.fem<.5 else 6),.0095,mat=EYE,col=sh,lod=lod)
         if s.fem>.5:out+=bangles(s,'arm',.0385,.0046,3,.012,mat=EYE,col=sh,lod=lod)
-    n=40 if not lod else 16;a=np.arange(n)*TAU/n;e=.0165 if s.fem<.5 else .0125;C=np.stack([np.cos(a)*(.0885+e),.017+np.sin(a)*(.1035+e),1.683-np.sin(a)*.018],1);v,f=tubes(C[None],.0085,8,closed=True,up=(0,0,1),flat=.42);out.append(Part(v,f,CLOTH,np.tile(rgb(L['hband']),(len(v),1)),s.one(len(v),'head')))
+    n=40 if not lod else 16;a=np.arange(n)*TAU/n;e=.017 if s.fem<.5 else .012;C=np.stack([np.cos(a)*(.0885+e),.017+np.sin(a)*(.1035+e),1.683-np.sin(a)*.018],1);C,gn=H.onskin(H.headops(s,L)[1:4],C,e+.0035,8);v,f=tubes(C[None],.0105,8,closed=True,up=gn[None],flat=.36);out.append(Part(v,f,CLOTH,np.tile(rgb(L['hband']),(len(v),1)),s.one(len(v),'head')))
     if s.fem<.5 and L.get('knot',1):v,f=sph((0,.128,1.602),(.034,.030,.034),18,12);d=v-np.array((0,.128,1.602));v=v+d*(.06*np.sin(d[:,2]*240+d[:,0]*120))[:,None];out.append(Part(v,f,HAIR,rgb(L['hair']),s.one(len(v),'head')))
     return out,hide
 H.dress=lambda kind,s,L,body,ops,lod:dress_h(s,L,body,ops,lod) if L.get('outfit')=='harappa' else H.dress0(kind,s,L,body,ops,lod)
@@ -940,7 +940,11 @@ def pour(name,a,b,r,n,on,mat=None,speed=3.,arc=.0,foam=1.):
     a,b=V(a),V(b);p=[a.lerp(b,t)+V((0,0,arc*4*t*(1-t))) for t in np.linspace(0,1,16)];g=[V((a.x+(b.x-a.x)*t**.75,a.y+(b.y-a.y)*t**.75,a.z+(b.z-a.z)*t**1.35)) for t in np.linspace(0,1,16)];m=mat or flowmat('pour'+name,3.,foam,cols=('#0d5f63','#5fb0a8','#f2faf0'),emit=.10);o=sweep(name,g,[r*(1.15-.45*t) for t in np.linspace(0,1,16)],m,10);run(m,n,speed);o.visible_shadow=False;c=(a+b)/2;fr=m.node_tree.nodes['front'];L=o['len']
     ks=[(f,(L+1) if k>0 else -1.) for f,k in on];out=[]
     for (f,k),(f2,k2) in zip(on,on[1:]+[(n+1,on[-1][1])]):out.append((f,(L+1)*(k>0)-1.*(k<=0)))
-    keyval(m,'front',out);return o
+    ks=[]
+    for i,(f,k) in enumerate(out):
+        if i and f-1>out[i-1][0]:ks.append((f-1,out[i-1][1]))
+        ks.append((f,k))
+    keyval(m,'front',ks+[(max(n+1,ks[-1][0]+1),ks[-1][1])]);return o
 # =====================================================================  the far river
 def mounts(X,Y,s=3):
     a=0.;b=1.;x,y=X/2600.,Y/2600.
