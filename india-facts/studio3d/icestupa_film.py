@@ -496,7 +496,7 @@ if __name__=='__main__':
     for s in a[1:]:
         t=time.time();B.reset(3);n=N(s)
         try:
-            globals()[s](n);I.air();B.setup(16 if mode=='still' else 24,blur=mode!='still')
+            globals()[s](n);I.air();B.setup(16 if mode=='still' else 12,blur=mode!='still')
             if mode=='still':
                 for i,k in enumerate((.15,.9)):t1=time.time();B.still(f'i-{s}-{i}',max(1,int(n*k)),40);print('FRAME',round(time.time()-t1,1),'s')
             else:B.film('kf-icestupa/'+s,1,n)

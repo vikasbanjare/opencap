@@ -33,3 +33,6 @@ Models, then stills of every shot at 15% and 90%, look at every still at full si
 ## Thumbnails (owner's rules, 28 December 2026)
 Use the thumbnail-improver skill. Its own scene, not a film frame: one hero object, a person doing the thing, plain dark area for words, the object is the brightest thing. Poppins ExtraBold, white plus one key colour, no outline, no gradient (`cover3d.py`).
 Words: plain spoken Hindi that a stranger understands in one second WITHOUT the title or the film ("पहाड़ से निकला मंदिर"). Test: read only the thumbnail to someone; if they ask "meaning what?", it fails ("पहले शिखर" failed). Show it to the owner before posting when there is time.
+
+## Speed and length (28 December 2026)
+Film frames use 12 samples (half the time of 24, no visible loss). Every film is under 89 s so Meta accepts it as a Reel: about 230-245 words, `cutdown.py` for longer takes. Render only the shots that stay. One Blender lane when Unreal or other big programs are open.

@@ -636,7 +636,7 @@ if __name__=='__main__':
     for s in a[1:]:
         t=time.time();B.reset(3);K.CLEAR.clear();n=N(s)
         try:
-            globals()[s](n);B.setup(16 if mode=='still' else 24,blur=mode!='still')
+            globals()[s](n);B.setup(16 if mode=='still' else 12,blur=mode!='still')
             if mode=='still':
                 for i,k in enumerate((.15,.9)):B.still(f'h-{s}-{i}',max(1,int(n*k)),40)
             else:B.film('kf-howrah/'+s,1,n)
