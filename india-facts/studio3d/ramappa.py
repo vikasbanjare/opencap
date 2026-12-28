@@ -44,7 +44,8 @@ def poly4(q):
 STAR=poly4([(19,5.2),(16.4,5.2),(16.4,9),(13.4,9),(13.4,12.6),(10.2,12.6),(10.2,16.2),(6.4,16.2),(6.4,18.8),(3.6,18.8),(3.6,21)])
 HC=(0,-5.2);SC=(0,9.2)
 HALL=[(x,y+HC[1]) for x,y in poly4([(10.2,2.7),(7.4,2.7),(7.4,5.2),(5.2,5.2),(5.2,7.4),(2.7,7.4),(2.7,10.2)])]
-SAN=[(x,y+SC[1]) for x,y in poly4([(6.2,1.7),(5.7,1.7),(5.7,3.1),(5.1,3.1),(5.1,4.2),(4.2,4.2),(4.2,5.1),(3.1,5.1),(3.1,5.7),(1.7,5.7),(1.7,6.2)])]
+# square plan with one shallow projection in the middle of each side (ICOMOS: 'square plan and perfectly pyramidal with five storeys')
+SAN=[(x,y+SC[1]) for x,y in poly4([(5.85,1.6),(5.45,1.6),(5.45,5.45),(1.6,5.45),(1.6,5.85)])]
 ZP,ZF,ZB,ZR=2.0,3.05,7.65,10.0            # platform top, hall floor, beam, roof line
 def turned(h,w=.62):
     """dolerite pillar: square blocks, and between them discs as if turned on a lathe"""
@@ -56,7 +57,7 @@ def ptsalong(poly,sp,inset):
     return o
 TIERS=5;HT=(ZR,17.1)
 def tierz(k):return HT[0]+(HT[1]-HT[0])*(1-(1-k/TIERS)**1.12)
-SCK=lambda k:1-.66*k/TIERS                # each storey is the same star outline, smaller
+SCK=lambda k:1-.66*k/TIERS                # each storey is the same square outline, smaller
 TBASE=[(x*.99,(y-SC[1])*.99) for x,y in SAN]
 def _ring(poly,seg=.8):
     """points and outward directions round an outline"""
@@ -70,7 +71,7 @@ def tier(k,mat=None,name=None):
     """storey k (0..4) of the hollow brick tower; 5 is the dome with its finial"""
     m=mat or brickm();cx,cy=SC
     if k==5:
-        z=HT[1];P=[T.lathe([(1.35,z-.02),(1.35,z+.18),(1.20,z+.22),(1.20,z+.42),(1.62,z+.50),(1.78,z+.72),(1.70,z+1.02),(1.36,z+1.36),(.80,z+1.60),(.42,z+1.68)],8,math.pi/8,cx,cy),T.T(T.finial(.92,16),cx,cy,z+1.66)];return T.tomesh(name or 'tier5',P,m,.4)
+        z=HT[1];P=[T.lathe([(1.35,z-.02),(1.35,z+.18),(1.20,z+.22),(1.20,z+.42),(1.62,z+.50),(1.78,z+.72),(1.70,z+1.02),(1.36,z+1.36),(.80,z+1.60),(.42,z+1.68)],4,math.pi/4,cx,cy),T.T(T.finial(.92,16),cx,cy,z+1.66)];return T.tomesh(name or 'tier5',P,m,.4)
     z0,z1=tierz(k),tierz(k+1);H_=z1-z0;s0,s1=SCK(k),SCK(k+1);pt,of=_ring(TBASE);c=np.array((cx,cy));R_=[]
     for o,u in((.10,0),(.10,.10),(.02,.13),(.02,.20),(-.06,.23),(-.06,.55),(.06,.60),(.30,.63),(.33,.70),(.18,.80),(-.02,.85),(-.02,.93),(-.10,1.)):R_.append(np.column_stack([pt*s0+of*o*(.55+.45*s0)+c,np.full(len(pt),z0+u*H_)]))
     R_.append(np.column_stack([pt*(s1-.06)+c,np.full(len(pt),z1+.02)]));P=[T.grid(R_,True,k==4)]

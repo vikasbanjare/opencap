@@ -27,12 +27,13 @@
 - Survived a 17th-century earthquake: repeated in news, no record found.
 - Jaggery and haritaki in the sand: on the Culture Ministry portal (search extract), no test found.
 - "Built in exactly 40 years"; "only temple named after its sculptor".
+- Clay soil that settles with the seasons: no reliable source found, so the line was cut from the film.
 
 ## For the 3D artist (metres)
 - Compound 83 x 79, wall 2.7 high. Star-shaped platform 42 x 38 x 2; walkway 3 wide.
 - From the measured drawings, scaled by eye: ground to finial about 19.7; roof line about 10; tower above the roof about 9.6; platform about 44 x 40.
 - Hall 12.5 long; central dance floor circle 5.5 across; four carved dolerite pillars 4.6 high; sanctum 4.78 square.
-- Tower: square, stepped, five storeys, hollow. Vestibule has its own hollow roof.
+- Tower: square plan, "perfectly pyramidal with five storeys" (ICOMOS), hollow. Vestibule has its own hollow roof.
 - Sandbox: 3 deep, stone border wall, packed sand under the full platform.
 - Bracket figures up to 1.8. Brick size not found: use 0.25 x 0.15 x 0.08 as an artist's estimate.
 - Plan and sections: [annexure, plates 2-4 and 10](https://whc.unesco.org/document/177994).
