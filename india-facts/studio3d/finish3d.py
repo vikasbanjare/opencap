@@ -30,6 +30,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=W));threading.Thread(target=srv.serve_forever,daemon=True).start()
 from playwright.sync_api import sync_playwright
+done=[]
 CH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 def work(k,n,out):
     with sync_playwright() as p:
@@ -49,8 +50,14 @@ def work(k,n,out):
         else:
             for i in range(k,N,n):
                 d,x=g.evaluate(js,(i+.01)/24);open(O+f'frames/{i:05d}.jpg','wb').write(base64.b64decode(d.split(',')[1]));out[i]=x
-        b.close()
-if look:work(0,1,'look');print('stills in',O+'look');sys.exit()
-shutil.rmtree(O+'frames',ignore_errors=True);os.makedirs(O+'frames');bx={};T=[threading.Thread(target=work,args=(k,5,bx)) for k in range(5)];[(t.start(),time.sleep(3)) for t in T];[t.join() for t in T]
-json.dump({str(k):v for k,v in bx.items()},open(O+'boxes.json','w'));assert len(bx)==N;work(0,1,'bg')
+        done.append((k,out if isinstance(out,str) else 'frames'));b.close()  # closing can take minutes on a busy Mac: nobody waits for it
+if look:work(0,1,'look');print('stills in',O+'look');sys.stdout.flush();os._exit(0)
+shutil.rmtree(O+'frames',ignore_errors=True);os.makedirs(O+'frames');bx={};T=[threading.Thread(target=work,args=(k,4,bx),daemon=True) for k in range(4)];[(t.start(),time.sleep(3)) for t in T]
+def wait(kind,n):
+    t0=time.time()
+    while sum(q[1]==kind for q in done)<n:
+        time.sleep(.5);assert time.time()-t0<1500,'browser pages stopped working'
+wait('frames',4)
+json.dump({str(k):v for k,v in bx.items()},open(O+'boxes.json','w'));assert len(bx)==N;t=threading.Thread(target=work,args=(0,1,'bg'),daemon=True);t.start();wait('bg',1)
 env={**os.environ,'CRF':'17','PRE':'medium'};a=subprocess.run([W+'engine/finish.sh',ep],env=env,capture_output=True,text=True);print(a.stdout[-1500:],a.stderr[-1500:]);c=subprocess.run(['python3',W+'engine/check.py',ep],env=env,capture_output=True,text=True);print(c.stdout,c.stderr[-1500:])
+sys.stdout.flush();os._exit(0)
