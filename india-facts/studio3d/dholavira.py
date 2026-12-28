@@ -436,7 +436,7 @@ def city(live=True,walls=True,dens=1.,castle=True,sfx=''):
     """the whole walled city on its slope. live=False: the excavated ruin of today"""
     r=random.Random(5);pr=protos(live);st=masonry('citywall',HON,1.1,.42,.05) if live else masonry('stoneold',('#a87a4e','#c99c6a','#e2c194'),.55,.22,.05);rg=0. if live else 1.;q=1. if live else .42;G={k:grp('g'+k+sfx) for k in('castle','middle','lower','outer')}
     n=quarter(pr,r,(MID[0],MID[1],MID[2],GRD[2]-3),G['middle'],street=STREET,dens=dens);n+=quarter(pr,r,(LOWT[0],LOWT[1],LOWT[2],LOWT[3]),G['lower'],street=-226.,dens=.88*dens);big=[p for p in pr if p[1]>9]
-    if castle:n+=quarter(big,r,(CAS[0]+6,CAS[1]-6,CAS[2]+5,CAS[3]-4),G['castle'],street=8.);n+=quarter(pr,r,(BAI[0]+5,BAI[1]-5,BAI[2]+5,BAI[3]-4),G['castle'],street=150.)
+    if castle is True:n+=quarter(big,r,(CAS[0]+6,CAS[1]-6,CAS[2]+5,CAS[3]-4),G['castle'],street=8.);n+=quarter(pr,r,(BAI[0]+5,BAI[1]-5,BAI[2]+5,BAI[3]-4),G['castle'],street=150.)
     print('HOUSES',n)
     if not walls:return G
     def ring_(rc,H_,wt,wb,par,gates=(),tw=38,**k):
@@ -900,10 +900,11 @@ def shaftlight(x,y,z0,z1,r0=.42,a=.16,col='#ffe9c4'):
     s=B._M.get('raybeam')
     if not s:q=Sh('raybeam');l=q.node('ShaderNodeLayerWeight');l.inputs[0].default_value=.3;f=N(q.nt,l.outputs['Facing']);q.set(Base_Color=col,Emission_Color=col,Emission_Strength=1.,Alpha=((1-f)**1.6)*a,Roughness=1.);q.m.surface_render_method='BLENDED';s=q.done()
     o=B.mesh('beam',*B.tube((x+.55,y-.12,z0),(x,y,z1),r0*1.15,r0,n=28),s,True);o.visible_shadow=False;return o
-def rockpit(x0,x1,y0,y1,R,dp,step=.11,seed=4,m=3.,rough=.10,bench=0.,trough=True):
+def rockpit(x0,x1,y0,y1,R,dp,step=.11,seed=4,m=3.,rough=.10,bench=0.,trough=True,flats=()):
     """a tank cut straight down into living rock; everything is rock, floor and rim"""
     nx,ny=int((x1-x0+2*m)/step),int((y1-y0+2*m)/step);X,Y=np.meshgrid(np.linspace(x0-m,x1+m,nx),np.linspace(y0-m,y1+m,ny));e=np.maximum(np.maximum(x0-X,X-x1),np.maximum(y0-Y,Y-y1))+.10*fb(X*1.3,Y*1.3,o=4,s=seed);t=S(e,-.10,.12);fl=R-dp+rough*fb(X*.9,Y*.9,o=5,s=seed+1)+(-1.4*S(-X,-(x0+6.5),-(x0+5.9)) if trough else 0)
     if bench:fl=fl+bench*np.floor(2.*np.clip(.5+.5*fb(X*.16,Y*.16,o=2,s=seed+5),0,.99))
+    for a,b,r_ in flats:w_=S(np.hypot(X-a,Y-b),r_,r_+.7);q=fl[np.unravel_index(np.argmin(np.hypot(X-a,Y-b)),X.shape)];fl=fl*w_+q*(1-w_)
     Z=fl*(1-t)+(R+.05*fb(X*.7,Y*.7,o=4,s=3)-.6*S(np.maximum(np.abs(X-(x0+x1)/2)-(x1-x0)/2,np.abs(Y-(y0+y1)/2)-(y1-y0)/2),m*.55,m))*t;return fastmesh('pit',np.stack([X,Y,Z],-1).reshape(-1,3),gridf(nx,ny),rockm())
 def potwheel():
     """low potter's wheel; returns the turning part"""
