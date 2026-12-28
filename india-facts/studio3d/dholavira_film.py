@@ -45,35 +45,35 @@ def bounce(az,e=1.4,elev=28,col=(1,.93,.82)):
     o=D.sun(elev,az,e,col,'bounce');o.data.use_shadow=False;return o
 # ================= shots: each builds its scene, keys 1..n and returns nothing =================
 def s01(n):
-    world(n,250,-600,18,.35,light=dict(az=205,elev=46),links=D.LINKS);D.saltnear(246,-618,14,.06);D.oxcart([(229,-560),(208,-512)],n,1.1,'pots');folk('boy',P3(233,-556),0,anim='walk',f=(1,n),kw=dict(path=[P3(232.5,-560),P3(230.5,-557.2)]))
-    c=cam(24);B.move(c,[(0,(247,-626,D.SALT+1.5),(196,-430,6)),(.35,(240,-590,D.SALT+6),(170,-330,2)),(1,(190,-440,62),(75,-40,6))],1,n)
+    world(n,243,-572,18,.35,light=dict(az=205,elev=46),links=D.LINKS);D.saltnear(243,-572,14,.06);D.oxcart([(224,-540),(206,-500)],n,1.1,'pots');folk('boy',P3(227,-541),0,anim='walk',f=(1,n),kw=dict(path=[P3(227.5,-541),P3(226,-538)]))
+    c=cam(23);B.move(c,[(0,(246,-586,D.SALT+5),(170,-380,-9)),(.4,(236,-545,24),(140,-260,-14)),(1,(196,-440,66),(95,-90,-22))],1,n)
 def dip(n,k,x,lvl,i0,kind,cy,rz=0,up=.62,f0=0,seed=1,look2=(.1,-2.,1.0)):
     """someone squats on the water stair, sinks a pot, lifts it full; water runs off it"""
     st=D.ghat(k,x);R=rim(k);zw=R-lvl;y,z=st[i0];return (st,)+dipat(n,x,y,z,zw,kind,rz,up,f0,look2)
 def dipat(n,x,y,z,zw,kind,rz=0,up=.62,f0=0,look2=(.1,-2.,1.0)):
     P,w=D.potobj(.40,.17);hh=D.LOOKS[kind][1].get('height',1.);L=local(x,y+.06,z,rz,hh);a,b=int(n*f0)+3,int(n*up)
     def pos(f):
-        u=S01((f-a)/7);v=S01((f-a-10)/(b-a-10));q=V((x-.02,y-.44,zw-.16-.05*u));e=V((x-.02,y-.40,z+.66));l=q.lerp(e,v);l.z+=.02*math.sin(f*.5)*(1-v)*(1-u);t=.75*u*(1-S01((f-a-7)/7));return l,(t,.05*math.sin(f*.21),0)
+        u=S01((f-a)/7);v=S01((f-a-10)/(b-a-10));q=V((x-.02,y-.44,zw-.16-.05*u));e=V((x-.02,y-.44,z+.38));l=q.lerp(e,v);l.z+=.02*math.sin(f*.5)*(1-v)*(1-u);t=.75*u*(1-S01((f-a-7)/7));return l,(t,.05*math.sin(f*.21),0)
     follow(P,pos,n)
     def fn(p,i,m,T_):
-        l,t=pos(i+1);v=S01((i+1-a-10)/(b-a-10));squat(p,46-24*v,.35,.02,.17);c=L(l+V((0,0,.20)));hold(p,c,.165/hh,.0,.30);p.look(V((c.x,c.y-.2,c.z+.05)).lerp(V(look2),S01((i-b+4)/10)),.8);p.face(0,0,-6*(1-v),3*v,5*v)
+        l,t=pos(i+1);v=S01((i+1-a-10)/(b-a-10));kneel(p,58-38*v,.27,.10);c=L(l+V((0,0,.20)));hold(p,c,.165/hh,.0,.30);p.look(V((c.x,c.y-.2,c.z+.05)).lerp(V(look2),S01((i-b+4)/10)),.8);p.face(0,0,-6*(1-v),3*v,5*v)
     folk(kind,(x,y+.06,z),rz,fn=fn,f=(1,n));return zw,pos,a,b
 def s02(n):
     world(n,0,-232,14,.18,light=dict(az=208,elev=50),lv=dict(N3=.80),detail=(),land=dict(deco=.6));R=rim('N3');lvl=.40+.2*4.1;st,zw,pos,a,b=dip(n,'N3',0,lvl,3,'wom1',-240,0,.70)
-    l=pos(b)[0];D.pour('drip',(l.x-.10,l.y-.13,l.z+.10),(l.x-.10,l.y-.14,zw),.012,n,[(1,0),(a+17,1),(b+4,1)],speed=2.,foam=.4);D.spray((l.x,l.y-.1,zw+.02),n,.014,18,(0,-.2,.9),.6,a+16,3,life=9,every=6)
+    l=pos(b)[0];D.spray((l.x,l.y-.1,zw+.02),n,.014,18,(0,-.2,.9),.6,a+16,3,life=9,every=6)
     folk('girl',(1.25,st[1][0],st[1][1]),-24,anim='stand',f=(1,n));jars([(-1.4,st[1][0],st[1][1]),(-1.75,st[0][0],st[0][1]),(1.9,st[0][0],st[0][1])]);D.wetline(zw+.12);c=cam(44,4.);B.move(c,[(0,(-1.15,-244.7,zw+1.05),(.0,-241.7,zw+.50)),(1,(-.75,-244.3,zw+1.15),(.02,-241.5,zw+.80))],1,n)
 def plan(n,**k):
     r=world(n,0,0,12,.6,land=dict(mid=False,deco=0),links=D.LINKS,**k);return r
 def s03(n):
     plan(n,light=dict(az=300,elev=50));f=at('s03',5.6);D.flood('N',n,13,40,-900,620,[(1,-880),(f,-560),(n,600)],'fN',scale=.16,foam=1.1);D.flood('S',n,13,40,-900,640,[(1,-880),(f+6,-640),(n,560)],'fS',scale=.16,foam=1.1)
-    c=cam(24);B.move(c,[(0,(-900,0,690),(40,0,0)),(1,(-840,0,640),(60,0,0))],1,n)
+    c=cam(22);B.move(c,[(0,(-800,0,800),(-10,0,0)),(1,(-740,0,760),(15,0,0))],1,n)
 def s04(n):
     x0=-262;p=D.stream('N');yb=float(np.interp(x0,p[:,0],p[:,1]));r=world(n,x0+4,yb,18,.2,'storm',light=dict(az=128,elev=48,strength=3.2,gap=.95,fill=.85,speed=.05),lv=.35,wet=0.);a=int(n*.10);D.skykey('gap',[(1,.95),(a,.9),(int(n*.55),.10),(n,.05)]);s=r['sun'].data
     for f,e in((1,4.6),(a,4.4),(int(n*.5),2.2),(n,2.0)):s.energy=e;s.keyframe_insert('energy',frame=f)
     D.keyval(B._M['land'],'wet',[(1,0),(a,0),(int(n*.6),1),(n+1,1)]);D.flood('N',n,9.,7.,-420,-150,[(1,-420),(int(n*.22),-300),(n,-225)],'fN',lift=.85,scale=.55,foam=1.25);z=h(x0,yb)
     m=D.crackm();g=np.linspace(-1,1,140);X,Y=np.meshgrid(x0+14+g*26,yb+g*4.4);d=D.sdist(X,Y,'N');D.fastmesh('bedm',np.stack([X,Y,D.hz(X,Y)+.05-.25*D.S(d,2.4,4.2)],-1).reshape(-1,3),D.gridf(140,140),m)
-    for k,x,y,rz in(('boy',x0+7.4,yb+7.0,-32),('wom2',x0+9.3,yb+7.6,-38),('girl',x0+10.4,yb+6.8,-40)):folk(k,P3(x,y),rz,fn=cheer(int(n*.42)+int(x)%5),f=(1,n))
-    cx=x0+15.5;D.rain(cx-5,yb+3,z-1,9,n,5200,12,ks=[(1,.001),(a,.001),(a+2,1),(n,1)]);c=cam(25);B.move(c,[(0,(cx,yb-1.2,z+2.0),(x0,yb+4.6,z+1.7)),(1,(cx+.6,yb-1.4,z+2.5),(x0,yb+4.4,z+1.9))],1,n)
+    for k,x,y,rz in(('boy',x0+4.6,yb+7.4,58),('wom2',x0+3.2,yb+8.4,62),('girl',x0+2.2,yb+7.3,66)):folk(k,P3(x,y),rz,fn=cheer(int(n*.42)+int(x)%5),f=(1,n))
+    cx=x0+15.5;D.rain(cx-5,yb+3,z-1,9,(cx,yb-1.2,2.2),n,5200,12,ks=[(1,.001),(a,.001),(a+2,1),(n,1)]);c=cam(25);B.move(c,[(0,(cx,yb-1.2,z+2.0),(x0,yb+4.6,z+1.7)),(1,(cx+.6,yb-1.4,z+2.5),(x0,yb+4.4,z+1.9))],1,n)
 def cheer(f0,amp=1.):
     def fn(p,i,n,T_):
         k=S01((i-f0)/9);b=.05*math.sin((i-f0)*.55);p.look(V((-.4,-2,1.7+.5*k)),.6)
@@ -107,34 +107,34 @@ def potter(n,x,y,rz,kind='old',grow_=(.55,1.),speed=.9):
         kneel(p,24+2*math.sin(i*.12),.27,.15);u=S01((i+1)/n);k=grow_[0]+(grow_[1]-grow_[0])*u;s=.5+.5*math.sin(i*.16);zz=.19+(.09+.17*s)*k;t=L(c);hold(p,(t.x,t.y,zz/hh),(.150-.030*s)*(1.25-.25*k)/hh,0,.22);p.look(V((t.x,t.y,.34)),.7);p.face(0,0,-10,0,3)
     return folk(kind,(x,y,z),rz,fn=fn,f=(1,n))
 def s05(n):
-    world(n,SX,-182,15,.15,light=dict(az=222,elev=50),names=(),water=False);streetset(n);z=h(SX,-190);c=cam(26);B.move(c,[(0,(SX-.5,-191.5,z+1.9),(SX-.2,-170,z+1.6)),(1,(SX-.3,-188.0,z+1.75),(SX-.2,-168,z+1.7))],1,n,lambda k:k)
+    world(n,SX,-182,15,.15,light=dict(az=222,elev=50),names=(),water=False);streetset(n);z=h(SX,-190);c=cam(26);B.move(c,[(0,(SX-.5,-189.6,z+2.1),(SX-.2,-170,z+.1)),(1,(SX-.3,-186.4,z+1.95),(SX-.2,-167,z+.3))],1,n,lambda k:k)
 def s06(n):
     m0=mark();D.bronze();D.day(az=222,elev=50);D.land(SX,-178,15,.15);m=mark();D.city(True);streetset(n);A=since(m);m=mark();D.city(False,sfx='r');Bb=since(m);f=at('s06',15.24);show([o for o in A if not o.hide_render],[(1,True),(f,False)]);show([o for o in Bb if not o.hide_render],[(1,False),(f,True)])
-    z=h(SX,-184);D.dust((SX,-180.5,z+.6),f-14,f+10,46,1.7,5,a=.30,drift=(.9,.2));D.dust((SX,-168,z+.6),f-10,f+30,30,2.6,6,a=.14,drift=(1.6,.3));D.dust((SX-1,-181,z+.1),f+12,n+20,14,.5,7,a=.10,drift=(1.5,0))
+    z=h(SX,-184);D.dust((SX,-179.5,z+.6),f-16,f-2,44,1.5,5,a=.26,drift=(1.4,.2));D.dust((SX,-168,z+.6),f-12,f+6,22,2.4,6,a=.14,drift=(2.,.3));D.dust((SX-1,-181,z+.1),f+12,n+20,14,.5,7,a=.10,drift=(1.5,0))
     pt=[(SX-1.1,-181.4),(SX+1.5,-180.2),(SX-1.9,-178.5),(SX+.7,-177.0)];q=mark();[inst(D.potobj(.42,.17,False)[0],(x,y,h(x,y)+.08),i*70) for i,(x,y) in enumerate(pt[:2])]
     for o in since(q):o.rotation_euler=(1.4,.2,o.rotation_euler.z)
-    show(since(q),[(1,False),(f,True)]);c=cam(26);B.move(c,[(0,(SX-.3,-188.0,z+1.75),(SX-.2,-168,z+1.7)),(1,(SX-.1,-184.6,z+1.65),(SX-.2,-164,z+1.4))],1,n,lambda k:k)
+    show(since(q),[(1,False),(f,True)]);c=cam(26);B.move(c,[(0,(SX-.3,-186.4,z+1.95),(SX-.2,-167,z+.3)),(1,(SX-.1,-183.6,z+1.8),(SX-.2,-164,z+.1))],1,n,lambda k:k)
 def s07(n):
     r=world(n,0,-330,20,.8,light=dict(az=212,elev=46),land=dict(deco=0),lv={k:[(1,.0),(at('s07',18.64)+i,.0),(min(n,at('s07',18.64)+i+16),1.),(n+1,1.)] for i,k in enumerate(D.ORDER)});g=r['city']
     for k,a,dz in(('outer',2,-14),('castle',at('s07',17.12),-34),('middle',at('s07',17.7),-15),('lower',at('s07',18.3),-15)):
         for f,z in((1,dz),(a,dz),(a+11,1.0),(a+16,0)):g[k].location.z=z;g[k].keyframe_insert('location',frame=f)
         D.dust((20 if k!='lower' else -220,-215 if k=='middle' else 80 if k=='castle' else -215,6),a,a+18,16,26,abs(hash(k))%90+3,a=.12,rise=.4)
-    c=cam(26);B.move(c,[(0,(190,-560,150),(50,-20,0)),(1,(60,-600,300),(20,10,-10))],1,n)
+    c=cam(26);B.move(c,[(0,(190,-450,96),(70,-40,-26)),(1,(70,-520,250),(30,-10,-40))],1,n)
 def s08(n):
-    x,y=SX-1.0,-150;world(n,x,y,11,.12,light=dict(az=218,elev=52),water=False);potter(n,x,y,8,'old',(.35,1.));z=h(x,y);jars([(x-1.05+.36*i,y+.95+.1*(i%2),z) for i in range(3)]+[(x-1.0,y+.2,z),(x-1.2,y-.25,z)],5);folk('girl',P3(x+.95,y+.55),-34,fn=lambda p,i,m,T_:(squat(p,16,.34),both(p,(.10,-.30,.42),(-.10,-.30,.42),.4),p.look(V((-.8,-.75,.35)),.75),p.face(0,0,0,3,5)),f=(1,n));folk('man3',P3(x+2.0,y+3.4),0,anim='walk',f=(1,n),kw=dict(path=[P3(x+2.6,y+5.4),P3(x+2.2,y+5.4-n/24*1.0)]))
+    x,y=SX-1.0,-150;world(n,x,y,11,.12,light=dict(az=218,elev=52),water=False);potter(n,x,y,8,'old',(.35,1.));z=h(x,y);jars([(x-1.05+.36*i,y+.95+.1*(i%2),z) for i in range(3)]+[(x-1.0,y+.2,z),(x-1.2,y-.25,z)],5);folk('girl',P3(x+.95,y+.55),-34,fn=lambda p,i,m,T_:(kneel(p,16,.25,.14),both(p,(.10,-.30,.34),(-.10,-.30,.34),.4),p.look(V((-.8,-.75,.35)),.75),p.face(0,0,0,3,5)),f=(1,n));folk('man3',P3(x+2.0,y+3.4),0,anim='walk',f=(1,n),kw=dict(path=[P3(x+2.6,y+5.4),P3(x+2.2,y+5.4-n/24*1.0)]))
     D.oxcart([(x+1.4,y+22),(x+1.6,y+8)],n,1.1,'pots');c=cam(38,3.6);B.move(c,[(0,(x-.55,y-3.6,z+1.05),(x+.22,y,z+.62)),(1,(x-.15,y-3.0,z+.95),(x+.20,y,z+.60))],1,n)
-def orbit(n):c=cam(26);B.move(c,[(0,(452,-566,D.SALT+7),(150,-250,1)),(1,(428,-590,D.SALT+9),(140,-240,2))],1,n,lambda k:k);return c
+def orbit(n):c=cam(26);B.move(c,[(0,(432,-500,22),(215,-190,-34)),(1,(408,-516,25),(205,-180,-32))],1,n,lambda k:k);return c
 def s09(n):
-    world(n,432,-545,20,.3,light=dict(az=200,elev=48),live=False,lv=0.,water=True);D.saltnear(440,-552,13,.06)
-    for i,(k,x,y) in enumerate((('visitor_man',438.5,-551),('visitor_woman',440.2,-549.6))):folk(k,P3(x,y,.03),0,3+i,'walk',(1,n),kw=dict(path=[P3(x,y,.03),P3(x-1.7*n/53,y+2.2*n/53,.03)]))
+    world(n,418,-480,20,.3,light=dict(az=200,elev=48),live=False,lv=0.,water=True);pass
+    for i,(k,x,y) in enumerate((('visitor_man',417.5,-478),('visitor_woman',419.2,-476.4))):folk(k,P3(x,y,.03),0,3+i,'walk',(1,n),kw=dict(path=[P3(x,y,.03),P3(x-1.7*n/53,y+2.2*n/53,.03)]))
     orbit(n)
 def s10(n):
-    world(n,432,-545,20,.3,light=dict(az=200,elev=48),links=D.LINKS);D.keyval(B._M['land'],'sea',[(1,0),(4,.05),(int(n*.62),1.),(n+1,1.02)]);D.run(B._M['land'],n,1.4);f=at('s10',26.96)
-    for i,(x,y,vx,vy) in enumerate(((425,-515,-1.5,.35),(392,-545,1.3,.30),(370,-485,-1.2,-.1),(300,-520,1.2,0))):
+    world(n,418,-480,20,.3,light=dict(az=200,elev=48),links=D.LINKS);D.keyval(B._M['land'],'sea',[(1,0),(4,.05),(int(n*.62),1.),(n+1,1.02)]);D.run(B._M['land'],n,1.4);f=at('s10',26.96)
+    for i,(x,y,vx,vy) in enumerate(((402,-462,-1.5,.35),(372,-470,1.3,.30),(420,-430,-1.2,.3),(330,-470,1.2,0))):
         b=D.boat(i);b.rotation_euler.z=math.atan2(vx,-vy);b.scale=(1.15,)*3
         for g in range(1,n+1,2):t=g/24;b.location=(x+vx*t*1.4,y+vy*t*1.4,D.SALT-.12+.05*math.sin(t*2.4+i));b.rotation_euler=(.03*math.sin(t*1.9+i),.05*math.sin(t*1.5+i*2),math.atan2(vx,-vy));b.keyframe_insert('location',frame=g);b.keyframe_insert('rotation_euler',frame=g)
         for g,s in((1,.001),(f+i*3,.001),(f+i*3+14,1.15)):b.scale=(s,)*3;b.keyframe_insert('scale',frame=g)
-    D.dust((420,-520,-4),1,n,24,16,8,'#f2ecf0',.10,(6,1),.5);orbit(n)
+    D.dust((400,-470,-4),1,n,24,16,8,'#f2ecf0',.10,(6,1),.5);orbit(n)
 def heave(P,n,X,Y,Z,rz,hh,f1,to,seed=1,s=.40):
     """a stone lifted from the chest over the head and thrown; returns (pose function, stone, frame it lands)"""
     st=B.stones(3,seed+3,D.ston(),.5);o=B.link(bpy.data.objects.new('boulder',st[seed%3].data));o.scale=(s*1.25,s,s*.95);a=math.radians(rz);W=lambda q:V((X+(q[0]*math.cos(a)-q[1]*math.sin(a))*hh,Y+(q[0]*math.sin(a)+q[1]*math.cos(a))*hh,Z+q[2]*hh))
@@ -222,7 +222,7 @@ def s14(n):
     for v in w.data.vertices:v.co.z=0
     D.linear(w);s=c-t*3.2+nr*9.;pts=[(s.x-6,s.y+1,zt-.25),(s.x+1,s.y+3.5,zt-.28),(-462,-300,zt-.34),(-430,-289,zt-.42),(-400,-280,zt-.50),(-386,-275,zt-.55),(-366,-269,zt-.60),(-353,-265,zt-.66)];D.STAGE.append(lambda x,y,z:z);trench(pts,2.6);wr,wm,L=D.channel(pts,2.2,.55,.55,3,None,n,[(1,-1),(int(n*.50),-1),(n-6,136),(n,150)],9.,lift=.34,scale=.55,foam=1.2,soft=2.)
     gate=[];x=-385.5;g_=float(D.fall(x,-273));B.mesh('sluice',*B.box(x,-273.4,g_-1,12.5,4.6,4.0),B.plain('dark','#24140d',.95));H.crowd(9,D.FOLK,[(-448+i*7.0,-287+3.*(i%2)+i*.9,h(-448+i*7,-287+3*(i%2)+i*.9)) for i in range(7)]+[tuple(c-nr*6+V((0,0,.05))),tuple(c+nr*3+V((0,0,.05)))],['stand','talk'],4,1,n,(-520,-395,0))
-    D.rain(-497,-366,c.z-3,22,n,5200,26,11,.012,1.1,seed=3);D.curtain([(-330,-60),(-520,160),(-180,120)],-10,n,220,230,2,.34);C=cam(25);B.move(C,[(0,(-528,-392,c.z+13),(-470,-318,c.z-2)),(.42,(-520,-388,c.z+13),(-462,-312,c.z-2)),(1,(-478,-356,c.z+15),(-392,-272,c.z-3))],1,n)
+    D.rain(-497,-366,c.z-3,22,(-520,-388,6),n,5200,26,11,.012,1.1,seed=3);D.curtain([(-330,-60),(-520,160),(-180,120)],-10,n,220,230,2,.34);C=cam(25);B.move(C,[(0,(-528,-392,c.z+13),(-470,-318,c.z-2)),(.42,(-520,-388,c.z+13),(-462,-312,c.z-2)),(1,(-478,-356,c.z+15),(-392,-272,c.z-3))],1,n)
 def trench(pts,w=1.6,d=.55):
     """cuts a channel bed into the land that is already there: only the visible meshes are lowered"""
     p=np.array([tuple(q) for q in smooth(pts,8)]);
@@ -310,8 +310,8 @@ def s21(n):
     D.rbox(slot[0],slot[1]-.52,z-.25,1.3,.28,.38,14,.012);P=smooth([(slot[0],115.0,z-.08),(slot[0],114.75,z-.16),(slot[0],114.62,z-.6),(slot[0],114.55,z-1.3)],8);fm=D.flowmat('fall',2.2,1.2,emit=.1);o=D.ribbon('fall',P,.36,fm,0.,5);D.run(fm,n,3.)
     D.pour('sp',(sx,sy,zs),(sx,sy-.42,z+.40),.058,n,[(1,1)],speed=4.,foam=1.1);D.spray((sx,sy-.42,z+.42),n,.017,16,(0,-.3,1.3),1.0,1,2,life=9,every=4);Pt,pw=D.potobj(.46,.20);Pt.location=(sx,sy-.42,z);X,Y=sx+.62,sy-.55
     for xs in(-2.,1.6,4.6):D.pour('ed%d'%int(xs*10),(8+xs,119.75,z+3.45),(8+xs,119.62,z+.02),.016,n,[(1,1)],speed=4.,foam=1.2)
-    folk('wom3',(X,Y,z),-52,fn=lambda p,i,m_,T_:(squat(p,22,.35),both(p,local(X,Y,z,-52,.95)((sx+.02,sy-.62,z+.44)),local(X,Y,z,-52,.95)((sx+.12,sy-.22,z+.44)),.35),p.look(local(X,Y,z,-52,.95)((sx-.4,sy-1.7,z+1.3)),.7),p.face(0,0,0,4,6)),f=(1,n));folk('boy',(sx+2.0,116.6,z),-30,fn=cheer(int(n*.3)),f=(1,n))
-    pts=np.array([(random.Random(i).uniform(-2,15),random.Random(i+900).uniform(107,119.5),z+.01) for i in range(420)]);D.splashes(pts,n,size=.035);D.rain(sx+1.5,113,z-1,8,n,4800,12);c=cam(28);B.move(c,[(0,(sx-1.0,110.6,z+3.1),(sx+.6,119,z+2.0)),(.45,(sx-.9,110.4,z+2.6),(sx+.5,118.5,z+1.4)),(1,(sx-.5,111.2,z+2.3),(slot[0]+.05,115.6,z+.55))],1,n)
+    folk('wom3',(X,Y,z),-52,fn=lambda p,i,m_,T_:(kneel(p,22,.26,.12),both(p,local(X,Y,z,-52,.95)((sx+.02,sy-.62,z+.44)),local(X,Y,z,-52,.95)((sx+.12,sy-.22,z+.44)),.35),p.look(local(X,Y,z,-52,.95)((sx-.4,sy-1.7,z+1.3)),.7),p.face(0,0,0,4,6)),f=(1,n));folk('boy',(sx+2.0,116.6,z),-30,fn=cheer(int(n*.3)),f=(1,n))
+    pts=np.array([(random.Random(i).uniform(-2,15),random.Random(i+900).uniform(107,119.5),z+.01) for i in range(420)]);D.splashes(pts,n,size=.035);D.rain(sx+1.5,113,z-1,8,(sx-.9,110.6,2.),n,4800,12);c=cam(28);B.move(c,[(0,(sx-1.0,110.6,z+3.1),(sx+.6,119,z+2.0)),(.45,(sx-.9,110.4,z+2.6),(sx+.5,118.5,z+1.4)),(1,(sx-.5,111.2,z+2.3),(slot[0]+.05,115.6,z+.55))],1,n)
 def gutter(pts,w,d,n,front,speed=6.,name='g',foam=.8):
     """open stone drain with water in it, for the see-through view of the castle"""
     p=smooth(pts,6);q=np.array([tuple(a) for a in p]);t=np.gradient(q,axis=0);sd=np.stack([t[:,1],-t[:,0]],1);sd/=np.linalg.norm(sd,axis=1)[:,None]+1e-9;W=w/2;e=.35 if w<1.4 else .55;pr=[(-W-e,-.4),(-W-e,d),(-W,d),(-W,0),(W,0),(W,d),(W+e,d),(W+e,-.4)];v=np.stack([np.stack([q[:,0]+sd[:,0]*a,q[:,1]+sd[:,1]*a,q[:,2]+b],1) for a,b in pr],1).reshape(-1,3);D.fastmesh(name,v,D.gridf(8,len(q))[:,::-1],D.masonry('drainst',D.HON,.8,.35,.05),False);m=D.flowmat('f'+name,.8/w**.5,foam,emit=.25,soft=1.2);o=D.ribbon(name+'w',p,w-.02,m,.28*min(1.6,w),3);D.run(m,n,speed);keyval(m,'front',front);return o['len']
@@ -404,7 +404,7 @@ def s28(n):
     tw=D.tankwater('btw',2.);D.run(tw,n,1.);W=B.mesh('btwm',[(x0,y0,0),(x1,y0,0),(x1,y1,0),(x0,y1,0)],[(0,1,2,3)],tw)
     for f,k in((1,-1.0),(int(n*.8),-.95),(n,-.55)):W.location.z=z+k;W.keyframe_insert('location',frame=f)
     f1=int(n*.80);D.pour('bt',(e[0],e[1]-.02,e[2]+.05),(e[0],e[1]-.40,z-.8),.085,n,[(1,0),(f1,1)],speed=3.);D.spray((e[0],e[1]-.42,z-.72),n,.02,20,(0,-.3,1.4),1.,f1+3,4,life=10,every=4);X,Y=q[0]-1.62,q[1]-.1
-    folk('girl',(X,Y,z),62,fn=lambda p,i,m_,T_:(squat(p,24,.35),reach(p,'L',(.12,-.50,.20+.03*math.sin(i*.4)),(0,-.3,.6),(0,-1,-.5),.1),reach(p,'R',(-.12,-.30,.45),(0,0,1),(0,-1,0),.3),p.look(V((.8,-.9,.45)),.7),p.face(0,0,-3,6*S01((i-f1)/8),7)),f=(1,n))
+    folk('girl',(X,Y,z),62,fn=lambda p,i,m_,T_:(kneel(p,34,.26,.10),reach(p,'L',(.12,-.50,.12+.03*math.sin(i*.4)),(0,-.3,.6),(0,-1,-.5),.1),reach(p,'R',(-.12,-.30,.45),(0,0,1),(0,-1,0),.3),p.look(V((.8,-.9,.45)),.7),p.face(0,0,-3,6*S01((i-f1)/8),7)),f=(1,n))
     P=smooth(pts,12);d=np.r_[0,np.cumsum([(b-a).length for a,b in zip(P,P[1:])])];X_=[np.array([tuple(p) for p in P])[:,i] for i in range(3)];fr=lambda k:float(np.interp(k*n,[1,n*.80,n],[.4,7.8,8.4]));A=lambda s:V([float(np.interp(s,d,c_)) for c_ in X_]);ks=[]
     for k in np.linspace(0,1,9):s=fr(k);p=A(max(0,min(s,d[-1])-.1));o=V((-.75,-1.05,.74)).lerp(V((-1.55,-3.1,1.7)),S01((k-.62)/.38));t=p.lerp(V((q[0]-.25,q[1]+.35,z-.05)),S01((k-.68)/.32));ks.append((float(k),tuple(p+o),tuple(t+V((.12,0,.03)))))
     c=cam(30,5.6);B.move(c,ks,1,n,lambda k:k)
@@ -493,7 +493,7 @@ def s38(n):
     ds=B.mesh('sundisc',*B.ball(0,0,0,115,n=36,m=22),B.plain('noairsun','#fff4d6',1,emit=6.),True);ds.visible_shadow=False
     for f in range(1,n+1):
         u=((f-1)/(n-1)*d)%1.;a=math.radians(-24+48*u);e=math.radians(10+19*math.sin(math.pi*u));ds.location=V((math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),math.sin(e)))*5000;ds.keyframe_insert('location',frame=f)
-    P,w=D.potobj(.42,.17,False);y,z=st[2];P.location=(4.62,y-.05,z);folk('wom4',(3.75,y+.05,z),8,fn=lambda p,i,m,T_:(squat(p,14,.33),reach(p,'L',(.15,-.30,.46),(-.5,0,1),(-.6,-.6,0),.3),reach(p,'R',(-.10,-.18,.72 if 0 else .60),(.2,0,1),(.3,-.4,.8),.4),p.look(V((.1,-2,1.3)).lerp(V((-.1,-1.8,-.5)),S01((i-n*.12)/18)),.7),p.face(0,0,-4,0,-6)),f=(1,n))
+    P,w=D.potobj(.42,.17,False);y,z=st[2];P.location=(4.62,y-.05,z);folk('wom4',(3.75,y+.05,z),8,fn=lambda p,i,m,T_:(kneel(p,14,.25,.14),reach(p,'L',(.15,-.30,.30),(-.5,0,1),(-.6,-.6,0),.3),reach(p,'R',(-.10,-.18,.72 if 0 else .60),(.2,0,1),(.3,-.4,.8),.4),p.look(V((.1,-2,1.3)).lerp(V((-.1,-1.8,-.5)),S01((i-n*.12)/18)),.7),p.face(0,0,-4,0,-6)),f=(1,n))
     c=cam(25);B.move(c,[(0,(1.2,-257.5,R+2.7),(1.6,-240,R+.4)),(1,(2.2,-254.5,R+1.9),(2.6,-240,R-.7))],1,n)
 def s39(n):
     D.day(az=236,elev=38,strength=5.6);xs=np.linspace(-5200,5200,640);ys=np.linspace(-400,11000,700);X,Y=np.meshgrid(xs,ys);rx=lambda y:(620*np.sin(y*.00115+.6)+260*np.sin(y*.0031))*D.S(np.asarray(y,float),200,2200)+90*np.sin(np.asarray(y,float)*.004);e=D.mounts(X,Y);v=D.S(np.abs(X-rx(Y)),120+Y*.02,900+Y*.17);H_=2500*D.S(Y,3000,7600)*(.10+.90*v)*(e**1.6)*1.5+130*D.fb(X*.0016,Y*.0016,o=5,s=4)*D.S(Y,400,3000)*v+Y*.035*D.S(Y,1500,5000);H_=H_-12*(1-D.S(np.abs(X-rx(Y)),70,190))
@@ -516,7 +516,7 @@ def s41(n):
     for i,(dx,dy,rz) in enumerate(((-3.0,4.2,14),(3.2,6.0,-18),(-7.6,11.,8),(9.,13.,-6))):o=D.roundhut(i+1);o.location=(x+dx,y+dy,h(x+dx,y+dy));o.rotation_euler=(0,0,math.radians(rz))
     a=(x+.1,y+1.2);D.dust((a[0],a[1]+2.2,z+.5),1,n+30,12,.22,4,'#d9d4dc',.16,(.25,.1),6.);fr=D.K();[fr.add(B.tube((a[0]+math.cos(i)*.32,a[1]+2.2+math.sin(i)*.32,z+.05),(a[0],a[1]+2.2,z+.22),.035,n=7),D.wood()) for i in range(7)];fr.build('fire');fl=B.mesh('flame',*B.lathe(a[0],a[1]+2.2,[(.05,z+.12),(.12,z+.25),(.07,z+.45),(.01,z+.62)],9),B.plain('rayfire','#ff9a35',1,emit=5),True)
     for f in range(1,n+1,2):key(fl,f,sc=(1,1,1+.03*math.sin(f*1.7)))
-    folk('wom2',(x+1.15,y+3.3,z+.02),-38,fn=lambda p,i,m,T_:(squat(p,20,.33),reach(p,'R',(-.18+.05*math.sin(i*.35),-.46,.42+.05*math.cos(i*.35)),(.2,.2,1),(0,-1,-.2),.8),reach(p,'L',(.16,-.30,.46),(0,0,1),(0,-1,0),.4),p.look(V((-.3,-1.2,.4)),.7),p.face(0,0,-4,2,1)),f=(1,n));P,w=D.potobj(.34,.17,False);P.location=(a[0],a[1]+2.2,z+.24);folk('old',(x-1.3,y+3.1,z+.02),40,anim='sit',f=(1,n));folk('boy',P3(x+.3,y+.8),6,anim='walk',f=(1,n),kw=dict(path=[P3(x-1.2,y+.4),P3(x-1.2+n/24*.9,y+.2)]))
+    folk('wom2',(x+1.15,y+3.3,z+.02),-38,fn=lambda p,i,m,T_:(kneel(p,20,.25,.14),reach(p,'R',(-.18+.05*math.sin(i*.35),-.46,.42+.05*math.cos(i*.35)),(.2,.2,1),(0,-1,-.2),.8),reach(p,'L',(.16,-.30,.46),(0,0,1),(0,-1,0),.4),p.look(V((-.3,-1.2,.4)),.7),p.face(0,0,-4,2,1)),f=(1,n));P,w=D.potobj(.34,.17,False);P.location=(a[0],a[1]+2.2,z+.24);folk('old',(x-1.3,y+3.1,z+.02),40,anim='sit',f=(1,n));folk('boy',P3(x+.3,y+.8),6,anim='walk',f=(1,n),kw=dict(path=[P3(x-1.2,y+.4),P3(x-1.2+n/24*.9,y+.2)]))
     c=cam(27);B.move(c,[(0,(x-.6,y-6.4,z+2.0),(x+.1,y+4,z+1.4)),(1,(x-.9,y-9.6,z+3.6),(x+.1,y+5,z+1.3))],1,n)
 def gate(x,y,z,seed=2):
     """a gateway a cart can pass, with the ten signs over it"""
@@ -566,7 +566,7 @@ def finale(n,lv,**k):
 def s49(n):
     r=finale(n,.98,az=216,elev=40,strength=3.4,gap=.25,fill=1.,speed=.05,glow='#ffe0a8');D.skykey('gap',[(1,.22),(int(n*.35),.30),(n,1.0)]);su=r['sun'].data
     for f,e in((1,1.6),(int(n*.35),2.0),(n,5.8)):su.energy=e;su.keyframe_insert('energy',frame=f)
-    keyval(B._M['tank'],'rain',[(1,1.),(n,.35)]);D.run(B._M['tank'],n,2.);[D.spill(a,b,n,w=3.4) for a,b in D.LINKS];D.keyval(B._M['land'],'wet',[(1,.9),(n+1,.9)]);D.curtain([(-160,60),(60,330),(-300,250),(300,420)],-6,n,240,260,2,.42);C0,C1=(372,-392,62),(332,-352,46);D.rain(358,-368,36,12,n,5600,30,13,.011,1.2,seed=3)
+    keyval(B._M['tank'],'rain',[(1,1.),(n,.35)]);D.run(B._M['tank'],n,2.);[D.spill(a,b,n,w=3.4) for a,b in D.LINKS];D.keyval(B._M['land'],'wet',[(1,.9),(n+1,.9)]);D.curtain([(-160,60),(60,330),(-300,250),(300,420)],-6,n,240,260,2,.42);C0,C1=(372,-392,62),(332,-352,46);D.rain(358,-368,36,12,(355,-374,3),n,5600,30,13,.011,1.2,seed=3)
     x=RES['N4'];H.crowd(16,D.FOLK,[(110+i*9,-237+.8*(i%2),rim('N4')+.03) for i in range(12)]+[(281,-130+i*13,rim('W5')+.03) for i in range(4)],['look_up','talk','stand'],5,1,n,(330,-400,0));c=cam(25);B.move(c,[(0,C0,(190,0,-4)),(1,C1,(200,10,2))],1,n)
 def s50(n):
     ks=[(1,.90),(int(n*.12),.90),(int(n*.80),.02),(n+1,-.02)];r=finale(n,{k:ks for k in D.ORDER},az=216,elev=40,strength=5.8,gap=1.,fill=.9,speed=.30,glow='#ffe6c0');D.skykey('gap',[(1,1.),(n,1.75)]);D.keyval(B._M['land'],'wet',[(1,.8),(int(n*.5),.0),(n+1,0)]);AIRK=D.AIR.update(D=6000,col='#d9cfdc',e=.95);D.dust((250,-200,4),int(n*.3),n+20,16,14,5,a=.07,drift=(12,2),rise=.4);c=cam(25);B.move(c,[(0,(332,-352,46),(200,10,2)),(1,(322,-342,40),(206,20,0))],1,n)

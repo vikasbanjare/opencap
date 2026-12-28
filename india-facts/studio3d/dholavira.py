@@ -172,9 +172,9 @@ def _world(fill,ground_=(.80,.74,.70,1)):
     s=bpy.context.scene;w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;nt=w.node_tree;q=Sh.__new__(Sh);q.nt=nt;q.name='sky';q.m=w;c=q.node('ShaderNodeTexCoord');q.dir=c.outputs['Generated'];q.x,q.y,q.z=q.xyz(q.dir);q.fill=q.val('fill',fill);q.camk=q.val('camk',1.);return q
 def _wset(q,cam,amb):
     lp=q.node('ShaderNodeLightPath');f=N(q.nt,lp.outputs['Is Camera Ray'])+N(q.nt,lp.outputs['Is Glossy Ray']);c=q.mix(f.min(1.),amb,cam);q.nt.links.new(c,q.nt.nodes['Background'].inputs[0]);g=f.min(1.);q.nt.links.new((q.fill*(1.-g)+q.camk*g).k,q.nt.nodes['Background'].inputs[1])
-def day(elev=48,az=215,strength=5.6,fill=.50,top='#3f68c4',mid='#aab6e6',low='#fff0e6',cloud=.55,rot=0.):
+def day(elev=48,az=215,strength=6.2,fill=.42,top='#3f68c4',mid='#aab6e6',low='#fff0e6',cloud=.55,rot=0.):
     """hot clear day over the salt: lavender horizon, thin high cloud"""
-    AIR.update(D=9000,col='#e6dae6',e=1.);q=_world(fill);z=q.z;c=q.ramp(z,(0.,low),(.09,'#e2d6ea'),(.26,mid),(.80,top));d=z.max(.03)+.10;u,v=q.x/d,q.y/d
+    AIR.update(D=13000,col='#e6dae6',e=1.);q=_world(fill);z=q.z;c=q.ramp(z,(0.,low),(.09,'#e2d6ea'),(.26,mid),(.80,top));d=z.max(.03)+.10;u,v=q.x/d,q.y/d
     n=q.noise(q.vec(u*.9+rot,v*.32,1.7),1.5,9,.62,.5);m=n.ss(.50,.74)*cloud*z.ss(.02,.16);c=q.mix(m,c,'#fffaf6');_wset(q,c,(.74,.72,.80,1));return sun(elev,az,strength)
 def storm(elev=44,az=215,strength=2.6,fill=.95,gap=.30,t=0.,speed=None,n=100,glow='#ffe3b4',col=(1,.86,.68)):
     """grey-violet monsoon cloud with breaks of light. keys on the world tree: 'gap' (0 closed .. 1 open), 'fill', 'mt' (cloud drift)"""
@@ -222,20 +222,20 @@ def isle(x,y):e=rdist(x,y,(-1500,470,-335,1500))+70*fb(x*.006,y*.006,o=4,s=12);r
 def hz(x,y):
     x=np.asarray(x,float);y=np.asarray(y,float);z=fall(x,y);out=rdist(x,y,(XA,XB,YA,YB));k=S(out,10,90);z=z+k*(1.3*fb(x*.012,y*.012,o=4,s=5))+.10*fb(x*.3,y*.3,o=3,s=9)*(.3+.7*k);z=z+S(y,480,1150)*24*(.65+.7*fb(x*.0032,y*.0032,o=5,s=31))+S(-x,560,1300)*13*(.6+.7*fb(x*.004+4,y*.004,o=5,s=33))
     d=np.minimum(sdist(x,y,'N'),sdist(x,y,'S')+0*x);z=z-(2.3+.2*fb(x*.08,y*.08,o=2,s=3))*(1-S(d,4.,10.));m=isle(x,y);z=SALT+(z-SALT)*m+(1-m)*.05*fb(x*.05,y*.05,o=3,s=8)
-    z=z+5.*np.where(inr(x,y,CAS),1,0)+2.*np.where(inr(x,y,BAI),1,0)
+    z=z+8.*np.where(inr(x,y,CAS),1,0)+4.*np.where(inr(x,y,BAI),1,0)
     for r in RES.values():z=np.where(inr(x,y,r,2.6),np.minimum(z,fall(np.clip(x,r[0],r[1]),np.clip(y,r[2],r[3]))-r[4]-1.2),z)
     for f in STAGE:z=f(x,y,z)
     return z
 h=lambda x,y:float(hz(x,y))
 def P3(x,y,dz=0.):return (x,y,h(x,y)+dz)
 # =====================================================================  materials
-OCH=('#7f5a34','#bd9360','#e4cda4');HON=('#b98544','#dcb066','#f3d8a0');PNK=('#b98d74','#dbb89c','#f3dcc2');MUDC=('#a5652f','#cd8f4a','#e6b774')
+OCH=('#6e4a28','#a97a45','#d8b47c');HON=('#ae7636','#d6a455','#efcf90');PNK=('#b98d74','#dbb89c','#f3dcc2');MUDC=('#a5652f','#cd8f4a','#e6b774')
 def landmat():
     if 'land' in B._M:return B._M['land']
     s=Sh('land');p=s.pos();x,y,z=s.xyz(p);n=s.noise(p,.030,8,.62);f=s.noise(p,.9,7,.65);g=s.noise(p,11,4,.62);nz=s.xyz(s.g.outputs['Normal'])[2];c=s.ramp(n*.45+f*.38+g*.17,(.36,OCH[0]),(.50,OCH[1]),(.64,OCH[2]));scr=s.noise(p,.055,7,.7).ss(.52,.66)*z.ss(SALT+1.2,SALT+3.);c=s.mix(scr*.38,c,'#8c8448')
     wp=s.vec(x+f*.55,y+g*.12+n*.8,0.);v=s.node('ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE');s.nt.links.new(wp,v.inputs['Vector']);v.inputs['Scale'].default_value=.62;e=N(s.nt,v.outputs[0]);rd=e.ss(.085,.0);cd=s.node('ShaderNodeCameraData');near=N(s.nt,cd.outputs['View Distance']).ss(260.,25.);big=s.noise(p,.011,6,.6)
     sc=s.ramp(big*.6+f*.4,(.36,'#cfc8dd'),(.50,'#efeaf0'),(.62,'#fffdf8'));sc=s.mix(e.ss(.30,.05)*(1-rd)*near*.45,sc,'#b9aecb');sc=s.mix(rd*near,sc,'#ffffff');m=(z+(f-.5)*.7+(n-.5)*1.7).ss(SALT+.95,SALT+.30)
-    sea=s.val('sea',0.);wet=s.val('wet',0.);t=s.val('t',0.);c=s.mix(wet*.55,c,s.mix(1.,c,'#6b5648','MULTIPLY'));wn=s.noise(s.vec(x+t*1.6,y*2.2,t*.8),.16,7,.62);wd=s.ramp(big*.55+wn*.45,(.38,'#2f7f7c'),(.52,'#5fa79c'),(.66,'#a9cfbd'));sm=((z*-1.+SALT+.62+(f-.5)*.5)+(big-.5)*1.4+sea*2.6-1.55).ss(-.12,.12)*m*sea.ss(.0,.15);fo=((sm*2-1).abs()).ss(1.,.35)*sm.ss(.0,.3)
+    sea=s.val('sea',0.);wet=s.val('wet',0.);t=s.val('t',0.);c=s.mix(wet*.55,c,s.mix(1.,c,'#6b5648','MULTIPLY'));wn=s.noise(s.vec(x+t*1.6,y*2.2,t*.8),.16,7,.62);wd=s.ramp(big*.55+wn*.45,(.38,'#2c5f5e'),(.52,'#56857c'),(.66,'#a3b9a3'));sm=((z*-1.+SALT+.62+(f-.5)*.5)+(big-.5)*1.4+sea*2.6-1.55).ss(-.12,.12)*m*sea.ss(.0,.15);fo=((sm*2-1).abs()).ss(1.,.35)*sm.ss(.0,.3)
     c=s.mix(m,c,sc);c=s.mix(sm,c,wd);c=s.mix(fo*.6,c,'#f3f6ea');s.set(Base_Color=c,Roughness=(.92-m*.22-wet*.35)*(1-sm)+sm*.13,Specular_IOR_Level=.3);s.bump((f*.55+g*.35)*(1-m)*(1-sm)+rd*near*m*(1-sm)*.8+g*m*.12*(1-sm)+wn*sm*.8,.75,.09);return s.done()
 def _uv(s,p):
     """u along the wall, z up, whatever way the wall faces; on flat tops the ground plan"""
@@ -259,19 +259,20 @@ def rockm(name='rockcut',cols=('#a9714c','#d2a07a','#eccdaa')):
     s=Sh(name);p=s.pos();u,w,tp,z=_uv(s,p);n=s.noise(p,.45,8,.62);g=s.noise(p,7,6,.62);b=s.noise(s.vec(u*.12,z*2.6,n),1.5,7,.6);k=s.noise(s.vec(u*5.,z*1.3+u*.9,0.),2.2,4,.6);wl=s.val('wl',-99.);c=s.ramp(b*.45+n*.30+g*.25,(.36,cols[0]),(.50,cols[1]),(.62,cols[2]));w_=(z+(n-.5)*.5).ss(wl+.06,wl-.05);c=s.mix(w_,c,s.mix(1.,c,'#7d7264','MULTIPLY'));s.set(Base_Color=c,Roughness=.9-w_*.5,Specular_IOR_Level=.3);s.bump(k*.8+g*.5+b*.6,.8,.05);return s.done()
 def wood(n='wood0',c='#6b4527'):return B.plain(n,c,.75,bump=.5,scale=14)
 def reed():return B.plain('reed','#c79a55',.95,bump=1.,scale=30)
-def terra(n='terra',c='#a04c28'):return B.plain(n,c,.72,bump=.25,scale=18)
-WAT=('#032b33','#0b6468','#e9f4ea')
-def tankwater(name='tank',scale=1.,rain=0.,deep=WAT[0],mid=WAT[1],sky_='#4f9f9c',alpha=1.):
+def terra(n='terra',c='#94482a'):return B.plain(n,c,.88,bump=.35,scale=22)
+WAT=('#021f27','#08474e','#e9f4ea')
+def tankwater(name='tank',scale=1.,rain=0.,deep=WAT[0],mid=WAT[1],sky_='#2f7f80',alpha=1.):
     """standing water: deep blue-green, small moving ripples; 'rain' 0..1 adds rings of falling drops, 't' moves it"""
     if name in B._M:return B._M[name]
     s=Sh(name);p=s.pos();x,y,z=s.xyz(p);t=s.val('t',0.);rn=s.val('rain',rain);a=s.noise(s.vec(x*scale+t*.35,y*scale*1.6,t*.5),.9,5,.6,.4);b=s.noise(s.vec(x*scale-t*.2,y*scale,t*.6),3.2,5,.62,.5);v=s.node('ShaderNodeTexVoronoi',feature='F1');s.nt.links.new(s.vec(x,y,0.),v.inputs['Vector']);v.inputs['Scale'].default_value=2.4;d=N(s.nt,v.outputs['Distance']);cr=s.node('ShaderNodeSeparateColor');s.nt.links.new(v.outputs['Color'],cr.inputs[0]);ph=(t*1.5+N(s.nt,cr.outputs[0])).fr();rg=((d-ph*.42).abs()).ss(.045,.0)*(1.-ph)*rn
     l=s.node('ShaderNodeLayerWeight');l.inputs[0].default_value=.5;f=N(s.nt,l.outputs['Facing']);c=s.ramp(f*.75+a*.35,(.12,deep),(.62,mid),(1.,sky_));c=s.mix(rg*.55,c,WAT[2]);s.set(Base_Color=c,Roughness=.07+rn*.05,Specular_IOR_Level=.28)
     if alpha<1:s.set(Alpha=f*(1-alpha)+alpha)
-    s.bump(a*.6+b*.35+rg*1.2,.42,.05);return s.done()
-def flowmat(name='flow',scale=1.,foam=.5,cols=WAT,emit=0.,soft=.6,alpha=1.):
+    s.bump(a*.6+b*.35+rg*1.2,.5,.05);return s.done()
+def flowmat(name='flow',scale=1.,foam=.5,cols=WAT,emit=0.,soft=.6,alpha=1.,solid=False):
     """running water on a ribbon: keyval 't' (metres run) and 'front' (how far it has come)"""
     if name in B._M:return B._M[name]
-    s=Sh(name);u=s.attr('u');v=s.attr('v');t=s.val('t',0.);fr=s.val('front',1e5);tl=s.val('tail',-1e5);a=(u-t)*scale;p=s.vec(a,v*1.3*scale,t*.25);n1=s.noise(p,1.5,5,.6,.8);n2=s.noise(s.vec(a*.45,v*2.6*scale,t*.4),2.6,6,.65,1.);fm=(n2+v.abs()*.10).ss(.57,.70)*foam;c=s.ramp(n1,(.30,cols[0]),(.68,cols[1]));c=s.mix(fm,c,cols[2]);head=((fr-u).abs()/soft).ss(1.,.0)*.8;c=s.mix(head,c,cols[2]);w=(n2-.5)*soft;s.set(Base_Color=c,Roughness=.09+fm*.4,Specular_IOR_Level=.6,Alpha=(u+w).lt(fr)*(u-w).gt(tl)*alpha)
+    s=Sh(name);u=s.attr('u');v=s.attr('v');t=s.val('t',0.);fr=s.val('front',1e5);tl=s.val('tail',-1e5);a=(u-t)*scale;p=s.vec(a,v*1.3*scale,t*.25);n1=s.noise(p,1.5,5,.6,.8);n2=s.noise(s.vec(a*.45,v*2.6*scale,t*.4),2.6,6,.65,1.);fm=(n2+v.abs()*.10).ss(.57,.70)*foam;c=s.ramp(n1,(.30,cols[0]),(.68,cols[1]));c=s.mix(fm,c,cols[2]);head=((fr-u).abs()/soft).ss(1.,.0)*.8;c=s.mix(head,c,cols[2]);w=(n2-.5)*soft;s.set(Base_Color=c,Roughness=.09+fm*.4,Specular_IOR_Level=.4)
+    if not solid:s.set(Alpha=(u+w).lt(fr)*(u-w).gt(tl)*alpha)
     if emit:s.set(Emission_Color=c,Emission_Strength=emit)
     s.bump(n1+n2*.7,.5,.05/scale);return s.done()
 def run(m,n,speed=1.6,f0=1):keyval(m,'t',[(f0,0),(f0+n,speed*n/24)])
@@ -299,7 +300,7 @@ def land(cx=0,cy=0,near=26,fine=.4,mid=True,deco=1.,seed=1,far=True,scrub=True):
         B.scatter(tf,pt,'grass',.5,1.1,seed+1)
     if scrub:
         r=random.Random(seed+3);pt=[];k=0
-        X=np.array([r.uniform(-980,640) for _ in range(5200)]);Y=np.array([r.uniform(-520,1040) for _ in range(5200)]);o=(rdist(X,Y,(XA,XB,YA,YB))>14)&(isle(X,Y)>.75)&(np.minimum(sdist(X,Y,'N'),sdist(X,Y,'S'))>8);X,Y=X[o],Y[o];Z=hz(X,Y);pt=[(a,b,c-.05) for a,b,c in zip(X.tolist(),Y.tolist(),Z.tolist())];B.scatter(bushes(4,'#7f7a45'),pt[::2],'bushes',1.0,3.2,seed+6);B.scatter(acacia(3),pt[1::9],'acacia',.8,1.35,seed+7)
+        X=np.array([r.uniform(-980,640) for _ in range(3000)]);Y=np.array([r.uniform(-520,1040) for _ in range(3000)]);o=(rdist(X,Y,(XA,XB,YA,YB))>14)&(isle(X,Y)>.75)&(np.minimum(sdist(X,Y,'N'),sdist(X,Y,'S'))>8);X,Y=X[o],Y[o];Z=hz(X,Y);pt=[(a,b,c-.05) for a,b,c in zip(X.tolist(),Y.tolist(),Z.tolist())];B.scatter(bushes(4,'#7f7a45'),pt[::2],'bushes',1.0,3.2,seed+6);B.scatter(acacia(3),pt[1::9],'acacia',.8,1.35,seed+7)
     return out
 def ston():return B.ground('rubble',HON,.9,.6,.05)
 def acacia(n=3,seed=4):
@@ -309,8 +310,8 @@ def acacia(n=3,seed=4):
         q=K();H_=r.uniform(3.2,4.6);tp=[]
         for i in range(5):
             a=r.uniform(0,TAU);e=V((math.cos(a)*H_*.45,math.sin(a)*H_*.45,H_*r.uniform(.80,.95)));m=V((e.x*.35,e.y*.35,H_*.5));q.add(B.tube((0,0,-.2),tuple(m),.10,.06,6),bk);q.add(B.tube(tuple(m),tuple(e),.06,.02,5),bk);tp.append(e)
-        for i in range(1300):
-            t=r.choice(tp);p=V((t.x+r.gauss(0,.62),t.y+r.gauss(0,.62),t.z+r.gauss(0,.14)));u=V((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-.4,.4))).normalized()*.16;w=V((-u.y,u.x,r.uniform(-.05,.05)))*.55;q.add(([tuple(p-u),tuple(p+w),tuple(p+u),tuple(p-w)],[(0,1,2,3)]),lf[i%3])
+        for i in range(420):
+            t=r.choice(tp);p=V((t.x+r.gauss(0,.62),t.y+r.gauss(0,.62),t.z+r.gauss(0,.14)));u=V((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-.4,.4))).normalized()*.27;w=V((-u.y,u.x,r.uniform(-.05,.05)))*.55;q.add(([tuple(p-u),tuple(p+w),tuple(p+u),tuple(p-w)],[(0,1,2,3)]),lf[i%3])
         out.append(B._hide(q.build('acacia%d'%k)))
     return out
 def saltnear(cx,cy,R=16,step=.07,seed=3):
@@ -458,7 +459,7 @@ def city(live=True,walls=True,dens=1.,castle=True,sfx=''):
                     u=j*L/m
                     if all(abs(u-g)>14 for g in cut):o=tower(*P(u),wb*1.5,wb*1.5,(H_+.8)*q,st,.88);o.parent=par
     ring_((XA,XB,YA,YB),8.5,5.2,9.,G['outer'],[(0,400.),(1,330.),(3,300.)],52);ring_(MID,6.2,3.4,5.6,G['middle'],[(0,STREET-MID[0]),(2,MID[1]-STREET)],0);ring_(LOWT,4.6,2.6,4.,G['lower'],[(0,109.),(1,150.)],0)
-    if castle:ring_(CAS,13.6,5.,11.1,G['castle'],[(0,70.)],34);ring_(BAI,9.4,4.,7.,G['castle'],[(0,58.)],40)
+    if castle:ring_(CAS,16.6,5.,11.1,G['castle'],[(0,70.)],34);ring_(BAI,11.6,4.,7.,G['castle'],[(0,58.)],40)
     return G
 # =====================================================================  reservoirs
 def notch(a,b):
@@ -490,7 +491,7 @@ def spill(a,b,n,ks=None,speed=5.,w=2.6,mat=None,drop=.75):
     """water crossing the bank from tank a to tank b in an open stone channel, then falling down the side. ks=[(frame, share 0..1)]"""
     sd,p,q=notch(a,b);za,zb=rim(a)-.02,rim(b)-.02;P,Q=V((*p,0)),V((*q,0));d=(Q-P).normalized();dp=RES[b][4];s=[P-d*1.2+V((0,0,za-.35)),P-d*.2+V((0,0,za+.05)),P.lerp(Q,.5)+V((0,0,max(za,zb)*.5+min(za,zb)*.5+.06 if za>zb else za+.06)),Q-d*.4+V((0,0,min(za,zb)+.05)),Q+d*.25+V((0,0,min(za,zb)-.35)),Q+d*.6+V((0,0,min(za,zb)-dp*drop))]
     if za<=zb:s[2].z=za+.08;s[3].z=zb+.08
-    pts=smooth(s,8);m=mat or flowmat('sp%s%s'%(a,b),scale=.7,foam=.95,emit=.12);o=ribbon('spill',pts,w,m,.03,5);run(m,n,speed);L=o['len']
+    pts=smooth(s,8);m=mat or (flowmat('sp%s%s'%(a,b),scale=.7,foam=.95,emit=.12) if ks else flowmat('spall',scale=.7,foam=.95,emit=.12,solid=True));o=ribbon('spill',pts,w,m,.03,5);o.visible_shadow=False;run(m,n,speed);L=o['len']
     if ks:keyval(m,'front',[(f,-1+k*(L+2)) for f,k in ks])
     k=K();st=masonry('tankst')
     an=math.atan2(d.y,d.x);M=P.lerp(Q,.5)
@@ -504,7 +505,7 @@ def dam(k,x,L=46,H_=3.2,w=9.,mat=None,open_=0.,name='dam'):
     Z=zt-np.maximum(np.abs(Vv)-.28,0)*w*.62+.16*fb(X*1.1,Y*1.1,o=4,s=4)+.08*fb(X*4,Y*4,o=3,s=6);o=fastmesh(name,np.stack([X,Y,Z],-1).reshape(-1,3),gridf(nu,nv)[:,::-1],mat or B.ground('damearth',('#8a5c36','#b98650','#d9ad74'),.7,1.,.12));return o,V((c[0],c[1],zt)),V((t[0],t[1],0)),V((nr[0],nr[1],0))
 def flood(k,n,w=9.,speed=5.,x0=-1500,x1=1000,ks=None,name='flood',mat=None,lift=1.25,scale=.35,foam=.8):
     """water in a stream bed; ks=[(frame,x of the front)]"""
-    p=stream(k);p=p[(p[:,0]>=x0)&(p[:,0]<=x1)];q=np.array([p[0]]+[p[i] for i in range(1,len(p))]);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(q,axis=0),axis=1))];u=np.linspace(0,d[-1],max(8,int(d[-1]/4)));X=np.interp(u,d,q[:,0]);Y=np.interp(u,d,q[:,1]);z=hz(X,Y);z=np.minimum.accumulate(np.convolve(np.pad(z,4,'edge'),np.ones(9)/9,'valid'));pts=[V(a) for a in zip(X,Y,z)];m=mat or flowmat(name,scale=scale,foam=foam,soft=6.);o=ribbon(name,pts,w,m,lift,7);run(m,n,speed)
+    p=stream(k);p=p[(p[:,0]>=x0)&(p[:,0]<=x1)];q=np.array([p[0]]+[p[i] for i in range(1,len(p))]);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(q,axis=0),axis=1))];u=np.linspace(0,d[-1],max(8,int(d[-1]/4)));X=np.interp(u,d,q[:,0]);Y=np.interp(u,d,q[:,1]);z=hz(X,Y);z=np.minimum.accumulate(np.convolve(np.pad(z,4,'edge'),np.ones(9)/9,'valid'));pts=[V(a) for a in zip(X,Y,z)];m=mat or flowmat(name,scale=scale,foam=foam,soft=6.);o=ribbon(name,pts,w,m,lift,7);o.visible_shadow=False;run(m,n,speed)
     if ks:keyval(m,'front',[(f,float(np.interp(x,X,u)) if x>x0 else -9.) for f,x in ks])
     return o,m
 def waters(n,lv=None,rain=0.,names=ORDER,detail=()):
@@ -521,7 +522,7 @@ def waters(n,lv=None,rain=0.,names=ORDER,detail=()):
 import people as H
 if not hasattr(H,'person0'):H.person0=H.person;H.dress0=H.dress;H.bun0=H.bun
 from people import np as _np,A3,Op,cap as Cp,ell,Part,CLOTH,LEATHER,HAIR,EYE,shell,cloth as _cl,torso,legcloth,dhotiW,skirt,skirtW,sash as _sash,ring,sph,rgb,mix,ss,tubes,necklace,bangles,diag,backfall,tail as _tail
-_VER=6;SHELL='#f3e9d6';CARN='#93351f'
+_VER=7;SHELL='#f3e9d6';CARN='#93351f'
 def dress_h(s,L,body,ops,lod):
     """one length of cotton wrapped at the waist, held by a twisted band; a shawl over the left shoulder; shell bangles, stone beads, a band round the hair. Nothing is sewn."""
     out=[];hide=[];b=s.b;sd=L['seed']*1.7;to=torso(s);wc,ec=rgb(L['wrap']),rgb(L['edge'])
@@ -545,7 +546,7 @@ def dress_h(s,L,body,ops,lod):
     if not L.get('nobangle'):
         out+=bangles(s,'wrist',.0275*b if s.fem<.5 else .0262,.0040,L.get('nb',2 if s.fem<.5 else 6),.0095,mat=EYE,col=sh,lod=lod)
         if s.fem>.5:out+=bangles(s,'arm',.0385,.0046,3,.012,mat=EYE,col=sh,lod=lod)
-    n=40 if not lod else 16;a=np.arange(n)*TAU/n;e=.0165 if s.fem<.5 else .0125;C=np.stack([np.cos(a)*(.0885+e),.017+np.sin(a)*(.1035+e),1.676-np.sin(a)*.020],1);v,f=tubes(C[None],.0085,8,closed=True,up=(0,0,1),flat=.42);out.append(Part(v,f,CLOTH,np.tile(rgb(L['hband']),(len(v),1)),s.one(len(v),'head')))
+    n=40 if not lod else 16;a=np.arange(n)*TAU/n;e=.0165 if s.fem<.5 else .0125;C=np.stack([np.cos(a)*(.0885+e),.017+np.sin(a)*(.1035+e),1.683-np.sin(a)*.018],1);v,f=tubes(C[None],.0085,8,closed=True,up=(0,0,1),flat=.42);out.append(Part(v,f,CLOTH,np.tile(rgb(L['hband']),(len(v),1)),s.one(len(v),'head')))
     if s.fem<.5 and L.get('knot',1):v,f=sph((0,.128,1.602),(.034,.030,.034),18,12);d=v-np.array((0,.128,1.602));v=v+d*(.06*np.sin(d[:,2]*240+d[:,0]*120))[:,None];out.append(Part(v,f,HAIR,rgb(L['hair']),s.one(len(v),'head')))
     return out,hide
 H.dress=lambda kind,s,L,body,ops,lod:dress_h(s,L,body,ops,lod) if L.get('outfit')=='harappa' else H.dress0(kind,s,L,body,ops,lod)
@@ -607,11 +608,13 @@ def hold(p,c,r,dz=0.,curl=.35,tilt=0.):
     """both hands round a pot: centre c, radius r (person space)"""
     for S_,x in H.SD:Q=p.handq(S_,V((-x*.25,-.25,1)),V((-x*.55,-1.,.0)));g=V((c[0]+x*r,c[1]+.02,c[2]+dz));p.arm(S_,p.gripwr(S_,g,Q),Q,V((x*.8,.5,-.5)));p.curl(S_,curl,thumb=.1,spread=2)
 # =====================================================================  rain
-def rain(cx,cy,z0,R=9.,n=100,count=5200,hh=11.,speed=9.5,size=.0042,L_=.34,wind=(-.9,.3),ks=None,seed=2,alpha=.5,col='#e9eef6'):
+def rain(cx,cy,z0,R=9.,eye=None,n=100,count=5200,hh=11.,speed=9.5,size=.0030,L_=.34,wind=(-.9,.3),ks=None,seed=2,alpha=.5,col='#e9eef6'):
     """streaks falling through a box round the camera's subject; ks=[(frame,0..1)] opens it by letting the curtain come down"""
     s=B._M.get('rainm')
-    if not s:q=Sh('rainm');q.set(Base_Color=col,Emission_Color=col,Emission_Strength=.35,Alpha=alpha,Roughness=.3);q.m.surface_render_method='BLENDED';s=q.done()
-    rg=np.random.default_rng(seed);T=hh+speed*n/24+1;m=int(count*T/hh);P=np.stack([cx+rg.uniform(-R,R,m),cy+rg.uniform(-R,R,m),rg.uniform(0,T,m)],1);d=np.array([wind[0],wind[1],-speed]);d/=np.linalg.norm(d);l=L_*rg.uniform(.6,1.3,m);w=size*rg.uniform(.6,1.3,m);A=P;E_=P-d*l[:,None];c=np.array([[1,0,0],[-.5,.87,0],[-.5,-.87,0]])
+    if not s:q=Sh('rainm');q.set(Base_Color=col,Emission_Color=col,Emission_Strength=.45,Roughness=.3);s=q.done()
+    rg=np.random.default_rng(seed);T=hh+speed*n/24+1;m=int(count*T/hh);P=np.stack([cx+rg.uniform(-R,R,m),cy+rg.uniform(-R,R,m),rg.uniform(0,T,m)],1);
+    if eye:P=P[np.hypot(P[:,0]-eye[0],P[:,1]-eye[1])>eye[2]];m=len(P)
+    d=np.array([wind[0],wind[1],-speed]);d/=np.linalg.norm(d);l=L_*rg.uniform(.6,1.3,m);w=size*rg.uniform(.6,1.3,m);A=P;E_=P-d*l[:,None];c=np.array([[1,0,0],[-.5,.87,0],[-.5,-.87,0]])
     v=np.concatenate([A[:,None]+c[None]*w[:,None,None],E_[:,None]+c[None]*w[:,None,None]*.35],1).reshape(-1,3);f=(np.arange(m)[:,None,None]*6+np.array([(0,1,4,3),(1,2,5,4),(2,0,3,5)])[None]).reshape(-1,4);o=fastmesh('rain',v,f,s,False);o.visible_shadow=False;k0=0.
     for g in(1,n):t=(g-1)/24;o.location=(wind[0]*t,wind[1]*t,z0-speed*t);o.keyframe_insert('location',frame=g)
     linear(o)
@@ -804,7 +807,7 @@ def channel(pts,w=.55,wall=.30,d=.34,seed=1,mat=None,n=100,front=None,speed=1.6,
         while u<L-.1:
             l=min(r.uniform(.45,.95),L-u);a,b=at_(u),at_(u+l);c=(a+b)/2;t=(b-a);an=math.atan2(t.y,t.x);nr=V((-math.sin(an),math.cos(an),0));q=c+nr*s_*(w/2+wall/2);o=rbox(q.x,q.y,c.z-.25,l+.01,wall*r.uniform(.92,1.08),d+.25+r.uniform(-.025,.025),r.randint(0,999),.010,m,name+'k',an);o.rotation_euler.y=-math.atan2(t.z,math.hypot(t.x,t.y));u+=l
     if not wat:return None,None,L
-    wm=flowmat('w'+name,scale or 1.1/w**.5,foam,soft=soft or .35);o=ribbon(name,p,w+.03,wm,lift,5);run(wm,n,speed)
+    wm=flowmat('w'+name,scale or 1.1/w**.5,foam,soft=soft or .35,solid=not front);o=ribbon(name,p,w+.03,wm,lift,5);o.visible_shadow=False;run(wm,n,speed)
     if front:keyval(wm,'front',front)
     return o,wm,L
 def ERIM():return rim('E')

@@ -15,7 +15,8 @@ V_={ # name: (rock height, sun elev, sun az, camera, target, lens, worker x,y,tu
 'e':(18.6,26,128,(-2.9,33.2,20.0),(-.35,46,24.8),25,(-1.35,35.9,-30),20),
 'f':(19.2,26,128,(-2.7,33.9,20.6),(-.35,46,26.5),26.5,(-1.72,36.4,-22),20),
 'g':(19.2,26,128,(-2.7,33.9,20.6),(-.15,46,26.3),25.5,(-1.78,36.2,-20),21)}
-for n in B.args():
+if __name__=='__main__':
+  for n in B.args():
     L,el,az,cam,tg,ln,(x,y,r),fr=V_[n];B.reset(3);B.day(el,az,6.0,sky=('#0b3350','#d9b48a'),fill=.55);P=E.hill();P['t']=K.TM.build(mat=K.TM.stone());E.set_levels(P,6,L);K.parts(P,('shikhara','roof','walls'));K.bounce(200,.35,20);plain_sky();bpy.data.objects['sun'].data.energy=3.1;bpy.data.objects['sun'].data.color=(1,.80,.58);spot((-13,33,31),(0,46,24),9000,(1,.55,.16));spot((9,36,30),(0,47,25),3500,(1,.62,.24))
     z=K.top_z(x,y,L);p=H.person('worker',81);p.root.location=(x,y,z);p.root.rotation_euler=(0,0,math.radians(r));st=H.chisel(p,1,60);K.chips((x-.12,y-.46,z+.06),st,26,s=.03,v=3.2)
     c=B.cam(ln,5.6);B.look(c,(cam[0],cam[1],max(cam[2],K.top_z(cam[0],cam[1],L)+.55)),tg)
