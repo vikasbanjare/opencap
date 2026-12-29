@@ -40,7 +40,7 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 - Instagram: `reels.py` schedules through Meta Business Suite in a separate browser on the Mac. `igswap.py` changes the cover of a scheduled Reel (the old copy goes to Drafts and may show "Failed to publish"; that is normal).
 - That browser runs **without a window**, so it never appears in front of the owner's work. If it is not running: `open -gj -na "/Applications/Google Chrome.app" --args --headless=new --user-data-dir=<uploader folder>/chrome-profile --remote-debugging-port=9333 --remote-debugging-address=127.0.0.1 --no-first-run --no-default-browser-check --lang=en-US --window-size=1200,842 --force-device-scale-factor=2`. Never open a visible window without asking first. YouTube Studio does not work in it; uploads use `upload.command`, which needs no browser.
 
-## Now (28 December 2026)
+## Now (29 December 2026)
 | Film | State |
 |---|---|
 | Kailasa | posted 28 December, 6 pm, both |
@@ -51,11 +51,12 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 | Thanjavur | scheduled 2 January, 6 pm, both; its YouTube thumbnail still has to be set (daily limit, after 1:30 pm on 29 December: `ytcover.py`) |
 | Ramappa | 3 January, 6 pm: scheduled on Instagram; YouTube upload on 29 December after 1:30 pm (daily limit) |
 | Imambara | 4 January, 6 pm: scheduled on Instagram; YouTube upload on 29 December after 1:30 pm |
-| Nain Singh Rawat | ready to render on the Mac (37 shots, a few per process), thumbnail done; for 5 January; first film made from what the numbers taught us |
+| Nain Singh Rawat | 5 January, 6 pm: Instagram scheduled; YouTube upload on 29 December after 1:30 pm |
+| Laungi Bhuiyan, Chenab Bridge | voices done, scenes being built; for 6 and 7 January |
 | Chand Baori | on hold: needs better sources |
 
 Thumbnails: all 42 shadow films done on YouTube, and all scheduled Reels on Instagram. Reels already posted keep their old covers.
 Compare 3D with shadow films at 24 and 72 hours after posting.
 
 ## Learning from the numbers
-Every morning the numbers of all published videos are reviewed. The routine (`REVIEW.md`), the lessons (`LESSONS.md`) and the saved numbers (`stats/`) are in the private repository. Read the lessons before writing a script: one person with a problem first, best picture within 10 seconds, 60 to 75 seconds long.
+Every morning at 9:30 a small job on the Mac saves the numbers of all published videos (`~/Library/Application Support/IndiaShadowTales`, opens no window); then they are reviewed. The routine (`REVIEW.md`), the lessons (`LESSONS.md`) and the saved numbers (`stats/`) are in the private repository. Read the lessons before writing a script: one person with a problem first, best picture within 10 seconds, 60 to 75 seconds long.
