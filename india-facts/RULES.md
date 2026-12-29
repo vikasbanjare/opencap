@@ -16,7 +16,7 @@ Numbers marked † are our own working limits, not platform rules. Change them w
 
 ## 1. Script gate (before any animation)
 1. [AUTO] Running time 25-60 s. Never above 60 without a retention reason.
-2. [AUTO] First sentence is the impossible claim: 12 words or fewer, spoken by 4.5 s. No greeting, logo or "did you know".
+2. [AUTO] First sentence is the impossible claim: 12 words or fewer, spoken by 4.5 s (13 words are allowed when it is done by 4.2 s, from 29 December 2026: the time matters, not the count). No greeting, logo or "did you know".
 3. [AUTO] A turn ("लेकिन", "पर") lands between 35% and 60% of the video.
 4. [AUTO] At least 2 sources in `episode.json`, and every claim marked `documented`, `estimate`, `theory` or `legend`.
 5. Legend is spoken as legend ("कहते हैं"). Theory is never spoken as proof. Numbers that are estimates say "करीब".
@@ -40,7 +40,7 @@ The owner's reference: a 110-second Kailasa reel with 559K likes. Ours on the sa
 3. Every big number gets a comparison from daily life (100 feet = a ten-storey building).
 4. A proper ending: what they achieved, what happened next, what is proven and what nobody knows. A pretty line alone is not an ending.
 5. Legend, calculation and proof are told apart in the narration. Popular claims without evidence are left out or called claims.
-6. Length 75 to 89 s (Instagram refuses Reels of 90 s and more; the first Kailasa film on YouTube is the one exception). Rules 1.1 and 1.3 (60 s, turn at 35-60%) do not apply to these films.
+6. Length 65 to 89 s, as the story needs (from 29 December 2026; it was 75) (Instagram refuses Reels of 90 s and more; the first Kailasa film on YouTube is the one exception). Rules 1.1 and 1.3 (60 s, turn at 35-60%) do not apply to these films.
 7. Look: bright 3D daylight made in Blender with Python (`studio3d/`), natural colours, real sun and shadow. A new colour world for every film; never the same dominant colour as the last two.
 8. Each film is compared with the one before it by a reviewer who has not seen the plan. If story or picture is not better, it goes back.
 

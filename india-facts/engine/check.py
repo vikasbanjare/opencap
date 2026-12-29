@@ -11,8 +11,8 @@ for k in('duration','turn','hook_end'):m[k]=round(m[k]/Z,2)
 m['shots']=[x/Z for x in m['shots']];m['blackouts']=[[a/Z,b/Z] for a,b in m['blackouts']]
 words=[w for c in ch for w in c];D=m['duration']
 X=m.get('format')=='explain'
-g('1.1 length '+('75-118 s' if X else '25-60 s'),75<=D<=118 if X else 25<=D<=60,f'{D}s')
-first=[w for w in words if w[2]<=m['hook_end']+.01];g('1.2 hook <=12 words, done by 4.5 s',len(first)<=12 and first[-1][0][-1]=='।' and m['hook_end']<=4.5,f"{len(first)} words, {m['hook_end']}s")
+g('1.1 length '+('65-118 s' if X else '25-60 s'),65<=D<=118 if X else 25<=D<=60,f'{D}s')
+first=[w for w in words if w[2]<=m['hook_end']+.01];g('1.2 hook <=12 words by 4.5 s (13 if done by 4.2 s)',(len(first)<=12 or len(first)==13 and m['hook_end']<=4.2) and first[-1][0][-1]=='।' and m['hook_end']<=4.5,f"{len(first)} words, {m['hook_end']}s")
 X or g('1.3 turn at 35-60%',.35<=m['turn']/D<=.6,f"{m['turn']/D:.0%}")
 g('1.4 sources and claim labels',len(m['sources'])>=2 and all(c['status'] in('documented','estimate','theory','legend') for c in m['claims']),f"{len(m['sources'])} sources, {len(m['claims'])} claims")
 sh=np.diff(m['shots']);g('4.4 no shot over 4.5 s',sh.max()<=4.5 and abs(m['shots'][-1]-D)<.02,f'longest {sh.max():.2f}s of {len(sh)}')
