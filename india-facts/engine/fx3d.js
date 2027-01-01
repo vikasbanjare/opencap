@@ -4,7 +4,7 @@ const {X,W,H}=K;const C=(a,b,t)=>Math.max(a,Math.min(b,t)),S=t=>{t=C(0,1,t);retu
 const spring=t=>t<0?0:1-Math.exp(-9*t)*Math.cos(17*t);          // overshoots a little, then settles
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};const A=mk(W,H),a=A.getContext('2d'),B=mk(W/6|0,H/6|0),b=B.getContext('2d');
 // true blue: pure render blue leans to violet on phones, so some of it is handed to green; greys and skin do not move
-document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><filter id="skyfix" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".95 .01 .04 0 0  0 .86 .14 0 0  0 .12 .88 0 0  0 0 0 1 0"/></filter></svg>');
+document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><filter id="skyfix" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".95 .01 .04 0 0  .08 .80 .12 0 0  0 .12 .88 0 0  0 0 0 1 0"/></filter></svg>');
 const MOVES=[[0,0,.085,1.1],[38,0,.05,-1.2],[0,0,-.08,-.9],[-38,0,.05,1.2],[0,-36,.06,.8],[0,32,.075,-.8]];   // drift x, drift y, zoom over the shot, tilt in degrees
 /** shots and hits in final seconds. hits = moments of a title or key word. Never more than 2 s without a beat: gaps get one at the nearest word start. */
 export function plan({shots,hits=[],words=[],gap=2.0}){const o=[];for(let i=0;i<shots.length-1;i++){const s=shots[i],e=shots[i+1],h=hits.filter(t=>t>s+.25&&t<e-.35);let l=s;const q=[];for(const t of [...h,e]){while(t-l>gap){const c=l+Math.min(gap*.8,(t-l)/2),w=words.filter(x=>x>l+.7&&x<Math.min(t-.5,l+gap));const p=w.length?w.reduce((m,x)=>Math.abs(x-c)<Math.abs(m-c)?x:m):c;q.push(p);l=p}if(t<e){q.push(t);l=t}}o.push({s,e,h:q,i})}return o}
