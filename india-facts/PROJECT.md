@@ -48,6 +48,7 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 | Dholavira | scheduled 1 January, 6 pm, both |
 | Thanjavur, Ramappa, Imambara, Nain Singh | scheduled 2 to 5 January, 6 pm, both |
 | Laungi Bhuiyan, Chenab Bridge | new camera work; scheduled 6 and 7 January, 6 pm, both |
+| Arunachal cane bridge, Kolar mine, Kuttanad (orders 54 to 56) | researched, voices recorded, scenes being built with `studio3d/BRIEF.md` and `studio3d/CAMERA.md`; planned for 8, 9 and 10 January, 6 pm; then render on the Mac, review, covers, schedule |
 | Chand Baori | on hold: needs better sources |
 
 Thumbnails: all 42 shadow films done on YouTube, and all scheduled Reels on Instagram. Reels already posted keep their old covers.

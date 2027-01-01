@@ -846,5 +846,53 @@
   "instagram": "पुल से पहले, पहाड़ को सिलना पड़ा। हज़ारों हाथों ने।\n\n#ChenabBridge #JammuKashmir #IndianRailways #IndiaShadowTales",
   "cover": "covers/jammukashmir-02-chenab.jpg",
   "style": "3d"
+ },
+ {
+  "order": 54,
+  "episode": "arunachal-01-canebridge",
+  "title": "बिना लोहे का बेंत का पुल, नदी पार कैसे बना? | Cane Bridge, Arunachal Pradesh #shorts",
+  "description": "अरुणाचल की सियांग नदी पर आदि जनजाति के लोगों ने बेंत और बाँस से लंबा झूलता पुल बनाया।\nपहली रस्सी उस पार कैसे गई, और बेंत का पुल टिकता कैसे था?\nस्रोत: https://archive.org/details/dli.pahar.3157\n\n#ArunachalPradesh #CaneBridge #Siang #IndiaShadowTales",
+  "tags": [
+   "cane bridge",
+   "Arunachal Pradesh",
+   "Adi tribe",
+   "Siang river",
+   "बेंत का पुल"
+  ],
+  "instagram": "न लोहा, न कील। इन्होंने नदी के ऊपर पुल बुन दिया।\n\n#ArunachalPradesh #CaneBridge #Siang #IndiaShadowTales",
+  "cover": "covers/arunachal-01-canebridge.jpg",
+  "style": "3d"
+ },
+ {
+  "order": 55,
+  "episode": "karnataka-02-kolar",
+  "title": "KGF: तपती चट्टान में 3 किलोमीटर नीचे कैसे उतरे? Kolar Gold Fields, कोलार #shorts",
+  "description": "कोलार की खदान में बिजली मशीनों के लिए आई, मज़दूर मोमबत्ती लेकर उतरते रहे।\nचट्टान तपती थी, और बड़े पंखे दशकों बाद लगे।\nस्रोत: https://pmc.ncbi.nlm.nih.gov/articles/PMC12319360/\n\n#KGF #KolarGoldFields #Karnataka #IndianHistory",
+  "tags": [
+   "Kolar Gold Fields",
+   "KGF real story",
+   "कोलार गोल्ड फ़ील्ड्स",
+   "Karnataka history",
+   "gold mine India"
+  ],
+  "instagram": "बिजली मशीनों को मिली। मज़दूर के हाथ में मोमबत्ती ही रही।\n\n#KGF #KolarGoldFields #Karnataka #IndianHistory",
+  "cover": "covers/karnataka-02-kolar.jpg",
+  "style": "3d"
+ },
+ {
+  "order": 56,
+  "episode": "kerala-02-kuttanad",
+  "title": "झील के तले पर खेत, फिर भी डूबता क्यों नहीं? कुट्टनाड | Kuttanad, Kerala #shorts",
+  "description": "केरल के कुट्टनाड में लोगों ने झील के बीच मिट्टी की दीवारें बनाईं और पानी निकालकर धान उगाया।\nबरसात में बहुत से खेत फिर डूब जाते हैं, और फिर पानी निकालना पड़ता है।\nस्रोत (FAO): https://openknowledge.fao.org/server/api/core/bitstreams/5fae7a5f-a887-4553-8928-6fa7c105a1f0/content\n\n#Kuttanad #Kerala #केरल #IndiaShadowTales",
+  "tags": [
+   "Kuttanad",
+   "कुट्टनाड",
+   "Kerala",
+   "below sea level farming",
+   "Vembanad lake"
+  ],
+  "instagram": "नाव ऊपर तैरती है, और किसान उससे नीचे धान बोता है।\n\n#Kuttanad #Kerala #केरल #IndiaShadowTales",
+  "cover": "covers/kerala-02-kuttanad.jpg",
+  "style": "3d"
  }
 ]
