@@ -325,3 +325,32 @@ def hold(p,st,i,tip,rest,P):
     d=(V(rest)-V(tip)).normalized();fist(p,'R',rest,.78,tuple(d),(.7,-.7,-.3),(-1,.3,-.3));put(P,st,i,V(tip)+d*.22,tq(d,(1,0,0)))
 def lumps(src,n,rate=2.,r=(.012,.035),f0=1,f1=None,spread=.05,seed=2,v0=(0,0,0),to=None):
     return Im.falling(src,n,to or (lambda x,y:h(x,y)),rate,r,(PL('clod1','#8a4a2c',.95,bump=.6,scale=20),PL('clod2','#b56c42',.95,bump=.6,scale=20),PL('clod3','#6a3420',.95)),f0,f1,spread,v0,seed)
+# =====================================================================  signature shots: blue against orange
+HOT=('#7b3e22','#bd693a','#e0a066')
+def hot(elev=46,az=215,strength=5.2,fill=.62,rot=0.,cloud=.8,D_=5200,dens=(.52,.66)):
+    """deep blue sky with white clouds over hot orange earth; the world value 'drift' moves the clouds"""
+    D.AIR.update(D=D_,col='#a9d0ee',e=.95);q=D._world(fill);z=q.z;c=q.ramp(z,(0.,'#bcdcf0'),(.10,'#84bce4'),(.34,'#4590d0'),(.80,'#1f5ca8'));d=z.max(.03)+.14;u,v=q.x/d,q.y/d;dr=q.val('drift',rot);n=q.noise(q.vec(u*.8+dr,v*.5+dr*.35,2.7+dr*.2),1.25,9,.6,.3);m=n.ss(*dens)*cloud*z.ss(.02,.14);c=q.mix(m,c,q.mix(n.ss(.60,.80),'#ffffff','#cfe0ee'));D._wset(q,c,(.70,.74,.80,1));return D.sun(elev,az,strength,(1,.93,.80))
+def hotworld(lk={},land_=dict(),near=(-8,8,-4,14),fine=.10,wetk=0.,green=0.,**k):
+    s=hot(**lk);setland(**land_);m=land(near,fine,earthm('earth',wetk,green,HOT));cover(green=green>.3,**k);return s,m
+def freeze(f,hold):
+    """stops time at frame f for `hold` frames: every key after f moves later. Call it before the camera is made"""
+    for a in bpy.data.actions:
+        for cb in D._bags(a):
+            for fc in cb.fcurves:
+                kp=fc.keyframe_points
+                if not len(kp):continue
+                v=fc.evaluate(f);last=kp[-1].co.x
+                co=[(q.co.x,q.co.y,q.interpolation) for q in kp]
+                if last<=f:continue
+                out=[c for c in co if c[0]<f]+[(f,v,'LINEAR' if co[0][2]!='CONSTANT' else 'CONSTANT'),(f+hold,v,'LINEAR' if co[0][2]!='CONSTANT' else 'CONSTANT')]+[(x+hold,y,i) for x,y,i in co if x>f]
+                kp.clear();kp.add(len(out))
+                for q,(x,y,i) in zip(kp,out):q.co=(x,y);q.interpolation=i
+                fc.update()
+def ageing(P,keys):
+    """hair, brows and moustache turn white and the beard grows: keys=[(frame,0..1)]. P must be built with beard='full'"""
+    o=P.body;me=o.data;hm=H._mat(H.HAIR);ix=[i for i,m in enumerate(me.materials) if m.name==hm.name][0];m=hm.copy();m.name='hairage';me.materials[ix]=m;nt=m.node_tree;b=nt.nodes['Principled BSDF'];src=b.inputs['Base Color'].links[0].from_socket;v=B._n(nt,'ShaderNodeValue');v.name='age';mx=B._n(nt,'ShaderNodeMix',data_type='RGBA');nt.links.new(v.outputs[0],mx.inputs[0]);nt.links.new(src,mx.inputs[6]);mx.inputs[7].default_value=B.rgb('#f0eade');nt.links.new(mx.outputs[2],b.inputs['Base Color']);keyval(m,'age',keys)
+    hv=np.zeros(len(me.vertices),bool)
+    for p in me.polygons:
+        if p.material_index==ix:hv[list(p.vertices)]=True
+    co=np.empty(len(hv)*3,np.float32);me.vertices.foreach_get('co',co);co=co.reshape(-1,3);c=np.array((0,.012,1.475));q=c+(co-c)/P.look['hs'];x,y,z=np.abs(q[:,0]),q[:,1],q[:,2];bd=hv&(z<1.60)&(y<.012)&~((z>1.533)&(x<.056)&(y<-.080));k=o.shape_key_add(name='shave');c2=c+(np.array((0,.005,1.56))-c)*P.look['hs'];w=co.copy();w[bd]=c2+(co[bd]-c2)*.80;k.data.foreach_set('co',w.ravel())
+    for f,a in keys:k.value=1-a;k.keyframe_insert('value',frame=int(f))

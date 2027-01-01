@@ -6,7 +6,7 @@ from lib import V
 from mathutils import Matrix,Quaternion
 from laungi import H,D,I,Im,K,Sh,PL,keyval,sweep,ribbon,fb,key,act,lean,reach,local,kneel,squat,Rx,Ry,Rz,S01,TAU,man,walk,give,put,chest,fist,grip,palm,expr,person,inst,P3,h,world,empty,tq,kudal,shoulder
 TEMPO=1.17;FPS=24;DIR='kf-laungi'
-T=[('s01',0),('s02',3.10),('s03',5.02),('s04',6.42),('s05',8.82),('s06',11.70),('s07',13.54),('s08',15.46),('s09',19.14),('s10',20.50),('s11',23.14),('s12',25.62),('s13',29.30),('s14',31.70),('s15',34.18),('s16',37.22),('s17',39.94),('s18',43.26),('s19',45.22),('s20',46.94),('s21',49.78),('s22',51.76),('s23',53.22),('s24',55.22),('s25',58.34),('s26',60.90),('s27',63.22),('s28',64.40),('s29',66.26),('s30',67.78),('s31',69.74),('s32',72.10),('s33',73.62),('s34',75.62),('s35',77.66),('s36',81.30),('s37',83.86),('s38',86.38),('s39',87.98),('s40',90.10),('s41',91.90),('end',95.3)]
+T=[('s01n',0),('s02',3.10),('s03',5.02),('s04',6.42),('s05',8.82),('s06',11.70),('s07',13.54),('s08n',15.46),('s09',19.14),('s10',20.50),('s11',23.14),('s12n',25.62),('s13',29.30),('s14',31.70),('s15',34.18),('s16',37.22),('s17n',39.94),('s18',43.26),('s19',45.22),('s20',46.94),('s21',49.78),('s22',51.76),('s23',53.22),('s24',55.22),('s25n',58.34),('s26',60.90),('s27',63.22),('s28n',64.40),('s30',67.78),('s31n',69.74),('s32',72.10),('s33',73.62),('s34',75.62),('s35',77.66),('s36',81.30),('s37',83.86),('s38',86.38),('s39',87.98),('s40',90.10),('s41',91.90),('end',95.3)]
 F={a:(round(t/TEMPO*FPS),round(T[i+1][1]/TEMPO*FPS)) for i,(a,t) in enumerate(T[:-1])}
 N=lambda s:F[s][1]-F[s][0]
 RAW=dict(T)
@@ -121,17 +121,22 @@ def valley(n,mode='river'):
         if mode!='river':dc,ic=dist(x,y,C);kk=1-M.S(dc,1.7,2.7);z=z*(1-kk)+(zc[ic]-2.2)*kk+.8*np.exp(-((dc-4.)/1.0)**2)
         q=np.hypot((x-pd[0])/pd[2],(y-pd[1])/pd[3]);return z-1.7*(1-M.S(q,.75,1.05))+.5*np.exp(-((q-1.15)/.1)**2)
     M._L.update(f=f,chan=None,w=0,pond=None);return f,riv,rl,G,zg,C,zc,pd
-def valleyland(n,mode,wetk,green=0.):
-    f,riv,rl,G,zg,C,zc,pd=valley(n,mode);s=Sh('vland');p=s.pos();x,y,z=s.xyz(p);a=s.noise(p,.03,8,.62);b=s.noise(p,.35,6,.65);g=s.noise(p,2.2,4,.6);c=s.ramp(a*.35+b*.40+g*.25,(.38,M.EARTH[0]),(.50,M.EARTH[1]),(.62,M.EARTH[2]));fr=(a*.55+b*.25+z*.012).ss(.50,.62);c=s.mix(fr*.85,c,s.ramp(b*.6+g*.4,(.36,'#3f4d22'),(.52,'#66702f'),(.66,'#97914a')));nz=s.xyz(s.g.outputs['Normal'])[2];c=s.mix((1.-nz.ss(.60,.86))*.7,c,'#8a4a2c');c=s.mix(wetk*.40,c,'#4a2a1a');s.set(Base_Color=c,Roughness=.92-.3*wetk,Specular_IOR_Level=.2);s.bump(b*.6+g*.5,.8,.5);m=s.done()
-    for i,(a_,b_,c_,d_,st) in enumerate(((-75,95,2,262,.75),(-420,420,-60,640,6.),(-3000,3000,-300,2600,50.))):
+def valleyland(n,mode,wetk,green=0.,hot=0):
+    E_=M.HOT if hot else M.EARTH
+    f,riv,rl,G,zg,C,zc,pd=valley(n,mode);s=Sh('vland');p=s.pos();x,y,z=s.xyz(p);a=s.noise(p,.03,8,.62);b=s.noise(p,.35,6,.65);g=s.noise(p,2.2,4,.6);c=s.ramp(a*.35+b*.40+g*.25,(.38,E_[0]),(.50,E_[1]),(.62,E_[2]));fr=(a*.55+b*.25+z*.012).ss(.50,.62);c=s.mix(fr*.85,c,s.ramp(b*.6+g*.4,(.36,'#3f4d22'),(.52,'#66702f'),(.66,'#97914a')));nz=s.xyz(s.g.outputs['Normal'])[2];c=s.mix((1.-nz.ss(.60,.86))*.7,c,'#8a4a2c');c=s.mix(wetk*.40,c,'#4a2a1a');s.set(Base_Color=c,Roughness=.92-.3*wetk,Specular_IOR_Level=.2);s.bump(b*.6+g*.5,.8,.5);m=s.done()
+    L2,L3=((-420,420,-420,640,6.),(-3600,3600,-4200,2600,60.)) if hot else ((-420,420,-60,640,6.),(-3000,3000,-300,2600,50.))
+    for i,(a_,b_,c_,d_,st) in enumerate(((-75,95,2,262,.75),L2,L3)):
         nx,ny=int((b_-a_)/st)+1,int((d_-c_)/st)+1;X,Y=np.meshgrid(np.linspace(a_,b_,nx),np.linspace(c_,d_,ny));Z=f(X,Y)
-        if i:q=((-75,95,2,262),(-420,420,-60,640))[i-1];g_=st*1.05;Z=np.where((X>q[0]+g_)&(X<q[1]-g_)&(Y>q[2]+g_)&(Y<q[3]-g_),Z-(5. if i==1 else 40.),Z)
+        if i:q=((-75,95,2,262),L2[:4])[i-1];g_=st*1.05;Z=np.where((X>q[0]+g_)&(X<q[1]-g_)&(Y>q[2]+g_)&(Y<q[3]-g_),Z-(5. if i==1 else 40.),Z)
         M.fastmesh('vl%d'%i,np.stack([X,Y,Z],-1).reshape(-1,3),M.gridf(nx,ny),m)
     r=random.Random(4);M.leafcols(0);pt=[]
     while len(pt)<560:
         x,y=r.uniform(-120,130),r.uniform(20,270)
         if abs(x-float(riv(y)))<13 or np.hypot(G[:,0]-x,G[:,1]-y).min()<6 and mode=='river' or np.hypot(C[:,0]-x,C[:,1]-y).min()<7 and mode!='river' or (y<96 and -46<x<20 and r.random()<.93) or r.random()>.25+.75*M.S(y,60,170):continue
         pt.append((x,y,h(x,y)-.2))
+    if hot:
+        pt=[q for q in pt if np.hypot(G[:,0]-q[0],G[:,1]-q[1]).min()>10 and not(8<q[0]<62 and 50<q[1]<150)];M.village([(13,71,24),(23,60,-30),(9,84,-8),(-4,76,40)],2,1.6)
+        pt+=[(x,y,h(x,y)-.2) for x,y in((r.uniform(-240,240),-r.uniform(-14,1)**2*1.6+10) for _ in range(170)) if abs(x-float(riv(y)))>14 and not(-50<x<22 and y>-6)]
     B.scatter(B.trees(4,5)+M.thorntrees(2),pt,'vt',.8,1.5,5)
     M.village([(-30,44,20),(-27,56,-15),(-36,66,30),(-3,40,-24),(1,52,14),(-41,52,60),(-34,33,8),(5,64,-20)],1,1.6)
     return f,riv,rl,G,zg,C,zc,pd
@@ -492,6 +497,183 @@ def s41(n):
         a=bump(i,3,14,n*.42,n*.42+14);p.set('neck',Rz(18*a),Rx(2));p.set('head',Rz(22*a),Rx(1));p.face(0,12*a,-2*a,0,5)
     act(P,1,n,fn,.4);expr(P,[(1,.8),(int(n*.5),1.1),(n,1.3)]);Q=person('son2')
     Q.root.location=(.86,.55,0);Q.root.rotation_euler.z=math.radians(-24);act(Q,1,n,lambda p,i,m,t:(p.look(V((-1.0,-.7,1.1)),.6),p.face(0,0,0,0,4)),.6);expr(Q,[(1,.9),(n,1.1)]);go(36,n,(0,(.24,-2.45,1.14),(.20,.6,.86)),(1,(.10,-2.80,1.28),(.18,.7,.92)))
+# ================= signature shots: each replaces the shot of the same number (s28n replaces s28 and s29). The old ones are kept above, outside T =================
+def fly(n,fn,near=.02,w=3.5,floor=None):
+    """camera placed on every frame: fn(i 1..n) -> position, target, lens. The whole path is smoothed over about w frames, so it starts slowly, glides and lands softly"""
+    A=np.array([[*q[0],*q[1],q[2]] for q in(fn(i) for i in range(1,n+1))],float);R=int(w*3);kr=np.exp(-.5*(np.arange(-R,R+1)/w)**2);kr/=kr.sum();Z=np.pad(A,((R,R),(0,0)),'edge');A=np.stack([np.convolve(Z[:,j],kr,'valid') for j in range(7)],1)
+    if floor:
+        for a in A:a[2]=max(a[2],floor(a[0],a[1]))
+    c=B.cam(30);c.data.clip_end=20000;c.data.clip_start=near
+    for i in range(1,n+1):
+        p,t,l=V(A[i-1,:3]),V(A[i-1,3:6]),A[i-1,6];B.look(c,p,t);c.data.lens=l;c.keyframe_insert('location',frame=i);c.keyframe_insert('rotation_quaternion',frame=i);c.data.keyframe_insert('lens',frame=i)
+    return c
+def head(P,f):
+    """where his face is in the world on frame f"""
+    bpy.context.scene.frame_set(f);bpy.context.view_layer.update();b=P.arm.pose.bones['head'];return P.arm.matrix_world@b.matrix@V((0,.02,0))
+def s01n(n):
+    M.hotworld(dict(az=222,elev=40,rot=.35),dict(seed=1),near=(-6,6,-3,12),fine=.08,clear=((0,.1,1.5),(.0,-1.9,1.25),(.9,-.6,1.25)),**FOREST);P=person('lb1');X0,Y0,A=-.10,.12,12;P.root.location=(X0,Y0,0);P.root.rotation_euler.z=math.radians(A);bpy.context.view_layer.update();sp=kudal(P);f1=int(n*.36);br=M.branch(4,1.05)
+    b0,b1=V((-.24,-.60,.11)),V((-.16,-.50,.33));T_=lambda i:(S01((i-f1)/7),S01((i-f1-7)/(n*.26)));G=lambda i:b0.lerp(b1,T_(i)[1])+V((0,-.02,.10))*math.sin(math.pi*T_(i)[1])
+    def fn(p,i,m,t):
+        k=S01((i+5)/(f1+2));u,d=T_(i);kneel(p,50+4*u-10*d,.33);c=V((-.10+.56*k,-.50,.165-.040*k));dr=V((.97,.05,-.05));lie(P,sp,p,i,c,dr,(0,-1,.05),-.34+.02*k,-.06,'RL' if u<=0 else '')
+        if u>0:g=G(i);a=c+dr*-.32;fist(p,'R',a.lerp(g,u),.85,(1,0,-.1),(0,-.7,-1),(-1,.3,.1));fist(p,'L',(c+dr*-.06).lerp(g+V((.19,-.01,.0)),u),.85,(-1,0,.1),(0,-.7,-1),(1,.3,.1))
+        lk=S01((i-n*.70)/6)*(1-.9*S01((i-n*.86)/6));e=S01((i-n*.40)/9);p.look(V((.95,-.75,.25)).lerp(V((.5,-1.3,.85)),e).lerp(V((-1.4,-1.2,1.0)),lk),.70);p.face(0,-8*lk,-5*(1-e),0,6*e)
+    act(P,1,n,fn,.2);expr(P,[(1,.5),(n,1.)],'worry');R_=Matrix.Rotation(math.radians(A),3,'Z')
+    for i in range(1,n+1):u,d=T_(i-1);w=V((X0,Y0,0))+R_@((G(i-1)+V((-.05,0,0)))*P.h);key(br,i,loc=w,rot=(.15*d,.13*d,math.radians(-14+20*d)))
+    pr=M.ferns(3,43)                                          # the bush the lens sits in
+    for x,y,a,sc in((1.02,-.10,20,.62),(1.30,-.02,130,.7),(1.00,-.72,250,.60),(1.36,-.98,80,.6),(1.62,-.50,10,.7),(.78,.12,300,.62)):inst(pr[int(a)%3],(x,y,-.02),a,sc)
+    b2=M.branch(9,1.0);fa,fb2=int(n*.38),int(n*.52)           # the cut branch that drops over the lens
+    for i in range(1,n+1):k=S01((i-fa)/(fb2-fa))**1.4;key(b2,i,loc=(1.02,-.95,.92-.62*k),rot=(.3-.5*k,-.45+.40*k,math.radians(74+12*k)))
+    q=head(P,int(n*.9));q0=head(P,4);a=V((1.47,-.50,.27));b=V((1.36,-.50,.29));c_=V((1.02,-1.02,.98));e_=V((.54,-1.32,1.03));B_=V((.45,-.36,.24))
+    def cam(i):
+        k=(i-1)/(n-1);u=S01(k/.46);v=S01((k-.44)/.24);w=S01((k-.60)/.40);p=a.lerp(b,u).lerp(c_,v).lerp(e_,w);t=(B_.lerp(q0,.30+.25*u)).lerp(q+V((.06,0,-.10)),S01((k-.40)/.28));return p,t,26+12*S01((k-.45)/.5)
+    fly(n,cam)
+def s08n(n):
+    M.hot(az=205,elev=48,strength=4.8,rot=.6,cloud=1.,dens=(.44,.60),D_=5200);f,riv,rl,G,zg,C,zc,pd=valleyland(n,'river',.35,hot=1);ys=np.linspace(-240,262,200);mr=D.flowmat('rivw',.30,.35,('#0d5f9e','#2f97d4','#eefaff'));ribbon('riv',[(float(riv(y)),y,float(rl(y))-.35) for y in ys][::-1],19.,mr,0.,7);D.run(mr,n,9.)
+    p=[(a,b,max(z-1.62,float(rl(b))-.30)) for (a,b),z in zip(G,zg)];k=len(p);mw=D.flowmat('hillw',.40,.62,('#0f6cb0','#3aa6e0','#ffffff'),emit=.08,soft=3.);o=ribbon('hw',p,[3.0+2.6*i/k for i in range(k)],mw,.0,7);D.run(mw,n,34.);L=o['len'];pa=np.array(p);uu=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pa,axis=0),axis=1))];P_=lambda u:V([float(np.interp(u,uu,pa[:,j])) for j in range(3)])
+    f1,f2=int(n*.26),int(n*.74);u0=L*.10;hit=P_(u0);S_=V((hit.x-1.5,hit.y+14,hit.z+74));U=lambda i:u0+(L*.80-u0)*max(0,min(1,(i-f1)/(f2-f1)))**1.05
+    keyval(mw,'front',[(1,u0-1),(f1,u0),(f2,L*.80+14),(n+1,L+20)])
+    dm=Sh('dropm2');dm.set(Base_Color='#2b8fd8',Roughness=.03,Specular_IOR_Level=.9,Emission_Color='#1f86d8',Emission_Strength=.12);v,fc=B.ball(0,0,0,.62,.62,.78,24,16);v=[(x*(1-.55*max(0,z/.78)**1.5),y*(1-.55*max(0,z/.78)**1.5),z*(1+.7*max(0,z/.78)**2)) for x,y,z in v];dr=B.mesh('bigdrop',v,fc,dm.done(),True)
+    D_=lambda i:S_.lerp(hit,((i-1)/(f1-1))**1.25) if i<=f1 else hit
+    for i in range(1,f1+2):key(dr,i,loc=D_(i),rot=(0,0,i*.1),sc=(1+.06*math.sin(i*1.3),1-.06*math.sin(i*1.3),1) if i<=f1 else .001)
+    r=random.Random(3);q=B._hide(B.mesh('rs',*B.ball(0,0,0,.10,.10,1.1,8,6),dm.m,True))          # other drops falling beside it
+    for j in range(46):
+        o_=B.link(bpy.data.objects.new('rdrop',q.data));a=r.uniform(0,TAU);R=r.uniform(3,26);w=V((math.cos(a)*R,math.sin(a)*R,r.uniform(-22,26)))
+        for i in(1,f1//2,f1,f1+14):key(o_,i,loc=D_(min(i,f1))+w+V((0,0,-3.*max(0,i-f1))))
+    D.spray(tuple(hit+V((0,0,.4))),n,.30,70,(0,-2,13),5.5,f1,4,life=20,mat=PL('spl','#dff3ff',.1,emit=.35))
+    s=Sh('puffc');l=s.node('ShaderNodeLayerWeight');l.inputs[0].default_value=.35;fc=D.N(s.nt,l.outputs['Facing']);s.set(Base_Color='#ffffff',Emission_Color='#eaf4fb',Emission_Strength=.55,Roughness=1.,Alpha=((1.-fc)**2.6)*.13);s.m.surface_render_method='BLENDED';pf=B._hide(B.mesh('puff',*B.ball(0,0,0,1,n=20,m=12),s.done(),True))
+    for j in range(11):o_=B.link(bpy.data.objects.new('puff',pf.data));o_.visible_shadow=False;a=r.uniform(0,TAU);R=r.uniform(9,24);z=r.uniform(-34,-8);o_.location=S_+V((math.cos(a)*R,math.sin(a)*R,z));x=r.uniform(4,9);o_.scale=(x*1.5,x*1.3,x*.7)
+    vil=V((24,68,-3))
+    def cam(i):
+        if i<=f1:d=D_(i);k=(i-1)/(f1-1);up=V((1.2,5.2-1.4*k,6.2-3.0*k));return d+up,d+V((0,-4.0-5*k,-6-2*k)),24
+        g=S01((i-f2)/(n-f2));e=S01((i-f1)/7);u=U(i);a,b=P_(u-9),P_(u+15);pos=(hit+V((1.2,3.8,3.2))).lerp(a+V((0,0,4.6)),e);t=(hit+V((0,-9,-8))).lerp(b+V((0,0,-1.)),e)
+        if i>f2-8:h_=S01((i-f2+8)/(n-f2+8));pos=pos.lerp(V((31,127,21)),h_);t=t.lerp(vil,S01((i-f2+8)/(n-f2+4)))
+        pos.z=max(pos.z,h(pos.x,pos.y)+2.0);return pos,t,24-3*g
+    fly(n,cam,.1,4.,lambda x,y:h(x,y)+1.6)
+def s12n(n):
+    c=lambda y:-.04+.20*np.sin((np.asarray(y,float)+.55)*2.1);M.hot(az=226,elev=42,rot=.8);M.setland(seed=6,rough=.35);f0=M._L['f'];Y0,Y1=-.50,-3.1;W=.25;OV=.05
+    M._L['f']=lambda x,y:f0(x,y)-.20*(1-M.S(np.abs(np.asarray(x,float)-c(y)),W-.03,W+.005))*M.S(-np.asarray(y,float),-Y0-.01,-Y0+.05);M.land((-3.2,3.2,-3.4,6),.04,M.earthm('earth',0.,.0,M.HOT));f1=M._L['f'];M._L['f']=f0;M.cover(clear=((0,.6,1.7),(0,-1.2,1.9)),seed=6,bush=40,tree=24,big=12,lv=20,grs=90,peb=0,x0=2.4);M.village([(-3.6,16,16),(3.4,20,-10),(.2,27,4)],1)
+    st=B.stones(6,8,B.ground('peb',('#5f3422','#9a5d3e','#cc9a72'),2.,.6,.03),.5);r=random.Random(2);B.scatter(st,[(x,y,h(x,y)-.01) for x,y in((r.uniform(-2.4,2.4),r.uniform(-3,3)) for _ in range(190)) if abs(x-float(c(y)))>W+.06],'pebbles',.03,.14,3)
+    fo,fc=int(n*.16),int(n*.66);NN=40;m=M.earthm();ys=np.linspace(Y0-.01,Y1,NN+1);rim=PL('peel','#8a4220',.9,bump=.6,scale=24)   # the page: two rows of flaps, hinged on the outer edge
+    for j in range(NN):
+        y0,y1=ys[j],ys[j+1];t=j/NN
+        for sd in(-1,1):
+            xa,xb=float(c(y0)),float(c(y1));hy=(y0+y1)/2;hx=(xa+xb)/2+sd*(W+OV);z0=h(hx,hy)+.007;nx=7;v=[];F=[]
+            for a_ in range(nx):
+                u=a_/(nx-1);bend=.0
+                for (yy,xx) in((y0,xa),(y1-.001,xb)):v.append((xx+sd*(W+OV)*(1-u)-hx,yy-hy,h(xx+sd*(W+OV)*(1-u),yy)+.007-z0))
+            k_=len(v);v+=[(x,y,z-.022) for x,y,z in v]
+            for a_ in range(nx-1):F+=[(a_*2,a_*2+1,a_*2+3,a_*2+2) if sd>0 else (a_*2,a_*2+2,a_*2+3,a_*2+1),(k_+a_*2,k_+a_*2+2,k_+a_*2+3,k_+a_*2+1)];F+=[(a_*2,a_*2+2,k_+a_*2+2,k_+a_*2),(a_*2+1,k_+a_*2+1,k_+a_*2+3,a_*2+3)]
+            e_=(nx-1)*2;F.append((e_,e_+1,k_+e_+1,k_+e_));o=B.mesh('flap',v,F,m,False);o.data.materials.append(rim);o.data.polygons.foreach_set('material_index',[0 if q%4==0 and q<4*(nx-1) else 1 for q in range(len(F))]);o.location=(hx,hy,z0)
+            o.shape_key_add(name='Basis');kb=o.shape_key_add(name='curl')
+            for q_,vv in enumerate(o.data.vertices):d=abs(vv.co.x)/(W+OV);kb.data[q_].co=(vv.co.x*(1-.25*d*d),vv.co.y,vv.co.z+.10*d*d)
+            a0=fo+t*n*.24;b0=fc+t*n*.17
+            for i in range(1,n+1):k=S01((i-a0)/9)*(1-S01((i-b0)/7));key(o,i,rot=(0,sd*math.radians(148)*k,0));kb.value=k;kb.keyframe_insert('value',frame=i)
+    mw=D.flowmat('glw',3.,.55,('#0560c8','#1f9cf4','#e6f8ff'),emit=.75,soft=.16);yy=np.linspace(Y0-.02,Y1,90);o=ribbon('glow',[(float(c(y)),y,h(float(c(y)),y)-.075) for y in yy],W*1.94,mw,0.,7);L=o['len'];D.run(mw,n,2.4);keyval(mw,'front',[(1,-1),(fo+3,-.1),(int(fo+3+n*.28),L+.3),(n+1,L+.3)]);keyval(mw,'tail',[(1,-9),(fc-4,-.6),(int(fc-4+n*.20),L+.6),(n+1,L+.6)])
+    for j in range(5):
+        y=Y0-.3-j*.48;d=bpy.data.lights.new('bl','POINT');d.color=(.12,.50,1.);d.shadow_soft_size=.15;q=B.link(bpy.data.objects.new('bl',d));q.location=(float(c(y)),y,.06);a0=fo+6+j*n*.05;b0=fc-2+j*n*.03
+        for i in range(1,n+1,2):d.energy=9*S01((i-a0)/8)*(1-S01((i-b0)/8));d.keyframe_insert('energy',frame=i)
+    P=person('lb1');P.root.location=(-.02,.26,0);bpy.context.view_layer.update();st=M.stick(P,.95);L_=local(-.02,.26,0,0,P.h);G=[(float(c(y)),y,0) for y in np.linspace(Y0+.03,Y0-.55,7)];q_,Lg=M.groove(G,.045,n,[(1,-.1),(int(n*.80),-.1),(n,.34)],z=.014,name='gr9');fr=int(n*.80)
+    def fn(p,i,m_,t):
+        dg=.34*max(0,min(1,(i-fr)/(n-fr)));j=min(len(q_)-1,int(dg/Lg*len(q_)));q=L_(q_[j])+V((0,0,.05*(1-S01((i+2)/5))+.10*bump(i,fo,fo+6,fr-8,fr)));kneel(p,32,.30);M.hold(p,st,i,q,chest(p,-.12,-.36,-.15),P);k_=p.g('thighL')[1].lerp(p.g('shinL')[1],.62);palm(p,'L',k_+V((.004,.085,.150)),(-.2,-1,-.3),False,.25);e=bump(i,fo+2,fo+12,fc,fc+14);u=S01((i-n*.90)/5);p.look(V((0,-1.3,.15)).lerp(V((.05,-2.6,.55)),max(e,u)),.58);p.face(-.35*e,0,-8+3*e,5*e,10*e+5*u)
+    act(P,1,n,fn,.2);expr(P,[(1,.1),(fo+4,.1),(fo+18,1.1),(fc+8,.7),(n,1.1)])
+    a=head(P,n-3)                                             # bird's eye with a slow turn, then a spiral down to his face
+    def cam(i):
+        k=(i-1)/(n-1);u=S01((k-.22)/.72);th=math.radians(-90-42*(1-S01(k/.96)));R=.16+2.42*u;c0=V((0,-.95,0)).lerp(V((0,-.50,0)),u);return V((c0.x+math.cos(th)*R,c0.y+math.sin(th)*R,4.2-3.25*u)),V((.0,-.95,.0)).lerp(V((.02,-.45,.30)),u).lerp(a+V((0,0,-.30)),S01((k-.55)/.4)*.8),27+6*u
+    fly(n,cam)
+def s17n(n):
+    c=lambda y:np.asarray(y,float)*0;M.hotworld(dict(az=232,elev=44,rot=.15),dict(chan=c,w=1.5,d=.32,bank=.20,seed=13),near=(-4,4,-4,12),fine=.06,**{**FOREST,'x0':1.7,'peb':900,'clear':((0,0,2.5),(-1.5,-.2,1.9))});P=person('lb1');A=10;P.root.location=(-.10,.42,-.32);P.root.rotation_euler.z=math.radians(A);bpy.context.view_layer.update();w=(0,-.74,.02);hold=int(n*.44);hits=[f for f in M.dig(P,1,n-hold+6,w,30,.25) if f<n-hold];f0=hits[0];W=V((-.10,.42,-.32))+Matrix.Rotation(math.radians(A),3,'Z')@V(w);cm=B.ground('chipm',('#7a3a1c','#c0642e','#eaa662'),3.,.6,.02)
+    D.chips(tuple(W+V((0,0,.03))),hits[:1],46,3,.044,2.3,cm,(0,-.5,0));D.chips(tuple(W+V((0,0,.03))),hits[:1],60,8,.022,3.0,cm,(0,-.3,0));D.chips(tuple(W+V((.1,.05,.03))),hits[:1],26,12,.045,2.2,cm,(.6,.6,0));D.dust(tuple(W),f0,f0+2,16,.17,7,'#f0a45c',.13,(.1,-.1),1.2,(14,24));D.chips(tuple(W+V((0,0,.03))),hits[1:],14,5,.05,2.,cm,(-.2,-.6,0))
+    r=random.Random(4);st=B.stones(5,6,cm,.5)
+    for i in range(40):x,y=r.uniform(-.7,.7),r.uniform(-1.0,.3);inst(st[i%5],(x,y,h(x,y)),r.uniform(0,360),r.uniform(.06,.19))
+    expr(P,[(1,.6),(n,.8)],'stern');fz=f0+4;M.freeze(fz,hold);a=head(P,fz)
+    def cam(i):
+        k=S01((i-fz+2)/(hold+1));u=S01((i-1)/fz);z=S01((i-fz-hold)/(n-fz-hold));th=math.radians(-90-8-84*k);R=(1.42-.20*u)+.55*math.sin(math.pi*min(1,k))*.6+.38*k;t=(W+V((0,.05,.62-.10*u))).lerp(W.lerp(a,.66)+V((0,0,.02)),S01(k*1.4));pos=V((W.x+math.cos(th)*R,W.y+.10+math.sin(th)*R,-.12+.10*u+.30*math.sin(math.pi*min(1,k))+.62*k));return pos+V((0,0,.05*z)),t+V((-.10*k,.10*k,.11+.10*z)),26
+    fly(n,cam)
+def s25n(n):
+    ch=lambda y:np.asarray(y,float)*0;s,_=M.hotworld(dict(az=200,elev=40,cloud=.9,dens=(.48,.62)),dict(chan=ch,w=1.3,d=.9,bank=.0,rough=.25,seed=13,rag=.0),near=(-5,5,-9,16),fine=.07,bush=130,tree=60,big=22,lv=60,peb=700,x0=1.5,front=-7.,clear=((-.2,-5.6,1.9),(0,-7,1.9)))
+    wd=bpy.context.scene.world;keyval(wd,'drift',[(1,.2),(n,2.1)])
+    for i in range(1,n+1):
+        k=(i-1)/(n-1);a=math.radians(266-172*k);e=math.radians(20+44*math.sin(math.pi*k));s.rotation_mode='QUATERNION';s.rotation_quaternion=V((math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),math.sin(e))).to_track_quat('Z','Y');s.keyframe_insert('rotation_quaternion',frame=i);w=math.sin(math.pi*k);s.data.color=(1,.70+.23*w,.42+.40*w);s.data.keyframe_insert('color',frame=i)
+    P=person('lb1',beard='full');M.ageing(P,[(1,0.),(int(n*.18),0.),(int(n*.86),1.),(n+1,1.)]);y0,y1=3.2,-1.2;zf=-.90;hs=[]
+    ho=shoulder(P,.1);os_=[ho.o,kudal(P,.5),kudal(P,.95)];c1,c2=int(n*.36),int(n*.68)
+    def fn(p,i):
+        ho(p,i)
+        for o in os_[1:]:o.location=ho.o.location;o.rotation_mode='QUATERNION';o.rotation_quaternion=ho.o.rotation_quaternion;o.keyframe_insert('location',frame=i+1);o.keyframe_insert('rotation_quaternion',frame=i+1)
+        k=i/n;p.add('spine',Rx(5*k));p.hang('L',9,3+12*math.sin(i*.28),22);p.set('neck',Rz(4*math.sin(i*.09)),Rx(1-7*k));p.set('head',Rz(4*math.sin(i*.09)),Rx(-6*k));p.face(0,0,4*k,0,5)
+    walk(P,n,[(-.02,y0,zf),(-.02,y1,zf)],fn);expr(P,[(1,.3),(n,1.)])
+    for o,a,b in zip(os_,(0,c1,c2),(c1,c2,n+9)):
+        for f,hd in((0,a>0),(a,False),(b,b<n)):o.hide_render=hd;o.keyframe_insert('hide_render',frame=max(0,f))
+    # the ground in front is a plug that slides away: the cut end of the trench keeps pace with him
+    m=M.earthm();r=random.Random(5);X=np.linspace(-.82,.82,34);Yl=np.linspace(0,-11,150);f=lambda x,y:M.setland and None
+    fl=dict(M._L);M.setland(hills=1.,rough=.25,seed=13);hf=M._L['f'];M._L.update(fl)
+    def plug(sg,nm):
+        XX,YY=np.meshgrid(X,np.linspace(0,sg*16,120));top=fastm(nm+'t',XX,YY,np.zeros_like(XX)+.022,m);Zc=np.linspace(.022,-1.0,16);XX2,ZZ=np.meshgrid(X,Zc);jg=.05*fb(XX2*3,ZZ*4,o=4,s=3)*(ZZ<.0);v=np.stack([XX2,sg*(.02+jg*0)-jg-.02,ZZ],-1).reshape(-1,3);face=M.fastmesh(nm+'f',v,M.gridf(len(X),16),m,True);face.parent=top;return top
+    def fastm(nm,XX,YY,Z,m):return M.fastmesh(nm,np.stack([XX,YY,Z],-1).reshape(-1,3),M.gridf(XX.shape[1],XX.shape[0]),m,True)
+    a=plug(-1,'pf');b=plug(1,'pb');b.location=(0,y0+.85,0);Y=lambda i:y0+(y1-y0)*(i-1)/n-.46
+    for i in range(1,n+2):key(a,i,loc=(0,Y(i),0))
+    lp=[B._hide(Im.lump(1.,PL('hclod%d'%j,cc,.95,bump=.6,scale=20),j+40)) for j,cc in enumerate(('#8a4420','#c8682e','#e29a58'))]
+    for f_ in range(-6,n,1):
+        for _ in range(2):                                         # earth thrown out to both banks as the cut moves on
+            o=B.link(bpy.data.objects.new('clod',r.choice(lp).data));sd=r.choice((-1,1));x=sd*r.uniform(.28,.58);sc=r.uniform(.014,.034);vx,vz=sd*r.uniform(1.0,2.1),r.uniform(2.4,3.9);fs=max(1,f_)
+            key(o,0,sc=.0001)
+            for g in range(0,23,2):
+                tt=g/24+(fs-f_)/24;z=-.10+vz*tt-4.9*tt*tt;xx=x+vx*tt;gnd=.05 if abs(xx)>.75 else -.9;key(o,fs+g,loc=(xx,Y(fs)+.10-.9*tt,max(z,gnd)),rot=(tt*9,tt*7,0),sc=sc if fs+g>=f_ else .0001)
+    def cam(i):
+        k=(i-1)/(n-1);y=y0+(y1-y0)*(i-1)/n;u=S01(k);return V((-.62+.86*u,y-1.80-.10*u,.34+.96*u)),V((.02,y+.1*u,.36-.12*u)),33-3*u
+    fly(n,cam)
+def s28n(n):
+    c=lambda y:.62+1.9*(1-np.cos(np.clip(np.asarray(y,float)-3.2,0,7)*.42));PD=(.15,-1.75,4.4,2.75,1.05);M.hotworld(dict(az=214,elev=46,strength=5.6,rot=.25,cloud=.9),dict(chan=c,w=1.25,d=.66,pond=PD,seed=15,rough=.5,bank=.16),near=(-7,7,-6,13),fine=.08,wetk=.0,green=.30,clear=((-.4,1.3,1.5),(0,1,1.5),(-6,14,4.5),(-1.6,18,4),(5.4,16,4)),bush=46,tree=22,big=18,lv=0,grs=300,peb=300,x0=2.0,front=.8);M.village([(-6.2,13,20),(-1.8,19,4),(6.4,17,-16)],1)
+    y0,ym=11.2,.92;f1=int(n*.50);YF=lambda i:y0+(ym-y0)*((i-1)/(f1-1))**.92 if i<=f1 else ym-3.2*(1-math.exp(-(i-f1)/9.));zf,zl=-.66,-.34;ys=np.linspace(12.6,ym,110);pt=[(float(c(y)),y,zl) for y in ys];L0=np.r_[0,np.cumsum([math.hypot(a[0]-b[0],a[1]-b[1]) for a,b in zip(pt,pt[1:])])];m=D.flowmat('bw',1.5,.60,('#075a9c','#1c94d8','#f2fbff'),soft=.35,emit=.08);o=ribbon('cw',pt,1.34,m,0.,9);D.run(m,n,5.)
+    keyval(m,'front',[(i,float(np.interp(-YF(i),-ys,L0))-.45) for i in range(1,f1+1)]+[(f1+1,L0[-1]+2),(n+1,L0[-1]+2)])
+    w,pm=M.pondwater(PD,-.86);D.run(pm,n,1.6);[key(w,i,loc=(0,0,-.86+.52*S01((i-f1+2)/(n-f1)*.9))) for i in range(1,n+1,2)]
+    # the falling lip at the mouth
+    m3=D.flowmat('lip',2.,.95,('#1076ba','#4ab4ea','#ffffff'),soft=.15,emit=.12);q=[(float(c(ym)),ym-.16*j,zl-.012*j-.030*j*j) for j in range(6)];o3=ribbon('lip',q,[1.26+.07*j for j in range(6)],m3,.0,9);D.run(m3,n,3.6);keyval(m3,'front',[(1,-1),(f1-1,-.2),(f1+4,2),(n+1,2)])
+    # the wall of water: a rolling crest that follows the bend
+    nu,nv=33,30;fm=D.flowmat('crest',3.4,1.7,('#0a5a9c','#2f9cdc','#ffffff'),solid=True,emit=.10);D.run(fm,n,4.);A,Bv=np.meshgrid(np.linspace(-1,1,nu),np.linspace(0,1,nv));cr=B._hide(M.fastmesh('crestp',np.zeros((nu*nv,3)),M.gridf(nu,nv),fm,True,dict(u=np.where(Bv<.16,Bv/.16*.75,.75+(Bv-.16)*1.9).ravel(),v=A.ravel()*.55)));cr.hide_render=False;cr.hide_viewport=False;cr.location=(0,0,0);cr.shape_key_add(name='Basis');F_=list(range(1,min(n,f1+17)+1,2))
+    for j,i in enumerate(F_):
+        y=YF(i);dec=1-S01((i-f1-1)/13);H_=(.62+.05*math.sin(i*.9))*dec+.02;wd=.66+.9*(1-dec);prof=np.where(Bv<.16,(Bv/.16)**.55,1-.62*M.S(Bv,.16,.9));yy=y-.05+Bv*1.9+.10*fb(A*2.2+i*.3,Bv*3+j*.7,o=4,s=3)-.16*(1-A*A)*(1-Bv)*1.-.20*np.exp(-((Bv-.16)/.10)**2);xx=(c(np.maximum(yy,ym)) if i<=f1 else float(c(ym)))+A*wd;base=zf if i<=f1 else (zl-.10-.50*min(1,(i-f1)/5));zz=base+H_*prof*(.88+.34*fb(A*3+i*.45,Bv*4+i*.2,o=5,s=8))-.10*np.abs(A)**4*prof
+        k=cr.shape_key_add(name='w%d'%j);k.data.foreach_set('co',np.stack([xx,yy,zz],-1).astype(np.float32).ravel())
+        for f_,v_ in((i-2,0),(i,1),(i+2,0)):k.value=v_ if not(j==len(F_)-1 and f_>i) else 1;k.keyframe_insert('value',frame=f_)
+    cr.hide_render=False;cr.keyframe_insert('hide_render',frame=0);cr.hide_render=True;cr.keyframe_insert('hide_render',frame=F_[-1]+1)
+    dm=PL('dropw','#e4f6ff',.06,emit=.35)
+    for j,i in enumerate(range(2,f1+2,3)):y=YF(i);D.spray((float(c(y)),y+.05,-.16),n,.011,60,(0,-4.6,2.0),1.5,i,j+1,life=13,mat=dm)
+    D.spray((float(c(ym)),ym-.5,-.45),n,.007,200,(0,-.9,3.8),1.7,f1+1,77,life=22,mat=dm)
+    for j in range(4):D.spray((float(c(ym))+(j-1.5)*.3,ym-.75,-.50),n,.007,26,(0,-.6,1.5),1.,f1+8+j,j+90,life=12,every=7,mat=dm)
+    x,y=-.34,1.18;P=person('lb3');P.root.location=(x,y,h(x,y));P.root.rotation_euler.z=math.radians(14);bpy.context.view_layer.update();sp=kudal(P,.95)
+    def fn(p,i,m_,t):
+        a=1-S01((i-f1+6)/8);k=S01((i-f1-2)/9);l=abs(math.sin(i*.5))*k;g=V((-.24,-.24,.84));fist(p,'R',g,.8,(0,.03,1),(.6,-.8,0),(-1,.3,-.4));put(P,sp,i,g+V((0,0,-.49)),tq((0,.02,-1),(-.5,-1,0)));q=chest(p,.30,-.16,-.40);armup(p,'L',q.lerp(chest(p,.36,-.22,.38+.05*l),k),(.25,-.15,1),curl=.10) if k>.02 else p.hang('L',12);p.set('chest',Rz(10*a),Rx(-5*k+2*l));p.set('neck',Rz(20*a),Rx(10*(1-k)-2));p.set('head',Rz(22*a),Rx(8*(1-k)-3+2*l));p.face(.12*l,8*a,-6*(1-k),3+10*k*l+3*k,11*k)
+    act(P,1,n,fn,.4);expr(P,[(1,.5),(f1,.9),(f1+10,1.45),(n,1.45)]);a=head(P,n-4)
+    ps=[(0.,V((float(c(4.3)),4.3,-.30))),(.16,V((float(c(3.9)),3.9,-.30)))]
+    def cam(i):
+        k=(i-1)/(n-1);yc=min(4.3-.5*S01(k/.2),YF(i)-1.25) if i<=f1 else 0;yc=max(yc,ym-1.25)
+        if i<=f1:pos=V((float(c(yc)) if yc>ym else float(c(ym)),yc,-.26));e=S01((i-f1+12)/12);t=V((float(c(yc+3.4)),yc+3.4,-.22)).lerp(V((.15,1.2,.20)),e*.55)
+        else:
+            u=S01((i-f1)/(n-f1)*1.05);p0=V((float(c(ym)),ym-1.25,-.26));pos=p0.lerp(V((.42,-1.95,1.16)),u)+V((0,-.55,.0))*math.sin(math.pi*min(1,u));t=V((.15+.45*float(c(ym))*0+.20,1.9,.02)).lerp(a+V((.36,0,-.70)),S01((i-f1)/(n-f1)*1.5))
+        return pos,t,21+12*S01((i-f1-2)/(n-f1-2))
+    fly(n,cam)
+def s31n(n):
+    M.hot(az=212,elev=46,strength=5.6,rot=.45,cloud=.85);M.setland(seed=16,rough=.12);f0=M._L['f'];TX,TY,S_=7,11,1.5;XL=-S_*3-.0;Y0=-4.9
+    x0,x1=-5.45,5.45;ya,yb=Y0-.05,Y0+TY*S_+.05;M._L['f']=lambda x,y:np.where((np.abs(np.asarray(x,float))<x1)&(np.asarray(y,float)>ya)&(np.asarray(y,float)<yb),-1.0,f0(x,y));M.land((-9,9,-9,20),.15,M.earthm('earth',0.,.35,M.HOT));M._L['f']=f0;M.cover(clear=((0,2,7.6),(0,8,7.6),(0,-5,7.6)),seed=16,bush=40,tree=36,big=30,lv=0,grs=200,peb=0,x0=6.2,near=20,green=1);M.village([(-8.6,19,18),(7.6,20,-16),(.6,25,2),(-3.6,27,-6)],1)
+    em=D.crackm('crackh',('#7a3616','#c6642c','#ec9c54'),3.2);sl=PL('soilh','#7a3a1c',.95,bump=.6,scale=14);wm=M.pondm('padq');D.run(wm,n,1.2);lw=S_-.03;k=K();a=lw/2;k.add(([(-a,-a,0),(a,-a,0),(a,a,0),(-a,a,0)],[(0,1,2,3)]),em);k.add(([(-a,-a,0),(a,-a,0),(a,a,0),(-a,a,0),(-a,-a,-.12),(a,-a,-.12),(a,a,-.12),(-a,a,-.12)],[(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]),sl);k.add(([(-a+.05,-a+.05,-.085),(a-.05,-a+.05,-.085),(a-.05,a-.05,-.085),(-a+.05,a-.05,-.085)],[(3,2,1,0)]),wm)
+    for u in(-1,1):k.add(B.box(u*(a-.025),0,-.14,.05,lw,.06),sl);k.add(B.box(0,u*(a-.025),-.14,lw,.05,.06),sl)
+    tile=B._hide(k.build('tile'));stub=B._hide(maize(4,.40,True,9,'stubh'));rice=[B._hide(I.barley(.62,('#2f9a2c','#57b83a','#8fd650'),j+3,210,'rc%d'%j)) for j in range(2)];wht=B._hide(I.barley(.74,('#c9a22e','#e6c04a','#f2d873'),9,190,'wh9',True));r=random.Random(4);f1,f2=3,int(n*.66)
+    for i in range(TX):
+        for j in range(TY):
+            x,y=(i-(TX-1)/2)*S_,Y0+(j+.5)*S_;xs=x+(.16 if x>-.1 else -.16)
+            e=empty('t');e.location=(xs,y,.0);o=B.link(bpy.data.objects.new('tl',tile.data));o.parent=e
+            if r.random()<.75:q=B.link(bpy.data.objects.new('st',stub.data));q.parent=e;q.scale=(1.2,1.2,r.uniform(.7,1.1));q.rotation_euler.z=r.uniform(0,6)
+            q=B.link(bpy.data.objects.new('rc',(wht if i<2 else rice[(i+j)%2]).data));q.parent=e;q.location=(0,0,-.085);q.rotation_euler=(math.pi,0,r.randrange(4)*math.pi/2);q.scale=(1.34,1.34,r.uniform(.92,1.1))
+            d=(TY-1-j)/(TY-1);fs=f1+(f2-f1)*(d**.9)+abs(i-3)*.9+r.uniform(-.8,.8);T_=10
+            for g in range(1,n+1):u=S01((g-fs)/T_);key(e,g,loc=(xs,y,-.115*u*1.0+1.0*math.sin(math.pi*u)),rot=(-math.pi*u,0,0))
+            if j%2==0 or i==3:D.spray((xs,y,.15),n,.009,16,(0,-.4,2.6),1.5,int(fs+T_*.55),i*20+j,life=13,mat=PL('dropw','#e4f6ff',.06,emit=.35))
+    P=person('lb3');B.mesh('bundm',*B.box(0,-7.1,-1.1,12,4.3,1.115),M.earthm());P.root.location=(-.42,-5.55,.015);bpy.context.view_layer.update()
+    def fn(p,i,m_,t):
+        k=S01((i-n*.40)/12);l=math.sin(i*.2)
+        for S2,x in H.SD:palm(p,S2,chest(p,x*.26,-.16,-.40).lerp(chest(p,x*.46,-.20,.06+.02*l),k),(x*.9,-.55,.2),True,.12)
+        a=1-S01((i-n*.56)/9);p.set('neck',Rz(-34*a),Rx(2));p.set('head',Rz(-38*a),Rx(-1));p.set('chest',Rz(-16*a),Rx(-3*k));p.face(0,-12*a,0,4*k,10)
+    act(P,1,n,fn,.5);expr(P,[(1,.8),(n,1.45)])
+    def cam(i):k=(i-1)/(n-1);u=S01(k*.9+.05)*1.0;v=S01((k-.42)/.58);return V((.55-.15*v,2.4-10.2*(k*.55+.45*u),3.3-1.72*v)),V((.05-.62*v,9.0-14.2*(k*.45+.55*u),.35+.72*v)),25+5*v
+    fly(n,cam)
 if __name__=='__main__':
     a=B.args();mode=a[0]
     for s in a[1:]:
@@ -499,6 +681,7 @@ if __name__=='__main__':
         t=time.time();B.reset(3);M._L.clear();n=N(s)
         try:
             globals()[s](n);D.air();B.setup((8 if mode=='draft' else 20) if mode!='film' else 12,blur=mode=='film')
+            if s.endswith('n'):bpy.context.scene.view_settings.exposure={'s12n':-.06,'s08n':.02,'s28n':.04}.get(s,.12)      # the blue and orange shots are brighter: keeps them under the brightness and neon limits after the grade
             if mode!='film':
                 for i,k in ([(x,int(x)) for x in fx.split(',')] if fx else [(0,max(1,int(n*.12))),(1,int(n*.92))]):t1=time.time();B.still(f'l-{s}-{i}' if not fx else f'lm-{s}-{i}',k,30 if mode=='draft' else 45);print('FRAME',s,k,'of',n,round(time.time()-t1,1),'s',flush=True)
             else:B.film(DIR+'/'+s,1,n)
