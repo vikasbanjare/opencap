@@ -17,10 +17,6 @@
 "s04": {
 "m": "dutch"
 },
-"s05": {
-"m": "orbit_r",
-"amt": 0.5
-},
 "s07": {
 "m": "crane_down"
 },
@@ -44,7 +40,8 @@
 "m": "orbit_l"
 },
 "s16": {
-"m": "push_in"
+"m": "push_in",
+"amt": 0.5
 },
 "s17": {
 "m": "truck_r"
@@ -71,15 +68,12 @@
 "s25": {
 "m": "hero_low"
 },
-"s26": {
-"m": "behind_follow"
-},
 "s27": {
 "m": "worm_rise"
 },
 "s28": {
 "m": "orbit_r",
-"amt": 0.6
+"amt": 0.25
 },
 "s30": {
 "m": "dutch"
@@ -88,11 +82,11 @@
 "m": "truck_l"
 },
 "s33": {
-"m": "over_shoulder"
+"m": "orbit_l",
+"amt": 0.6
 },
 "s34": {
-"m": "crane_up",
-"amt": 0.7
+"m": "tilt_up"
 },
 "s35": {
 "m": "truck_r"
@@ -108,13 +102,13 @@
 "amt": 0.6
 },
 "s40": {
-"m": "pull_reveal"
+"m": "crane_down",
+"amt": 0.7
 },
 "s41": {
 "m": "pedestal"
 },
 "s42": {
-"m": "spiral_up",
-"amt": 0.7
+"m": "pull_reveal"
 }
 }
