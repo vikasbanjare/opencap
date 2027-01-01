@@ -550,7 +550,7 @@ def clouds(pts,name='cloud'):
     return s.m
 def s05n(n):
     """from the clouds, past the train, down to the river, and the arch stands over us"""
-    R,b=valleyx(n,(0,0),0,0,'done',light=dict(az=208,elev=44),z=0.);t=C.train(R,10);key(t,1,loc=(28,0,DECK));key(t,n+1,loc=(150,0,DECK));D.linear(t);r=random.Random(4);cm=clouds([(r.uniform(-95,110),r.uniform(-85,55),r.uniform(425,478),r.uniform(16,34)) for i in range(20)]+[(r.uniform(-260,260),r.uniform(60,260),r.uniform(400,450),r.uniform(25,45)) for i in range(8)]);keyval(cm,'fade',[(1,1.),(8,1.),(17,0.),(n+1,0.)])
+    R,b=valleyx(n,(0,0),0,0,'done',light=dict(az=208,elev=44),z=0.);t=C.train(R,10);key(t,1,loc=(28,0,DECK));key(t,n+1,loc=(150,0,DECK));D.linear(t);r=random.Random(4);cm=clouds([(r.uniform(-95,110),r.uniform(-85,55),r.uniform(425,478),r.uniform(20,36)) for i in range(9)]+[(r.uniform(-260,260),r.uniform(60,260),r.uniform(400,450),r.uniform(25,45)) for i in range(8)]);keyval(cm,'fade',[(1,1.),(8,1.),(17,0.),(n+1,0.)])
     fly(n,[(1,(34,-92,508),(22,8,372),22),(8,(30,-66,448),(24,2,362),22),(15,(25,-30,381),(36,0,360),21),(21,(20,-27,318),(20,2,343),20),(28,(12,-52,205),(6,0,318),18),(37,(6,-160,66),(1,0,268),17),(44,(4,-250,20),(0,0,242),17),(n,(3,-278,11),(0,0,238),17)],.3)
 def s09n(n):
     """the tower shoots out of the river bed and stops short of the rails"""
@@ -565,7 +565,7 @@ def s21n(n):
     import bmesh
     bm=bmesh.new();bm.from_mesh(w.data);bmesh.ops.delete(bm,geom=[v for v in bm.verts if math.hypot(v.co.x-hx,v.co.z-hz)<.115],context='VERTS');bm.to_mesh(w.data);bm.free();L_=10.5
     # the hole: a long tube through layers; the open cracks are wide dark slots that press shut
-    nu,na=1300,128;u=np.linspace(0,1,nu)**1.15*L_;a=np.arange(na)*TAU/na;A,U_=np.meshgrid(a,u);R0=.125+.235*C.S(U_,.05,1.1);cr=[2.6,5.0,7.4];g=np.zeros_like(U_)
+    nu,na=1300,128;u=np.linspace(0,1,nu)**1.15*L_;a=np.arange(na)*TAU/na;A,U_=np.meshgrid(a,u);R0=.125+.235*C.S(U_,.05,1.1);cr=[6.4];g=np.zeros_like(U_)
     for j,c in enumerate(cr):uu=U_-c-(.30+.1*(j%3))*np.cos(A-j*1.9)-.07*C.fb(np.cos(A)*1.5+j,np.sin(A)*1.5,o=4,s=j);g=np.maximum(g,1-C.S(np.abs(uu),.07,.16+.05*(j%2)))
     ro=.030*C.fb(np.cos(A)*1.6,np.sin(A)*1.6,U_*1.6,o=5,s=3)+.010*np.sin(U_*34+A*2)
     def tube_(k):rr=R0*(1+ro*2.2)+g*k*.45;return np.stack([hx+np.cos(A)*rr,ym-.03+U_,hz+np.sin(A)*rr],-1).reshape(-1,3).astype(np.float32)
