@@ -47,7 +47,7 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 | Howrah, ice stupas, Pamban | posted 29 to 31 December, both |
 | Dholavira | scheduled 1 January, 6 pm, both |
 | Thanjavur, Ramappa, Imambara, Nain Singh | scheduled 2 to 5 January, 6 pm, both |
-| Laungi Bhuiyan, Chenab Bridge | finished with the new camera work, all checks pass. "Schedule" clicked on Instagram for 6 and 7 January, 6 pm (still to confirm in the list). YouTube: the upload was cut off on 1 January about 7:15 pm when the Mac disconnected. Look at `done/` and the upload log first, then finish `upload.command`, `ytset.py`, `ytthumb.py` |
+| Laungi Bhuiyan, Chenab Bridge | new camera work; scheduled 6 and 7 January, 6 pm, both |
 | Chand Baori | on hold: needs better sources |
 
 Thumbnails: all 42 shadow films done on YouTube, and all scheduled Reels on Instagram. Reels already posted keep their old covers.
