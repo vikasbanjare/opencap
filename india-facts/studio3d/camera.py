@@ -19,8 +19,8 @@ MOVES={
  'birds_eye':[P(az=-20,el=84,d=1.75,roll=-16),P(az=14,el=80,d=1.32,roll=20)],   # straight down, slow turn
  'worm_rise':[P(az=-24,el=-24,d=.78,tz=.06),P(az=14,el=-6,d=.92,tz=.02)], # from the ground, looking up
  'hero_low':[P(az=26,el=-17,d=1.02,lens=.82),P(az=-10,el=-13,d=.74,lens=.82)],  # low wide lens, walking in
- 'truck_l':[P(az=12,el=3,d=1.0,tr=.34),P(az=-8,el=4,d=1.0,tr=-.30)],      # slides to the left past the foreground
- 'truck_r':[P(az=-12,el=5,d=1.0,tr=-.34),P(az=8,el=3,d=1.0,tr=.30)],      # slides to the right
+ 'truck_l':[P(az=18,el=3,d=1.0,tr=.13),P(az=-18,el=4,d=.96,tr=-.12)],      # slides to the left past the foreground
+ 'truck_r':[P(az=-18,el=5,d=1.0,tr=-.13),P(az=14,el=3,d=.96,tr=.12)],      # slides to the right
  'pedestal':[P(az=-15,el=-10,d=.86,tz=-.26),P(az=-3,el=7,d=.90,tz=.05)],  # from the feet up to the face
  'dutch':[P(az=-26,el=-7,d=.98,roll=-15),P(az=18,el=3,d=.86,roll=9)],     # tilted frame that turns
  'vertigo':[P(az=0,el=2,d=1.9,lens=1.82),P(az=4,el=3,d=.72,lens=.74)],    # dolly zoom: he stays, the world stretches

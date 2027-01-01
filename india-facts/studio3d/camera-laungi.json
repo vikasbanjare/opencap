@@ -10,7 +10,8 @@
 "amt": 0.7
 },
 "s05": {
-"m": "truck_r"
+"m": "truck_r",
+"amt": 0.8
 },
 "s06": {
 "m": "hero_low"
@@ -29,7 +30,8 @@
 "m": "high_drift"
 },
 "s13": {
-"m": "behind_follow"
+"m": "hero_low",
+"flip": 1
 },
 "s14": {
 "m": "birds_eye"
@@ -103,5 +105,24 @@
 "s35",
 "s37"
 ]
+},
+"s15": {
+"m": "truck_r",
+"amt": 0.5
+},
+"s16": {
+"m": "truck_l",
+"amt": 0.5
+},
+"s23": {
+"m": "spiral_down",
+"amt": 0.45
+},
+"s29": {
+"m": "crane_up",
+"amt": 0.5
+},
+"s35": {
+"m": "high_drift"
 }
 }
