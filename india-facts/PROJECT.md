@@ -40,6 +40,11 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 - Instagram: `reels.py` schedules through Meta Business Suite in a separate browser on the Mac. `igswap.py` changes the cover of a scheduled Reel (the old copy goes to Drafts and may show "Failed to publish"; that is normal).
 - That browser runs **without a window**, so it never appears in front of the owner's work. If it is not running: `open -gj -na "/Applications/Google Chrome.app" --args --headless=new --user-data-dir=<uploader folder>/chrome-profile --remote-debugging-port=9333 --remote-debugging-address=127.0.0.1 --no-first-run --no-default-browser-check --lang=en-US --window-size=1200,842 --force-device-scale-factor=2`. Never open a visible window without asking first. YouTube Studio does not work in it; uploads use `upload.command`, which needs no browser.
 
+## Backup and cleaning (asked for by the owner; after every scheduled film)
+1. Scheduled on both platforms and confirmed. 2. `drive_up.py videos/<film>.mp4` puts it in the private Drive folder; add its id to `drive-ids.txt`. 3. `verify_one.py <film>.mp4` downloads the copy and compares fingerprints: only MATCH counts. 4. Then delete the local video, its `render/out/kf-*` pictures and its `render/build/india-facts/out/` folder.
+Only this project's files. The external SSD holds nothing of this project (checked 1 January 2027): never clean there. `drive_get.py` brings a film back.
+On 1 January 2027 all 54 films were in the backup; 19 GB were cleared.
+
 ## Now (1 January 2027)
 | Film | State |
 |---|---|
