@@ -1,0 +1,222 @@
+{
+ "state": "अरुणाचल",
+ "title": "बिना लोहे का झूलता पुल: पहली रस्सी नदी पार कैसे गई? | Cane Bridge, Arunachal Pradesh",
+ "lines": [
+  "अरुणाचल में, लोगों ने गरजती नदी के ऊपर पुल बुन दिया।",
+  "न लोहा, न कील। नदी के बीच कोई खंभा भी नहीं।",
+  "तो पहली रस्सी उस पार गई कैसे? और पुल टिका कैसे?",
+  "सियांग की धार इतनी तेज़, कि बेड़ा भी बह जाए।",
+  "इसलिए आदि जनजाति के लोगों ने, काम जंगल से शुरू किया।",
+  "बेंत काटा। कई बेंत, रेल के दो डिब्बों जितने लंबे।",
+  "पर पुल उससे कहीं लंबा था। तो चीरे हुए बेंत, गाँठों से जोड़े।",
+  "किनारे पर ही, पूरे पुल जितनी रस्सी तैयार।",
+  "फिर रस्सी बेड़े पर चढ़ी, और बेड़ा धार में उतर गया।",
+  "उस पार, उसे पेड़ों और चट्टानों से कस दिया।",
+  "फिर दूसरी। फिर तीसरी। दोनों किनारों से।",
+  "अब नदी पर रस्सियाँ थीं। पर पुल नहीं।",
+  "तो बेंत के छल्ले बाँधे। और रस्सियाँ, एक लंबी नली बन गईं।",
+  "नीचे पैरों की पट्टी। ऊपर पकड़ने को, दो मोटी रस्सियाँ।",
+  "लंबाई, क़रीब दो फ़ुटबॉल मैदान।",
+  "दोनों किनारों के गाँव जुटे। बोले, बस तीन हफ़्ते लगे।",
+  "ब्रिटिश अफ़सर को यक़ीन ही नहीं हुआ।",
+  "लेकिन बेंत बूढ़ा होता है। छल्ले ढीले पड़ते हैं, नली सिकुड़ने लगती है।",
+  "इसलिए हर साल, ऐसे पुल का थोड़ा हिस्सा बदला जाता।",
+  "तीन-चार साल में, पूरा पुल नया। रास्ता वही, रेशे सारे नए।",
+  "आज कई जगह लोहे के पुल हैं।",
+  "पुल हो या दोस्ती, टिकती वही है, जिसे जोड़ने लोग लौटते रहें।"
+ ],
+ "story": {
+  "question": "बिना लोहे और बिना खंभे का बेंत का पुल बना कैसे, और टिका कैसे?",
+  "answer_line": 18,
+  "beats": [
+   [
+    "but",
+    "नदी रस्सी ले जाने वाले बेड़े को भी बहा सकती थी"
+   ],
+   [
+    "therefore",
+    "काम जंगल और किनारे पर शुरू हुआ"
+   ],
+   [
+    "but",
+    "पुल एक बेंत से कहीं लंबा था"
+   ],
+   [
+    "therefore",
+    "बेंत जोड़कर पूरी रस्सी किनारे पर बनी, फिर बेड़े पर गई"
+   ],
+   [
+    "but",
+    "रस्सियाँ पहुँचीं, पर वो पुल नहीं थीं"
+   ],
+   [
+    "therefore",
+    "छल्लों ने उन्हें नली बना दिया"
+   ],
+   [
+    "but",
+    "बेंत बूढ़ा होता है और नली सिकुड़ती है"
+   ],
+   [
+    "therefore",
+    "हर साल थोड़ा हिस्सा बदला, और पुल नया होता रहा"
+   ]
+  ],
+  "retell": "अरुणाचल में बेंत का पुल हर साल थोड़ा बदलता था, इसलिए वो हमेशा नया रहता था",
+  "send_to": "उस पुराने दोस्त को, जिससे दूरी के बाद भी कोई एक हर बार बात फिर शुरू करता है",
+  "feeling": "awe",
+  "shape": "one rope's journey: forest, raft, tree, tube, and then the people who keep coming back to it",
+  "test": "no numbered steps and no hero by name: the camera follows one rope, and a practical fact becomes a line about friendship"
+ },
+ "pictures": [
+  {
+   "line": 0,
+   "picture": "Roaring green-white gorge. The camera is already inside a golden cane tube, flying forward; the last rings tie themselves on ahead of it, then it bursts out of the side and the whole bridge hangs in one frame. Whole bridge readable by second 2.",
+   "camera": "push_through: glide down the tube through 5 rings, then ease out sideways to an extreme_wide. One continuous move, no cut",
+   "signature": true
+  },
+  {
+   "line": 1,
+   "picture": "From the water straight up: the thin golden line crosses the whole sky, no pillar. A single leaf falls from it and takes a long time to reach the water.",
+   "camera": "worm_rise from river level under mid-span; keep the full span in frame",
+   "signature": true
+  },
+  {
+   "line": 2,
+   "picture": "The bridge unties itself ring by ring, backwards, until only one line is left; then that goes too. Two banks, empty air. Question hangs.",
+   "camera": "truck_l along the gorge, slow, eye level with the vanished footway",
+   "signature": false
+  },
+  {
+   "line": 3,
+   "picture": "An empty test raft leaves the bank. The current takes it sideways and it slides off round the bend. Nobody is on it.",
+   "camera": "birds_eye straight down, slow turn with the current",
+   "signature": true
+  },
+  {
+   "line": 4,
+   "picture": "Two or three Adi men turn their backs to the river and walk up into tall wet forest. Behind them the river gets smaller and the green closes in.",
+   "camera": "behind_follow, soft, at shoulder height",
+   "signature": false
+  },
+  {
+   "line": 5,
+   "picture": "A dao cuts a climbing cane at the base; men pull and it keeps coming down out of the canopy, loop after loop, far longer than anyone expects. Ghost outline of two rail coaches lies beside it for one second, with the label 'क़रीब'.",
+   "camera": "tilt_up from the cut hand to the canopy, following the cane as it slides down",
+   "signature": false
+  },
+  {
+   "line": 6,
+   "picture": "Close on hands: a cane is split lengthwise, two split ends overlap, a knot is tied and thin cane is wound round it until the joint is hard.",
+   "camera": "extreme_close arc round the knot, ending sharp on the finished joint",
+   "signature": false
+  },
+  {
+   "line": 7,
+   "picture": "The joined line grows along the stones of the bank, more people picking it up as it passes, until the far end is out of sight.",
+   "camera": "truck_r along the line at hand height, then a small rise",
+   "signature": false
+  },
+  {
+   "line": 8,
+   "picture": "Men with poles push a bamboo raft off well above the crossing place, the coil on deck. The line pays out behind it, curving downstream, while the raft slides across and touches the far side.",
+   "camera": "fly along the first line: camera starts at the coil on the bank and glides over the water above the paying-out rope to the raft",
+   "signature": true
+  },
+  {
+   "line": 9,
+   "picture": "On the far bank the rope goes round a living tree, then a rock, many strands side by side. Hands lean back; the wet rope lifts out of the river and drips in the sun as it goes tight.",
+   "camera": "orbit_r round the anchor tree, ending on the rope rising from the water",
+   "signature": true
+  },
+  {
+   "line": 10,
+   "picture": "A second raft, a third. Each leaves one more golden line in the air. Both banks are busy.",
+   "camera": "crane_up from the rafts to a high view with both banks",
+   "signature": false
+  },
+  {
+   "line": 11,
+   "picture": "A man stands on the bank before a loose harp of ropes swinging in the wind. He puts a foot out, and takes it back. No one speaks.",
+   "camera": "profile, almost still, slow drift in; near silence here",
+   "signature": false
+  },
+  {
+   "line": 12,
+   "picture": "A twisted hoop closes round the ropes: pull, knot. Then another, further out. Ring by ring the loose ropes draw into a tube from bank to bank.",
+   "camera": "push_through: glide backwards down the middle, each new ring closing just in front of the lens",
+   "signature": true
+  },
+  {
+   "line": 13,
+   "picture": "Strips are woven under bare feet into a narrow path; then the lens rises to two hands on the two thick upper ropes.",
+   "camera": "pedestal from the feet up to the hands and face",
+   "signature": false
+  },
+  {
+   "line": 14,
+   "picture": "The finished bridge whole. Two flat football pitches slide in end to end under it as thin white outlines, label 'क़रीब', then fade.",
+   "camera": "birds_eye, slow descent",
+   "signature": false
+  },
+  {
+   "line": 15,
+   "picture": "People come down the paths on both sides and meet on the bridge, one walking from each end. An older man lifts three fingers, smiling.",
+   "camera": "crane_down from the two paths to the meeting at the middle",
+   "signature": false
+  },
+  {
+   "line": 16,
+   "picture": "A British officer in 1912 field dress, notebook in hand, looks along the tube, back to the old man, and along the tube again. His pencil does not write. Warm and funny, never cruel to either.",
+   "camera": "over the old man's shoulder, easing to the officer's face (arc_close, small)",
+   "signature": false
+  },
+  {
+   "line": 17,
+   "picture": "The gold turns grey-brown. One hoop sags, the sides lean in on a walker, who waits and breathes. Nobody falls.",
+   "camera": "dutch, a small tilt that grows with the sag, inside the tube",
+   "signature": true
+  },
+  {
+   "line": 18,
+   "picture": "Hands cut out one old grey piece and tie in one bright new one. The camera moves on; another pair of hands, another piece.",
+   "camera": "truck_l beside the bridge, same speed throughout",
+   "signature": false
+  },
+  {
+   "line": 19,
+   "picture": "Light travels along the valley four times while bright gold spreads through the grey, patch by patch, until all is new. The same walker crosses on the same path. Soft change, no flicker.",
+   "camera": "orbit_l, one slow half circle round mid-span",
+   "signature": true
+  },
+  {
+   "line": 20,
+   "picture": "The view widens: a steel footbridge further along the same river, people crossing on it too.",
+   "camera": "pan_reveal from cane to steel",
+   "signature": false
+  },
+  {
+   "line": 21,
+   "picture": "Two old friends at the middle hoop. One holds a loose end, the other ties it. Hands full of gold cane; then the whole bridge, small in the evening gorge.",
+   "camera": "start close on the knot, then pull_reveal and crane up through the top of the tube; the frame ends where line 0 began",
+   "signature": true
+  }
+ ],
+ "look": {
+  "cool": "deep jade river and blue-green wet forest",
+  "warm": "fresh golden cane",
+  "accent": "madder red of Adi cloth, on people only",
+  "clothing": "Minyong and Padam detail from Roy and Dunbar: brimless cane hats, woven cloth usually red with blue lines (Minyong), long blue coat (Padam, Minyong, Pasi). Ordinary working dress, sturdy and skilled people; no war dress, no tusks, no painted or tattooed faces.",
+  "never_show": "falls, accidents, weapons, soldiers, steel tools other than the dao, saws"
+ },
+ "voice_notes": "आदि is the people's name (AA-di), not the word 'etc.'. सियांग = si-yaang. बेंत = bent with a nasal. Pause before line 11 and hold the silence after it. Line 16 with a smile.",
+ "sources": [
+  "https://archive.org/details/memoirsofasiat5191317asia (G. D-S. Dunbar, Abors and Galongs, Memoirs of the Asiatic Society of Bengal vol. 5, pp. 21-22)",
+  "https://archive.org/details/sim_geographical-journal_1912-08_40_2 (Native Suspension Bridge over the Dihong, from J. O'Neill, Geographical Journal, August 1912, pp. 213-215)",
+  "https://archive.org/details/dli.pahar.3157 (Sachin Roy, Aspects of Padam-Minyong Culture, North-East Frontier Agency, 1960, pp. 20-24)",
+  "https://archive.org/details/dli.pahar.2499 (G. D-S. Dunbar, Frontiers, 1932, pp. 135-138)",
+  "https://archive.org/details/dli.pahar.1960 (A. Bentinck, The Abor Expedition: Geographical Results, Geographical Journal, February 1913)",
+  "https://archive.org/details/dli.pahar.3145 (Wilcox 1825 and Dalton 1855 at Membu, reprinted in V. Elwin, India's North-East Frontier in the Nineteenth Century, 1959)"
+ ],
+ "check": "Lines 6 to 16 follow ONE bridge, near Komsing on the Siang, built about 1908-09 and measured in 1912; it no longer exists. Lines 17 to 19 are about Adi cane bridges in general, never said of Komsing. Renewal: Dalton (1855) and Roy (1960) say parts are changed every year and all of it is new in three or four years; Dunbar (1932) says practically remade every ten years. 'Three weeks' is what villagers told Dunbar, and he did not believe it; O'Neill was told about a month. Line 20 rests on search extracts only. 'Abor' in the old sources is an outsiders' name: never on screen or in captions. Length 717 ft = 218 m = about two pitches of 105 m. 50 yards = 46 m = about two coaches of 23 m. engine/script.py still limits films to 125 words, so its length line fails for every film of this format."
+}
