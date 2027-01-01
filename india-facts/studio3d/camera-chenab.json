@@ -1,0 +1,8 @@
+{"_sky":{"top":"#0c55b8","mid":"#4aa0ea","low":"#ffe2b4","not":["s11","s39"]},
+"s02":{"m":"crane_up"},"s03":{"m":"worm_rise"},"s04":{"m":"dutch"},"s05":{"m":"orbit_r","amt":0.5},"s07":{"m":"crane_down"},
+"s10":{"m":"truck_l"},"s11":{"m":"birds_eye","amt":0.8},"s12":{"m":"truck_r"},"s13":{"m":"hero_low"},"s14":{"m":"push_in"},
+"s15":{"m":"orbit_l"},"s16":{"m":"over_shoulder"},"s17":{"m":"truck_r"},"s18":{"m":"worm_rise"},"s19":{"m":"high_drift"},
+"s20":{"m":"birds_eye"},"s22":{"m":"tilt_up"},"s23":{"m":"crane_down","amt":0.6},"s24":{"m":"pedestal"},"s25":{"m":"hero_low"},
+"s26":{"m":"behind_follow"},"s27":{"m":"worm_rise"},"s28":{"m":"orbit_r","amt":0.6},"s30":{"m":"dutch"},"s31":{"m":"truck_l"},
+"s33":{"m":"over_shoulder"},"s34":{"m":"crane_up","amt":0.7},"s35":{"m":"truck_r"},"s37":{"m":"hero_low"},"s38":{"m":"push_in"},
+"s39":{"m":"orbit_l","amt":0.6},"s40":{"m":"pull_reveal"},"s41":{"m":"pedestal"},"s42":{"m":"spiral_up","amt":0.7}}
