@@ -137,6 +137,8 @@ class Bridge:
             r=np.broadcast_to(rope,X.shape);q=b.ph[r]+X*.03;ks['wa']=b.world(X,Y+sp*np.cos(q)*.55,N_+sp*.22*np.sin(q*1.7));ks['wb']=b.world(X,Y+sp*np.sin(q)*.55,N_+sp*.22*np.cos(q*1.7))
         if 'thin' in b.keys:ks['thin']=b.world(X,Y/b.big,N_/b.big)          # true size; 0 = the larger far version
         if 'swing' in b.keys:ks['swing']=b.world(X,Y+sp,N_+0)
+        if 'sag' in b.keys:          # the near side (-y) loses its hoop: it bulges out and hangs
+            e=np.exp(-((X-b.par['sqx'])/b.par['sqw'])**2);h_=np.clip(N_/(2*BH),0,1);q=e*np.sin(h_*math.pi)*S(-Y,0,.45);t_=e*h_**2;ks['sag']=b.world(X,Y-.30*q+.10*t_,N_-.46*q-.34*t_)
         if 'squeeze' in b.keys:
             e=np.exp(-((X-b.par['sqx'])/b.par['sqw'])**2);bay=b.R.uniform(-1,1,len(HX));ix=np.argmin(np.abs(X[:,None]-np.array(HX)[None]),1) if len(X)<2e5 else np.searchsorted(np.array(HX)[:-1]+np.diff(HX)/2,X);h_=np.clip(N_/(2*BH),0,1.1);j=np.sin(ix*2.4)*.5+.5
             sgn=np.sin(ix*1.7+.6);ks['squeeze']=b.world(X+e*h_**1.4*(.20+.55*j)*np.sign(sgn),Y*(1-e*(.60+.20*j)*np.sin(np.clip(h_,0,1)*math.pi)**.6)+e*h_*.26*sgn,N_-e*h_**2*(.16+.34*j))
@@ -285,13 +287,13 @@ def landm():
     fl=s.ramp(g*.5+e*.5,(.36,'#22301e'),(.50,'#3c5a2c'),(.64,'#63943f'));cd=s.node('ShaderNodeCameraData');dist=N(s.nt,cd.outputs['View Distance']);gr=s.mix(dist.ss(70.,30.),gr,fl)
     st=s.noise(s.vec(x*.12,y*.12,z*.9),1.,7,.62);rk=s.ramp(st*.5+g*.5,(.34,'#2b3438'),(.5,'#5b6a6c'),(.66,'#93a09a'));c=s.mix((nz+(f-.5)*.35).ss(.60,.48),gr,rk)
     vs=s.node('ShaderNodeTexVoronoi',feature='F1');s.nt.links.new(p,vs.inputs['Vector']);vs.inputs['Scale'].default_value=5.5;sd=N(s.nt,vs.outputs['Distance']);sc=s.node('ShaderNodeSeparateColor');s.nt.links.new(vs.outputs['Color'],sc.inputs[0]);tn=N(s.nt,sc.outputs[0]);sh=s.ramp(tn*.7+e*.3,(.2,'#7f8a8c'),(.5,'#b4bab2'),(.85,'#e4e2d4'));sh=s.mix(sd.ss(.45,.75)*.7,sh,'#4c5252');bk=(z+(f-.5)*2.).ss(3.4,2.2);c=s.mix(bk,c,sh);c=s.mix((z+(g-.5)*.3).ss(.45,.12)*.6,c,'#26383a');s.set(Base_Color=c,Roughness=.82,Specular_IOR_Level=.3);s.bump(f*.3+g*.5+e*.3-sd*.35*1.,.9,.10);return s.done()
-ROCKS=[];RAPID=[0.]         # RAPID: extra white water, 0 to 1
+ROCKS=[];CALM=[0.];RAPID=[0.]         # RAPID: extra white water, 0 to 1
 def riverm(speed=7.):
     """jade water: foam streaks and folds run down the river (attribute s = metres along, v = across -1..1, fo = broken water), ripples near the lens"""
     if 'cbriver' in B._M:return B._M['cbriver']
     s=Sh('cbriver');y=s.attr('s');v=s.attr('v');fo=s.attr('fo');t=s.val('t',0.);p=s.pos();x,_,z=s.xyz(p);a=y+t
     big=s.noise(s.vec(v*3.2,a*.020,t*.010),1.7,6,.60,.8);st=s.noise(s.vec(x*.34,a*.085,t*.05),1.6,8,.66,1.2);fi=s.noise(s.vec(x*1.5,a*.55,t*.16),1.5,6,.66,.8);mi=s.noise(s.vec(x*6.,a*3.2,t*.5),1.4,4,.6)
-    dp=v.abs();c=s.ramp(big*.60+st*.40,(.34,'#04453f'),(.50,'#0b7564'),(.66,'#35a98a'));c=s.mix(dp.ss(.70,1.)*.55,c,'#62b79b');w=(st*.56+fi*.38+mi*.06+fo*.26).ss(.60,.74);w2=(big*.4+st*.3+fi*.3+fo*.16).ss(.57,.70)*.35;k=(w+w2).min(1.);c=s.mix(k,c,'#eefaf3');s.set(Base_Color=c,Roughness=k*.4+.24,Specular_IOR_Level=.5,Emission_Color=c,Emission_Strength=.06);s.bump(st*1.1+fi*.55+mi*.10+k*.35,.85,.32);return s.done()
+    dp=v.abs();c=s.ramp(big*.60+st*.40,(.34,'#04453f'),(.50,'#0b7564'),(.66,'#35a98a'));c=s.mix(dp.ss(.70,1.)*.55,c,'#62b79b');q_=1-.6*CALM[0];w=(st*(.56+.44*(1-q_))+fi*.38*q_+mi*.06*q_+fo*.26).ss(.60,.74);w2=(big*.4+st*.3+fi*.3+fo*.16).ss(.57,.70)*.35;k=(w+w2).min(1.)*(1-.70*CALM[0]);c=s.mix(k,c,'#eefaf3');s.set(Base_Color=c,Roughness=k*.4+.24,Specular_IOR_Level=.5,Emission_Color=c,Emission_Strength=.06);s.bump(st*1.1+fi*.55*q_+mi*.10*q_+k*.35,.85,.32);return s.done()
 def river(n,speed=7.,y0=-760,y1=1900,near=None,amp=1.):
     """near=(y0,y1): finer, heaving mesh there"""
     m=riverm();lv=[(y0,y1,6.,24)]
@@ -457,9 +459,9 @@ def birds(n,c=(0,120,60),k=5,seed=2,v=(4.,1.,.2),s=.55):
             key(R_,f,loc=p+V(v)*(f/24))
             for sg,o in zip((1,-1),w):key(o,f,rot=(0,-sg*(.15+.55*math.sin(f*.55+ph)),0))
 # =====================================================================  the whole place
-def gorge(n,near=None,fine=.25,trees=8000,rnear=None,speed=7.,light=clear,lk={},rocks=RIVROCK,sink=None,pads=(),ramp=None,rapid=0.,bould=70,bbox=(-66,66,-60,170),bclear=(),excl=None,clear_=(),mists=MISTS,ma=.5,box=(-430,430,-420,1500),amp=1.,wide=1.,up=1.3,sz=(8,17)):
+def gorge(n,near=None,fine=.25,trees=8000,rnear=None,speed=7.,light=clear,lk={},rocks=RIVROCK,sink=None,pads=(),ramp=None,rapid=0.,calm=0.,bould=70,bbox=(-66,66,-60,170),bclear=(),excl=None,clear_=(),mists=MISTS,ma=.5,box=(-430,430,-420,1500),amp=1.,wide=1.,up=1.3,sz=(8,17)):
     """builds valley, river, far forest and light. near: box of fine ground"""
-    SINK[0]=sink;PADS[:]=list(pads);RAMP[0]=ramp;RAPID[0]=rapid;setrocks(rocks);sn=light(**lk);land(near,fine,wide);river(n,speed,near=rnear,amp=amp)
+    SINK[0]=sink;PADS[:]=list(pads);RAMP[0]=ramp;RAPID[0]=rapid;CALM[0]=calm;setrocks(rocks);sn=light(**lk);land(near,fine,wide);river(n,speed,near=rnear,amp=amp)
     if trees:farforest(int(trees*DENS[0]),box,clear=clear_,excl=excl,up=up,size=sz)
     if bould:boulders(bould,bbox,clear=bclear)
     if mists:mist(n,mists,ma)
@@ -499,7 +501,7 @@ def cane(pts,r=.017,name='cane',mat=None,sides=10,green_=False):
     for a,c in zip(p,p[1:]):
         m=max(1,int((c-a).length/.05))
         for j in range(m):q=a.lerp(c,j/m);l+=(c-a).length/m;e=(l%.32);P.append(q);R.append(r*(1+.28*math.exp(-((e-.16)/.022)**2)))
-    return sweep(name,P,R,mat or canem('c_'+name),sides)
+    P.append(p[-1]);R.append(r);return sweep(name,P,R,mat or canem('c_'+name),sides)
 def moverope(name,fn,n,r=.0165,k=24,mat=None,sides=7,f0=1,step=1):
     """a rope whose centre line changes: fn(i) -> k points. Shape keys would drift, so the mesh is keyed by hooks: one object per frame pair is too heavy; here each ring is a bone-free empty -> bezier curve"""
     c=bpy.data.curves.new(name,'CURVE');c.dimensions='3D';c.bevel_depth=r;c.bevel_resolution=3;c.resolution_u=2;s=c.splines.new('POLY');s.points.add(k-1);o=B.link(bpy.data.objects.new(name,c));c.materials.append(mat or ropem())
@@ -514,7 +516,7 @@ def ropem():
 def rod(a,b_,n,r=.011,mat=None):
     o=D.rod(a,b_,n,r,mat or ropem());o.data.set_sharp_from_angle(angle=.8);return o
 def notebook(P):
-    k=K();k.add(B.box(0,0,0,.115,.17,.012),PL('nbc','#5a2a1e',.7));k.add(B.box(0,0,.012,.105,.16,.006),PL('nbp','#f0e6cc',.8));o=k.build('nb');give(P,o);o.scale=(P.h,)*3;q=B.mesh('pencil',*B.tube((0,0,-.05),(0,0,.09),.0042,n=7),PL('penm','#d9a03a',.5));give(P,q);q.scale=(P.h,)*3;return o,q
+    k=K();k.add(B.box(0,0,0,.115,.17,.012),PL('nbc','#5a2a1e',.7));k.add(B.box(0,0,.012,.105,.16,.006),PL('nbp','#f0e6cc',.8));o=k.build('nb');give(P,o);o.scale=(P.h,)*3;q=B.mesh('pencil',*B.tube((0,0,-.05),(0,0,.10),.0062,n=7),PL('penm','#a8321f',.5));give(P,q);q.scale=(P.h,)*3;return o,q
 def ghostline(name,c='#8ff0ff',e=1.5,a=.9):
     if name in B._M:return B._M[name]
     s=Sh(name);rv=s.attr('rv');sh=s.val('show',2.);s.set(Base_Color=c,Emission_Color=c,Emission_Strength=e,Alpha=rv.lt(sh)*a,Roughness=1.);return s.done()

@@ -3,10 +3,10 @@ Shot times are raw narration seconds (episodes/arunachal-01-canebridge/words.txt
 
 CAMERA PLAN (written before the scenes)
 shot  final s  size            height          direction            move                                   what changes
-s01   3.8      close>ext.wide  inside>high     along, then back     fly-through, out of the side           the last rings close; the whole bridge over the river
+s01   3.8      close>wide      inside>outside  along, then up river  fly-through, out of the side           the last rings close; the woven tube hangs there, a man on it
 s02   1.7      ext. close      hand height     from the left        arc close                              a lashing is pulled tight: cane on cane
-s03   2.2      wide            worm's eye      along, straight up   slow rise                              one leaf falls from the golden line; no pillar
-s04   2.4      very wide       high, hovering  across, truck left   tracking left                          the bridge unties itself, ring by ring, to nothing
+s03   2.2      wide            worm's eye      along, straight up    rise of 10 m beside the line           a man walks overhead, a leaf falls, no pillar
+s04   2.4      wide            beside it       along, other bank     tracking left                          the bridge undoes itself from the lens away, to nothing
 s05   1.9      face close-up   eye level       front                rack focus, rope end to face           he lifts his eyes to the far bank
 s06   1.8      wide            bird's eye      straight down        slow turn                              the empty raft leaves and is swept away
 s07   1.5      medium          water level     upstream             pan right with the raft                the raft shoots past the lens in white water
@@ -21,7 +21,7 @@ s15   3.1      medium          eye level       all round            panorama rig
 s16   1.6      full            hero low        from the raft        push in, low                           the coil goes on to the raft
 s17   1.9      long>medium     over water      along the rope       the rope's own flight                  rope pays out, the raft slides across
 s18   1.5      medium          chest           half circle left     orbit                                  the rope runs round a living tree
-s19   1.6      close>wide      water level     along, up            rise with the rope                     the wet rope lifts out of the river
+s19   1.6      close           water level up  along                 rise with the rope                     the wet rope lifts out of the river, water runs off
 s20   3.3      wide>very wide  low>high        downstream           crane up                               second rope, third rope, all ropes
 s21   2.7      full            eye level       profile              almost still, slow drift               one foot out, and back
 s22   1.7      medium close    above           outside, front       arc, sinking a little                   the two ends of the hoop are pulled together
@@ -32,13 +32,13 @@ s26   2.4      extreme wide    bird's eye      straight down        descent     
 s27   1.8      wide>medium     high>level      side                 crane down                             two villages meet on the bridge
 s28   2.3      face close-up   slightly low    three-quarter        push in                                three fingers, a smile
 s29   2.2      face close-up   eye level       front                dolly zoom                             the officer's face; the tube stretches behind him
-s30   2.1      ext. close      rope height     sideways right       macro tracking                         gold turns grey, a hoop lets go
+s30   2.1      medium close    rope height     side                  tracking right                         gold turns grey, the hoop springs open, the side sags
 s31   3.0      medium          tilted          inside               Dutch                                  the sides lean in on her; she waits
 s32   3.2      medium          level           outside, left        tracking left                          old piece out, bright piece in, twice
 s33   4.0      wide            turning         all round            full 360, one long take                years pass: grey turns gold, he walks on
 s34   1.5      ext. close      foot level      along the weave      low glide with focus pull              new fibres, same footsteps
 s35   2.4      wide            high            left                 pan to reveal                          from cane to a steel footbridge
-s36   4.4      close>ext.wide  inside>sky      up                   crane up through the roof of the tube  the last knot; a thin line in the evening"""
+s36   4.4      close>wide      inside>above    home bank, up river   crane up through the roof of the tube  the last knot; the bridge in the evening gorge"""
 import sys,os,math,random,time;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import bpy,numpy as np,lib as B,canebridge as C
 from lib import V
@@ -74,19 +74,17 @@ def hands_on(p,i,ph=0.,z=1.41,fw=.20,y=.555,amp=.08):
     for S_,x in H.SD:g=V((x*y,-fw-amp*math.sin(i*.16+ph+(0 if x>0 else math.pi)),z));fist(p,S_,g/p.P.h,.72,(0,-1,.05),(x*.25,0,-1),(x*.9,.3,-.5))
 # ================= the hook =================
 def s01(n):
-    gorge(n,trees=9000,rnear=(-70,70),ma=.4);f0=int(n*.70)-9;X0=[q for q in C.HX if q>1.][0]-2.6
-    a=Bridge(win=(X0-3,X0+28),grow='x',fat=1.3,ringd=.017,name='na');b=Bridge(fat=3.3,big=1.5,keys=('thin',),name='nb');b.sk('thin',[(1,1),(f0+8,1)]+[(i,1-S01((i-f0-8)/(n-f0-8))) for i in range(f0+10,n+1,2)]);xc=lambda i:X0+17.*min(1.,i/(n*.50))**1.05
-    front=lambda i:min(1.1,(xc(i)+6.2+max(0,i-n*.20)**2.05*.16+L)/(2*L))
-    ks=[(i,front(i)) for i in range(1,n+1,2)]
-    for m in('hoop','strip'):pass
-    a.k('show',ks,('hoop','strip','strut'))
-    for o in a.o.values():key(o,1,hide=False);key(o,f0+9,hide=True)
-    for o in b.o.values():key(o,1,hide=True);key(o,f0+9,hide=False);o.data.materials[0]=copy_full(o.data.materials[0])
-    C.ends(fat=2.);C.birds(n,(10,70,45),5);zc=lambda x:float(zf(x))
+    """down the tube while the last rings close, out through the side, and the bridge hangs in front of us, woven, with a man on it, away to the far bank"""
+    gorge(n,trees=9000,rnear=(-70,70),ma=.4);X0=[q for q in C.HX if q>1.][0]-2.6;xi=X0+6.4;ke=.44;xc=lambda k:X0+6.4*min(1.,k/ke)**1.05
+    a=Bridge(win=(X0-9,X0+46),grow='x',fat=1.5,ringd=.017,name='na');a.k('show',[(i,min(1.1,(xc((i-1)/(n-1))+6.2+max(0,i-n*.16)**2.05*.20+L)/(2*L))) for i in range(1,n+1,2)],('hoop','strip','strut'));C.ends(fat=2.);C.birds(n,(60,70,45),5)
+    P=person('tado');xp=xi+5.6;stroll(P,n,xp+1.05*n/24,xp,lambda p,i:(hands_on(p,i),p.face(0,0,0,2,4)));expr(P,[(1,.6),(n,1.1)]);E=V((xp-3.7,-4.5,float(zf(xp))+1.65))
     def cam(u,i):
-        k=(i-1)/(n-1);x=xc(i);o=two(k,.38,1.0);d=math.exp(o**.80*math.log(214.))-1 if o>0 else 0.;p0=V((x,.04*math.sin(k*9),zc(x)+1.30));p=p0+V((-.03-x/190*S01((d-20)/150),-1.,.105))*d+V((0,0,.42*min(1,d/.5)+.5*min(1,d/4)))
-        t_in=V((x+9,0,zc(x+9)+1.0));t_out=V((x*(1-S01(d/90)),8,23.5*S01(d/60)+(zc(x)+.9)*(1-S01(d/60))));v=two(k,.24,.72);di=(t_in-p0).normalized()*(1-v)+((t_out-p).normalized() if d>2 else V((.12,.99,-.05)).normalized())*v;return p,p+di.normalized()*20,21-3.4*v
-    shoot(n,cam,1.6,e=lambda k:k)
+        k=(i-1)/(n-1);o=two(k,.34,.98);x=xc(k);p0=V((x,.03*math.sin(k*9),float(zf(x))+1.32));p=V((p0.x+(E.x-p0.x)*S01(o*1.02),p0.y+(E.y-p0.y)*o,p0.z+(E.z-p0.z)*o+.35*math.sin(math.pi*o)));y=math.radians(90-45*two(k,.36,.96));t=-.035-.165*o;return p,p+V((math.sin(y),math.cos(y),t))*20,21-2.5*o
+    c=shoot(n,cam,1.6,e=lambda k:k)
+    for i in range(1,n+1):c.data.clip_start=clipout(-c.matrix_world.translation.y if 0 else -cam(0,i)[0].y);c.data.keyframe_insert('clip_start',frame=i)
+def clipout(d):
+    """how much is cut away in front of the lens while it slips through the wall of the tube (d = how far out): no rope can sweep over the picture"""
+    return .74+1.43*S01((d-.10)/.45)+.16*S01((d-2.)/1.5)*(1-S01((d-1.5)/1.3))
 def nohead(P):
     """for his own eyes: the head is taken away"""
     o=P.body;v=np.empty(len(o.data.vertices)*3,np.float32);o.data.vertices.foreach_get('co',v);v=v.reshape(-1,3);g=o.vertex_groups.new(name='hd');g.add([int(i) for i in np.nonzero(np.abs(v[:,0])<.215)[0]],1.,'REPLACE');m=o.modifiers.new('nh','MASK');m.vertex_group='hd';m.invert_vertex_group=True
@@ -110,17 +108,19 @@ def s02(n):
     for g,s in((gl,1),(gr,-1)):C.rod(lambda f,g=g,s=s:c+V((s*.050,-.065,.01*s)),lambda f,g=g,s=s:g(f)+(g(f)-c).normalized()*.10,n,.0075,C.ropem())
     shoot(n,lambda u,i:(orb(c,26-44*u,9+5*u,.92-.10*u),c+V((0,0,.01)),52),fstop=5.6)
 def s03(n):
-    gorge(n,trees=7000,rnear=(-40,40),mists=C.MISTS[:2],box=(-260,300,-260,420),up=1.,ma=.25);Bridge(win=(-6,30),fat=1.7,name='na');C.ends(fat=1.6);C.birds(n,(60,20,70),4,v=(-5,2,.3),s=.8)
-    k=K();v=[(0,-.5,0),(.20,-.18,.03),(.22,.12,.04),(0,.5,0),(-.22,.12,.04),(-.20,-.18,.03),(0,0,-.02)];k.add((v,[(6,0,1),(6,1,2),(6,2,3),(6,3,4),(6,4,5),(6,5,0)]),PL('leaffall','#ffcf3a',.5,emit=.12));o=k.build('leaf',True);o.scale=(.62,)*3
-    for i in range(1,n+1):t=(i-1)/(n-1);key(o,i,loc=(11.0-5.6*t+1.5*math.sin(t*9),.75+1.3*math.sin(t*7.5+.6),15.6-11.3*t),rot=(1.1*math.sin(t*11),.9*math.cos(t*9),t*7))
-    shoot(n,lambda u,i:(V((-3.+2.2*u,-1.9+.7*u,.95+1.5*u)),V((-3.+2.2*u+10,-.9+.4*u,13.6+1.3*u)),19.5),near=.05)
+    gorge(n,trees=7000,rnear=(-40,50),mists=C.MISTS[:2],box=(-260,300,-260,420),up=1.,ma=.25);b=Bridge(win=(-6,34),fat=1.25,keys=('swing',),name='na');b.swing(n,.16,3.);C.ends(fat=1.6);C.birds(n,(60,20,70),4,v=(-5,2,.3),s=.8)
+    P=person('boni');stroll(P,n,12.6,12.6-1.1*n/24,lambda p,i:hands_on(p,i));[P.root.keyframe_insert('location',frame=1)]
+    k=K();v=[(0,-.5,0),(.20,-.18,.03),(.22,.12,.04),(0,.5,0),(-.22,.12,.04),(-.20,-.18,.03),(0,0,-.02)];k.add((v,[(6,0,1),(6,1,2),(6,2,3),(6,3,4),(6,4,5),(6,5,0)]),PL('leaffall','#ffcf3a',.5,emit=.12));o=k.build('leaf',True);o.scale=(.46,)*3
+    for i in range(1,n+1):t=(i-1)/(n-1);key(o,i,loc=(4.6+.7*math.sin(t*9),-2.3+.6*math.sin(t*7.5+.6),11.6-7.2*t),rot=(1.1*math.sin(t*11),.9*math.cos(t*9),t*7))
+    shoot(n,lambda u,i:(V((-3.5+6.5*u,-4.3+.9*u,.95+10.6*u)),V((11.+1.2*u,-.2,14.6+1.4*u)),21+1.*u),near=.05,e=lambda k:.35*k+.65*S01(k))
 def s04(n):
-    gorge(n,near=(-125,-104,-14,14),fine=.3,trees=9000,rnear=(-60,90),ma=.4,clear_=((-121,-15,10),(-86,-4,16)));b=Bridge(win=(-L,-82),fat=3.0,big=1.25,keys=('loose',),grow='-x',name='na');C.ends((-1,1),30,True,fat=1.5);z=lambda a,c:(int(n*a),c)
-    e1,e2=.60,.80;front=lambda k:1.04-1.06*min(1,k/e1)
-    b.k('show',[(1,1.04)]+[(int(n*k),front(k)) for k in np.linspace(.04,e1,12)]+[(n+1,-.1)],('hoop','strip','foot','strut'))
-    for q in range(10):x=(-L+2*L*(q+.5)/10);r=(L-x)/(2*L);f=n*e1*(1.04-r)/1.06;b.sk('l%d'%q,[(max(1,f-1),0),(f+n*.16,1)])
-    b.k('show',[(1,1.1),(int(n*.50),1.1),(int(n*e2),.05),(int(n*.90),.03),(int(n*.91),-.01),(n+1,-.01)],('rope',));b.k('show',[(1,1),(int(n*.64),1),(int(n*.65),-1),(n+1,-1)],('hand',));keyval(B._M['c_fan'],'show',[(1,2),(int(n*.90),2),(int(n*.91),-1),(n+1,-1)])
-    shoot(n,lambda u,i:(V((-101.5-2.*u,-19.5+9.*u,43.4+.8*u)),V((-12,4,20.)).lerp(V((-12,-1,20.5)),u),20))
+    """close beside the bridge, looking down its length to the home bank: it lets go from the lens away, hoop by hoop, then rope by rope"""
+    gorge(n,trees=9000,rnear=(-70,80),ma=.4);b=Bridge(win=(-6,44),fat=1.7,keys=('loose',),grow='x',ringd=.012,name='na');C.ends((-1,1),30,True,fat=1.6);e1=.64;rv=lambda k:.69*(1-min(1,k/e1)**1.35)-.03
+    b.k('show',[(1,.70)]+[(int(1+(n-1)*k),rv(k)) for k in np.linspace(.03,e1,18)]+[(n+1,-.1)],('hoop','strip','foot'));b.k('show',[(1,-1)],('strut',))
+    for q in range(10):
+        r=(q+.5)/10;k=e1*max(0,min(1,(.66-r)/.69))**(1/1.35);f=1+(n-1)*k;b.sk('l%d'%q,[(max(1,f-1),0),(f+n*.18,1)])
+    b.k('show',[(1,1.1),(int(n*.42),1.1),(int(n*.80),.06),(int(n*.90),.03),(int(n*.91),-.01),(n+1,-.01)],('rope',));b.k('show',[(1,1),(int(n*.40),1),(int(n*.41),-1),(n+1,-1)],('hand',));keyval(B._M['c_fan'],'show',[(1,2),(int(n*.90),2),(int(n*.91),-1),(n+1,-1)])
+    shoot(n,lambda u,i:(V((34.5+2.0*u,-5.2+.6*u,float(zf(32))+2.3-.3*u)),V((26.6+1.6*u,1.4+.3*u,float(zf(30))+.35)),20.5))
 # ================= the river =================
 BK=(-56.5,24.)                                       # the work place on the home bank
 def beach(n,near=(-70,-44,10,44),fine=.14,trees=6000,light=C.clear,lk={},bridge=False,pb=900,clr=(),**k):
@@ -149,8 +149,8 @@ def s06(n):
     def cam(u,i):x,y,a=swept(i,n);q=V((-47.5,26.5,0)).lerp(V((x,y,0)),.05+.58*u);return q+V((.0,-.35,15.5+5.5*u)),q,30,-14+30*u
     shoot(n,cam,3.)
 def s07(n):
-    R=[*C.RIVROCK[1:],(-34.5,3.5,1.7),(-22.5,9,1.3)];beach(n,(-60,-44,-20,10),.3,rocks=R,rnear=(-26,56),trees=8000,pb=60,amp=1.35,speed=9,rapid=.30);r=C.raft();p=smooth([(-31.0,3.5,0),(-30.0,0,0),(-28.6,-3.2,0),(-27.2,-6.2,0),(-26.0,-9.3,0),(-25.2,-12.6,0)],20);m=len(p);P0=lambda i:p[min(m-1,int((i-1)/(n-1)*.97*(m-1)))]
-    for i in range(1,n+1):k=(i-1)/(n-1);q=P0(i);C.bob(r,i,(q.x,q.y,.22+.20*math.sin(k*7+1)),math.radians(75)+1.1*k+.25*math.sin(k*6),.14,1.)
+    R=[*C.RIVROCK[1:],(-34.5,3.5,1.7),(-22.5,9,1.3)];beach(n,(-60,-44,-20,10),.3,rocks=R,rnear=(-26,56),trees=8000,pb=60,amp=.9,speed=3.2,rapid=.0,calm=1.);r=C.raft();p=smooth([(-31.0,3.5,0),(-30.0,0,0),(-28.6,-3.2,0),(-27.2,-6.2,0),(-26.0,-9.3,0),(-25.2,-12.6,0)],20);m=len(p);P0=lambda i:p[min(m-1,int((i-1)/(n-1)*.97*(m-1)))]
+    for i in range(1,n+1):k=(i-1)/(n-1);q=P0(i);C.bob(r,i,(q.x,q.y,.66+.12*math.sin(k*7+1)),math.radians(75)+1.1*k+.25*math.sin(k*6),.14,1.)
     for j,(f,cn) in enumerate(((int(n*.08),60),(int(n*.34),80),(int(n*.58),90),(int(n*.78),80))):q=P0(f);D.spray((q.x-.2,q.y-1.,.30),n,.024,cn,(-.3,-1.6,3.0),2.2,f,3+j,life=14)
     def cam(u,i):q=P0(i);c=V((-29.4,-11.6,.95+.2*u));d=V((q.x,q.y,.35))-c;a=min(math.radians(66),math.atan2(d.x,d.y));return c,c+V((math.sin(a),math.cos(a),-.03-.05*u))*8,25
     shoot(n,cam,3.5,e=lambda k:k)
@@ -182,12 +182,17 @@ def s09(n):
 def s10(n):
     woods(n,(-156,-136,32,48),[((-150,36),(-144,40.5),1.3)],nt=10,nfern=90,nshrub=70);c=V((-146.,40.,h(-146,40)));hit=int(n*.46);P=person('tado');X,Y=c.x-.24,c.y+.30;P.root.location=(X,Y,c.z);P.root.rotation_euler.z=math.radians(34);bpy.context.view_layer.update();l=local(X,Y,c.z,34,P.h)
     R=Matrix.Rotation(math.radians(34),3,'Z');cp=c+V((.0,0,.40));top=[cp,cp+V((.05,.06,.5)),cp+V((.0,.25,1.3)),cp+V((-.3,.8,3.2)),cp+V((-.2,1.4,6.)),cp+V((.3,1.8,9.))];st=C.cane(smooth([c+V((.03,-.02,-.1)),c+V((.015,-.005,.2)),cp],8),.021,'st');up=C.cane(smooth(top,8),.021,'st2');B.mesh('ce',*B.ball(*(cp-V((0,0,.002))),.0205,.0205,.006,12,6),PL('cutw','#fff0c4',.6,emit=.1),True)
-    for i in range(1,n+1):k=S01((i-hit)/5);key(up,i,loc=V((.015,-.055,-.10))*k+V((0,0,.012*math.sin(i*1.1)*(i<hit)))*.0)
+    UP=lambda i:V((.050,-.02,.085))*S01((i-hit)/5)
+    for i in range(1,n+1):key(up,i,loc=UP(i))
+    ce=B.mesh('ce2',*B.ball(*(cp+V((0,0,.002))),.0205,.0205,.005,12,6),PL('cutw','#fff0c4',.6,emit=.1),True);[key(ce,i,loc=UP(i)) for i in range(1,n+1)]
+    for o in bpy.data.objects:
+        if o.name in('ce','ce2'):key(o,1,hide=True);key(o,hit,hide=False)          # no mark before the blow
     da=C.dao(P);g0=l(cp)
     def fn(p,i,m,t):
-        kneel(p,20,.30);a=S01(i/(hit*.55));s=S01((i-hit*.62)/(hit*.38));e=S01((i-hit-2)/10);d0=V((-.42,-.15,.75));d1=V((.55,-.72,.05));g=(g0+V((-.34,.16,.05))).lerp(g0+V((-.42,.26,.52)),a).lerp(g0+V((-.235,.285,.012)),s).lerp(g0+V((-.36,.20,-.16)),e);d=V((.2,-.6,.5)).lerp(d0,a).lerp(V((.60,-.78,.0)),s).normalized();fist(p,'R',g,.92,tuple(d),(.4,-.5,-.7),(-1,.3,-.1));put(P,da,i,g,tq(d,(.55,.45,-.55)));fist(p,'L',g0+V((.03,.05,.30)),.8,(0,0,1),(-.6,-.7,0),(1,.2,-.2));p.look(g0,.7)
+        kneel(p,20,.30);a=S01(i/(hit*.55));s=S01((i-hit*.62)/(hit*.38));e=S01((i-hit-2)/10);d0=V((-.42,-.15,.75));d1=V((.55,-.72,.05));g=(g0+V((-.34,.16,.05))).lerp(g0+V((-.42,.26,.52)),a).lerp(g0+V((-.235,.285,.012)),s).lerp(g0+V((-.20,.20,-.055)),e);d=V((.2,-.6,.5)).lerp(d0,a).lerp(V((.60,-.78,.0)),s).normalized();fist(p,'R',g,.92,tuple(d),(.4,-.5,-.7),(-1,.3,-.1));put(P,da,i,g,tq(d,(.55,.45,-.55)));fist(p,'L',l(cp+UP(i+1)+V((.022,.025,.235))),.8,(0,0,1),(-.6,-.7,0),(1,.2,-.2));p.look(g0,.7)
     act(P,1,n,fn,.1);D.chips(tuple(cp),[hit],14,2,.014,1.5,PL('chipw','#f4dca0',.8),(.5,-1,0))
-    shoot(n,lambda u,i:(c+V((1.02-.10*u,-.90+.06*u,.60)),c+V((-.05,.06,.56)),42),fstop=4.)
+    for a,b_,q in((-.02,-.27,.62),(.20,-.20,.55),(-.27,-.16,.55),(.36,-.05,.6)):inst(C.fern(2,.8),(c.x+a,c.y+b_,h(c.x+a,c.y+b_)-.06),a*400,q)
+    shoot(n,lambda u,i:(c+V((.50-.05*u,-.66+.03*u,.60)),c+V((-.045,.02,.445)),49),fstop=5.)
 def s11(n):
     woods(n,(-160,-134,30,54),[((-146,35),(-146,46),2.3)],nt=24,nfern=120,nshrub=80,tr=(14,19),lk=dict(elev=58));B_=V((-146.,42.,h(-146,42)))
     path=smooth([(.05,-2.2,.95),(.0,-.9,1.02),(-.05,.3,1.35),(.1,1.8,3.2),(.35,2.6,6.2),(.1,3.0,9.5),(-.5,3.3,13.),(-.9,3.4,17.)],12);path=[V(p)+B_ for p in path];cn=C.cane(path,.028,'pull');u=s=None;nt=B._M['c_pull'].node_tree;d=np.r_[0,np.cumsum([(a-b).length for a,b in zip(path,path[1:])])]
@@ -222,10 +227,10 @@ def s12(n):
 def arc(x0,x1,r,name,mat,dz=1.,k=80):return sweep(name,[(x,0,float(zf(x))+dz) for x in np.linspace(x0,x1,k)],r,mat,8)
 def s13(n):
     gorge(n,trees=12000,rnear=None,ma=.5,wide=1.4,box=(-520,520,-420,1900),up=1.2,light=C.clear,lk=dict(az=222,elev=46));C.ends((-1,1),0,False);f=int(n*.24)
-    a=arc(-L,-L+46,1.05,'one',C.canem('c_one'),1.,40);at_=a.data.attributes.new('rv','FLOAT','POINT');at_.data.foreach_set('value',np.repeat(np.linspace(0,1,40),8).astype(np.float32));keyval(B._M['c_one'],'show',[(1,.35),(f,1.1),(n+1,1.1)])
+    a=arc(-L,-L+46,1.75,'one',C.canem('c_one'),1.,40);at_=a.data.attributes.new('rv','FLOAT','POINT');at_.data.foreach_set('value',np.repeat(np.linspace(0,1,40),8).astype(np.float32));keyval(B._M['c_one'],'show',[(1,.35),(f,1.1),(n+1,1.1)])
     m=C.ghostline('ghostmiss','#e8fbff',1.6,.95);J=26
     for j in range(J):
-        x0=-L+46+(2*L-46)*(j+.18)/J;x1=-L+46+(2*L-46)*(j+.82)/J;q=sweep('ds',[(x,0,float(zf(x))+1) for x in np.linspace(x0,x1,5)],.62,m,6);z=q.data.attributes.new('rv','FLOAT','POINT');z.data.foreach_set('value',np.full(30,(j+.5)/J,np.float32))
+        x0=-L+46+(2*L-46)*(j+.18)/J;x1=-L+46+(2*L-46)*(j+.82)/J;q=sweep('ds',[(x,0,float(zf(x))+1) for x in np.linspace(x0,x1,5)],1.25,m,6);z=q.data.attributes.new('rv','FLOAT','POINT');z.data.foreach_set('value',np.full(30,(j+.5)/J,np.float32))
     keyval(m,'show',[(1,-.1),(f,-.01),(int(n*.80),1.05),(n+1,1.05)]);C.birds(n,(-20,-60,60),5,v=(5,1,.2),s=1.)
     shoot(n,lambda u,i:(V((-58+44*u,-236+22*u,104-12*u)),V((-2+2*u,0,26)),20.5))
 # ================= the rope is made on the bank =================
@@ -236,10 +241,10 @@ def s14(n):
         for j in range(3):a=j*TAU/3;off=V((0,math.cos(a),math.sin(a)))*.0092;sweep('sp',[p+off*(1 if i<4 else .6) for i,p in enumerate(smooth(q,8))],[.0088]*32+[.003] if 0 else .0085,C.canem('c_sp%d'%(s>0)),7)
     o=C.turns((0,0,0),.0275,13,.0165,.0074,name='jn');o.location=c;o.rotation_euler=(0,math.radians(90),0);keyval(B._M['c_jn'],'show',[(1,.06),(int(n*.84),1.05),(n+1,1.05)])
     e=lambda i:-.107+.214*min(1.,(.06+.99*(i-1)/(n*.84)))
-    def tail_(i):k=min(1,i/(n*.84));a=i*.52;pl=.5-.5*math.cos(i*.52);g=c+V((e(i)+.02,-.07-.035*math.sin(a),.085+.050*pl+.02*math.cos(a)));return g
-    C.rod(lambda f:c+V((e(f),-.018,.024)),lambda f:tail_(f)+V((.02,-.01,.03)),n,.0055,C.ropem())
-    def fn(p,i,m,t):kneel(p,26,.29);g=tail_(i+1);fist(p,'R',l(g+V((.008,-.004,.012))),.88,(.25,-.15,1),(.5,-.5,-.6),(-1,.3,-.1));fist(p,'L',l(c+V((.205,.004,-.004))),.88,(-1,0,0),(-.1,-.5,-1),(1,.3,-.2));p.look(l(c),.7)
-    act(P,1,n,fn,.15);shoot(n,lambda u,i:(orb(c+V((0,-.0,.02)),-34+66*u,34-8*u,.80-.16*u),c+V((.03,.01,-.005)),62),fstop=5.)
+    def grip_(i):a=i*.52;return c+V((e(i)+.040,-.040-.014*math.sin(a),.046+.012*math.cos(a)))          # the fist stays on the rope and goes round with the strand
+    C.rod(lambda f:c+V((e(f)+.004,-.022,.020)),lambda f:grip_(f)+(grip_(f)-c-V((e(f),-.02,.02))).normalized()*.060,n,.0062,C.ropem())
+    def fn(p,i,m,t):kneel(p,26,.29);g=grip_(i+1);fist(p,'R',l(g),.95,(.55,-.25,.75),(.45,-.45,-.75),(-1,.3,-.1));fist(p,'L',l(c+V((.175,.0,-.002))),.90,(-1,0,0),(-.1,-.5,-1),(1,.3,-.2));p.look(l(c),.7)
+    act(P,1,n,fn,.15);shoot(n,lambda u,i:(orb(c+V((0,-.0,.02)),-30+58*u,36-8*u,.84-.12*u),c+V((.03,.01,-.030)),50),fstop=5.)
 def s15(n):
     beach(n,(-70,-44,6,46),.14,trees=9000,pb=1500,bclear=((-56,26,10),),rnear=(-20,110),lk=dict(az=200,elev=52));c=V((-54.6,23.,0));Rr=3.7;AZ=lambda k:math.radians(-62+150*k)           # 0 = +y, + = to the right (+x)
     pt=lambda k,r=Rr:V((c.x+math.sin(AZ(k))*r*(1+.25*max(0,k-.6)),c.y+math.cos(AZ(k))*r*(1+.25*max(0,k-.6)),0))
@@ -330,19 +335,23 @@ def s18(n):
 def s19(n):
     gorge(n,(90,128,-14,14),.4,9000,rnear=(-46,50),amp=1.1,lk=dict(az=196,elev=44),mists=C.MISTS[:2],ma=.3);C.ends((1,),0,True,fat=1.3);xs=np.linspace(-30,L,56)
     zl=lambda x,k:(float(zf(x))+.2)*k+(1-k)*(.03+39.6*max(0,(x-52)/(L-52))**1.5)
-    K_=lambda i:.02+.98*S01((i-4)/(n*.90));C.moverope('lift',lambda i:[(x,.10*math.sin(i*.9+x*.5)*(1-K_(i)),zl(x,K_(i))+.10*math.sin(i*.8)*K_(i)*math.sin((x+30)*.05)) for x in xs],n,.055,56)
-    dm=PL('dropm','#dff6f0',.05,emit=.35);rg=random.Random(4);dr=B._hide(B.mesh('dr',*B.ball(0,0,0,.015,.015,.036,7,5),dm,True))
-    for j in range(230):
-        x=-4+44*rg.random()**1.4;f0=rg.randint(2,n-3);z0=zl(x,K_(f0))
+    K_=lambda i:.02+.98*S01((i-4)/(n*.90));C.moverope('lift',lambda i:[(x,.10*math.sin(i*.9+x*.5)*(1-K_(i)),zl(x,K_(i))+.10*math.sin(i*.8)*K_(i)*math.sin((x+30)*.05)) for x in xs],n,.085,56)
+    dm=PL('dropm','#e6fbf6',.05,emit=.40);rg=random.Random(4);dr=B._hide(B.mesh('dr',*B.ball(0,0,0,.011,.011,.046,7,5),dm,True));zr=lambda f:zl(-4,K_(f))
+    for j in range(520):                                       # water runs along the rope and falls in strings
+        x=-5.2+24*rg.random()**2.0;f0=rg.randint(3,n-2);z0=zl(x,K_(f0))-.08
         if z0<.25:continue
-        o=inst(dr,(x,0,z0),0,rg.uniform(.5,1.2));T_=math.sqrt(2*z0/9.8)*24
-        for q in range(0,int(T_)+2,2):key(o,f0+q,loc=(x+rg.uniform(-.01,.01),rg.uniform(-.02,.02),max(-.2,z0-4.9*(q/24)**2)))
+        o=inst(dr,(x,0,z0),0,rg.uniform(.45,1.25));T_=min(n+2-f0,math.sqrt(2*z0/9.8)*24);vx=rg.uniform(-.1,.1)
+        for q in range(0,int(T_)+2,2):t=q/24;key(o,f0+q,loc=(x+vx*t,rg.uniform(-.03,.03),max(-.2,z0-1.2*t-4.9*t*t)))
         key(o,f0-1,hide=True);key(o,f0,hide=False);key(o,f0+int(T_)+2,hide=True)
+    for j in range(90):                                        # beads that cling below the rope
+        x=-6+18*rg.random()**1.5;o=inst(dr,(x,0,0),0,rg.uniform(.5,.9))
+        for f in range(1,n+2,2):key(o,f,loc=(x-.25*((f*.05+j*.37)%1),0,zl(x,K_(f))-.095))
     D.splashes([(x+rg.uniform(-.4,.4),rg.uniform(-.3,.3),.25) for x in np.linspace(-2,30,90)],n,size=.14)
-    shoot(n,lambda u,i:(V((-7.5+1.5*u,-1.15+.1*u,1.15+1.5*u)),V((9,-.1,.55+ .99*float(zl(6,1))*u*.92)),24),e=lambda k:.2*k+.8*S01(k))
+    def cam(u,i):k=K_(i);z=zl(-6.5,k);return V((-7.5+.6*u,-.98,max(1.0,z-.42+.35*(1-k)))),V((6,.25,zl(6,k)*.86+.35*(1-k)+.9*k)),25
+    shoot(n,cam,2.,e=lambda k:k)
 def workers(pts,n,anim='stand',seed=3,kinds=('tado','boni','w1','c3','c5','w2')):H.crowd(len(pts),kinds,pts,anim,seed,1,n,variants=5)
 def s20(n):
-    beach(n,(-66,-44,-14,40),.24,trees=11000,rnear=(-60,110),pb=300,amp=.9,lk=dict(az=206,elev=46));b=Bridge(hoops=False,strips=False,hand=False,foot=False,struts=False,fat=5.5,keys=('loose','wind'),name='na');C.ends(fat=1.8)
+    beach(n,(-66,-44,-14,40),.24,trees=11000,rnear=(-60,110),pb=300,amp=.9,lk=dict(az=206,elev=46));b=Bridge(hoops=False,strips=False,hand=False,foot=False,struts=False,fat=13.,big=1.9,keys=('loose','wind'),name='na');C.ends(fat=5.)
     for q in range(10):b.sk('l%d'%q,[(1,1.)])
     b.wind(n,.6);f2,f3=int(n*.20),int(n*.44);b.k('show',[(1,1/30+.0015),(f2,1/30+.0015),(f2+1,2/30+.0015),(f3,2/30+.0015),(f3+1,3/30+.0015),(int(n*.60),3/30+.002),(int(n*.96),1.05),(n+1,1.05)],('rope',))
     for j,(x0,y0,x1,y1,ph) in enumerate(((-40,6,34,-22,0),(-54.,30,14,8,1.))):
@@ -354,9 +363,9 @@ def s20(n):
             def fn(p,i,m,t,P=P,pole=pole,rz=rz):w=.5-.5*math.cos(i*.26+rz);lean(p,10+8*w,.08);g=V((-.14,-.29-.08*w,1.20-.10*w));d=V((.30,.28+.25*w,1)).normalized();fist(p,'R',g,.9,tuple(d),(.5,-.8,-.2),(-1,.3,-.3));fist(p,'L',g-d*.27,.9,tuple(d),(-.5,-.8,-.2),(1,.3,-.3));put(P,pole,i,g,tq(d,(1,0,0)));p.look(V((-.3,-3,1.)),.6)
             act(P,1,n,fn,.3)
         st=lambda i,PP=PP:V(PP(i))+V((-2.6,.8,.55));A=V((-50.5,y0-3,.6))
-        C.moverope('pay%d'%j,lambda i,A=A,st=st:[(A.x+(st(i).x-A.x)*t,A.y+(st(i).y-A.y)*t-7*math.sin(math.pi*t),.16+.10*math.sin(t*26+i*.35)+st(i).z*t**9) for t in np.linspace(0,1,26)],n,.045,26,step=2)
+        C.moverope('pay%d'%j,lambda i,A=A,st=st:[(A.x+(st(i).x-A.x)*t,A.y+(st(i).y-A.y)*t-7*math.sin(math.pi*t),.16+.10*math.sin(t*26+i*.35)+st(i).z*t**9) for t in np.linspace(0,1,26)],n,.085,26,step=2)
     workers([(x,y,h(x,y),a) for x,y,a in((-55,2,1.5),(-56.5,4.5,1.2),(-54.5,9,1.6),(-58,12,1.4),(-55.5,26,1.4),(-110,-3.6,1.5),(-111.5,3.4,1.5),(-113,-4.8,1.3),(110,-3.6,-1.5),(111,3.8,-1.5),(112.5,-4.6,-1.4),(55,-16,-1.5),(57,-10,-1.6),(56,-24,-1.5))],n)
-    def cam(u,i):return V((-46+22*u,-7.5-205*u**1.55,3.0+79*u**1.15)),V((-37,8,1.1)).lerp(V((0,6,17)),S01(u*1.35)),24-3.4*u
+    def cam(u,i):return V((-46+22*u,-7.5-128*u**1.55,3.0+50*u**1.15)),V((-37,8,1.1)).lerp(V((0,6,15)),S01(u*1.35)),24-3.4*u
     shoot(n,cam,3.)
 def s21(n):
     top(n,(-130,-100,-16,16),.12,trees=8000,clr=((-106,-7,7),(-112,-8,5)),lk=dict(az=196,elev=40));b=Bridge(win=(-L,-88),hoops=False,strips=False,hand=False,foot=False,struts=False,fat=1.6,keys=('loose','wind'),name='na');C.ends((-1,1),30,fat=1.)
@@ -393,7 +402,8 @@ def s23(n):
 # ================= the path and the hand ropes =================
 def s24(n):
     gorge(n,trees=5000,rnear=(-20,50),bould=10,ma=.3);Bridge(win=(-5,6),struts=False,name='na');P=person('w2',lod=0);stroll(P,n,-1.75,-1.75+.95*n/24,lambda p,i:hands_on(p,i));pass
-    shoot(n,lambda u,i:(V((.10+.80*i/24,-.14+.04*u,float(zf(0))+.24+.82*S01(u*1.15))),V((-1.60+.95*i/24,0,float(zf(0))+.06+1.0*S01(u*1.1))),50-20*S01(u*1.2)),fstop=7.)
+    def cam(u,i):x=-1.75+.95*i/24;k=S01(u*1.75);return V((x+1.72+.35*k,-.13+.05*k,float(zf(0))+.26+.95*k)),V((x+.05,0,float(zf(0))+.16+.86*k)),46-20*k
+    shoot(n,cam,2.,fstop=8.,e=lambda k:k)
 def s25(n):
     gorge(n,trees=9000,rnear=(-60,70),bould=20,ma=.4);Bridge(win=(-34,10),name='na',hy=.31);P=person('tado');nohead(P);v=1.15;x0=-26.;C.ends((1,),fat=1.5);Q=person('boni');stroll(Q,n,-14,-14+.9*n/24,lambda p,i:hands_on(p,i))
     X=lambda i:x0+v*i/24
@@ -436,27 +446,30 @@ def s28(n):
     for kd,x,y,rz in(('w1',-109.35,-1.75,-16),):q=man(kd,x,y,h(x,y),rz,n,lambda p,i,l:(p.look(l(V((-110.7,-3.3,40.7))),.6),p.face(0,0,0,0,4)));expr(q,[(1,.8),(n,1.2)])
     shoot(n,lambda u,i:(V((-110.22-.13*u,-5.05+.45*u,z0+1.40)),V((-110.82,-3.38,z0+1.44+.03*u)),43),fstop=3.5)
 def s29(n):
-    top(n,(-130,-100,-16,16),.12,trees=8000,clr=((-108,0,6),(-112,0,5)),lk=dict(az=248,elev=36),rnear=(-50,60));Bridge(win=(-L,-90),fat=1.5,name='na');C.ends((-1,1),30);X=-105.6;z0=float(zf(X))+.04;P=person('off');P.root.location=(X,0.,z0);P.root.rotation_euler.z=math.radians(-90);bpy.context.view_layer.update();bk,pc=C.notebook(P)
+    top(n,(-130,-100,-16,16),.12,trees=8000,clr=((-108,0,6),(-112,0,5)),lk=dict(az=232,elev=58),rnear=(-50,60));Bridge(win=(-L,-90),fat=1.5,name='na');C.ends((-1,1),30);X=-105.6;z0=float(zf(X))+.04;P=person('off');P.root.location=(X,0.,z0);P.root.rotation_euler.z=math.radians(-90);bpy.context.view_layer.update();bk,pc=C.notebook(P);C.M.area((X-1.7,-.8,z0+1.75),(X,0,z0+1.5),(1.1,1.1),30)          # soft light under the brim
     def fn(p,i,m,t):
-        g=V((.10,-.33,1.10));Q=palm(p,'L',g+V((.02,.01,-.02)),(-.55,-.9,.15),True,.25);put(P,bk,i,g,(.45,0,.25));k=1-S01((i-4)/10);a=V((.03,-.365,1.165+.02*(1-k)))+V((.004*math.sin(i*1.4),0,0))*k;d=V((-.35,.35,.9)).normalized();put(P,pc,i,a,tq(d,(1,0,0)));fist(p,'R',a+d*.05,.62,tuple(d),(.6,-.7,-.5),(-1,.3,-.4))
+        g=V((.10,-.33,1.10));Q=palm(p,'L',g+V((.012,.015,-.062)),(-.55,-.9,-.30),True,.02);put(P,bk,i,g,(.45,0,.25));k=1-S01((i-4)/10);a=V((.03,-.365,1.165+.02*(1-k)))+V((.004*math.sin(i*1.4),0,0))*k;d=V((-.35,.35,.9)).normalized();put(P,pc,i,a,tq(d,(1,0,0)));fist(p,'R',a+d*.05,.62,tuple(d),(.6,-.7,-.5),(-1,.3,-.4))
         e=S01((i-n*.14)/9);p.set('chest',Rx(-2*e));p.look(V((.02,-1.,.85)).lerp(V((.05,-2.5,1.72)),e),.8);p.face(0,4*math.sin(i*.17)*e,-16*(1-e),0+4.5*S01((i-n*.45)/9),-2+15*S01((i-n*.2)/9))
     act(P,1,n,fn,.3);expr(P,[(1,0),(int(n*.3),.5),(n,.95)],'worry');1
     def cam(u,i):d=2.45-1.50*u;return V((X-d,.08-.05*u,z0+1.58)),V((X,.0,z0+1.49-.03*u)),31.*d+1.
     shoot(n,cam)
 # ================= cane grows old =================
 def s30(n):
-    gorge(n,trees=3000,rnear=(-20,40),bould=10,ma=.3);x0=C.dehoop(6.);b=Bridge(win=(x0-3,x0+3),struts=False,skip=(x0,),name='na');hp=b.hoop(x0,name='hp');f=int(n*.52)
-    for m in('rope','strip','foot','hand'):keyval(B._M['c_'+m],'age',[(1,0),(4,.0),(int(n*.62),1.),(n+1,1.)])
-    keyval(B._M['c_hp'],'age',[(1,0),(4,.0),(int(n*.62),1.),(n+1,1.)]);r0=hp.rotation_euler.copy()
-    for i in range(1,n+1):k=S01((i-f)/10);w=math.exp(-max(0,i-f-8)/7)*math.sin((i-f)*.9)*.03*(i>f+6);key(hp,i,loc=(x0+.02*k,0,float(zf(x0))-.085*k),rot=(0,r0.y+(.16+w)*k,.05*k))
-    a=C.RA[7];c=cross(x0,a)
-    for j in range(5):
-        o=B.mesh('sn',*B.tube((0,0,0),(.0,0,.07),.006,.002,5),C.ropem());d=V(((j-2)*.06,-.5,-.35))
-        for i in range(1,n+1,2):t=max(0,(i-f-j)/24);key(o,i,loc=c+V(((j-2)*.03,-.05,.05*(j-2)))+d*t+V((0,0,-4.9*t*t)),rot=(t*9,j+t*6,0))
-        key(o,1,hide=True);key(o,f+j,hide=False)
-    shoot(n,lambda u,i:(c+V((-.98+.66*u,-.80,.14+.06*u)),c+V((-.66+.60*u,.05,.03)),40),fstop=4.5)
+    """gold turns grey; the tie of one hoop gives way, the hoop springs open and the side of the tube sags"""
+    gorge(n,trees=5000,rnear=(-30,50),bould=10,ma=.3);x0=C.dehoop(6.);AM=-1.80;b=Bridge(win=(x0-4.5,x0+4.5),struts=False,skip=(x0,),keys=('sag',),sqx=x0,sqw=1.7,name='na');hp=b.hoop(x0,AM,name='hp');f=int(n*.50);B._M['c_hp'].node_tree.nodes['show'].outputs[0].default_value=1.05
+    for m in('rope','strip','foot','hand','hoop','hp'):keyval(B._M['c_'+m],'age',[(1,0),(3,.0),(int(n*.46),1.),(n+1,1.)])
+    me=hp.data;v=np.empty(len(me.vertices)*3,np.float32);me.vertices.foreach_get('co',v);v=v.reshape(-1,3);a=np.arctan2(v[:,1]/(C.AW+.05),(C.BH-v[:,2])/(C.BH+.05));d=(a-AM+math.pi)%TAU-math.pi;w=np.clip(1-np.abs(d)/1.9,0,1)**1.3;hp.shape_key_add(name='Basis');k_=hp.shape_key_add(name='open');q=v.copy();q[:,0]+=np.sign(d)*.10*w;q[:,1]-=.50*w;q[:,2]+=np.where(d<0,-.02,-.28)*w;k_.data.foreach_set('co',q.ravel())
+    op=lambda i:0. if i<f else 1-math.exp(-(i-f)/3.2)*math.cos((i-f)*.75)
+    for i in range(1,n+2):k_.value=op(i)+.03*math.sin(i*2.1)*S01((i-f+9)/8)*(i<f);k_.keyframe_insert('value',frame=i)
+    keyval(B._M['c_hp'],'show',[(1,1.05),(f,1.05),(f+2,.955),(n+1,.955)]);b.sk('sag',[(1,0),(f,0)]+[(i,1.05*(1-math.exp(-(i-f)/5.5)*math.cos((i-f)*.42))) for i in range(f+1,n+2)])
+    t=C.turns((0,0,0),.064,5,.023,.011,name='kb');c=cross(x0,AM);t.location=c+V((0,-.045,0));keyval(B._M['c_kb'],'age',[(1,0),(3,0),(int(n*.46),1.),(n+1,1.)]);keyval(B._M['c_kb'],'show',[(1,2),(f-3,2),(f+1,-.1),(n+1,-.1)])
+    for j in range(9):
+        o=B.mesh('sn',*B.tube((0,0,-.05),(.012,0,.05),.011,.008,6),PL('oldc','#8a8472',.8));dr=V(((j-4)*.16,-.7-.1*(j%3),.9-.12*j))
+        for i in range(1,n+1):tt=max(0,(i-f-1)/24);key(o,i,loc=c+V(((j%3-1)*.05,-.07,.04*(j%4-1)))+dr*tt+V((0,0,-4.9*tt*tt)),rot=(tt*9,j+tt*6,j))
+        key(o,1,hide=True);key(o,f,hide=False)
+    z=float(zf(x0));shoot(n,lambda u,i:(V((x0-1.35+1.0*u,-2.75+.1*u,z+1.62-.10*u)),V((x0-.22+.22*u,-.45,z+.98)),31))
 def s31(n):
-    gorge(n,trees=7000,rnear=(-50,50),bould=10,ma=.5,lk=dict(az=230,elev=34,strength=3.6),mists=[(20,40,24,200,50),*C.MISTS]);xw=-1.2;b=Bridge(win=(-9,12),keys=('squeeze','swing'),struts=False,name='na',sqx=xw+.5,sqw=5.);b.k('age',[(1,1.)]);b.sk('squeeze',[(1,.12),(int(n*.30),.35),(int(n*.62),1.0),(n,1.05)])
+    gorge(n,speed=4.,calm=1.,trees=7000,rnear=(-50,50),bould=10,ma=.5,lk=dict(az=230,elev=34,strength=3.6),mists=[(20,40,24,200,50),*C.MISTS]);xw=-1.2;b=Bridge(win=(-9,12),keys=('squeeze','swing'),struts=False,name='na',sqx=xw+.5,sqw=5.);b.k('age',[(1,1.)]);b.sk('squeeze',[(1,.12),(int(n*.30),.35),(int(n*.62),1.0),(n,1.05)])
     P=person('w1');f=int(n*.30);ps,ro,st=H._gait(P,1,f+1,[deck(-2.2),deck(-2.2+1.0)]);m=len(ps);poses=[];rt=[]
     for i in range(n+1):
         if i<m:p,_=ps[i];r_=ro[i]
@@ -507,13 +520,11 @@ def s35(n):
 # ================= the last knot =================
 def s36(n):
     """two friends, face to face with us inside the tube, knot the last tie between the two hand ropes; then up through the roof"""
-    gorge(n,trees=12000,rnear=(-60,60),ma=.45,light=C.evening,box=(-470,470,-520,1700),up=1.1);x0=C.dehoop(0.)+1.3;a=Bridge(win=(x0-5,x0+4),struts=False,name='na');b=Bridge(fat=3.3,big=1.4,keys=('thin',),name='nb');C.ends(fat=2.2);sw=int(n*.72);b.sk('thin',[(1,1),(sw-1,1)]+[(i,1-S01((i-sw)/(n-sw))) for i in range(sw,n+1,2)])
-    for o in a.o.values():key(o,1,hide=False);key(o,sw,hide=True)
-    for o in b.o.values():key(o,1,hide=True);key(o,sw,hide=False)
-    zz=float(zf(x0));c=V((x0+.27,0,zz+1.20));kn=C.turns((0,0,0),.040,7,.021,.0095,name='bind');kn.location=c;kn.rotation_euler=(math.radians(90),0,0);keyval(B._M['c_bind'],'show',[(1,.10),(int(n*.15),.55),(int(n*.19),.55),(int(n*.36),1.05),(n+1,1.05)])
+    gorge(n,trees=12000,rnear=(-60,60),ma=.45,light=C.evening,box=(-470,470,-520,1700),up=1.1);x0=C.dehoop(0.)+1.3;a=Bridge(win=(x0-34,x0+12),struts=False,fat=1.25,name='na');C.ends(fat=2.2)
+    zz=float(zf(x0));C.M.area((x0+1.7,-.3,zz+1.9),(x0,0,zz+1.4),(.9,.9),16,(1,.80,.56));c=V((x0+.27,0,zz+1.20));kn=C.turns((0,0,0),.040,7,.021,.0095,name='bind');kn.location=c;kn.rotation_euler=(math.radians(90),0,0);keyval(B._M['c_bind'],'show',[(1,.10),(int(n*.15),.55),(int(n*.19),.55),(int(n*.36),1.05),(n+1,1.05)])
     for sy in(-1,1):
         for q in range(2):sweep('tie',[p+V(((q-.5)*.030,0,(q-.5)*.014)) for p in smooth([(x0+.27,sy*.60,zz+1.40),(x0+.27,sy*.40,zz+1.30),(x0+.27,sy*.20,zz+1.215),c+V((0,-sy*.085,.004))],8)],.0155,C.canem('c_tie'),9)
-    tt=[kn]+[o for o in bpy.data.objects if o.name.startswith('tie')];[key(o,1,hide=False) for o in tt];[key(o,sw,hide=True) for o in tt]
+    tt=[kn]+[o for o in bpy.data.objects if o.name.startswith('tie')];1
     pl=lambda i:.5-.5*math.cos(TAU*min(1,i/(n*.36))*2)
     tl=lambda i,sy:c+V((.045+.05*pl(i),sy*(.085+.085*pl(i)),.055+.050*pl(i)))
     for kd,sy in(('tado',-1),('boni',1)):
@@ -523,8 +534,11 @@ def s36(n):
             fist(p,S1,l(V((x0+.27,sy*.335,zz+1.272))),.9,(x,0,.3),(0,-.6,-1),(x,.3,-.4));fist(p,S2,l(g),.9,tuple(d),(0,-.5,-1),(-x,.3,-.4));p.look(l(c).lerp(l(V((x0+.25,-sy*.35,zz+1.55))),k),.8);p.face(0,0,-9*(1-k),3*k,6)
         act(P,1,n,fn,.3);expr(P,[(1,.6),(int(n*.38),1.0),(int(n*.48),1.6),(n,1.6)]);C.rod(lambda f,sy=sy:c+V((.03,sy*.03,.02)),lambda f,sy=sy:tl(f,sy)+(tl(f,sy)-c).normalized()*.09,n,.0085,C.ropem())
     def cam(u,i):
-        k=(i-1)/(n-1);w=two(k,.36,1.0);d=math.exp(w**.92*math.log(232.))-1;r=two(k,.0,.36);p0=V((x0+1.42-.16*r,.05,zz+1.47+.02*r));p=p0+V((-.25*S01(d),0,1))*min(d,2.4)+(V((-.08,-.90,.42))*d*S01((d-1.1)/2.5) if d>1.1 else V((0,0,0)));t0=c+V((-.10,0,.15-.02*r));return p,t0.lerp(V((0,4,21)),two(k,.50,.88)),29-8*two(k,.36,.85)
-    shoot(n,cam,2.2,near=.05,e=lambda k:k)
+        k=(i-1)/(n-1);w=two(k,.36,1.0);d=math.exp(w**.92*math.log(14.5))-1;r=two(k,.0,.36);p0=V((x0+1.42-.16*r,.05,zz+1.47+.02*r));q=S01((d-1.3)/4.5);e=min(1.,d/46.);p=p0+V((-.25*S01(d),0,1))*min(d,2.5)
+        if d>1.3:p=p+V((.30,-.93,.04))*(d-1.3)*q
+        t0=c+V((-.10,0,.15-.02*r));g=t0-p;pt=max(-math.radians(57),math.atan2(g.z,max(.05,math.hypot(g.x,g.y))));v=two(k,.50,.92);pt=pt*(1-v)-.185*v;y=math.radians(-90+64*v)          # the head turns one way only, it never tips over
+        return p,p+V((math.sin(y)*math.cos(pt),math.cos(y)*math.cos(pt),math.sin(pt)))*10,29-8.5*two(k,.36,.85)
+    c_=shoot(n,cam,2.2,near=.85,e=lambda k:k)
 if __name__=='__main__':
     a=B.args();mode=a[0]
     for s in a[1:]:
