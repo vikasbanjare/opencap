@@ -44,15 +44,10 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 | Film | State |
 |---|---|
 | Kailasa | posted 28 December, 6 pm, both |
-| Howrah Bridge | scheduled 29 December, 6 pm, both |
-| Ice stupas | scheduled 30 December, 6 pm, both |
-| Pamban Bridge | scheduled 31 December, 6 pm, both |
+| Howrah, ice stupas, Pamban | posted 29 to 31 December, both |
 | Dholavira | scheduled 1 January, 6 pm, both |
-| Thanjavur | scheduled 2 January, 6 pm, both; its YouTube thumbnail still has to be set (daily limit, after 1:30 pm on 29 December: `ytcover.py`) |
-| Ramappa | 3 January, 6 pm: scheduled on Instagram; YouTube upload still open on 1 January: do it before the film's day (daily limit) |
-| Imambara | 4 January, 6 pm: scheduled on Instagram; YouTube upload still open on 1 January: do it before the film's day |
-| Nain Singh Rawat | 5 January, 6 pm: Instagram scheduled; YouTube upload still open on 1 January: do it before the film's day |
-| Laungi Bhuiyan, Chenab Bridge | scenes, titles and captions ready; to render on the Mac; for 6 and 7 January |
+| Thanjavur, Ramappa, Imambara, Nain Singh | scheduled 2 to 5 January, 6 pm, both |
+| Laungi Bhuiyan, Chenab Bridge | finished with the new camera work, all checks pass. "Schedule" clicked on Instagram for 6 and 7 January, 6 pm (still to confirm in the list). YouTube: the upload was cut off on 1 January about 7:15 pm when the Mac disconnected. Look at `done/` and the upload log first, then finish `upload.command`, `ytset.py`, `ytthumb.py` |
 | Chand Baori | on hold: needs better sources |
 
 Thumbnails: all 42 shadow films done on YouTube, and all scheduled Reels on Instagram. Reels already posted keep their old covers.
