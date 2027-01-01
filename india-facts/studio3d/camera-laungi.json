@@ -6,8 +6,8 @@
 "m": "pedestal"
 },
 "s04": {
-"m": "crane_down",
-"amt": 0.7
+"m": "truck_l",
+"d": 0.9
 },
 "s05": {
 "m": "truck_r",
