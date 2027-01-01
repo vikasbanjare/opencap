@@ -66,7 +66,8 @@
 "m": "pedestal"
 },
 "s25": {
-"m": "hero_low"
+"m": "hero_low",
+"amt": 0.45
 },
 "s27": {
 "m": "worm_rise"
@@ -110,5 +111,9 @@
 },
 "s42": {
 "m": "pull_reveal"
+},
+"s36": {
+"m": "push_in",
+"amt": 0.6
 }
 }
