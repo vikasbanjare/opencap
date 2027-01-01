@@ -46,3 +46,18 @@ Two films were nearly published with a wrong picture. Check these on stills, bec
 3. **Every factual sentence of the script has its own row in `research.md`.** A sentence without a source is cut before the voice is made, not after.
 4. The title, caption and thumbnail claim no more than the film: "the tower's bricks float", not "a temple of floating bricks".
 5. Frames that already exist are skipped by the renderer. To redo a shot, move its folder away first.
+
+## Movement and colour (from 1 January 2027, asked for by the owner)
+Measured on our films: Howrah and the ice stupas hold people with shots of about 3 seconds in which **one thing keeps building**. Pamban moved more and cut faster (1.8 s), and people left. So: something new happens every 2 seconds, and it belongs to the story.
+1. **Every shot has a start, a change and a result.** Something appears, breaks, fills, flips, grows or falls. A person who only stands and points is not a shot.
+2. **At least six signature shots per film**, one of them in the first 5 seconds and never more than 12 seconds apart. Ideas:
+   - impossible camera: fly through the brick, ride the falling stone, dive from the sky into the channel, pass through a wall and out of the other side;
+   - frozen moment: the blow lands, chips hang in the air, the camera swings round, time goes on;
+   - the world changes while the camera moves: dry field turns green like a turning page, years run past as the sun races overhead;
+   - scale jump: from a hand to the whole valley in one move;
+   - the object is the camera: the spade's view, the bucket's view, the cable's view;
+   - building in the air: parts fly in and lock with a clear order.
+3. Physics stays believable and the facts stay true. A signature shot shows what the words say.
+4. Strong foreground, middle and far planes in every shot, and something moving in each.
+5. **Colour:** every film has one cool and one warm colour that fight each other, and one accent only for the key object. Blue must be really blue. No beige sky, no grey-brown middle. Skin stays natural.
+6. The finishing layer does the rest: `fx:{...}` in film.js (`engine/fx3d.js`): a camera hit at least every 2 seconds on a key word, whip cuts on every second cut, titles that land word by word, light sweeps, specks near the lens, glow. Check with `preview3d.py` and `motion.py`: no quiet 2-second part.
