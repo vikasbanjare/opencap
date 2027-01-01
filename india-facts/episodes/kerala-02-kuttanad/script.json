@@ -1,0 +1,220 @@
+{
+ "state": "केरल",
+ "title": "झील के तले पर खेत, फिर भी डूबता क्यों नहीं? कुट्टनाड | Kuttanad, Kerala",
+ "lines": [
+  "केरल में, लोगों ने झील के तले पर खेत बना दिया।",
+  "नाव ऊपर तैरती है, किसान उससे नीचे चलता है।",
+  "बीच में बस मिट्टी की दीवार। ये खेत डूबता क्यों नहीं?",
+  "कुट्टनाड में, जहाँ आज धान है, वहाँ झील थी।",
+  "पहले दीवार चाहिए थी। झील में नारियल के खंभे गाड़े।",
+  "दो क़तारें, बाँस की चटाई, बीच में ख़ाली गली।",
+  "भरने की मिट्टी, झील के तले में थी।",
+  "तो मज़दूर गोता लगाकर, उसे निकाल लाते।",
+  "रेत, टहनियाँ, मिट्टी। और पानी के बीच, दीवार का घेरा।",
+  "पर घेरे के अंदर, झील अब भी थी।",
+  "तब लगा चक्रम। लकड़ी का पहिया, क़रीब दो आदमियों जितना ऊँचा।",
+  "बारह-चौदह आदमी उसे पैरों से चलाते, पानी दीवार के पार जाता।",
+  "दिन-रात, कई दिन। एक पाली, सात घंटे से ज़्यादा।",
+  "झील का तला खेत बन गया। पर बनाने वालों का नहीं।",
+  "ज़्यादातर मज़दूर पुलया और परया समुदाय के थे। क़र्ज़ ने कई को बंधुआ बनाया।",
+  "फिर इंजन आए, गहरे पानी में भी खेत बने।",
+  "लेकिन झील हारी नहीं। बरसात में, कई खेत फिर डूब जाते हैं।",
+  "बारिश थमी, पानी निकालो, फिर बोओ।",
+  "यानी दीवार रोकती है, पंप पानी निकालते रहते हैं।",
+  "दो हज़ार तेईस में एक दीवार टूटी। सैकड़ों घरों तक पानी पहुँचा।",
+  "हम सोचते हैं, ज़मीन एक बार बनती है। यहाँ, कई खेत हर साल झील से वापस लेने पड़ते हैं।"
+ ],
+ "story": {
+  "question": "पानी से नीचे बना ये खेत डूबता क्यों नहीं?",
+  "answer_line": 18,
+  "beats": [
+   [
+    "but",
+    "खेत पानी से नीचे है, फिर भी सूखा है"
+   ],
+   [
+    "therefore",
+    "पहले झील में दीवार बनानी पड़ी"
+   ],
+   [
+    "but",
+    "दीवार भरने की मिट्टी झील के तले में थी"
+   ],
+   [
+    "therefore",
+    "मज़दूरों ने गोता लगाकर मिट्टी निकाली"
+   ],
+   [
+    "but",
+    "घेरे के अंदर झील अब भी भरी थी"
+   ],
+   [
+    "therefore",
+    "चक्रम घुमाकर पानी बाहर किया"
+   ],
+   [
+    "but",
+    "खेत बनाने वालों का नहीं हुआ"
+   ],
+   [
+    "but",
+    "बरसात में झील लौट आती है"
+   ],
+   [
+    "therefore",
+    "हर साल पानी फिर निकालना पड़ता है"
+   ]
+  ],
+  "retell": "लोग झील के तले पर खेती करते हैं, हर साल खेत वापस लेते हैं",
+  "send_to": "उस दोस्त को जो हर साल वही मेहनत शुरू से करता है, और किसान परिवार से है",
+  "feeling": "awe",
+  "shape": "the win that never stays won: the lake comes back and the land is taken again",
+  "test": "no numbered steps, no single hero: one wall and one waterline carry the film, and the last shot mirrors the first"
+ },
+ "pictures": [
+  {
+   "line": 0,
+   "picture": "Wide blue lake. The lens crosses an earth wall and the ground drops away: a green field lies in the hole, lower than the lake, a farmer in it. Field whole and large within 1 second.",
+   "camera": "crane_up over the wall, then ease into a dive to the field",
+   "signature": true
+  },
+  {
+   "line": 1,
+   "picture": "Side cut through the wall: a wooden boat glides in from the left at the top of frame while a farmer walks the other way below it. They pass each other.",
+   "camera": "slow truck_r, camera at wall height, both always in frame",
+   "signature": false
+  },
+  {
+   "line": 2,
+   "picture": "From the farmer's feet, looking up at the wall. One drop runs down the mud and lands in the furrow.",
+   "camera": "worm_rise from the furrow up to the boat's keel line",
+   "signature": true
+  },
+  {
+   "line": 3,
+   "picture": "The field of today; water rises smoothly over the rice until only open lake is left. One sweep, no day-night flicker.",
+   "camera": "birds_eye, slow descent",
+   "signature": false
+  },
+  {
+   "line": 4,
+   "picture": "Men in a boat and in the shallows drive a coconut pole into the lake bed; it sinks a little with each blow, a second and third stand behind it.",
+   "camera": "pedestal down the pole, from hands to waterline",
+   "signature": false
+  },
+  {
+   "line": 5,
+   "picture": "Two rows of poles run to the horizon. Bamboo mats unroll along both, and an empty lane forms between them.",
+   "camera": "push through: glide along inside the lane as the mats close on both sides",
+   "signature": true
+  },
+  {
+   "line": 6,
+   "picture": "The lens goes from the sunlit surface to the dim bottom, where grey clay lies. The light changes from gold to deep blue.",
+   "camera": "dive through the surface, one continuous move",
+   "signature": true
+  },
+  {
+   "line": 7,
+   "picture": "A bare-chested diver fills his arms with grey clay at the bed, kicks upward, his head breaks the surface beside a low wooden boat and he drops the clay in with both hands. The boat is already half full. (As in the FAO photos, page 6.)",
+   "camera": "follow the diver upward, slow spiral kept small (subject centred)",
+   "signature": false
+  },
+  {
+   "line": 8,
+   "picture": "Layers land in the lane in this order: sand, twigs and sedge, clay. Then the wall runs on and its two ends meet, closing a ring in the lake.",
+   "camera": "crane_up from the layers to a full bird's eye as the ring closes",
+   "signature": true
+  },
+  {
+   "line": 9,
+   "picture": "Top of the finished wall: water at the same height on both sides. A man looks left, then right.",
+   "camera": "slow orbit_r around the man, amt .4",
+   "signature": false
+  },
+  {
+   "line": 10,
+   "picture": "The wheel (3 to 3.7 m across, flat wooden blades out from a hub) is lowered into its frame at the wall. Two men, one above the other, stand beside it for scale, then the blades bite the water.",
+   "camera": "hero_low, rising with the wheel (start with the whole wheel in frame)",
+   "signature": false
+  },
+  {
+   "line": 11,
+   "picture": "Twelve to fourteen men on a wooden gallery tread the blades. The first row starts, the others join, the wheel gathers speed and water spills over the wall into the lake.",
+   "camera": "orbit_l round the turning wheel and gallery, amt .5",
+   "signature": true
+  },
+  {
+   "line": 12,
+   "picture": "One smooth fall from sun to lamplight. A fresh man steps up as a tired one steps down; the wheel never stops. The waterline on a pole slides down and leaves wet marks.",
+   "camera": "slow push_in to the treading feet and faces; waterline in foreground",
+   "signature": false
+  },
+  {
+   "line": 13,
+   "picture": "The last water drains and wet bed shines. Green shoots spread. Then the workers climb out over the wall, and their footprints remain in the mud.",
+   "camera": "pull_reveal from one footprint to the whole field",
+   "signature": true
+  },
+  {
+   "line": 14,
+   "picture": "Dignified three-quarter faces, one by one, each looking at us. Grain is measured into a worker's cloth, and beside it a row of knots on a cord grows by one: the debt. (The cord is our picture.)",
+   "camera": "profile track right along the faces, then tilt down to the grain",
+   "signature": false
+  },
+  {
+   "line": 15,
+   "picture": "The wooden wheel stops. Beside it an engine starts, a thick stream shoots over the wall, and new rings appear farther out in the lake.",
+   "camera": "truck_l past wheel to engine, lift to see the new rings",
+   "signature": false
+  },
+  {
+   "line": 16,
+   "picture": "Near silence, then rain. Harvested stubble goes under as water climbs; the field becomes lake again and only the wall line shows.",
+   "camera": "birds_eye, very slow pull_out",
+   "signature": true
+  },
+  {
+   "line": 17,
+   "picture": "Cloud shadow leaves. A pump box pours water out, the bed appears, a hand throws seed into the mud.",
+   "camera": "crane_down from sky to the throwing hand",
+   "signature": false
+  },
+  {
+   "line": 18,
+   "picture": "Cutaway: the lake pushes on the wall, thin seepage gathers in a ditch, the pump lifts it back. The loop runs once, fully.",
+   "camera": "slow track through the cut wall, wet side to dry side",
+   "signature": true
+  },
+  {
+   "line": 19,
+   "picture": "A crack, a slump, brown water pours in and spreads to house steps. A lamp is carried to a higher shelf. No bodies, nobody drowning.",
+   "camera": "high_drift following the water's front edge",
+   "signature": false
+  },
+  {
+   "line": 20,
+   "picture": "The farmer presses fresh clay on the wall with both hands, steps down into the green field, and the boat of line 2 passes above. Hold 1.5 s after the last word.",
+   "camera": "crane_up that mirrors shot 1, ending on lake, wall and field in one frame",
+   "signature": true
+  }
+ ],
+ "look": {
+  "cool": "deep blue-green lake",
+  "warm": "wet red-brown clay and low gold sun",
+  "accent": "young paddy green, only for the field won from the lake"
+ },
+ "voice_notes": "परया is the community name (pa-ra-YA). Never let it become पराया (stranger). पुलया = pu-la-YA. चक्रम = chak-ram.",
+ "sources": [
+  "https://openknowledge.fao.org/server/api/core/bitstreams/5fae7a5f-a887-4553-8928-6fa7c105a1f0/content",
+  "https://ras.org.in/index.php?Article=representations_of_agricultural_labour_in_randidangazhi",
+  "https://keralamuseum.org/article/the-bund-on-lake-vembanad/",
+  "https://www.onmanorama.com/news/kerala/2023/07/09/flood-situation-improves-kuttanad-bund-breaches-continue.html",
+  "https://www.onmanorama.com/news/kerala/2023/07/10/kuttanad-farmer-gopikuttan-lost-house-land-flood-collector-haritha-v-kumar-promises-help.html",
+  "https://www.fao.org/giahs/around-the-world/detail/india-kuttanad/en",
+  "https://en.wikipedia.org/wiki/Kuttanad",
+  "https://en.wikipedia.org/wiki/Joseph_Murickan",
+  "https://en.wikipedia.org/wiki/Vembanad"
+ ],
+ "check": "METHOD: every source listed here was opened and read on 1 January 2027 (FAO proposal, Review of Agrarian Studies, Kerala Museum, Onmanorama, FAO page; Wikipedia through a summariser). Every factual line now rests on a page that was read. Removed after reading: singing at the wheel, 'weeks' of work, workers sitting on the wheel (they trod it from a gallery). Left out on purpose: clay from 20-25 m (FAO says so, but the museum gives the lake 3-4 m), human sacrifice in the bunds, one landlord as the maker. Engine length check (70-125 words) is the old short-film rule; rule 1d.6 (65-89 s) applies here."
+}
