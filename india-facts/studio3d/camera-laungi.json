@@ -74,8 +74,7 @@
 "m": "orbit_r"
 },
 "s34": {
-"m": "over_shoulder",
-"flip": 1
+"m": "profile"
 },
 "s36": {
 "m": "dutch"
@@ -84,7 +83,7 @@
 "m": "crane_up"
 },
 "s39": {
-"m": "birds_eye"
+"m": "high_drift"
 },
 "s40": {
 "m": "pedestal"
