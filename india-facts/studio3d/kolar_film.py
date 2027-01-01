@@ -133,7 +133,7 @@ def s06(n):
     shoot(n,lambda u:(mixv((.62,-1.15,1.28),(.24,-.98,1.60),u),mixv((.26,0,1.42),(.10,0,1.60),u),44),fst=2.8)
 def s07(n):
     """a slice of rock: we ride down beside the white sheet, past the men who follow it"""
-    cave((.76,.64,.58),.60,('#a8481c',60.,.85),'#8a3c1a');mt=rockm('rk',zg=(-14.,-46.),sc=.8,cols=('#333a37','#5f6a64','#98a59d'));cx=lambda z:1.5+.20*z+.35*np.sin(np.asarray(z)*.35)+.16*np.sin(np.asarray(z)*.83)
+    cave((.76,.64,.58),.60,('#a8481c',60.,.85),'#8a3c1a');mt=rockm('rk',zg=(-10.,-28.),sc=.8,e=.7,cols=('#4a514d','#66706a','#87938c'));cx=lambda z:1.5+.20*z+.35*np.sin(np.asarray(z)*.35)+.16*np.sin(np.asarray(z)*.83)
     H_=[(-7.04,1),(-18.08,-1),(-29.12,1),(-40.16,-1),(-51.04,1)]
     def op(X,Z):
         o=X>1e9
@@ -147,7 +147,7 @@ def s07(n):
     q=quartz('qz',1.);fastmesh('sheet',v,gridf(nu,len(zz)),q);keyval(q,'sweep',[(1,9.),(n,9.)]);k=0
     for zf,s in H_:
         c=float(cx(zf+1.1));k+=1;P=person('k%d'%(2+k%4));P.root.location=(c+s*1.05,1.05,zf+.12);P.root.rotation_euler.z=math.radians(150-s*28);H.chisel_wall(P,1,n,(0,-.55,1.2),15);fl=flameobj(.07,n,k,2.4);fl.location=(c+s*1.9,.6,zf+.72);inst(B.stones(3,5,mt,.5)[k%3],(c+s*1.9,.7,zf+.25),40*k,.95);lamp((c+s*1.1,-.1,zf+1.9),70)
-    z=lambda u:-4.5-40*u;ml=lamp((0,-4,0),420,(1,.88,.72),.5,shadow=False);[key(ml,i,loc=(float(cx(z(glide((i-1)/(n-1)))))+.5,-4.2,z(glide((i-1)/(n-1)))-.5)) for i in range(1,n+1)]
+    z=lambda u:-4.5-24*u;ml=lamp((0,-4,0),420,(1,.88,.72),.5,shadow=False);[key(ml,i,loc=(float(cx(z(glide((i-1)/(n-1)))))+.5,-4.2,z(glide((i-1)/(n-1)))-.5)) for i in range(1,n+1)]
     shoot(n,lambda u:((float(cx(z(u)))+2.1-3.2*u,-6.3-.6*math.sin(math.pi*u),z(u)+2.6),(float(cx(z(u)-2))-.1,.3,z(u)-2.2),28,-9+15*u))
 # ================= the iron cage =================
 def topside(n,**k):
@@ -204,7 +204,7 @@ def s11(n):
         x=float(bend(y))+s*.78;P=person(kd);P.root.location=(x,y,.02);P.root.rotation_euler.z=math.radians(s*84 if j%2==0 else -s*12)
         if j%2==0:P.root.rotation_euler.z=math.radians(s*100);H.chisel_wall(P,1,n,(0,-.48,1.25),14)
         else:cd=candle(P,n,e=10,seed=j);h_=carry_(P,cd);act(P,1,n,lambda p,i,m,t,h_=h_:(h_(p,i),p.hang('L'),p.look(V((0,-2,1.5)),.6)),.5)
-    y=lambda u:-2.5+17*u
+    y=lambda u:-2.5+12.5*u
     shoot(n,lambda u:((float(bend(y(u)))*.92,y(u),1.42),(float(bend(y(u)+6.5)),y(u)+6.5,1.25),20,-7*math.cos((y(u))*.115)))
 def s12(n):
     sky(56,215,4.4,.62,cloud=0.);ind=NS.india(.16);ind.data.materials[0]=B.ground('indr',('#6b2c18','#96482a','#bd6c42'),.9,.5,.02);m=B.ground('seam',('#0a4a66','#10688a','#1d87a4'),.5,.4,.02);B.mesh('sea',[(-60,-60,-.02),(60,-60,-.02),(60,60,-.02),(-60,60,-.02)],[(0,1,2,3)],m);d,b,kg=V((*NS.mpt(77.21,28.61),.20)),V((*NS.mpt(72.88,19.08),.20)),V((*NS.mpt(78.27,12.95),.20));r=random.Random(7);M_=64;gl=PL('tln','#ff9200',.4,emit=.9);gl.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.10,.05,0,1);gl['air']=1;sg=B._hide(B.mesh('sg',*B.tube((0,0,-.5),(0,0,.5),.024,.024,8),gl,True));kn=B._hide(B.mesh('kn',*B.ball(0,0,0,.026,n=10,m=8),gl,True));R_=[]
@@ -361,7 +361,7 @@ def s22(n):
     walk(Wm,n,[(.20,y0,0),(.12,y1,0)],fw);expr(Wm,[(1,.5),(look_,.5),(n,.15)],'worry');expr(Wm,[(look_,0),(n,.45)])
     C=person('ch');walk(C,n,[(-.42,y0-.25,0),(-.40,y1-.28,0)],lambda p,i:(p.add('neck',Rz(20*S01((i-look_+8)/10)),Rx(-8*S01((i-look_+8)/10))),p.face(0,6,6,0,6)));expr(C,[(1,.3),(n,.7)])
     F_=person('f1');hf=onhead(F_,bundle('#2f7f86',1.05,3));walk(F_,n,[(.95,y0+1.5,0),(.74,y1+1.35,0)],lambda p,i:(hf(p,i,'L'),p.face(0,0,-3,0,5)));expr(F_,[(1,.4),(n,.5)],'worry')
-    yc=lambda u:y0+(y1-y0)*u
+    yc=lambda u:y0+(y1-y0)*u;fl=lamp((-.5,y0-1.6,1.55),55,(1.,.90,.80),.5,shadow=False);[key(fl,i,loc=(-.55,yc((i-1)/(n-1))-1.55,1.5)) for i in range(1,n+1,4)]
     c=B.cam(36);c.data.clip_end=20000
     for i in range(1,n+1):u=(i-1)/(n-1);y=yc(u);d=1.45+.18*math.sin(u*2.2);B.look(c,(-.30+.35*u,y-d-.30,1.22+.18*u),(.0,y-.05,1.27+.02*u));[c.keyframe_insert(a,frame=i) for a in('location','rotation_quaternion')]
 # ================= down is death, up is money =================
