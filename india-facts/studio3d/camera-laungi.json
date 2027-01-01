@@ -3,8 +3,8 @@
 "m": "worm_rise"
 },
 "s03": {
-"m": "pedestal",
-"amt": 0.5
+"m": "push_in",
+"amt": 0.6
 },
 "s04": {
 "m": "truck_l",
@@ -82,14 +82,16 @@
 "m": "dutch"
 },
 "s38": {
-"m": "crane_up"
+"m": "crane_up",
+"amt": 0.7,
+"up": -0.35
 },
 "s39": {
 "m": "high_drift"
 },
 "s40": {
-"m": "pedestal",
-"amt": 0.45
+"m": "truck_l",
+"amt": 0.5
 },
 "s41": {
 "m": "spiral_down",

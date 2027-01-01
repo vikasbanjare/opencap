@@ -307,7 +307,7 @@ def s22(n):
     hidespot(n,dict(rot=.6));P=person('lb2');ho=shoulder(P,.45);walk(P,n,[(.05,1.25,0),(-.06,-.05,0)],lambda p,i:(ho(p,i),p.hang('L',9,3+14*math.sin(i*.26),22),p.set('neck',Rz(-3),Rx(-1)),p.set('head',Rz(-3),Rx(-1)),p.face(0,0,1,0,5)));expr(P,[(1,.8),(n,1.2)]);go(38,n,(0,(-.16,-.95,1.44),(.02,1.3,1.26)),(1,(-.20,-1.90,1.46),(-.04,0,1.28)),e=lin)
 # ================= three kilometres, and the years =================
 def s23(n):
-    M.dry(az=225,elev=40,D_=2600);f,riv,rl,G,zg,C,zc,pd=valleyland(n,'chan',0.);B.mesh('pdry',[(pd[0]+math.cos(a)*pd[2]*.8,pd[1]+math.sin(a)*pd[3]*.8,h(pd[0],pd[1])+.60) for a in np.linspace(0,TAU,40)[:-1]],[tuple(range(39))],PL('pmud','#7a4a34',.7));ys=np.linspace(4,262,120);mr=D.flowmat('rivw',.30,.2,('#4a7f8e','#7fb0b4','#eaf6f4'));ribbon('riv',[(float(riv(y)),y,float(rl(y))-.6) for y in ys][::-1],15.,mr,0.,7);D.run(mr,n,5.)
+    M.dry(az=225,elev=40,D_=2600);f,riv,rl,G,zg,C,zc,pd=valleyland(n,'chan',0.);B.mesh('pdry',[(pd[0]+math.cos(a)*pd[2]*.8,pd[1]+math.sin(a)*pd[3]*.8,h(pd[0],pd[1])+.60) for a in np.linspace(0,TAU,40)[:-1]],[tuple(range(39))],PL('pmud','#7a4a34',.7));hl=D.flowmat('hlw',.5,.0,('#f0a422','#f7bd45','#ffdc8c'),soft=1.,emit=.45);o=ribbon('hl',[(a,b,max(h(a,b),z_)+.9) for (a,b),z_ in zip(G,zg)],3.4,hl,.0,5);D.run(hl,n,6.);keyval(hl,'front',[(1,o['len']*.06),(int(n*.80),o['len']+2),(n+1,o['len']+2)])
     z=lambda x,y,d:h(x,y)+d;go(32,n,(0,(4,150,z(4,150,26)),(-14,70,z(-14,70,4))) if 0 else (0,(-26,-16,24),(-10,96,10)),(1,(-20,12,27),(-10,112,9)))
 def s24(n):
     ch=lambda y:.8*(1-np.cos(np.maximum(0,np.asarray(y,float)-2.)*.2));s,_=trench(n,chan=ch,y=(-6,32),fine=.085,w=1.75,lk=dict(az=236,elev=44));a0,a1=246,206
@@ -520,12 +520,12 @@ def s01n(n):
     act(P,1,n,fn,.2);expr(P,[(1,.5),(n,1.)],'worry');R_=Matrix.Rotation(math.radians(A),3,'Z')
     for i in range(1,n+1):u,d=T_(i-1);w=V((X0,Y0,0))+R_@((G(i-1)+V((-.05,0,0)))*P.h);key(br,i,loc=w,rot=(.15*d,.13*d,math.radians(-14+20*d)))
     pr=M.ferns(3,43)                                          # the bush the lens sits in
-    for x,y,a,sc in((1.02,-.10,20,.62),(1.30,-.02,130,.7),(1.00,-.72,250,.60),(1.36,-.98,80,.6),(1.62,-.50,10,.7),(.78,.12,300,.62)):inst(pr[int(a)%3],(x,y,-.02),a,sc)
+    for x,y,a,sc in((1.02,-.10,20,.62),(1.30,-.02,130,.7),(1.00,-.72,250,.60),(1.45,.30,10,.7),(.78,.12,300,.62)):inst(pr[int(a)%3],(x,y,-.02),a,sc)
     b2=M.branch(9,1.0);fa,fb2=int(n*.38),int(n*.52)           # the cut branch that drops over the lens
     for i in range(1,n+1):k=S01((i-fa)/(fb2-fa))**1.4;key(b2,i,loc=(1.02,-.95,.92-.62*k),rot=(.3-.5*k,-.45+.40*k,math.radians(74+12*k)))
-    q=head(P,int(n*.9));q0=head(P,4);a=V((1.47,-.50,.27));b=V((1.36,-.50,.29));c_=V((1.02,-1.02,.98));e_=V((.54,-1.32,1.03));B_=V((.45,-.36,.24))
+    q=head(P,int(n*.9));q0=head(P,4);a=V((1.50,-1.38,.78));b=V((1.38,-1.34,.74));c_=V((1.02,-1.02,.98));e_=V((.54,-1.32,1.03));B_=V((.16,-.34,.30))
     def cam(i):
-        k=(i-1)/(n-1);u=S01(k/.46);v=S01((k-.44)/.24);w=S01((k-.60)/.40);p=a.lerp(b,u).lerp(c_,v).lerp(e_,w);t=(B_.lerp(q0,.30+.25*u)).lerp(q+V((.06,0,-.10)),S01((k-.40)/.28));return p,t,26+12*S01((k-.45)/.5)
+        k=(i-1)/(n-1);u=S01(k/.46);v=S01((k-.44)/.24);w=S01((k-.60)/.40);p=a.lerp(b,u).lerp(c_,v).lerp(e_,w);t=(B_.lerp(q0,.22+.30*u)).lerp(q+V((.06,0,-.10)),S01((k-.40)/.28));return p,t,26+12*S01((k-.45)/.5)
     fly(n,cam)
 def s08n(n):
     M.hot(az=205,elev=48,strength=4.8,rot=.6,cloud=1.,dens=(.44,.60),D_=5200);f,riv,rl,G,zg,C,zc,pd=valleyland(n,'river',.35,hot=1);ys=np.linspace(-240,262,200);mr=D.flowmat('rivw',.30,.35,('#0d5f9e','#2f97d4','#eefaff'));ribbon('riv',[(float(riv(y)),y,float(rl(y))-.35) for y in ys][::-1],19.,mr,0.,7);D.run(mr,n,9.)
@@ -629,14 +629,14 @@ def s28n(n):
     # the falling lip at the mouth
     m3=D.flowmat('lip',2.,.95,('#1076ba','#4ab4ea','#ffffff'),soft=.15,emit=.12);q=[(float(c(ym)),ym-.16*j,zl-.012*j-.030*j*j) for j in range(6)];o3=ribbon('lip',q,[1.26+.07*j for j in range(6)],m3,.0,9);D.run(m3,n,3.6);keyval(m3,'front',[(1,-1),(f1-1,-.2),(f1+4,2),(n+1,2)])
     # the wall of water: a rolling crest that follows the bend
-    nu,nv=33,30;fm=D.flowmat('crest',3.4,1.7,('#0a5a9c','#2f9cdc','#ffffff'),solid=True,emit=.10);D.run(fm,n,4.);A,Bv=np.meshgrid(np.linspace(-1,1,nu),np.linspace(0,1,nv));cr=B._hide(M.fastmesh('crestp',np.zeros((nu*nv,3)),M.gridf(nu,nv),fm,True,dict(u=np.where(Bv<.16,Bv/.16*.75,.75+(Bv-.16)*1.9).ravel(),v=A.ravel()*.55)));cr.hide_render=False;cr.hide_viewport=False;cr.location=(0,0,0);cr.shape_key_add(name='Basis');F_=list(range(1,min(n,f1+17)+1,2))
+    nu,nv=33,30;fm=D.flowmat('crest',3.4,1.7,('#3f9fd6','#a9dcf3','#ffffff'),solid=True,emit=.14);D.run(fm,n,4.);A,Bv=np.meshgrid(np.linspace(-1,1,nu),np.linspace(0,1,nv));cr=B._hide(M.fastmesh('crestp',np.zeros((nu*nv,3)),M.gridf(nu,nv),fm,True,dict(u=np.where(Bv<.16,Bv/.16*.75,.75+(Bv-.16)*1.9).ravel(),v=A.ravel()*.55)));cr.hide_render=False;cr.hide_viewport=False;cr.location=(0,0,0);cr.shape_key_add(name='Basis');F_=list(range(1,min(n,f1+17)+1,2))
     for j,i in enumerate(F_):
-        y=YF(i);dec=1-S01((i-f1-1)/13);H_=(.62+.05*math.sin(i*.9))*dec+.02;wd=.66+.9*(1-dec);prof=np.where(Bv<.16,(Bv/.16)**.55,1-.62*M.S(Bv,.16,.9));yy=y-.05+Bv*1.9+.10*fb(A*2.2+i*.3,Bv*3+j*.7,o=4,s=3)-.16*(1-A*A)*(1-Bv)*1.-.20*np.exp(-((Bv-.16)/.10)**2);xx=(c(np.maximum(yy,ym)) if i<=f1 else float(c(ym)))+A*wd;base=zf if i<=f1 else (zl-.10-.50*min(1,(i-f1)/5));zz=base+H_*prof*(.88+.34*fb(A*3+i*.45,Bv*4+i*.2,o=5,s=8))-.10*np.abs(A)**4*prof
+        y=YF(i);dec=1-S01((i-f1-1)/13);H_=(.40+.03*math.sin(i*.9))*dec+.02;wd=.66+.9*(1-dec);prof=np.where(Bv<.16,np.sin(np.clip(Bv/.16,0,1)*math.pi/2)**.8,1-.35*M.S(Bv,.16,.9));yy=y-.05+Bv*1.9+.09*fb(A*1.8+i*.3,Bv*2+j*.7,o=3,s=3)-.16*(1-A*A)*(1-Bv)*1.-.20*np.exp(-((Bv-.16)/.10)**2);xx=(c(np.maximum(yy,ym)) if i<=f1 else float(c(ym)))+A*wd;base=zf if i<=f1 else (zl-.10-.50*min(1,(i-f1)/5));zz=base+H_*prof*(.95+.13*fb(A*1.6+i*.35,Bv*2.2+i*.2,o=3,s=8))-.10*np.abs(A)**4*prof
         k=cr.shape_key_add(name='w%d'%j);k.data.foreach_set('co',np.stack([xx,yy,zz],-1).astype(np.float32).ravel())
         for f_,v_ in((i-2,0),(i,1),(i+2,0)):k.value=v_ if not(j==len(F_)-1 and f_>i) else 1;k.keyframe_insert('value',frame=f_)
     cr.hide_render=False;cr.keyframe_insert('hide_render',frame=0);cr.hide_render=True;cr.keyframe_insert('hide_render',frame=F_[-1]+1)
     dm=PL('dropw','#e4f6ff',.06,emit=.35)
-    for j,i in enumerate(range(2,f1+2,3)):y=YF(i);D.spray((float(c(y)),y+.05,-.16),n,.011,60,(0,-4.6,2.0),1.5,i,j+1,life=13,mat=dm)
+    for j,i in enumerate(range(2,f1+2,2)):y=YF(i);D.spray((float(c(y)),y+.05,-.24),n,.013,90,(0,-4.4,1.5),1.5,i,j+1,life=13,mat=dm)
     D.spray((float(c(ym)),ym-.5,-.45),n,.007,200,(0,-.9,3.8),1.7,f1+1,77,life=22,mat=dm)
     for j in range(4):D.spray((float(c(ym))+(j-1.5)*.3,ym-.75,-.50),n,.007,26,(0,-.6,1.5),1.,f1+8+j,j+90,life=12,every=7,mat=dm)
     x,y=-.34,1.18;P=person('lb3');P.root.location=(x,y,h(x,y));P.root.rotation_euler.z=math.radians(14);bpy.context.view_layer.update();sp=kudal(P,.95)
