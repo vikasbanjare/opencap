@@ -3,7 +3,8 @@
 "m": "worm_rise"
 },
 "s03": {
-"m": "pedestal"
+"m": "pedestal",
+"amt": 0.5
 },
 "s04": {
 "m": "truck_l",
@@ -58,7 +59,8 @@
 "m": "truck_l"
 },
 "s26": {
-"m": "push_in"
+"m": "push_in",
+"amt": 0.5
 },
 "s27": {
 "m": "spiral_up",
@@ -86,7 +88,8 @@
 "m": "high_drift"
 },
 "s40": {
-"m": "pedestal"
+"m": "pedestal",
+"amt": 0.45
 },
 "s41": {
 "m": "spiral_down",
@@ -122,6 +125,7 @@
 "amt": 0.5
 },
 "s35": {
-"m": "high_drift"
+"m": "high_drift",
+"up": 0.55
 }
 }
