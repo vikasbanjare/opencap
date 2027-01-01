@@ -550,7 +550,7 @@ def clouds(pts,name='cloud'):
     return s.m
 def s05n(n):
     """from the clouds, past the train, down to the river, and the arch stands over us"""
-    R,b=valleyx(n,(0,0),0,0,'done',light=dict(az=208,elev=44),z=0.);t=C.train(R,10);key(t,1,loc=(28,0,DECK));key(t,n+1,loc=(150,0,DECK));D.linear(t);r=random.Random(4);cm=clouds([(r.uniform(-95,110),r.uniform(-85,55),r.uniform(425,478),r.uniform(20,36)) for i in range(9)]+[(r.uniform(-260,260),r.uniform(60,260),r.uniform(400,450),r.uniform(25,45)) for i in range(8)]);keyval(cm,'fade',[(1,1.),(8,1.),(17,0.),(n+1,0.)])
+    R,b=valleyx(n,(0,0),0,0,'done',light=dict(az=208,elev=44),z=0.);t=C.train(R,10);key(t,1,loc=(28,0,DECK));key(t,n+1,loc=(150,0,DECK));D.linear(t);r=random.Random(4);cm=clouds([(r.uniform(-95,110),r.uniform(-85,55),r.uniform(425,478),r.uniform(20,36)) for i in range(4)]+[(r.uniform(-260,260),r.uniform(60,260),r.uniform(400,450),r.uniform(25,45)) for i in range(8)]);keyval(cm,'fade',[(1,1.),(5,.9),(13,0.),(n+1,0.)])
     fly(n,[(1,(34,-92,508),(22,8,372),22),(8,(30,-84,450),(24,2,362),22),(15,(25,-72,388),(36,0,360),21),(21,(20,-78,322),(20,2,345),20),(28,(12,-96,210),(6,0,318),18),(37,(6,-160,66),(1,0,268),17),(44,(4,-250,20),(0,0,242),17),(n,(3,-278,11),(0,0,238),17)],.3)
 def s09n(n):
     """the tower shoots out of the river bed and stops short of the rails"""
