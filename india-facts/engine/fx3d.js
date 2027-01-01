@@ -3,13 +3,13 @@ import * as K from './kit.js';
 const {X,W,H}=K;const C=(a,b,t)=>Math.max(a,Math.min(b,t)),S=t=>{t=C(0,1,t);return t*t*(3-2*t)},rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const spring=t=>t<0?0:1-Math.exp(-9*t)*Math.cos(17*t);          // overshoots a little, then settles
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};const A=mk(W,H),a=A.getContext('2d'),B=mk(W/6|0,H/6|0),b=B.getContext('2d');
-const MOVES=[[0,0,.055,.5],[26,0,.03,-.5],[0,0,-.05,-.4],[-26,0,.03,.5],[0,-26,.04,.35],[0,22,.05,-.35]];   // drift x, drift y, zoom over the shot, tilt in degrees
+const MOVES=[[0,0,.085,1.1],[38,0,.05,-1.2],[0,0,-.08,-.9],[-38,0,.05,1.2],[0,-36,.06,.8],[0,32,.075,-.8]];   // drift x, drift y, zoom over the shot, tilt in degrees
 /** shots and hits in final seconds. hits = moments of a title or key word. Never more than 2 s without a beat: gaps get one at the nearest word start. */
 export function plan({shots,hits=[],words=[],gap=2.0}){const o=[];for(let i=0;i<shots.length-1;i++){const s=shots[i],e=shots[i+1],h=hits.filter(t=>t>s+.25&&t<e-.35);let l=s;const q=[];for(const t of [...h,e]){while(t-l>gap){const c=l+Math.min(gap*.8,(t-l)/2),w=words.filter(x=>x>l+.7&&x<Math.min(t-.5,l+gap));const p=w.length?w.reduce((m,x)=>Math.abs(x-c)<Math.abs(m-c)?x:m):c;q.push(p);l=p}if(t<e){q.push(t);l=t}}o.push({s,e,h:q,i})}return o}
 /** camera at second t: {x,y,z,r,wx,wy} ; w = whip blur in pixels */
 export function cam(pl,t,o={}){const k=pl.findIndex(p=>t<p.e),p=pl[k<0?pl.length-1:k],n=p.i,u=C(0,1,(t-p.s)/(p.e-p.s)),m=MOVES[(n*5+(o.seed||0))%MOVES.length],amp=o.move??1;let z=1.035+(m[2]>0?m[2]*S(u):-m[2]*(1-S(u)))*amp,x=m[0]*(u-.5)*2*amp,y=m[1]*(u-.5)*2*amp,r=m[3]*(u-.5)*amp,wx=0,wy=0;
- p.h.forEach((h,j)=>{const d=t-h;if(d<0)return;const g=(j%2?-.045:.06)*(o.punch??1);z+=g*spring(d);const q=Math.exp(-11*d)*(o.shake??1);x+=7*q*Math.sin(d*61+j);y+=9*q*Math.cos(d*53+n)});z=Math.max(1.02,z);
- const wh=i=>i>0&&i<pl.length&&(o.whips?o.whips.includes(i):i%3===1),dir=i=>[[1,0],[0,1],[-1,0],[0,-1]][(i>>1)%4],L=.125;
+ p.h.forEach((h,j)=>{const d=t-h;if(d<0)return;const g=(j%2?-.10:.125)*(o.punch??1);z+=g*spring(d);const q=Math.exp(-11*d)*(o.shake??1);x+=11*q*Math.sin(d*61+j);y+=15*q*Math.cos(d*53+n)});z=Math.max(1.02,z);
+ const wh=i=>i>0&&i<pl.length&&(o.whips?o.whips.includes(i):i%2===1),dir=i=>[[1,0],[0,1],[-1,0],[0,-1]][(i>>1)%4],L=.125;
  if(wh(n)&&t-p.s<L*1.5){const v=1-(t-p.s)/(L*1.5),e=v*v,d=dir(n);x+=d[0]*210*e;y+=d[1]*210*e;wx=d[0]*190*e;wy=d[1]*190*e;z+=.16*e}
  if(wh(n+1)&&p.e-t<L){const v=1-(p.e-t)/L,e=v*v,d=dir(n+1);x-=d[0]*210*e;y-=d[1]*210*e;wx=d[0]*190*e;wy=d[1]*190*e;z+=.16*e}
  return{x,y,z,r:r*Math.PI/180,wx,wy}}
@@ -20,6 +20,8 @@ export function draw(im,c,L={}){const fx=W/2,fy=H*.43,lim=(z)=>[(z-1)*W/2-2,(z-1
  X.drawImage(A,0,0);
  if(L.glow!==0){b.globalCompositeOperation='copy';b.filter='brightness(.82) contrast(2.3) saturate(1.25) blur(5px)';b.drawImage(A,0,0,B.width,B.height);b.filter='none';X.save();X.globalCompositeOperation='screen';X.globalAlpha=L.glow??.20;X.imageSmoothingQuality='high';X.drawImage(B,0,0,W,H);X.restore()}
  const T=L.tone??.26;if(T){X.save();X.globalCompositeOperation='soft-light';const g=X.createLinearGradient(0,0,W*.35,H);g.addColorStop(0,L.cool||'#1478a8');g.addColorStop(.52,'#808080');g.addColorStop(1,L.warm||'#ff9838');X.globalAlpha=T;X.fillStyle=g;X.fillRect(0,0,W,H);X.restore()}}
+/** a soft band of light runs across on every second beat */
+export function sweep(pl,t,c='255,226,170'){for(const p of pl)for(let j=0;j<p.h.length;j++){const d=t-p.h[j];if(d<0||d>.55||(p.i+j)%2)continue;const u=d/.55,x=-W*.5+u*W*2;X.save();X.globalCompositeOperation='screen';X.globalAlpha=.34*Math.sin(Math.PI*u);X.translate(x,H/2);X.rotate(.32);const g=X.createLinearGradient(-190,0,190,0);g.addColorStop(0,`rgba(${c},0)`);g.addColorStop(.5,`rgba(${c},1)`);g.addColorStop(1,`rgba(${c},0)`);X.fillStyle=g;X.fillRect(-190,-H,380,H*2);X.restore()}}
 /** soft specks close to the lens: dust, seeds, sparks, snow. kind colour and amount per film */
 export function near(t,c,o={}){const n=o.n??16;X.save();X.globalCompositeOperation='screen';for(let i=0;i<n;i++){const d=.35+.65*rnd(i+3),v=(o.v??34)*d,px=((rnd(i)*1.3*W+t*v*(rnd(i+9)>.5?1:-.6)+c.x*d*5)%(W*1.3)+W*1.3)%(W*1.3)-W*.15,py=((rnd(i+50)*1.2*H-t*(o.up??26)*d+c.y*d*5+30*Math.sin(t*.9+i))%(H*1.2)+H*1.2)%(H*1.2)-H*.1,R=(4+26*d*d)*(c.z**4),al=(o.a??.17)*(.5+.5*Math.sin(t*1.7+i*2.1))*(1.15-d*.6);const g=X.createRadialGradient(px,py,0,px,py,R);g.addColorStop(0,`rgba(${o.c||'255,214,150'},${al})`);g.addColorStop(.55,`rgba(${o.c||'255,214,150'},${al*.55})`);g.addColorStop(1,`rgba(${o.c||'255,214,150'},0)`);X.fillStyle=g;X.fillRect(px-R,py-R,2*R,2*R)}X.restore()}
 /** title whose words land one after another, then keep breathing */
