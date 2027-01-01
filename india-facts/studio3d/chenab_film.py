@@ -592,7 +592,7 @@ def s21n(n):
     c0=lambda i,b:(hx+.0,ym+yt(i)-b,hz+.095);fly(n,[(1,(hx,ym+.35,hz+.055),(hx,ym+2.4,hz),17),(7,(hx,ym+yt(7)-1.45,hz+.10),(hx,ym+yt(7)+.5,hz-.02),17),(int(f1*.55),c0(int(f1*.55),1.2),(hx,ym+yt(int(f1*.55))+.6,hz-.03),17),(f1-2,c0(f1-2,1.0),(hx,ym+L_,hz-.05),17),(f1+4,(hx,ym+yt(n)-1.0,hz+.09),(hx,ym+L_,hz-.05),17),(f2,(hx,ym+1.9,hz+.05),(hx,ym+6.,hz),19),(f2+3,(hx,ym-.75,hz+.07),(hx,ym+1.,hz),22),(f2+9,(.20,-2.5,1.42),(.20,.3,1.26),31),(n,(.20,-3.15,1.47),(.20,.3,1.24),33)],.02)
 def s26n(n):
     """one orbit: pieces fly in from both banks and lock in order, cables pull tight"""
-    R,b=valleyx(n,(0,0),0,0,'arms',built=(28,28),deck=False,light=dict(az=222,elev=42),z=0.);C.ropeway(R);t0=lambda j:2+int((j-2)*(n-10)/26.);T_=8
+    R,b=valleyx(n,(0,0),0,0,'arms',built=(28,28),deck=False,light=dict(az=222,elev=42),z=0.);C.ropeway(R);t0=lambda j:max(-30,1+int((j-13)*(n-12)/15.));T_=8
     for i,o in b.p.items():
         L_=i<30;j=i if L_ else C.NP-1-i;me=o.data;v=np.empty(len(me.vertices)*3,np.float32);me.vertices.foreach_get('co',v);v=v.reshape(-1,3);c=v.mean(0);me.vertices.foreach_set('co',(v-c).ravel());c=V(c);o.location=c
         if j<2:continue
@@ -610,7 +610,9 @@ def s26n(n):
                 for a_,b_ in((p,tp),(bk,tp)):
                     pth=lambda g:[tuple(a_.lerp(b_,t)+V((0,0,-g*4*t*(1-t)))) for t in np.linspace(0,1,22)];L_=(b_-a_).length;o=sweep('st',pth(L_*.13),[.42]*22,m,6);o2=sweep('st2',pth(0),[.42]*22,m,6);co=np.empty(len(o2.data.vertices)*3,np.float32);o2.data.vertices.foreach_get('co',co);bpy.data.objects.remove(o2);o.shape_key_add(name='Basis');kk=o.shape_key_add(name='tight');kk.data.foreach_set('co',co);C.skey(o,'tight',[(1,0),(f,0),(f+4,1.06),(f+6,.97),(f+8,1.)]);key(o,1,hide=True);key(o,max(2,f-2),hide=True);key(o,max(3,f-1),hide=False)
     ks=[]
-    for f in np.linspace(1,n,7):g=(f-1)/(n-1);g=g*.75+.25*S01(g);a=math.radians(-101+50*g);r_=425-85*g;ks.append((f,(math.cos(a)*r_,math.sin(a)*r_,225+195*g),(0,0,268+18*g),18.5+1.5*g))
+    # starts close beside the left arm while pieces lock in front of us, then swings out until both arms meet
+    A_,B_=V((-128,-205,262)),V((math.cos(math.radians(-58))*345,math.sin(math.radians(-58))*345,415));Ta,Tb=V((-112,0,282)),V((0,0,284))
+    for f in np.linspace(1,n,9):g=(f-1)/(n-1);g=g*.2+.8*S01(g);p=A_.lerp(B_,g)+V((0,-95*4*g*(1-g)*.35,0));ks.append((f,tuple(p),tuple(Ta.lerp(Tb,min(1,g*1.15))),22-2.2*g))
     fly(n,ks,.3)
 def s32n(n):
     """the last piece: time stops a hand's width before the end, we slip through the gap, and it locks"""
