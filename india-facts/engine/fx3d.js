@@ -7,8 +7,9 @@ const MOVES=[[0,0,.085,1.1],[38,0,.05,-1.2],[0,0,-.08,-.9],[-38,0,.05,1.2],[0,-3
 /** shots and hits in final seconds. hits = moments of a title or key word. Never more than 2 s without a beat: gaps get one at the nearest word start. */
 export function plan({shots,hits=[],words=[],gap=2.0}){const o=[];for(let i=0;i<shots.length-1;i++){const s=shots[i],e=shots[i+1],h=hits.filter(t=>t>s+.25&&t<e-.35);let l=s;const q=[];for(const t of [...h,e]){while(t-l>gap){const c=l+Math.min(gap*.8,(t-l)/2),w=words.filter(x=>x>l+.7&&x<Math.min(t-.5,l+gap));const p=w.length?w.reduce((m,x)=>Math.abs(x-c)<Math.abs(m-c)?x:m):c;q.push(p);l=p}if(t<e){q.push(t);l=t}}o.push({s,e,h:q,i})}return o}
 /** camera at second t: {x,y,z,r,wx,wy} ; w = whip blur in pixels */
-export function cam(pl,t,o={}){const k=pl.findIndex(p=>t<p.e),p=pl[k<0?pl.length-1:k],n=p.i,u=C(0,1,(t-p.s)/(p.e-p.s)),m=MOVES[(n*5+(o.seed||0))%MOVES.length],amp=o.move??1;let z=1.035+(m[2]>0?m[2]*S(u):-m[2]*(1-S(u)))*amp,x=m[0]*(u-.5)*2*amp,y=m[1]*(u-.5)*2*amp,r=m[3]*(u-.5)*amp,wx=0,wy=0;
- p.h.forEach((h,j)=>{const d=t-h;if(d<0)return;const g=(j%2?-.10:.125)*(o.punch??1);z+=g*spring(d);const q=Math.exp(-11*d)*(o.shake??1);x+=11*q*Math.sin(d*61+j);y+=15*q*Math.cos(d*53+n)});z=Math.max(1.02,z);
+export function cam(pl,t,o={}){if(o.camera!=='handheld')return{x:0,y:0,z:1,r:0,wx:0,wy:0};   // the real camera work is in 3D (studio3d/camera.py): nothing shakes or jumps here
+ const k=pl.findIndex(p=>t<p.e),p=pl[k<0?pl.length-1:k],n=p.i,u=C(0,1,(t-p.s)/(p.e-p.s)),m=MOVES[(n*5+(o.seed||0))%MOVES.length],amp=o.move??1;let z=1.035+(m[2]>0?m[2]*S(u):-m[2]*(1-S(u)))*amp,x=m[0]*(u-.5)*2*amp,y=m[1]*(u-.5)*2*amp,r=m[3]*(u-.5)*amp,wx=0,wy=0;
+ p.h.forEach((h,j)=>{const d=t-h;if(d<0)return;const g=(j%2?-.05:.06)*(o.punch??1);z+=g*spring(d);const q=Math.exp(-11*d)*(o.shake??1);x+=11*q*Math.sin(d*61+j);y+=15*q*Math.cos(d*53+n)});z=Math.max(1.02,z);
  const wh=i=>i>0&&i<pl.length&&(o.whips?o.whips.includes(i):i%2===1),dir=i=>[[1,0],[0,1],[-1,0],[0,-1]][(i>>1)%4],L=.125;
  if(wh(n)&&t-p.s<L*1.5){const v=1-(t-p.s)/(L*1.5),e=v*v,d=dir(n);x+=d[0]*210*e;y+=d[1]*210*e;wx=d[0]*190*e;wy=d[1]*190*e;z+=.16*e}
  if(wh(n+1)&&p.e-t<L){const v=1-(p.e-t)/L,e=v*v,d=dir(n+1);x-=d[0]*210*e;y-=d[1]*210*e;wx=d[0]*190*e;wy=d[1]*190*e;z+=.16*e}

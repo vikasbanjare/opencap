@@ -1,6 +1,107 @@
-{"s02":{"m":"worm_rise"},"s03":{"m":"profile"},"s04":{"m":"crane_down","amt":0.7},"s05":{"m":"truck_l"},"s06":{"m":"hero_low"},
-"s07":{"m":"orbit_r","amt":0.8},"s09":{"m":"crane_down"},"s10":{"m":"truck_r"},"s11":{"m":"high_drift"},"s13":{"m":"behind_follow"},
-"s14":{"m":"birds_eye"},"s17":{"m":"worm_rise"},"s18":{"m":"crane_up"},"s19":{"m":"pull_reveal"},"s20":{"m":"vertigo"},
-"s21":{"m":"dutch"},"s22":{"m":"over_shoulder"},"s24":{"m":"truck_l"},"s26":{"m":"push_in"},"s27":{"m":"spiral_up","amt":0.7},
-"s30":{"m":"orbit_l"},"s32":{"m":"truck_r"},"s33":{"m":"orbit_r"},"s34":{"m":"over_shoulder","flip":1},"s36":{"m":"dutch"},
-"s38":{"m":"crane_up"},"s39":{"m":"birds_eye"},"s40":{"m":"pedestal"},"s41":{"m":"spiral_down","amt":0.6}}
+{
+"s02": {
+"m": "worm_rise"
+},
+"s03": {
+"m": "pedestal"
+},
+"s04": {
+"m": "crane_down",
+"amt": 0.7
+},
+"s05": {
+"m": "truck_r"
+},
+"s06": {
+"m": "hero_low"
+},
+"s07": {
+"m": "orbit_r",
+"amt": 0.8
+},
+"s09": {
+"m": "crane_down"
+},
+"s10": {
+"m": "truck_r"
+},
+"s11": {
+"m": "high_drift"
+},
+"s13": {
+"m": "behind_follow"
+},
+"s14": {
+"m": "birds_eye"
+},
+"s17": {
+"m": "worm_rise"
+},
+"s18": {
+"m": "crane_up"
+},
+"s19": {
+"m": "pull_reveal"
+},
+"s20": {
+"m": "vertigo"
+},
+"s21": {
+"m": "dutch"
+},
+"s22": {
+"m": "over_shoulder"
+},
+"s24": {
+"m": "truck_l"
+},
+"s26": {
+"m": "push_in"
+},
+"s27": {
+"m": "spiral_up",
+"amt": 0.7
+},
+"s30": {
+"m": "orbit_l"
+},
+"s32": {
+"m": "truck_r"
+},
+"s33": {
+"m": "orbit_r"
+},
+"s34": {
+"m": "over_shoulder",
+"flip": 1
+},
+"s36": {
+"m": "dutch"
+},
+"s38": {
+"m": "crane_up"
+},
+"s39": {
+"m": "birds_eye"
+},
+"s40": {
+"m": "pedestal"
+},
+"s41": {
+"m": "spiral_down",
+"amt": 0.6
+},
+"_sky": {
+"top": "#0f5fc4",
+"mid": "#4fa8f0",
+"low": "#ffe3b8",
+"not": [
+"s07",
+"s08",
+"s27",
+"s28",
+"s35",
+"s37"
+]
+}
+}

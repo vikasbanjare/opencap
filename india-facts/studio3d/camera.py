@@ -69,6 +69,9 @@ if __name__=='__main__':
         try:
             getattr(F,s)(n)
             if s in tb:refilm(n,tb[s])
+            sk=tb.get('_sky')
+            if sk and s not in sk.get('not',[]) and not s.endswith('n'):
+                import kailasa_cover as KC;KC.plain_sky(top=sk['top'],mid=sk['mid'],low=sk['low'])
             if air:getattr(F,air[1]).air()
             B.setup(12,blur=mode=='film')
             if mode=='film':B.film(f'kf-{nm}-c/{s}',1,n)
