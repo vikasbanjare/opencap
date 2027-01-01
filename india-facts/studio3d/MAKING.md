@@ -62,3 +62,11 @@ Measured on our films: Howrah and the ice stupas hold people with shots of about
 5. **Colour:** every film has one cool and one warm colour that fight each other, and one accent only for the key object. Blue must be really blue. No beige sky, no grey-brown middle. Skin stays natural.
 6. **Camera like in cinema, never jerky** (owner, 1 January 2027: no shakes, no sudden zooms). Every shot has one smooth move with weight, and two shots in a row never share an angle or a direction: top, bottom, left, right, behind, close, far. The moves are in `studio3d/camera.py` (crane, orbit, bird's eye, worm's eye, hero low, tracking left and right, pedestal, Dutch tilt, dolly zoom, spiral, over the shoulder, behind, profile, tilt, push in, pull out), the plan per film in `camera-<film>.json`. Look at start, middle and end of every shot: the subject must stay in frame.
 7. The finishing layer does the rest: `fx:{...}` in film.js (`engine/fx3d.js`): titles that land word by word, specks near the lens, glow. Check with `preview3d.py` and `motion.py`.
+
+### Learned while re-filming Laungi and Chenab (1 January 2027)
+- Re-film order: `camera.py ... still` for all shots, look at start, middle and end, fix, then `film`. 20 to 60 seconds a shot.
+- Moves that failed: `over_shoulder` and `spiral_up` turn away from the subject; `hero_low`, `tilt_up` and `pedestal` can start headless; `crane_down` goes through the ceiling indoors; wide `truck` and `orbit` slide a second subject out of frame (use `amt` .3 to .5).
+- `flash.py <mp4>` names the second of every flicker. Causes so far: striped tunnel walls at speed, a row of train windows, clouds or lattice close to a falling lens.
+- Pure render blue turns violet on phones. `fx3d.js` corrects it; keep brightness in film.js between .85 and .92.
+- The hook must read with the sound off: show the object whole first, then the act (the spade, then the branch over it).
+- After a fix, check that the edit is really in the file before filming again.
