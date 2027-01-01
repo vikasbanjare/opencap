@@ -25,11 +25,11 @@ s20  3,400       3.5  high wide       high          right to left  very slow tra
 s21  they came   2.6  full to wide    ground to high back          CRANE UP                            families walk; huts and tower appear
 s22  faces       2.3  two-shot, CU(2) eye           backwards      LEADING IN FRONT                    worry turns to a small smile
 s23  saying      2.5  group           eye           right to left  arc close while falling             one starts, the others join in
-s24  money       1.7  POINT OF VIEW   looking up    up             long rise, his own eyes             dark to sky, a coin in the hand
+s24  money       1.7  POINT OF VIEW   up, then down   up             long rise, his own eyes look down     dark to daylight, a silver coin on the palm
 s25  fan         2.1  full            low           left to right  Dutch, dolly in                     blades start, air goes orange to teal
-s26  breath      2.3  CLOSE-UP (3)    eye           left to right  arc close                           the tunnel turns teal, he breathes out
+s26  breath      2.3  CLOSE-UP (3)    eye           left to right  arc close                           rock stays hot; the air and his face turn cool
 s27  cooling     2.8  medium          eye           left to right  tracking right along the pipe       frost grows, air turns cold
-s28  cold down   1.5  extreme wide    aerial        right to left  spiral down                         teal runs down the shaft
+s28  cold down   1.5  extreme wide    level         down           one straight drop                   blue at the top, pale, then warm again
 s29  one tonne   2.1  wide            high          left to right  high drift                          a tonne of rock becomes powder
 s30  15 grams    2.0  EXTREME CLOSE 3 high          down           crane down on the palm              a 9 mm cube drops into the hand
 s31  cost        1.9  insert          eye           left to right  arc                                 gold shrinks, coins pile up, beam tips
@@ -67,7 +67,7 @@ def s01(n):
     for o in w:turn(o,n,lambda i:-z(i)/1.9)
     P=person('k1');cd=candle(P,n,h=.20,r=.016,e=13,fh=.085);hd=carry_(P,cd,at=(-.20,-.34,.04))
     def fw(p,i):hd(p,i);p.hang('L',8,2+12*math.sin(i*.24),20);p.set('neck',Rz(10));p.face(0,4,-4)
-    walk(P,f0-3,[(-1.65,2.05,0),(-.7,1.95,0),(-.12,1.72,0),(-.02,1.02,0)],fw)
+    walk(P,f0-3,[(-1.95,1.95,0),(-.8,1.92,0),(-.12,1.72,0),(-.02,1.02,0)],fw)
     def fs(p,i,m,t):
         j=i+f0-3;k=S01((i-6)/20);hd(p,j,(.03*k,-.02*k,.05*k));p.hang('L',9,4,18);p.look(V((-.10,-1.3,1.25-.25*k)),.7);p.face(0,0,-6,0,3)
     act(P,f0-2,n,fs,.35);expr(P,[(1,.2),(n,.35)])
@@ -79,7 +79,7 @@ def s01(n):
             if not k%2:cc=candle(q,n,e=6,seed=k+3);h2=carry_(q,cc);act(q,1,n,lambda p,i,m,t,h2=h2:(h2(p,i),p.hang('L'),p.look(V((0,-1.5,1.9)),.4)),.5)
     lamp((0,-3.,zb+2.),200,(1,.55,.25),.6);c_=B.cam(30);c_.data.clip_end=20000
     for i in range(1,n+1):
-        k=S01((i+4)/(n*.66));p=V(mixv((1.9,-7.9,1.35),(-1.0,-5.9,1.75),k))+V((0,0,z(i)));t=V(mixv((-.25,1.2,.62),(0,1.2,.92),k))+V((0,0,z(i)-.7*math.sin(math.pi*G(i))));B.look(c_,p,t);[c_.keyframe_insert(a,frame=i) for a in('location','rotation_quaternion')]
+        k=S01((i+4)/(n*.66));p=V(mixv((1.47,-6.1,1.20),(-1.0,-5.9,1.75),k))+V((0,0,z(i)));t=V(mixv((-.25,1.2,.62),(0,1.2,.92),k))+V((0,0,z(i)-.7*math.sin(math.pi*G(i))));B.look(c_,p,t);[c_.keyframe_insert(a,frame=i) for a in('location','rotation_quaternion')]
 # ================= the heat and the crack =================
 def hotface(n,heat=1.,seed=3,x=3.,z1=3.6,**k):
     """a rock wall that fills the picture, its face near y=0"""
@@ -166,7 +166,7 @@ def s08(n):
         P=person(kd);cd=candle(P,n,e=8,seed=j);h_=carry_(P,cd,at=(-.14,-.36,-.02));m=int(f*(.72+.1*j));walk(P,m,[(x*1.3,ps,0),(x,y-.5,0),(x,y,0)],lambda p,i,h_=h_:(h_(p,i),p.hang('L',8,2+12*math.sin(i*.24),20)));act(P,m+1,n,lambda p,i,mm,t,h_=h_,m=m:(h_(p,i+m),p.hang('L'),p.set('head',Rx(-4))),.3)
         for i in range(m+1,n+1):P.root.location.z=z(i);P.root.keyframe_insert('location',index=2,frame=i)
     P=person('op');P.root.location=(2.6,.1,.0);P.root.rotation_euler.z=math.radians(-70);act(P,1,n,lambda p,i,m,t:(p.hang('L'),grip(p,'R',V((-.22,-.42,1.02+.14*S01((i-f+8)/8))),.6),p.look(V((-.9,-1.6,.4)),.8)),.4);k=K();k.add(B.tube((0,0,0),(0,0,1.1),.03,.025,8),ironm());k.add(B.ball(0,0,1.12,.05,n=12,m=8),PL('knob','#c23a26',.35));o=k.build('lv');o.location=(2.12,.28,.0)
-    shoot(n,lambda u:((.42-.1*u,.55+.3*u,8.0-2.6*u),(.0,1.15+.1*u,-3),27,-20+44*u))
+    shoot(n,lambda u:((.42-.1*u,.55+.3*u,8.0-2.6*u),(.0,1.15+.1*u,-3),27,-9+22*u))
 def s09(n):
     sky(52,215,5.0,.66);mt=rockm('rk',zg=(5.,-5.),sc=1.2,e=.8);keyval(bpy.context.scene.world,'fill',[(1,.55)]);shaftbox(-1.6,25.,mt);B.mesh('fl',*B.box(0,1.36,-1.7,4,4,.1),mt);w=headframe(22.,2.9,2.7);[o.__setattr__('location',o.location+V((0,0,25))) for o in bpy.data.objects if o.name.startswith(('tower','axle','sheave','rp'))];c=cage(rope=46);z=lambda i:1.15+17*(1-S01((i+3)/(n*1.03)))
     [key(c,i,loc=(0,1.36,z(i))) for i in range(1,n+1)];bpy.data.objects['cage'].data.materials[0]
@@ -293,38 +293,52 @@ def s17(n):
     area((.3,-2.2,2.2),(-.2,1.2,1.1),(1.2,1.2),48,(.62,.86,1.))
     shoot(n,lambda u:(mixv((-.62,-3.1,.60),(.42,-2.75,1.15),u),mixv((.04,1.5,1.10),(-.02,1.4,1.10),u),26))
 def s18(n):
-    cave((.84,.60,.46),.56,('#c04a14',18.,.9),'#b0440f');mt=rockm('rk',1.,sc=2.2,e=1.);w=cutwall(-1.2,1.2,-.3,1.5,.03,lambda X,Z:X>1e9,1.,mt,relief=.10,seed=12);X,Y=np.meshgrid(np.linspace(-.8,.8,90),np.linspace(-.5,.12,40));fastmesh('ledge',np.stack([X,Y,.45+.014*fb(X*5,Y*5,o=4,s=3)-.5*S(-Y,.33,.5)],-1).reshape(-1,3),gridf(90,40),mt);g=tea(1.15);g.location=(-.085,-.20,.452);vapour(-.085,-.20,.565,n)
-    P=person('k1');P.root.location=(.62,-.62,-.68);P.root.rotation_euler.z=math.radians(-118);bpy.context.view_layer.update();L=local(.62,-.62,-.68,-118,P.h);Rw=Matrix.Rotation(math.radians(118),3,'Z')
+    cave((.80,.60,.48),.50,('#a83c12',18.,.9),'#8a3410');mt=rockm('rk',1.,sc=2.2,e=.9);cutwall(-1.2,1.2,-.3,1.7,.03,lambda X,Z:X>1e9,1.,mt,relief=.10,seed=12);bpy.context.view_layer.update();gr=B.ground('pale',('#9a8d80','#cfc3b4','#efe6d8'),7.,.5,.006)
+    X,Y=np.meshgrid(np.linspace(-.9,.9,120),np.linspace(-.46,.14,50));fx=lambda a:S((.9-np.abs(X))/.2,0,1)*0+a;Zt=.45+.006*fb(X*6,Y*6,o=4,s=3)-.030*S(-Y,.40,.46);fastmesh('ledge',np.stack([X,Y,Zt],-1).reshape(-1,3),gridf(120,50),gr)
+    A,B_=np.meshgrid(np.linspace(-.9,.9,120),np.linspace(0,1,14));fastmesh('ledgef',np.stack([A,-.448-.008*fb(A*7,B_*3,o=3,s=5),.426-.16*B_],-1).reshape(-1,3),gridf(120,14)[:,::-1],gr);B.mesh('under',*B.box(0,-.16,-.6,1.9,.56,.86),mt)
+    gx,gy=-.10,-.24;gz=.45+.006*float(fb(gx*6,gy*6,o=4,s=3));g=tea(1.15);g.location=(gx,gy,gz);contact(gx+.012,gy+.006,gz+.0025,.090,.85);vapour(gx,gy,gz+.115,n)
+    P=person('k1');P.root.location=(.62,-.62,-.68);P.root.rotation_euler.z=math.radians(-118);bpy.context.view_layer.update();L=local(.62,-.62,-.68,-118,P.h);Rw=Matrix.Rotation(math.radians(118),3,'Z');ok,hit,*_=bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(),V((.10,-.9,.73)),V((0,1,0)));wy=hit.y if ok else 0.
     def fn(p,i,m,t):
-        k=S01((i+5)/(n*.50));b=S01((i-n*.70)/7);w_=V((.30-.20*k+.035*b,-.30+.165*k-.10*b,.69+.02*k+.02*b));Q_=p.handq('R',Rw@V((.0,.1,1)),Rw@V((-.75,.55,.15)));p.arm('R',p.gripwr('R',L(w_),Q_),Q_,V((-.7,.4,-.8)));p.curl('R',.10+.30*b,thumb=.1,spread=5);p.hang('L');p.look(L((0,0,.7)),.8)
-    act(P,1,n,fn,.2);lamp((-.45,-.85,1.15),9,(1,.72,.42),.15);lamp((.4,-.9,.9),4,(.6,.85,1.),.2);shoot(n,lambda u:(mixv((-.42,-1.05,.74),(-.16,-.86,.62),u),mixv((.0,-.12,.55),(.03,-.10,.585),u),37),fst=4.)
+        k=S01((i+6)/(n*.50));b=S01((i-n*.62)/6);w_=V((.24-.14*k+.03*b,wy-.20+.166*k-.15*b,.71+.02*k+.015*b));Q_=p.handq('R',Rw@V((-.87,0,-.5)),Rw@V((-.5,.0,.87)));p.arm('R',p.gripwr('R',L(w_),Q_),Q_,V((-.7,.4,-.8)));p.curl('R',.05+.22*b,thumb=.05,spread=5);p.hang('L');p.look(L((0,0,.7)),.8)
+    act(P,1,n,fn,.2);lamp((-.45,-.85,1.15),8,(1,.74,.46),.12);lamp((.45,-.95,.95),6,(.62,.86,1.),.2);shoot(n,lambda u:(mixv((-.34,-1.15,.80),(-.10,-1.00,.70),u),mixv((.015,-.12,.53),(.03,-.12,.535),u),36),fst=5.)
 # ================= the rock bursts; a cup rattles above =================
 def s19(n):
-    sky(46,22,4.2,.62,rot=.3);zt=-5.44;f=12;src=(1.9,1.0,zt+1.35);mt=rockm('rk',zg=(-.6,-5.2),e=.9,ring=src);keyval(mt,'ring',[(1,-9),(f-1,-9),(f,.2),(int(n*.66),8.),(n+1,13.)]);keyval(mt,'ringk',[(1,1.),(int(n*.50),.9),(int(n*.68),.0)])
+    sky(46,22,4.2,.62,rot=.3);zt=-5.44;f=12;src=(.75,1.0,zt+1.35);fr=int(n*.56);mt=rockm('rk',zg=(-.6,-5.2),e=.9,ring=src);keyval(mt,'ring',[(1,-9),(f-1,-9),(f,.15),(fr,5.4),(n+1,11.)]);keyval(mt,'ringk',[(1,1.),(fr-6,.9),(fr+3,.0)])
     doll(-11.2,0.,[(zt,-9,9)],hw=-1.,mat=mt,x=8.,seed=5);surf(near=(-16,16,0,26),front=0.,rough=.4);deco(lambda x,y:not(abs(x)<4.5 and y<8),3,ymin=.6,bush=50,tree=20);huts([(-9,13,10),(9,14,-12),(-3,18,4),(4,22,-4)]);headframe(x=-13,y=42)
     tau=lambda i:(i-f)/24. if i>=f else -1
-    burst(src,min(n,66),tau,80,3.3,(-1,-.35,.25),1.1,(.04,.30),mt,3,f,ground=zt+.12);D.dust((.9,.7,zt+.8),f,f+14,34,.55,5,'#e8a070',.055,(-1.3,-.2),.7,(40,62))
-    for j,(x,l) in enumerate(((-1.5,.62),(.1,.55))):                     # lamps that hang in the tunnel
-        e=empty('hl');e.location=(x,.75,zt+2.42);k=K();k.add(B.tube((0,0,0),(0,0,-l),.008,.008,6),ironm());k.add(B.lathe(0,0,[(.05,-l-.02),(.055,-l-.01),(.05,-l),(.01,-l+.01)],16),NS.brass());o=k.build('hlo');o.parent=e;c=candle(None,n,e=18,seed=j);c.parent=e;c.location=(0,0,-l+.05)
-        for i in range(1,n+1,1):a=(.62-.12*j)*math.exp(-max(0,i-f-2)/26.)*math.sin(max(0,i-f-2)*.27+j*.5) if i>f+1 else 0;e.rotation_euler=(.3*a,a,0);e.keyframe_insert('rotation_euler',frame=i)
+    burst(src,min(n,66),tau,110,3.1,(-.35,-.8,.30),1.25,(.04,.32),rockm('rkd',.0,cols=('#17100d','#33251e','#57443a')),3,f,ground=zt+.12);D.dust((.9,.7,zt+.8),f,f+14,34,.55,5,'#e8a070',.055,(-1.3,-.2),.7,(40,62))
+    for j,(x,y,hh) in enumerate(((-1.15,.75,.42),(-.45,1.45,.30),(2.0,.9,.36))):          # candles stand on stones
+        inst(B.stones(3,5,mt,.5)[j],(x,y,zt+.12+hh*.35),40*j,(.55,.55,hh*1.35));c=candle(None,n,e=14,h=.20,r=.017,fh=.085,seed=j);c.location=(x,y,zt+.16+hh*.72)
     lamp((-.4,-.8,zt+1.6),90,(1,.6,.3),.2);area((-1.6,-3.4,3.),(0,1.2,.9),(2,2),170,(1,.95,.88))
+    for x in(-1.2,.2,1.5):lamp((x,1.0,1.45),13,(1,.90,.74),.4,shadow=False).data.specular_factor=0.
     # the hut, open to us
-    bw=B.ground('bambw',('#8d6532','#c0935a','#e0bd86'),3.,.6,.02,streak=.8);k=K();k.add(B.box(0,2.45,.02,4.6,.10,1.95),bw);k.add(B.box(-2.3,1.3,.02,.1,2.4,1.95),bw);k.add(B.box(2.3,1.3,.02,.1,2.4,1.95),bw);k.add(B.box(0,1.3,0,4.6,2.5,.05),B.ground('floorm',('#7a3a24','#a85a3c','#c98660'),1.2,.4,.02));th=B.ground('thatch',('#5f4526','#96713c','#c79f60'),2.4,1.,.06,streak=.9)
+    bw=B.ground('bambw2',('#9c7540','#b0864e','#c69c62'),3.,.6,.02,streak=.8);k=K();k.add(B.box(0,2.45,.02,4.6,.10,1.95),bw);k.add(B.box(-2.3,1.3,.02,.1,2.4,1.95),bw);k.add(B.box(2.3,1.3,.02,.1,2.4,1.95),bw);k.add(B.box(0,1.3,0,4.6,2.5,.05),B.ground('floorm',('#7a3a24','#a85a3c','#c98660'),1.2,.4,.02));th=B.ground('thatch2',('#8c6a3a','#ab854c','#c8a262'),2.4,1.,.06,streak=.9)
     for s in(-1,1):v=[(-2.7,1.3+s*1.6,1.72),(2.7,1.3+s*1.6,1.72),(2.7,1.3,2.9),(-2.7,1.3,2.9)];v+=[(a,b,c+.16) for a,b,c in v];k.add((v,[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]),th)
-    wd=NS.wood('shw','#6e4226');k.add(B.box(.55,1.05,.78,1.7,.62,.05),wd);[k.add(B.tube((.55+a*.75,1.05+b*.24,0),(.55+a*.75,1.05+b*.24,.78),.03,.03,8),wd) for a in(-1,1) for b in(-1,1)];k.build('hutin')
-    fr=int(n*.56);kk=lambda i:math.exp(-max(0,i-fr)/20.)*S01((i-fr)/3.)
-    def cup(x,y,c,R=.055,H_=.085,s=0):
-        k=K();m=PL('cup'+c,c,.3,.3);k.add(B.lathe(0,0,[(R*.7,0),(R*.85,.006),(R,H_),(R*.93,H_),(R*.75,.012),(.001,.010)],30),m);k.add(B.lathe(0,0,[(R*1.5,-.008),(R*1.7,.002),(R*1.5,.0),(.001,-.006)],30),m);o=k.build('cup',True);o.scale=(1.5,)*3
-        for i in range(1,n+1):a=kk(i);o.location=(x+.014*a*math.sin(i*.9+s),y,.846+.012*a*abs(math.sin(i*1.05+s)));o.rotation_euler=(.13*a*math.sin(i*1.05+s),.16*a*math.sin(i*.93+s*2),.05*a*i*.1);o.keyframe_insert('location',frame=i);o.keyframe_insert('rotation_euler',frame=i)
-    cup(.15,.95,'#d9dde0');cup(.55,.98,'#c8862e',s=1.);cup(.95,1.0,'#2f7f86',s=2.)
-    e=empty('ol');e.location=(-.45,.9,2.35);k=K();k.add(B.tube((0,0,0),(0,0,-.55),.006,.006,6),ironm());k.add(B.lathe(0,0,[(.045,-.70),(.05,-.69),(.05,-.62),(.02,-.60),(.02,-.55)],18),NS.brass());o=k.build('olo');o.parent=e;fl=flameobj(.05,n,3,2.);fl.parent=e;fl.location=(.03,-.03,-.60)
-    for i in range(1,n+1):a=.42*kk(i+3)*math.sin((i-fr)*.26);e.rotation_euler=(.2*a,a,0);e.keyframe_insert('rotation_euler',frame=i)
-    D.dust((.3,.9,1.95),fr,fr+14,24,.15,9,'#e6cfa4',.05,(0,0),-1.9,(30,44))
-    P=person('w1');P.root.location=(-1.05,1.15,.05);P.root.rotation_euler.z=math.radians(42);L=local(-1.05,1.15,.05,42,P.h)
-    def fn(p,i,m,t):k=S01((i-fr-2)/9);p.hang('L');palm(p,'R',V((-.14,-.24,.95)).lerp(V((-.10,-.20,1.28)),k),(.4,-.3,1),False,.25);grip(p,'L',V((.14,-.28,.95)).lerp(L((.02,.90,1.0)),k),.45);p.look(L((.4,.8,.95)),.3+.6*k);p.face(0,4*k,-6,7*k,11*k)
+    wd=NS.wood('shw2','#a5683a');k.add(B.box(.42,1.05,.78,1.5,.62,.05),wd);[k.add(B.tube((.42+a*.65,1.05+b*.24,0),(.42+a*.65,1.05+b*.24,.78),.03,.03,8),wd) for a in(-1,1) for b in(-1,1)];k.build('hutin')
+    kk=lambda i:math.exp(-max(0,i-fr)/22.)*S01((i-fr)/3.)
+    def cup(x,y,c,R=.055,H_=.085,s=0,tip=0):
+        """jumps with the blow, hops twice more and rattles; tip=1 falls over and rolls"""
+        k=K();m=PL('cup'+c,c,.3,.3);k.add(B.lathe(0,0,[(R*.7,0),(R*.85,.006),(R,H_),(R*.93,H_),(R*.75,.012),(.001,.010)],30),m);o=k.build('cup',True);o.scale=(1.6,)*3;k=K();k.add(B.lathe(0,0,[(R*1.0,0),(R*1.6,.008),(R*1.7,.014),(R*1.55,.010),(.001,.004)],30),m);d=k.build('saucer',True);d.scale=(1.6,)*3
+        def hop(i,f0):
+            q=(i-f0)/24.;o_=0
+            for a,T_ in((.115,.30),(.045,.19),(.016,.12)):
+                if 0<=q<T_:return a*4*(q/T_)*(1-q/T_)
+                q-=T_
+            return 0.
+        for i in range(1,n+1):
+            a=kk(i);f0=fr+s;hz=hop(i,f0);ly=S01((i-f0-3)/8.) if tip else 0;ro=max(0,i-f0-11)/24. if tip else 0
+            d.location=(x+.008*a*math.sin(i*1.2+s),y,.832+.25*hop(i,f0+1));d.rotation_euler=(.06*a*math.sin(i*1.3),.06*a*math.cos(i*1.1),0)
+            o.location=(x+.012*a*math.sin(i*.9+s)+ly*.10+.16*(1-math.exp(-ro*2.2)),y-.05*ly,.842+hz+ly*.078);o.rotation_euler=(.10*a*math.sin(i*1.05+s)*(1-ly),math.radians(97)*ly+.16*a*math.sin(i*.93+s*2)*(1-ly),(.5*(1-math.exp(-ro*2.2)) if tip else 0))
+            for q in(o,d):q.keyframe_insert('location',frame=i);q.keyframe_insert('rotation_euler',frame=i)
+    cup(.02,.92,'#d9dde0',s=0);cup(.40,.96,'#c8862e',s=1,tip=1);cup(.88,1.0,'#2f7f86',s=2)
+    e=empty('ol');e.location=(.30,.85,2.34);k=K();k.add(B.tube((0,0,0),(0,0,-.55),.006,.006,6),ironm());k.add(B.lathe(0,0,[(.045,-.70),(.05,-.69),(.05,-.62),(.02,-.60),(.02,-.55)],18),NS.brass());o=k.build('olo');o.parent=e;fl=flameobj(.05,n,3,2.);fl.parent=e;fl.location=(.03,-.03,-.60)
+    for i in range(1,n+1):a=.80*math.exp(-max(0,i-fr)/46.)*math.sin((i-fr)*.215) if i>=fr else 0;e.rotation_euler=(.2*a,a,0);e.keyframe_insert('rotation_euler',frame=i)
+    for x in(-.9,-.2,.5,1.2):D.dust((x,.0+.35,1.74),fr,fr+9,9,.10,int(20+x*10),'#e6cfa4',.032,(0,0),-6.,(20,30));burst((x,.25,1.76),n,lambda i:(i-fr-1)/24. if i>fr else -1,26,.35,(0,-.3,-.2),2.2,(.006,.022),PL('straw','#c9a566',.9),int(40+x*10),fr,.06)
+    P=person('w1');P.root.location=(-.57,1.10,.05);P.root.rotation_euler.z=math.radians(52);L=local(-.57,1.10,.05,52,P.h)
+    def fn(p,i,m,t):k=S01((i-fr-2)/9);lean(p,15*k,.03*k);p.hang('L');palm(p,'R',V((-.14,-.24,.95)).lerp(V((-.10,-.20,1.28)),k),(.4,-.3,1),False,.25);grip(p,'L',V((.14,-.28,.95)).lerp(L((-.25,.79,.800)),k),.7);p.look(L((.42,.8,.95)),.3+.6*k);p.face(0,4*k,-6,7*k,11*k)
     act(P,1,n,fn,.4);expr(P,[(fr,.2),(fr+12,1.1),(n,1.)],'worry')
     def cam(u):
-        k=S01((u-.30)/.52) if 0 else max(0,min(1,(u-.16)/.84));k=k*k*(3-2*k);z=zt+1.20+(1.0-(zt+1.20))*k;return (.75-.70*k,-5.2+2.5*k,z+.30+.15*k),(.15-.18*k,1.0,z+.05+.08*k),30
+        k=S01((u-.12)/.66);z=zt+1.20+(1.0-(zt+1.20))*k;return (.70-.55*k,-5.2+3.5*k,z+.30+.05*k),(.25-.13*k,1.0,z+.05+.12*k),30
     shoot(n,cam)
 # ================= about 3,400 =================
 def s20(n):
@@ -382,20 +396,20 @@ def s23(n):
     c_=B.cam(32);c_.data.clip_end=5000
     for i in range(1,n+1):u=glide((i-1)/(n-1));a=math.radians(36-60*u);R=2.75-.75*u;B.look(c_,(math.sin(a)*R,.9-math.cos(a)*R,z(i)+1.50+.28*(1-u)),(0,.85,z(i)+1.33));[c_.keyframe_insert(a_,frame=i) for a_ in('location','rotation_quaternion')]
 def s24(n):
-    """his own eyes: up the shaft into the light, a coin in the hand"""
-    sky(50,160,5.2,.66,rot=.2,cloud=.9);mt=rockm('rk',zg=(-12.,-40.),e=.8);shaftbox(-44,0.,mt);topside(n);w=headframe(20.,2.9,2.7)
+    """his own eyes: up the shaft into the light; he looks down, and a silver coin lies on his palm"""
+    sky(27,20,4.4,.80,rot=.2,cloud=.9);mt=rockm('rk',zg=(-12.,-40.),e=.8,cols=('#655247','#786254','#8d7566'));shaftbox(-44,0.,mt);topside(n);w=headframe(20.,2.9,2.7);shed(1.5,40,11,14,7);huts([(-9,22,12),(-14,28,8),(10,26,-12)])
     for o in w:turn(o,n,lambda i:-i*.10)
     for s in(-1,1):sweep('gd',[(s*1.27,1.9,-.6),(s*1.27,1.9,-44)],.04,ironm(),8)
-    z=lambda i:-24*(1-S01((i+2)/(n*.97)))-.1;r_=B.mesh('rp3',*B.tube((-.25,2.35,-46),(-.25,2.35,21),.03,.03,8),PL('wire','#2a2b2c',.5,.6))
-    P=person('k1');P.root.location=(0,1.05,0);P.root.rotation_euler.z=math.radians(180);co=coin(.030,.0035);co.data.materials[0]=PL('coin2','#e2dccb',.38,.6,emit=.12);give(P,co);co.scale=(P.h,)*3;E_=V((0,-.10,1.60))
+    up=lambda i:S01((i-1)/(n*.86));z=lambda i:-7.5+9.05*up(i);B.mesh('rp3',*B.tube((-.25,2.35,-46),(-.25,2.35,21),.03,.03,8),PL('wire','#2a2b2c',.5,.6))
+    P=person('k1');P.root.location=(0,1.05,0);P.root.rotation_euler.z=math.radians(180);co=silver(.028);give(P,co);co.scale=(P.h,)*3;E_=V((0,-.10,1.60))
     def fn(p,i,m,t):
-        k=S01((i-n*.30)/(n*.36));p.hang('L');g=E_+V((-.16+.10*k,-.42+.13*k,-.05+.40*k));Q_=p.handq('R',V((-.95,-.1,.3)),V((.25,-.55,.80)));p.arm('R',p.gripwr('R',g,Q_),Q_,V((-.7,.2,-.9)));p.curl('R',.50,idx=.42,thumb=.55);fw=p.g('handR')[0]@V(p.ax('R')[0]);tip=(p.g('ind2R')[1]+p.g('thu2R')[1])/2+fw*.018;e_=(E_-tip).normalized();a_=.55*math.sin((i-n*.55)*.17);put(P,co,i,tip+V((0,0,.008)),tq(e_+V((a_,.15*a_,0)),(1,0,0)))
+        k=S01((i-n*.20)/(n*.36));p.hang('L');g=E_+V((-.05,-.36,-.205-.34*(1-k)));Q_=p.handq('R',V((-.93,-.30,-.05)),V((.30,-.80,.50)));p.arm('R',p.gripwr('R',g,Q_),Q_,V((-.7,.5,-.9)));p.curl('R',.10,idx=.07,thumb=.05,spread=4);q=p.g('handR')[0];nn=(q@V(p.ax('R')[2])).normalized();ff=(q@V(p.ax('R')[0])).normalized();put(P,co,i,g-nn*.0155-ff*.004,tq(nn,ff))
     act(P,1,n,fn,.1);onlyarm(P,'R')
     for i in range(1,n+1):P.root.location.z=z(i)-1.60*P.h;P.root.keyframe_insert('location',index=2,frame=i)
-    l=lamp((.2,.7,0),14,(1,.90,.76),.2);[key(l,i,loc=(.3,1.0,z(i)+.1)) for i in range(1,n+1)]
-    for h_ in(-30,-18):lamp((0,1.36,h_),120,(1,.6,.3),.6)
-    c=B.cam(22);c.data.clip_end=20000;c.data.clip_start=.03
-    for i in range(1,n+1):B.look(c,(0,1.15,z(i)),(.03*math.sin(i*.06),1.15+2.6,z(i)+7.6),math.radians(3*math.sin(i*.05)));[c.keyframe_insert(a,frame=i) for a in('location','rotation_quaternion')]
+    l=lamp((.2,.7,0),2.6,(1,.93,.84),.2);[key(l,i,loc=(.35,1.0,z(i)+.25)) for i in range(1,n+1)]
+    l2=lamp((0,1.36,0),60,(1,.66,.40),.6,shadow=False);[(key(l2,i,loc=(0,1.2,z(i)-1.2)),l2.data.__setattr__('energy',16*(1-S01((z(i)+4)/3.5))+.01),l2.data.keyframe_insert('energy',frame=i)) for i in range(1,n+1)]
+    c=B.cam(23);c.data.clip_end=20000;c.data.clip_start=.03
+    for i in range(1,n+1):e=math.radians(72-94*S01((i-n*.12)/(n*.44)));B.look(c,(0,1.15,z(i)),(-.02,1.15+5*math.cos(e),z(i)+5*math.sin(e)));[c.keyframe_insert(a,frame=i) for a in('location','rotation_quaternion')]
 # ================= the big fans =================
 def s25(n):
     sky(44,30,4.6,.60);cw=(.50,.72,.76);fanwall();f=fan();f.location=(0,.35,0);turn(f,n,lambda i:-.00115*max(0,i-2)**2 if i<62 else -(.00115*3600+.138*(i-62)),1);am=airm('fan','#ff8a2a','#6fe6e2',.26,1.1,.7);keyval(am,'turn',[(1,9.),(int(n*.25),9.),(int(n*.8),-1.),(n+1,-1.)]);keyval(am,'on',[(1,0.),(int(n*.22),.15),(int(n*.55),1.)]);r=random.Random(4);pp=[]
@@ -425,14 +439,14 @@ def Q_cloth(n,L_,w,at_,f,wind=(0,-1,0),c='#e8a13a',seed=1):
             for p in fc.keyframe_points:p.interpolation='LINEAR'
     return o
 def s26(n):
-    q=cave((.80,.60,.46),.58,('#a8481c',24.,.9),'#a0481c');mt=rockm('rk',.85,front=-4.,ax='y',e=.9);f0,f1=int(n*.12),int(n*.72);keyval(mt,'front',[(1,-4.),(f0,-2.5),(f1,26.),(n+1,40.)]);tunnel(-5,46,2.9,2.6,lambda y:1.5*np.sin(np.asarray(y)*.11),mt,.14,.18,9);P=person('k1');P.root.location=(.10,.40,0);P.root.rotation_euler.z=math.radians(8);lc=carbide(P,n,7.)
-    am=airm('tun','#ff8a2a','#74e8e4',.20,1.,.6);keyval(am,'on',[(1,0),(f0,0),(f0+12,1),(n+1,1)]);keyval(am,'turn',[(1,-1.)]);r=random.Random(3);airs([[(r.uniform(-.9,.9)*.6+(1.1 if r.random()<.5 else -1.1)*.55,y,1.15+r.uniform(-.7,1.0)+.1*math.sin(y)) for y in(-2.5,0,3,7,12,18)] for _ in range(15)],n,am,5.,.030);Q_cloth(n,.62,.15,(-.52,.75,2.10),f0+4,(.25,1,0))
+    q=cave((.70,.58,.52),.50,('#5c2414',22.,.88),'#5a2212');mt=rockm('rk',.58,e=.50);f0,f1=int(n*.12),int(n*.72);tunnel(-5,46,2.9,2.6,lambda y:1.5*np.sin(np.asarray(y)*.11),mt,.14,.18,9);P=person('k1');P.root.location=(.10,.40,0);P.root.rotation_euler.z=math.radians(8);lc=carbide(P,n,5.);lc.scale=(P.h*.80,)*3;[o.__setattr__('scale',(.55,)*3) for o in bpy.data.objects if o.name.startswith('halo')]
+    am=airm('tun','#ff8a2a','#74e8e4',.20,1.,.6);keyval(am,'on',[(1,0),(f0,0),(f0+12,1),(n+1,1)]);keyval(am,'turn',[(1,40.),(f0+6,40.),(int(n*.55),-1.),(n+1,-1.)]);r=random.Random(3);airs([[(r.uniform(-.9,.9)*.6+(1.1 if r.random()<.5 else -1.1)*.55,y,1.15+r.uniform(-.7,1.0)+.1*math.sin(y)) for y in(-2.5,0,3,7,12,18)] for _ in range(15)],n,am,5.,.030);Q_cloth(n,.62,.15,(-.52,.75,2.10),f0+4,(.25,1,0))
     g0=int(n*.34)
     def fn(p,i,m,t):
-        k=S01((i-g0)/12);br=S01((i-g0-8)/14)*(1-S01((i-g0-26)/14));g=chest(p,-.20,-.27,-.14);fist(p,'R',g,.85,(0,-.05,1));put(P,lc,i,g+V((0,0,.045)));p.hang('L');p.clav('L',5*(1-k)-3*k+4*br);p.clav('R',5*(1-k)-3*k+4*br);p.add('chest',Rx(-4*br));p.add('neck',Rx(5-9*k));p.add('head',Rx(4-9*k));p.face(.18*(1-k)+1.*k*(1-S01((i-n*.86)/6)*.9),0,-4,2+3*br,3+3*k)
-    act(P,1,n,fn,.3);expr(P,[(1,.6),(g0,.6),(g0+12,0)],'worry');expr(P,[(g0,0),(n,.95)]);l=lamp((.9,-.9,1.95),24,(1,.55,.25),.3)
-    for i,c in((1,(1,.50,.22)),(f0+4,(1,.50,.22)),(f0+20,(.60,.92,1.)),(n,(.60,.92,1.))):l.data.color=c;l.data.keyframe_insert('color',frame=i)
-    w=bpy.context.scene.world;shoot(n,lambda u:(mixv((-.55,-1.45,1.52),(.34,-.82,1.58),u),mixv((.02,.3,1.42),(.08,.35,1.55),u),44))
+        k=S01((i-g0)/12);br=S01((i-g0-8)/14)*(1-S01((i-g0-26)/14));g=chest(p,-.20,-.29,-.02);fist(p,'R',g,.62,(0,-.05,1));put(P,lc,i,g+V((-.030,.012,.030)));p.hang('L');p.clav('L',5*(1-k)-3*k+4*br);p.clav('R',5*(1-k)-3*k+4*br);p.add('chest',Rx(-4*br));p.add('neck',Rx(5-9*k));p.add('head',Rx(4-9*k));p.face(.18*(1-k)+1.*k*(1-S01((i-n*.86)/6)*.9),0,-4,2+3*br,3+3*k)
+    act(P,1,n,fn,.3);expr(P,[(1,.6),(g0,.6),(g0+12,0)],'worry');expr(P,[(g0,0),(n,.95)]);l=lamp((.75,-.75,1.9),30,(1,.55,.25),.3);rm=lamp((-.75,1.0,2.0),1.,(.45,.90,1.),.3);[key(rm,a) for a in(1,)];[(rm.data.__setattr__('energy',e_),rm.data.keyframe_insert('energy',frame=a)) for a,e_ in((1,0.),(f0+4,0.),(f0+22,70.),(n,70.))]
+    for i,c in((1,(1,.50,.22)),(f0+4,(1,.50,.22)),(f0+20,(.42,.86,1.)),(n,(.42,.86,1.))):l.data.color=c;l.data.keyframe_insert('color',frame=i);l.data.energy=30 if i<=f0+4 else 52;l.data.keyframe_insert('energy',frame=i)
+    cl=bpy.data.collections.new('litm');cl.objects.link(P.body);rm.light_linking.receiver_collection=cl;shoot(n,lambda u:(mixv((-.55,-1.45,1.52),(.34,-.82,1.58),u),mixv((.02,.3,1.42),(.08,.35,1.55),u),44))
 # ================= air as cold as a fridge =================
 def s27(n):
     sky(42,205,4.8,.60,rot=.4);k=K();wl=B.ground('hallw',('#a8543a','#cc7a58','#e6a684'),.5,.3,.03,streak=.3);tr=PL('halltr','#f0e4c8',.8);ir=ironm('wdk',('#2e3a40','#4d5f66'));L_=15.
@@ -455,20 +469,22 @@ def s27(n):
     P=person('op');P.root.location=(2.0,-1.38,0);P.root.rotation_euler.z=math.radians(112);f=int(n*.52);act(P,1,n,lambda p,i,m,t:(p.hang('L'),palm(p,'L',V((.2,-.3,1.0)).lerp(V((.34,-.42,1.42)),S01((i-f)/10)),(.5,-.8,.2),False,.15),p.look(V((.5,-1.2,1.35)).lerp(V((-1.2,-.8,1.5)),S01((i-f-12)/9)),.8),p.face(0,0,-6,0,7)),.4);expr(P,[(f,.2),(n,1.)]);lamp((-3.5,-2.4,2.6),120,(1,.55,.22),.4);lamp((3.5,-2.4,2.6),110,(.55,.88,1.),.4)
     shoot(n,lambda u:(mixv((-3.3,-4.6,1.75),(2.0,-3.7,2.0),u),mixv((-2.1,0,1.72),(1.55,.2,1.68),u),27))
 def s28(n):
-    sky(38,18,4.4,.60,rot=.5,D_=90000.);bigcut();m=netmat('net1','#ff9614',1.0);network(m);m2=netmat('net2','#14bccb',1.5);network(m2,-34.,34.,17.,'net2',True,5);keyval(m2,'front',[(1,40),(int(n*.10),160),(int(n*.86),3150),(n+1,3500)])
-    def cam(u):a=math.radians(34-78*u);z=420-2450*u;R=700+330*u;return (math.sin(a)*R,-math.cos(a)*R,z),(0,0,z-430+150*u),27,8*math.sin(u*3.1)
-    shoot(n,cam,far=60000,clip=1.)
+    """cold at the top, paler, then warm again on the way down; one straight drop, level"""
+    sky(38,18,4.4,.60,rot=.5,D_=90000.);bigcut();m=netmat('net1','#ff9614',.55);network(m,step=354);m2=netmat('net2','#0894c4',1.5,fade=(150.,1150.,2050.));network(m2,-34.,46.,24.,'net2',True,5,472);keyval(m2,'front',[(1,120),(int(n*.90),2750),(n+1,2850)])
+    shoot(n,lambda u:((420,-1560,330-1500*u),(20,0,130-1500*u),28),far=60000,clip=1.)
 # ================= one tonne, one small die =================
 def s29(n):
     sky(48,225,5.0,.62,rot=.1);surf(near=(-14,14,-12,18),fine=.16);deco(lambda x,y:math.hypot(x,y)>3.2 and not(y>9 and abs(x)<9),21,bush=40,tree=16,tuft=110);headframe(x=-4,y=30);shed(-3,70,11,14,7);r=random.Random(6);rk=[B.ground('ore',('#3b403d','#68716b','#a3a89e'),2.4,.9,.05),quartz('qz',.6)];st=B.stones(6,14,rk[0],.5)+B.stones(2,20,rk[1],.5);L=[]
     for i in range(210):
         a=r.uniform(0,TAU);q=.86*math.sqrt(r.random());zm=.62*(1-q/.92)**.9;z=r.uniform(0,zm);L.append((math.cos(a)*q,math.sin(a)*q,z,r.uniform(.17,.33)))
-    L.sort(key=lambda p:-p[2]-.15*r.random());pw=B.ground('powd',('#8f948c','#b9bdb4','#dcded4'),9.,.5,.01);co=B.mesh('cone',*B.lathe(0,0,[(1.0,-.02),(.80,.07),(.52,.17),(.25,.25),(.05,.29)],60),pw,True);key(co,1,sc=(.5,.5,.01));key(co,int(n*.25),sc=(.6,.6,.2));key(co,int(n*.9),sc=(1,1,1))
+    L.sort(key=lambda p:-p[2]-.15*r.random());co,pw=powder();gs=B.stones(4,31,pw,.5)
+    for i in range(260):a=r.uniform(0,TAU);q=min(1.25,abs(r.gauss(.75,.28)));o=inst(gs[i%4],(math.cos(a)*q,math.sin(a)*q,max(.0,.40*(1-q)**.92 if q<1 else 0)+.004),r.uniform(0,360),r.uniform(.018,.060));o.parent=co
+    key(co,1,sc=(.5,.5,.01));key(co,int(n*.25),sc=(.6,.6,.2));key(co,int(n*.9),sc=(1,1,1))
     for i,(x,y,z,s) in enumerate(L):
         o=inst(st[i%8 if i%5==0 else i%6],(x,y,z+h(x,y)),r.uniform(0,360),s);f=3+(n*.80)*i/len(L);key(o,1,loc=(x,y,z+.04),sc=s);key(o,f,loc=(x,y,z+.04),sc=s);key(o,f+6,loc=(x*1.02,y*1.02,max(.02,z-.12)),sc=.001)
-    D.dust((0,0,.25),4,int(n*.8),34,.28,5,'#e4e5dc',.045,(0,0),.6,(24,40))
+    D.dust((0,0,.22),3,int(n*.86),90,.34,5,'#e4e5dc',.055,(.05,-.05),.55,(22,38))
     P=person('k3');P.root.location=(-.30,1.32,0);P.root.rotation_euler.z=math.radians(6);H.chisel(P,1,n,(0,-.52,.10),13) if 0 else H.dig(P,1,n,(0,-.92,.28),30);P2=person('w1');P2.root.location=(1.25,.75,0);P2.root.rotation_euler.z=math.radians(-58);bk=give(P2,Im.basket('#8c928a',.24,3));bk.scale=(P2.h,)*3;act(P2,1,n,lambda p,i,m,t:(lean(p,16),put(P2,bk,i,(0,-.42,.74)),[grip(p,S_,V((x*.22,-.40,.90)),.6,(0,0,1)) for S_,x in H.SD],p.look(V((0,-1.1,.3)),.8)),.3)
-    def cam(u):a=math.radians(-30+44*u);R=3.9-.9*u;return (math.sin(a)*R,-math.cos(a)*R,3.1-.9*u),(.30,.45,.60-.15*u),30
+    def cam(u):a=math.radians(-30+44*u);R=3.9-.9*u;return (math.sin(a)*R,-math.cos(a)*R,3.1-.9*u),(.12,.10,.14-.12*u),30
     shoot(n,cam)
 def s30(n):
     cave((.74,.70,.70),.62,('#1d5a62',5.,.9),'#1f5f68');q=cutwall(-3,3,-.5,3,.08,lambda X,Z:X>1e9,1.,rockm('rk',0.,cold=.9),relief=.3,seed=4);q.location.y=1.9;B.mesh('flo',[(-4,-3,0),(4,-3,0),(4,3,0),(-4,3,0)],[(0,1,2,3)],q.data.materials[0]);P=person('k1');P.root.rotation_euler.z=math.radians(0);d=die();f=int(n*.30);pos=V((.03,-.44,1.16))
@@ -527,33 +543,50 @@ def s34(n):
     act(P,1,n,fn,.12);expr(P,[(1,.2),(n,.4)]);bpy.context.scene.frame_set(n//2);bpy.context.view_layer.update();f=cd.matrix_world@V((0,0,.12));print('FLAME',tuple(f));sparks([(-.7,3.,1.7),(.8,5,1.5),(-.3,8,1.6),(.55,11,1.5)],.03,3.)
     shoot(n,lambda u:(tuple(f+V(mixv((.05,-.24,.01),(-.10,-.86,.10),u))),tuple(f+V(mixv((0,0,.0),(.01,.16,.055),u))),40,0,.24+.66*u),fst=2.2,clip=.01)
 def s35(n):
-    mt=dimrock();w=bpy.context.scene.world;f=at('s35',91.5);keyval(w,'fill',[(1,.50),(f,.50),(f+12,.44),(n+1,.46)]);tunnel(-4,46,3.,2.6,lambda y:1.3*np.sin(np.asarray(y)*.12),mt,.14,.18,13);P=person('k1');P.root.location=(.0,.0,0);P.root.rotation_euler.z=math.radians(6);cd=candle(P,n,e=7.5,seed=2);fl,lp=Q._C[cd.name];key(fl,1,sc=1.);key(fl,f-2,sc=1.);key(fl,f+2,sc=.001);e0=7.5
-    for i in range(1,n+1,2):lp.data.energy=e0*(1-S01((i-f+2)/6));lp.data.keyframe_insert('energy',frame=i)
-    pos=V((-.03,-.40,.05))
+    """fingers close on the wick, the flame goes, the candle slides into a fold of the head cloth; the hand lets go"""
+    mt=dimrock();w=bpy.context.scene.world;f=at('s35',91.5);keyval(w,'fill',[(1,.50),(f,.50),(f+12,.44),(n+1,.46)]);tunnel(-4,46,3.,2.6,lambda y:1.3*np.sin(np.asarray(y)*.12),mt,.14,.18,13);P=person('k1');P.root.location=(.0,.0,0);P.root.rotation_euler.z=math.radians(6);bpy.context.view_layer.update();fo,S_=fold(P);cd=candle(P,n,e=7.5,seed=2);fl,lp=Q._C[cd.name];key(fl,1,sc=1.);key(fl,f-1,sc=1.);key(fl,f+2,sc=.001);e0=7.5
+    for i in range(1,n+1,2):lp.data.energy=e0*(1-S01((i-f+1)/5));lp.data.keyframe_insert('energy',frame=i)
+    pos=V((-.02,-.37,.165));WK=.103;W_={}
     def fn(p,i,m,t):
-        k=S01((i-4)/(f-6.));up=S01((i-f-9)/15);bk=S01((i-f-1)/8);g=chest(p,*pos);Qh,Xh=p.g('head');tk=Xh+Qh@V((.150,-.075,P.top-p.J['head'].z-.085));g2=g.lerp(tk,up)+V((.05,-.10,0))*math.sin(math.pi*up);dr=V((0,-.05,1)).lerp(V((-.25,.55,.75)),up).normalized();fist(p,'L',g2,.86,tuple(dr),None,(.9,.1,-.6));put(P,cd,i,g2+dr*.035,tq(dr,(1,0,0)))
-        ft=g+V((0,0,.035+.125));a=V((-.20,-.30,.80)).lerp(ft+V((-.060,.005,-.012)),k).lerp(V((-.24,-.24,.72)),S01((i-f-5)/16));Q_=p.handq('R',V((.15,-.35,.9)),V((.95,-.10,.25)));p.arm('R',p.gripwr('R',a,Q_),Q_,V((-.9,.3,-.7)));p.curl('R',.50,idx=.38,thumb=.62);p.look(g+V((0,0,.14)),.75*(1-S01((i-f-6)/12))+.0);p.face(0,0,-9*(1-up),0,4)
-    act(P,1,n,fn,.15);expr(P,[(1,.3),(f,.3),(n,.6)]);bpy.context.scene.frame_set(f);bpy.context.view_layer.update();q=cd.matrix_world@V((0,0,.11));smoke((q.x-.01,q.y,q.z),f,n,.26,.30,2,.004,-.11)
+        up=S01((i-f-2)/13);rel=S01((i-f-21)/6);ya=1-S01((i-f-3)/10);p.look(chest(p,*pos)+V((0,0,.10)),.55*ya);p.face(0,3*up,-9*(1-up),0,4)
+        g=chest(p,*pos);Qh,Xh=p.g('head');o0=g+V((0,0,.035));ot,dt=tucked(S_);ot=Xh+Qh@ot;dt=Qh@dt;out=Qh@V((.10,-.05,.09));d=V((0,-.05,1)).lerp(dt,S01((i-f-2)/9)).normalized()
+        o_=o0.lerp(ot,up)+out*math.sin(math.pi*up)*.9 if up<1 else ot
+        put(P,cd,i,o_,tq(d,(1,0,0)));W_[i]=o_+d*WK;put(P,fo,i,Xh,Qh)
+        gl=o_+d*(-.035+.100*up)+(Qh@V((.13,-.03,-.03)))*rel;fist(p,'L',gl,.86-.66*rel,tuple(d),None,(.9,.15,-.6))
+        k=S01((i-3)/(f-8.));cl=S01((i-f+10)/5);bk=S01((i-f-1)/12);wk=o0+V((0,-.05,1)).normalized()*WK;Q_=p.handq('R',V((.15,-.35,.9)),V((.95,-.10,.25)));c_=dict(idx=.34+.22*cl,thumb=.20+.32*cl);a=V((-.20,-.30,.86)).lerp(wk+V((-.05,0,-.03)),k)
+        for _ in range(3 if k>.5 else 0):
+            p.arm('R',p.gripwr('R',a,Q_),Q_,V((-.9,.3,-.7)));p.curl('R',.50,**c_);a=a+(wk-tips(p))*S01((k-.5)/.4)
+        a=a.lerp(V((-.24,-.24,.74)),bk);p.arm('R',p.gripwr('R',a,Q_),Q_,V((-.9,.3,-.7)));p.curl('R',.50,**c_)
+    act(P,1,n,fn,.15);expr(P,[(1,.3),(f,.3),(n,.6)]);sm=smoke((0,0,0),f,n,.20,.34,2,.0042);m_=sm.data.materials[0];keyval(m_,'a',[(f,.34),(f+5,.30),(f+13,.0),(f+22,.0),(f+70,.0)]);bpy.context.view_layer.update();M_=P.root.matrix_world.copy()
+    for i,q in W_.items():sm.location=M_@(q*P.h);sm.keyframe_insert('location',frame=i+1)
     k=area((.95,-1.0,1.85),(0,0,1.45),(.4,.6),17,(.45,.82,1.));k2=area((-.75,.95,1.60),(0,0,1.5),(.3,.6),15,(.40,.80,1.))
     for o in(k,k2):
         e=o.data.energy
         for i in range(1,n+1,3):o.data.energy=e*(.35+.65*S01((i-f)/14));o.data.keyframe_insert('energy',frame=i)
-    shoot(n,lambda u:(mixv((-.50,-1.26,1.46),(.30,-1.42,1.52),u),mixv((-.01,-.10,1.40),(.02,-.05,1.47),u),41))
+    shoot(n,lambda u:(mixv((-.46,-1.22,1.48),(.34,-1.34,1.56),u),mixv((-.01,-.10,1.385),(.03,-.05,1.50),u),41))
 def s36(n):
-    """they walk on in the dark, one hand on the wall, until only an outline is left"""
-    cave((.50,.68,.78),.50,('#1d4650',15.,.9),'#2c6873');keyval(bpy.context.scene.world,'fill',[(1,.50),(int(n*.35),.46),(n+1,.22)]);cx=lambda y:1.9*np.sin(np.asarray(y)*.080);mt=rockm('rk',.05,cold=.12);tunnel(-5,56,2.7,2.55,cx,mt,.16,.16,17);X=lambda y:float(cx(y))
-    for j,(kd,y0,d) in enumerate((('k1',.9,4.3),('k3',3.3,4.4),('k4',5.9,4.4))):
-        P=person(kd);pa=[(X(y)+.42,y,0) for y in np.linspace(y0,y0+d,7)];ys=np.linspace(y0,y0+d,n+1);cd=None
-        if j==0:cd=candle(P,1,lit=False)
-        def fn(p,i,P=P,j=j,cd=cd,ys=ys):
-            y=ys[min(i,n)];a=math.atan2(X(y+.3)-X(y-.3),.6);R_=Matrix.Rotation(-math.pi+a,3,'Z');st=.30;yy=y+.34;w=V((X(yy)+1.17,yy,1.26));o=V((X(y)+.42,y,0));l=R_@(w-o);l=V((l.x,l.y,l.z))/P.h;Qh=p.handq('L',V((.0,-.15,1)),V((.18,-1,.12))) if 0 else p.handq('L',V((-.05,-.1,1)),V((.25,-1,.2)));p.hang('R',8,4*math.sin(i*.22),18);p.arm('L',p.gripwr('L',l,Qh),Qh,V((.7,.3,-.8)));p.curl('L',.10,thumb=.1,spread=4);p.add('neck',Rx(3));p.face(0,0,0)
-            if cd:Q_h,X_=p.g('head');put(P,cd,i,X_+Q_h@V((-.120,-.01,P.top-p.J['head'].z-.06)),Q_h@tq((.35,.35,.87),(1,0,0)))
+    """he walks on in the dark, one hand on the wall; one man is far ahead; only an outline is left"""
+    cave((.50,.68,.78),.50,('#1d4650',17.,.9),'#2c6873');keyval(bpy.context.scene.world,'fill',[(1,.50),(int(n*.35),.44),(n+1,.20)]);cx=lambda y:1.9*np.sin(np.asarray(y)*.080);mt=rockm('rk',.05,cold=.12);tunnel(-5,56,2.7,2.55,cx,mt,.16,.16,17);X=lambda y:float(cx(y));bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();sc=bpy.context.scene;rim=[]
+    def wall(y,z,s):ok,hit,*_=sc.ray_cast(dg,V((X(y),y,z)),V((s,0,0)));return hit.x if ok else X(y)+s*1.25
+    gy=np.arange(-1,16,.15)
+    for j,(kd,y0,d,s) in enumerate((('k1',.75,4.2,1),('k3',6.3,4.0,-1))):
+        wx=np.array([wall(y,1.30,s) for y in gy]);wx=np.convolve(np.pad(wx,3,'edge'),np.ones(7)/7,'valid');WX=lambda y,wx=wx:float(np.interp(y,gy,wx));foot=lambda y,s=s,WX=WX:WX(y)-s*.56;SD='R' if s>0 else 'L'
+        P=person(kd);ys=np.linspace(y0,y0+d,n+1);pa=[(foot(y),y,0) for y in np.linspace(y0,y0+d,9)];cd=None
+        if j==0:bpy.context.view_layer.update();fo,S_=fold(P);cd=candle(P,1,lit=False)
+        def fn(p,i,P=P,j=j,cd=cd,ys=ys,s=s,SD=SD,WX=WX,foot=foot):
+            y=ys[min(i,n)];a=math.atan2(foot(y+.19)-foot(y-.19),.38);R_=Matrix.Rotation(-math.pi+a,3,'Z');yy=y+.27;w=V((WX(yy)+s*.012,yy,1.30));l=R_@(w-V((foot(y),y,0)));l=V(tuple(l))/P.h;Qh=p.handq(SD,V((0,-.90,-.42)),V((0,-.42,.90)));p.hang('L' if SD=='R' else 'R',8,4*math.sin(i*.22),18);p.arm(SD,p.gripwr(SD,l,Qh),Qh,V((-.5*s,.5,-.9)));p.curl(SD,.06,thumb=.05,spread=4);p.add('neck',Rx(3));p.face(0,0,0)
+            if cd:Qq,X_=p.g('head');o_,d_=tucked(S_);put(P,cd,i,X_+Qq@o_,Qq@tq(d_,(1,0,0)));put(P,fo,i,X_,Qq)
         walk(P,n,pa,fn)
-    l=lamp((X(19),19,1.7),520,(.45,.85,1.),.8);l2=lamp((.0,-1.6,2.1),30,(.55,.85,1.),.4);l3=lamp((X(8)-.9,8,2.1),70,(.45,.85,1.),.4)
-    for o,a,b in((l,1.,.75),(l2,1.,.0),(l3,1.,.12)):
+        r1=lamp((0,0,0),170 if j==0 else 230,(.50,.88,1.),.25);r2=lamp((0,0,0),130 if j==0 else 170,(.50,.88,1.),.25);rim+=[r1,r2];cl=bpy.data.collections.new('lit%d'%j);[cl.objects.link(o) for o in [P.body]+([cd,fo] if cd else [])]
+        for o in(r1,r2):o.light_linking.receiver_collection=cl
+        for i in range(1,n+1,2):
+            y=ys[i];x=foot(y);key(r1,i,loc=(x-s*.75,y+1.15,1.95));key(r2,i,loc=(x+s*.10,y+1.0,2.15))
+            for o,e in((r1,170 if j==0 else 230),(r2,130 if j==0 else 170)):o.data.energy=e*(1-.35*S01((i-n*.3)/(n*.6)));o.data.keyframe_insert('energy',frame=i)
+    l=lamp((X(21),21,1.7),420,(.45,.85,1.),.8);l2=lamp((.0,-1.6,2.1),26,(.55,.85,1.),.4)
+    for o,a,b in((l,1.,.7),(l2,1.,.0)):
         e=o.data.energy
         for i in range(1,n+1,3):o.data.energy=e*(a+(b-a)*S01((i-n*.20)/(n*.72)));o.data.keyframe_insert('energy',frame=i)
-    shoot(n,lambda u:(mixv((.10,-1.35,1.55),(-.34,-2.3,1.30),u),mixv((.30,3.2,1.22),(.35,5.0,1.18),u),30))
+    shoot(n,lambda u:(mixv((-.30,-2.15,1.56),(-.46,-2.3,1.42),u),mixv((.72,3.2,1.16),(.55,5.0,1.16),u),30))
 if __name__=='__main__':
     a=B.args();mode=a[0]
     for s in a[1:]:

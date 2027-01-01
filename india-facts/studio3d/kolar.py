@@ -57,7 +57,7 @@ def rockm(name='rk',heat=0.,zg=None,cold=0.,front=None,ax='y',e=1.,sc=1.,ring=No
     v=s.node('ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE');q=s.vec(x+(b-.5)*.9/sc,y+(a-.5)*.9/sc,z+(b-.5)*.9/sc);s.nt.links.new(q,v.inputs['Vector']);v.inputs['Scale'].default_value=.62*sc;d=N(s.nt,v.outputs['Distance']);vein=d.ss(.055,.0)*a.ss(.42,.56)
     em=h*(1.-cv)*e*(vein*.62+n.ss(.42,.66)*.24+.03);ec=s.mix(vein*.7,B.rgb('#ff4a0c'),B.rgb('#ff9a34'))
     if ring:
-        r=s.val('ring',-9.);w=(((x-ring[0])**2.+(z-ring[2])**2.).sqrt()+(b-.5)*.5-r).abs().ss(.42,0.);k=s.val('ringk',1.);em=em+w*k*.34;ec=s.mix(w*k,ec,B.rgb('#ffb04a'))
+        r=s.val('ring',-9.);w=(((x-ring[0])**2.+(z-ring[2])**2.).sqrt()+(b-.5)*.5-r).abs().ss(.20,0.);k=s.val('ringk',1.);em=em+w*k*.34;ec=s.mix(w*k,ec,B.rgb('#ffb04a'))
     s.set(Base_Color=c,Roughness=.9,Specular_IOR_Level=.25,Emission_Color=ec,Emission_Strength=em);s.bump(b*.55+g*.45-vein*.35,.9,.06/sc);return s.done()
 def cutwall(x0,x1,z0,z1,st,op,Dp=2.7,mat=None,relief=.16,seed=0,name='cut',yb=0.,back=.16):
     """the earth sliced open like a doll's house: one height field seen from the front, op(x,z) True = a hollow Dp deep"""
@@ -255,10 +255,10 @@ def storeys(x,y,w=3.4,fh=3.5,n=3):
     return o
 # =====================================================================  the whole mine, true depth
 SHAFTS=[(0.,-3100.),(-360.,-1750.),(430.,-2250.),(-760.,-980.),(820.,-1350.)]
-def netmat(name,c,e,far=1e5):
+def netmat(name,c,e,far=1e5,fade=None):
     if name in B._M:return B._M[name]
-    s=Sh(name);d=s.attr('d');f=s.val('front',far);hd=((d-f).abs()).ss(160.,0.);s.set(Base_Color=(0,0,0,1),Emission_Color=s.mix(hd*.7,B.rgb(c),B.rgb('#fff0c0')),Emission_Strength=hd*e*1.2+e,Alpha=d.lt(f),Roughness=1.);s.m.surface_render_method='BLENDED';return s.done()
-def network(mat,y=-22.,ws=13.,wl=7.,name='net',main=False,seed=3):
+    s=Sh(name);d=s.attr('d');f=s.val('front',far);hd=((d-f).abs()).ss(160.,0.);base=s.mix(d.ss(fade[1],fade[2]),s.mix(d.ss(fade[0],fade[1]),B.rgb(c),B.rgb('#b9dcd6')),B.rgb('#f08a3c')) if fade else B.rgb(c);s.set(Base_Color=(0,0,0,1),Emission_Color=s.mix(hd*.7,base,B.rgb('#fff0c0')),Emission_Strength=hd*e*1.2+e,Alpha=d.lt(f),Roughness=1.);s.m.surface_render_method='BLENDED';return s.done()
+def network(mat,y=-22.,ws=13.,wl=7.,name='net',main=False,seed=3,step=None):
     r=random.Random(seed);v=[];f=[];d=[]
     def q(a,b,w,d0,d1,horiz):
         k=len(v);o=(0,0,w/2) if horiz else (w/2,0,0);v.extend([(a[0]-o[0],y,a[1]-o[2]),(b[0]-o[0],y,b[1]-o[2]),(b[0]+o[0],y,b[1]+o[2]),(a[0]+o[0],y,a[1]+o[2])]);f.append((k,k+1,k+2,k+3));d.extend([d0,d1,d1,d0])
@@ -266,7 +266,7 @@ def network(mat,y=-22.,ws=13.,wl=7.,name='net',main=False,seed=3):
         if main and i:continue
         N_=int(-zb/60)
         for j in range(N_):q((x,-60*j),(x,-60*(j+1)),ws if not i else ws*.7,60*j,60*(j+1),False)
-        for z in np.arange(-130,zb-5,-118 if not main else -236):
+        for z in np.arange(-130,zb-5,-(step or (118 if not main else 236))):
             for s in(-1,1):
                 if r.random()<.12 and not main:continue
                 L=r.uniform(90,400) if not main else 300;p=V((x,0,z+r.uniform(-14,14)*(not main)));dd=-z;m=max(2,int(L/45))
@@ -391,3 +391,34 @@ def vapour(x,y,z,n,s=.07,rise=.26,a=.05,k=3,seed=1):
     for f0 in range(-40,n,k):
         o=B.link(bpy.data.objects.new('pv',p.data));o.visible_shadow=False;dx=r.uniform(-.2,.2)*s;h_=r.uniform(0,6)
         for j in range(0,41,4):u=j/40;q=max(.00001,s*(.22+.75*u)*min(1,u*5)*min(1,(1-u)*2.));o.location=(x+dx+.30*s*math.sin(u*5+f0*.13),y+dx*.5,z+rise*u);o.scale=(q,q,q*1.35);o.keyframe_insert('location',frame=f0+j);o.keyframe_insert('scale',frame=f0+j)
+# =====================================================================  second pass: pinch, turban fold, coin, powder
+def tips(p,S_='R',l=.020):
+    """where the tips of first finger and thumb meet (person space)"""
+    o=[]
+    for b in('ind','thu'):a,c=p.g(b+'1'+S_)[1],p.g(b+'2'+S_)[1];J=p.J;o.append(c+(p.g(b+'2'+S_)[0]@(J[b+'2'+S_]-J[b+'1'+S_])).normalized()*l)
+    return (o[0]+o[1])/2
+TUCK=V((.16,.22,.96)).normalized()
+def fold(P,at_=(.092,-.005),c='#c23a26'):
+    """an extra fold on the side of his head cloth that holds the candle. returns (fold object, S): S = where the candle goes in, head space. key it with put(P,o,i,X,Q) of the head"""
+    M_=headpt(P,1);ev=P.body.evaluated_get(bpy.context.evaluated_depsgraph_get());I_=ev.matrix_world.inverted();a=I_@(M_@V((at_[0],at_[1],.60)));d=(I_.to_3x3()@M_.to_3x3()@V((0,0,-1))).normalized();ok,hit,*_=ev.ray_cast(a,d,distance=1.);s=M_.inverted()@(ev.matrix_world@hit) if ok else V((at_[0],at_[1],.22))
+    p=[];n=15
+    for j in range(n):t=j/(n-1);w=math.pi*(1.08-1.16*t);p.append((s.x-.012+.034*math.sin(w),s.y-.050*math.cos(w)*1.15,s.z-.006-.020*abs(2*t-1)**2))
+    o=sweep('fold',p,[.010+.008*math.sin(math.pi*j/(n-1)) for j in range(n)],PL('foldm',c,.9,bump=.5,scale=60),12);give(P,o);o.scale=(P.h,)*3;return o,s
+def tucked(s,slide=0.):
+    """candle origin and direction when its lower half is in the fold"""
+    return s-TUCK*(.022-slide),TUCK
+def silver(r=.024,t=.0030):
+    """a silver coin: raised rim, a ring of petals, a dot"""
+    m=PL('silv','#d9dade',.30,.75,emit=.06);m2=PL('silvd','#2f3138',.75,.2);k=K();k.add(B.lathe(0,0,[(r*.97,0),(r,t*.2),(r,t),(r*.985,t*1.25),(r*.90,t*1.25),(r*.87,t*.75)],48)[0:2] and (lambda q:(q[0],q[1][:-1]))(B.lathe(0,0,[(r*.97,0),(r,t*.2),(r,t),(r*.985,t*1.25),(r*.90,t*1.25),(r*.87,t*.75)],48)),m);k.add(B.lathe(0,0,[(r*.875,t*.5),(r*.875,t*.76)],48),m2)
+    for i in range(8):a=i*TAU/8;c=(math.cos(a)*r*.50,math.sin(a)*r*.50);v,f=B.ball(0,0,0,r*.24,r*.085,t*.5,12,8);k.add(([(c[0]+x*math.cos(a)-y*math.sin(a),c[1]+x*math.sin(a)+y*math.cos(a),t*.78+z) for x,y,z in v],f),m)
+    k.add(B.ball(0,0,t*.78,r*.13,r*.13,t*.6,14,8),m);o=k.build('silver',True);o.data.set_sharp_from_angle(angle=.6);return o
+def powder(R=1.,H_=.40,seed=3):
+    """a rough heap of crushed rock: steep grainy sides, small slides, bits at the foot"""
+    na,nr=170,80;a=np.linspace(0,TAU,na,endpoint=False);q=np.linspace(0,1.12,nr);A,Q_=np.meshgrid(a,q);ed=1+.13*fb(np.cos(A)*1.6,np.sin(A)*1.6,o=4,s=seed);X,Y=np.cos(A)*Q_*R*ed,np.sin(A)*Q_*R*ed;Z=H_*np.clip(1-Q_,0,1)**.92+.055*fb(X*3.2,Y*3.2,o=4,s=seed+2)*S(1.05-Q_,0,.3)+.030*fb(X*13,Y*13,o=3,s=seed+5)*S(1.1-Q_,0,.25)-.03*S(Q_,.95,1.12)
+    m=B.ground('powd',('#6f756e','#a9aea4','#dcded4'),11.,1.,.02);o=fastmesh('cone',np.stack([X,Y,Z],-1).reshape(-1,3),gridf(na,nr,True),m,False);return o,m
+def contact(x,y,z,r=.06,a=.62):
+    """soft dark shadow where a thing stands"""
+    m=B._M.get('noairshade')
+    if not m:
+        s=Sh('noairshade');_,_,_z=s.xyz(s.pos());tc=s.node('ShaderNodeTexCoord');u,v,_w_=s.xyz(tc.outputs['Object']);d=(u*u+v*v).sqrt();s.set(Base_Color=(.02,.008,.004,1),Roughness=1.,Specular_IOR_Level=0.,Alpha=d.ss(1.,.35)*a);s.m.surface_render_method='BLENDED';m=s.done()
+    o=B.mesh('shade',[(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[(0,1,2,3)],m);o.location=(x,y,z);o.scale=(r,r*.8,1);o.visible_shadow=False;return o
