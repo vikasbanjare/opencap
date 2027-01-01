@@ -70,8 +70,8 @@
 "m": "worm_rise"
 },
 "s28": {
-"m": "orbit_r",
-"amt": 0.25
+"m": "push_in",
+"amt": 0.35
 },
 "s30": {
 "m": "dutch"
@@ -87,10 +87,12 @@
 "m": "tilt_up"
 },
 "s35": {
-"m": "truck_r"
+"m": "truck_r",
+"amt": 0.5
 },
 "s37": {
-"m": "hero_low"
+"m": "orbit_r",
+"amt": 0.45
 },
 "s38": {
 "m": "push_in"
@@ -100,8 +102,8 @@
 "amt": 0.6
 },
 "s40": {
-"m": "crane_down",
-"amt": 0.7
+"m": "hero_low",
+"amt": 0.8
 },
 "s41": {
 "m": "pedestal"

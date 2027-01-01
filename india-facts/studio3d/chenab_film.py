@@ -400,7 +400,7 @@ def s34(n):
     """the left foot, the slope cut open along the bridge: real sizes, 40 m anchors"""
     C.SINK[0]=None;C.day(az=206,elev=44);R=empty('gorge');a0=(-238,-98,171.);R.matrix_world=Matrix.Translation(-V(a0));bpy.context.view_layer.update();X,Y=np.meshgrid(np.arange(-430,120,3.),np.arange(0,560,4.));Z,w=zg(X,Y,1.);o=C.fastmesh('gorgec',np.stack([X,Y+.4,Z],-1).reshape(-1,3),C.gridf(X.shape[1],X.shape[0]),C.landm(),True,dict(cut=w.ravel()));o.parent=R;C.pinefar(R,3500,3,box=(-430,110,20,520));R2=empty('br');R2.parent=R;R2.location=(0,25.8,0);b=C.Bridge(R2,'done',feet=True);C.rivers(R,n)
     xs=np.arange(-345,-100,2.);tp=[(float(x),float(zg(x,0.,1.)[0])+.1) for x in xs];tp=[(x,min(z,176.5) if -263<x<-221 else z) for x,z in tp];bl=C.Blocks(-345,-101,60,[(q[0],q[1]) for q in tp[::1]],(13,10.5),5,0.,8.);[setattr(q[0],'parent',R) for q in bl.o]
-    for q,c,r in bl.o:q.modifiers['b'].width=.45;q.location=c;q.scale=(.965,1,.965);q.location.y-=.0
+    for q,c,r in bl.o:q.modifiers['b'].width=.45;q.location=c;q.scale=(.965,1,.965);top=float(np.interp(c[0],[w_[0] for w_ in tp],[w_[1] for w_ in tp]));q.hide_render=q.hide_viewport=max(v.co.z for v in q.data.vertices)*.965+c[2]>top+2.5
     bpy.data.objects['bk'].parent=R;m=C.loadm();gm=barm('glowm','#ff7a08',1.7);k=K();r=random.Random(4)
     for i in range(15):
         z=183-8.5*i;x=float(np.interp(z,[q[1] for q in reversed(tp) if q[0]>-221],[q[0] for q in reversed(tp) if q[0]>-221]))
@@ -446,7 +446,7 @@ def s37(n):
     expr(man('e2',-.46,-.10,0,14,n,eg),[(1,.3),(n,.95)]);face(-.2,-2.8,1.4,(-.4,0,1.6),16);go(23,n,(0,(.0,-2.9,2.1),(.02,0,1.90)),(1,(.0,-3.35,2.2),(.02,0,1.98)))
 def s38(n):
     R,b=valley(n,VP1,24,70.,'done',light=dict(az=222,elev=38));t=C.train(R,9);key(t,1,loc=(0,0,DECK));key(t,n+1,loc=(120,0,DECK));D.linear(t);C.ledge(-6,6,-6.,2.2,.07,drop=lambda X,Y:(Y-1.2));S_=Soup()
-    S_.box(.52,.42,-.2,.62,.55,5.,m=0);S_.beams([(.52,.42,2.6)],[(3.6,.9,4.6)],.34,.34,0);S_.beams([(.52,.42,.5)],[(3.6,.9,-1.)],.34,.34,0);[S_.part(B.tube((.52+a,.15,z),(.52+a,.115,z),.032,n=8),1) for a in(-.22,.22) for z in np.arange(.3,4.4,.30)];S_.obj('post',[C.steel(),C.dsteel()]);se=C.sensor();se.location=(.52,.14,1.52);se.scale=(1.35,)*3;f=at('s38',87.4);tb,m=C.tablet(1.15);keyval(m,'t',[(1,0),(n+1,n*.42)]);P=C.person('ew');give(P,tb);P.root.location=(-.22,-.10,0);P.root.rotation_euler.z=math.radians(16);bpy.context.view_layer.update();lp=B.mesh('blink',*B.ball(0,0,0,.024,n=12,m=8),PL('grl2','#46e08a',.3,emit=3.));lp.location=(.58,-.0,1.60);lp.visible_shadow=False
+    S_.box(.52,.42,-.2,.62,.55,5.,m=0);S_.beams([(.52,.42,2.6)],[(3.6,.9,4.6)],.34,.34,0);S_.beams([(.52,.42,.5)],[(3.6,.9,-1.)],.34,.34,0);[S_.part(B.tube((.52+a,.15,z),(.52+a,.115,z),.032,n=8),1) for a in(-.22,.22) for z in np.arange(.3,4.4,.30)];S_.obj('post',[C.steel(),C.dsteel()]);se=C.sensor();se.location=(.52,.14,1.52);se.scale=(1.35,)*3;f=at('s38',87.4);tb,m=C.tablet(1.15);keyval(m,'t',[(1,0),(n+1,n*.42)]);P=C.person('w4');give(P,tb);P.root.location=(-.22,-.10,0);P.root.rotation_euler.z=math.radians(16);bpy.context.view_layer.update();lp=B.mesh('blink',*B.ball(0,0,0,.024,n=12,m=8),PL('grl2','#46e08a',.3,emit=3.));lp.location=(.58,-.0,1.60);lp.visible_shadow=False
     for i in range(1,n+2,2):key(lp,i,sc=1.+.35*math.sin(i*.35))
     LP=local(-.22,-.10,0,16,P.h)
     def fn(p,i,mm,t):
@@ -580,6 +580,7 @@ def s21n(n):
     D.dust((hx,ym+L_-1.8,hz-.1),f1,f1+3,18,.07,3,'#e3bb78',.22,(0,-.35),.5)
     d=bpy.data.lights.new('lampn','POINT');d.energy=2.6;d.color=(1,.84,.62);d.shadow_soft_size=.05;lp=B.link(bpy.data.objects.new('lampn',d));[key(lp,i,loc=(hx,ym+yt(i)-.75 if i<=f1+1 else ym+max(-3.,yt(i)-.75-(i-f1-1)*1.35),hz+.10)) for i in range(1,n+2)];d2=bpy.data.lights.new('lampm','POINT');d2.energy=2.2;d2.color=(1,.66,.34);d2.shadow_soft_size=.1;l2=B.link(bpy.data.objects.new('lampm',d2));l2.location=(hx,ym+L_-1.,hz+.1)
     C.plate(hx,ym-.06,hz,.30);pl=bpy.data.objects['plate'];pl.hide_render=False;key(pl,1,hide=True);key(pl,f2,hide=True);key(pl,f2+1,hide=False);jr,jp=C.stressjack(1.1);jr.location=(hx,ym-.13,hz)
+    tl=sweep('tail',[(hx,ym-.25-.1*j,hz-.012*j**1.6) for j in range(8)],[.034]*8,PL('tailm','#e8741a',.4),10);key(tl,1,hide=True);key(tl,f2,hide=True);key(tl,f2+1,hide=False)
     for q in jr.children:key(q,1,hide=True);key(q,f2,hide=True);key(q,f2+1,hide=False)
     for i in range(1,n+2):key(jp,i,loc=(0,-.20*S01((i-f2-1)/9),0))
     def wk(p,i,L):
@@ -592,7 +593,7 @@ def s21n(n):
     c0=lambda i,b:(hx+.0,ym+yt(i)-b,hz+.095);fly(n,[(1,(hx,ym+.35,hz+.055),(hx,ym+2.4,hz),17),(7,(hx,ym+yt(7)-1.45,hz+.10),(hx,ym+yt(7)+.5,hz-.02),17),(int(f1*.55),c0(int(f1*.55),1.2),(hx,ym+yt(int(f1*.55))+.6,hz-.03),17),(f1-2,c0(f1-2,1.0),(hx,ym+L_,hz-.05),17),(f1+4,(hx,ym+yt(n)-1.0,hz+.09),(hx,ym+L_,hz-.05),17),(f2,(hx,ym+1.9,hz+.05),(hx,ym+6.,hz),19),(f2+3,(hx,ym-.75,hz+.07),(hx,ym+1.,hz),22),(f2+9,(.20,-2.5,1.42),(.20,.3,1.26),31),(n,(.20,-3.15,1.47),(.20,.3,1.24),33)],.02)
 def s26n(n):
     """one orbit: pieces fly in from both banks and lock in order, cables pull tight"""
-    R,b=valleyx(n,(0,0),0,0,'arms',built=(28,28),deck=False,light=dict(az=222,elev=42),z=0.);C.ropeway(R);t0=lambda j:max(-30,1+int((j-13)*(n-12)/15.));T_=8
+    R,b=valleyx(n,(0,0),0,0,'arms',built=(28,28),deck=False,light=dict(az=222,elev=42),z=0.);C.ropeway(R);t0=lambda j:max(-30,1+int((j-13)*(n-12)/9.5));T_=8
     for i,o in b.p.items():
         L_=i<30;j=i if L_ else C.NP-1-i;me=o.data;v=np.empty(len(me.vertices)*3,np.float32);me.vertices.foreach_get('co',v);v=v.reshape(-1,3);c=v.mean(0);me.vertices.foreach_set('co',(v-c).ravel());c=V(c);o.location=c
         if j<2:continue
