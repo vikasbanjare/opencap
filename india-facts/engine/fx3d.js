@@ -3,6 +3,8 @@ import * as K from './kit.js';
 const {X,W,H}=K;const C=(a,b,t)=>Math.max(a,Math.min(b,t)),S=t=>{t=C(0,1,t);return t*t*(3-2*t)},rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const spring=t=>t<0?0:1-Math.exp(-9*t)*Math.cos(17*t);          // overshoots a little, then settles
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};const A=mk(W,H),a=A.getContext('2d'),B=mk(W/6|0,H/6|0),b=B.getContext('2d');
+// true blue: pure render blue leans to violet on phones, so some of it is handed to green; greys and skin do not move
+document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><filter id="skyfix" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".95 .01 .04 0 0  0 .86 .14 0 0  0 .12 .88 0 0  0 0 0 1 0"/></filter></svg>');
 const MOVES=[[0,0,.085,1.1],[38,0,.05,-1.2],[0,0,-.08,-.9],[-38,0,.05,1.2],[0,-36,.06,.8],[0,32,.075,-.8]];   // drift x, drift y, zoom over the shot, tilt in degrees
 /** shots and hits in final seconds. hits = moments of a title or key word. Never more than 2 s without a beat: gaps get one at the nearest word start. */
 export function plan({shots,hits=[],words=[],gap=2.0}){const o=[];for(let i=0;i<shots.length-1;i++){const s=shots[i],e=shots[i+1],h=hits.filter(t=>t>s+.25&&t<e-.35);let l=s;const q=[];for(const t of [...h,e]){while(t-l>gap){const c=l+Math.min(gap*.8,(t-l)/2),w=words.filter(x=>x>l+.7&&x<Math.min(t-.5,l+gap));const p=w.length?w.reduce((m,x)=>Math.abs(x-c)<Math.abs(m-c)?x:m):c;q.push(p);l=p}if(t<e){q.push(t);l=t}}o.push({s,e,h:q,i})}return o}
@@ -17,12 +19,12 @@ export function cam(pl,t,o={}){if(o.camera!=='handheld')return{x:0,y:0,z:1,r:0,w
 /** draws frame im with camera and colour. look: {grade,glow,cool,warm,tone} */
 export function draw(im,c,L={}){const fx=W/2,fy=H*.43,lim=(z)=>[(z-1)*W/2-2,(z-1)*H*.43-2],q=lim(c.z),w=Math.hypot(c.wx,c.wy)>6,N=w?9:1;
  let x=w?c.x:C(-q[0],q[0],c.x),y=w?c.y:C(-q[1],q[1],c.y);if(w)c={...c,z:c.z+.42*Math.min(1,Math.hypot(c.wx,c.wy)/190)};const q2=lim(c.z);x=C(-q2[0],q2[0],x);y=C(-q2[1],q2[1],y);
- a.setTransform(1,0,0,1,0,0);a.globalAlpha=1;a.filter=L.grade||'none';for(let i=0;i<N;i++){const s=N>1?(i/(N-1)-.5):0;a.globalAlpha=1/(i+1);a.setTransform(1,0,0,1,0,0);a.translate(fx+C(-q2[0],q2[0],x+c.wx*s),fy+C(-q2[1],q2[1],y+c.wy*s));a.rotate(w?0:c.r*Math.min(1,(c.z-1)/.05));a.scale(c.z+.012,c.z+.012);a.drawImage(im,-fx,-fy,W,H)}a.setTransform(1,0,0,1,0,0);a.globalAlpha=1;a.filter='none';
+ a.setTransform(1,0,0,1,0,0);a.globalAlpha=1;a.filter='url(#skyfix) '+(L.grade||'');for(let i=0;i<N;i++){const s=N>1?(i/(N-1)-.5):0;a.globalAlpha=1/(i+1);a.setTransform(1,0,0,1,0,0);a.translate(fx+C(-q2[0],q2[0],x+c.wx*s),fy+C(-q2[1],q2[1],y+c.wy*s));a.rotate(w?0:c.r*Math.min(1,(c.z-1)/.05));a.scale(c.z+.012,c.z+.012);a.drawImage(im,-fx,-fy,W,H)}a.setTransform(1,0,0,1,0,0);a.globalAlpha=1;a.filter='none';
  X.drawImage(A,0,0);
  if(L.glow!==0){b.globalCompositeOperation='copy';b.filter='brightness(.82) contrast(2.3) saturate(1.25) blur(5px)';b.drawImage(A,0,0,B.width,B.height);b.filter='none';X.save();X.globalCompositeOperation='screen';X.globalAlpha=L.glow??.20;X.imageSmoothingQuality='high';X.drawImage(B,0,0,W,H);X.restore()}
  const T=L.tone??.26;if(T){X.save();X.globalCompositeOperation='soft-light';const g=X.createLinearGradient(0,0,W*.35,H);g.addColorStop(0,L.cool||'#1478a8');g.addColorStop(.52,'#808080');g.addColorStop(1,L.warm||'#ff9838');X.globalAlpha=T;X.fillStyle=g;X.fillRect(0,0,W,H);X.restore()}
  // no channel falls to zero: deep skies and oranges stay rich but never turn neon
- X.save();X.globalCompositeOperation='lighten';X.fillStyle=L.floor||'#2b2a2c';X.fillRect(0,0,W,H);X.restore()}
+ X.save();X.globalCompositeOperation='lighten';X.fillStyle=L.floor||'#1d2629';X.fillRect(0,0,W,H);X.restore()}
 /** a soft band of light runs across on every second beat */
 export function sweep(pl,t,c='255,226,170'){for(const p of pl)for(let j=0;j<p.h.length;j++){const d=t-p.h[j];if(d<0||d>.55||(p.i+j)%2)continue;const u=d/.55,x=-W*.5+u*W*2;X.save();X.globalCompositeOperation='screen';X.globalAlpha=.34*Math.sin(Math.PI*u);X.translate(x,H/2);X.rotate(.32);const g=X.createLinearGradient(-190,0,190,0);g.addColorStop(0,`rgba(${c},0)`);g.addColorStop(.5,`rgba(${c},1)`);g.addColorStop(1,`rgba(${c},0)`);X.fillStyle=g;X.fillRect(-190,-H,380,H*2);X.restore()}}
 /** soft specks close to the lens: dust, seeds, sparks, snow. kind colour and amount per film */

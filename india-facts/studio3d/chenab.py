@@ -471,7 +471,7 @@ def segment(L=9.,near=True):
         for z in np.linspace(-.8,.8,6):
             for s in(-1,1):S_.part(B.tube((e*(L/2-.5),s*(a/2),z),(e*(L/2-.5),s*(a/2+.05),z),.05,n=8),1);S_.part(B.tube((e*(L/2-.8),s*(a/2),z),(e*(L/2-.8),s*(a/2+.05),z),.05,n=8),1)
         S_.part(HW.ring((e*L*.3,0,a/2+.28),.22,.06),2)
-    return S_.obj('segment',[steel(),dsteel(),PL('eye',ORG,.45)])
+    return S_.obj('segment',[steel(),dsteel(),PL('eye','#5d7488',.45)])
 def slings(L,h_=4.,z=.95):
     S_=Soup()
     for e in(-1,1):S_.tube((e*L*.3,0,z+.25),(0,0,z+h_),.045,n=6)

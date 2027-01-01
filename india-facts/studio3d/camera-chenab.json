@@ -56,7 +56,8 @@
 "m": "birds_eye"
 },
 "s22": {
-"m": "tilt_up"
+"m": "worm_rise",
+"amt": 0.8
 },
 "s23": {
 "m": "crane_down",
