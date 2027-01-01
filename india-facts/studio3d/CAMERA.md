@@ -62,3 +62,10 @@ Blurred foreground to sharp person (rack focus) Â· wide lens close to the face Â
 - The size follows the feeling: wide for the place, medium for the work, close for the decision.
 - Every move begins slowly, glides and lands softly.
 - `camera-<film>.json` holds the plan. Before filming, write next to each shot its size, height and direction and read down the column.
+
+## Tested on finished scenes (1 January 2027)
+- Work at once: full 360, panorama left and right, tilt down, pan reveal, close-up, arc close.
+- `extreme_wide` shows the edge of the built ground: build 3 to 4 times more ground for that shot.
+- `extreme_close` needs its own aim on the object, or it ends on nothing: build it inside the scene.
+- A panorama must begin and end on something worth seeing, not on empty ground.
+- A 360 needs a face, a view or an action on every side: plan four things, one for each quarter.
