@@ -1,6 +1,6 @@
 import {film3d} from '../../engine/film3d.js';
 const R={c:'#ff8a5c',c2:'#e2532a'},W={c:'#8fdcff',c2:'#3aa6dc'};
-await film3d({ep:'bihar-02-laungi',dur:95.3,tempo:1.17,grade:'saturate(1.26) contrast(1.12) brightness(.95)',fx:{cool:'#0a78d8',warm:'#ff8a1e',tone:.42,glow:.24,near:{c:'255,206,140',n:16,a:.16}},band:'46,22,12',tags:[[-.5,4.9,'br','बिहार','',300]],titles:[
+await film3d({ep:'bihar-02-laungi',dur:95.3,tempo:1.17,grade:'saturate(1.16) contrast(1.10) brightness(.95)',fx:{cool:'#0a78d8',warm:'#ff8a1e',tone:.42,glow:.24,near:{c:'255,206,140',n:16,a:.16}},band:'46,22,12',tags:[[-.5,4.9,'br','बिहार','',300]],titles:[
 ['लौंगी भुइयां',330,170,13.65,15.4],['पहला: रास्ता',330,150,29.4,31.6],
 ['विज्ञान',250,150,34.4,39.85,{tag:1,c:'#1d5f7a'}],['दूसरा: ढलान',470,150,34.4,37.1],
 ['तीसरा: खुदाई',330,150,40.05,42.6],['कमर तक गहरी',330,150,43.35,45.15],
