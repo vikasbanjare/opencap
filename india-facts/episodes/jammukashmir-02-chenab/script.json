@@ -1,0 +1,84 @@
+{
+ "state": "जम्मू-कश्मीर",
+ "title": "टूटे पहाड़ पर दुनिया का सबसे ऊँचा रेल पुल कैसे टिका? | Chenab Bridge",
+ "lines": [
+  "जम्मू-कश्मीर में, एक प्रोफ़ेसर पहाड़ को लोहे से सिलने में लगी थीं।",
+  "चट्टान जगह-जगह टूटी थी। ढलान के टुकड़े खिसक सकते थे।",
+  "फिर इसी पर, दुनिया का सबसे ऊँचा रेल पुल कैसे टिका?",
+  "ये हैं प्रोफ़ेसर माधवी लता। और ये, चिनाब पुल।",
+  "नदी से ऊँचाई, एफ़िल टावर से ज़्यादा।",
+  "लेकिन काम रुक गया। सुरक्षा पर सवाल थे। जाँच के बाद लौटा।",
+  "फिर खोदा, तो अंदर की चट्टान, ऊपर की जाँच से अलग निकली।",
+  "इसलिए थोड़ा खोदो, चट्टान पढ़ो, फिर डिज़ाइन बनाओ।",
+  "पहला क़दम: ढलान को ऊपर से, सीढ़ियों में काटा।",
+  "दूसरा क़दम: सिलाई। छेद किए, और लोहे की रस्सियाँ कस दीं।",
+  "कुछ रस्सियाँ, तेरह मंज़िला इमारत जितनी लंबी।",
+  "खुली दरारों में, सीमेंट का घोल भरा।",
+  "तीसरा क़दम: उस पर, कंक्रीट की विशाल नींव।",
+  "चौथा क़दम: मेहराब। दोनों किनारों से, टुकड़ा-टुकड़ा जुड़ती गई।",
+  "एक टुकड़ा, क़रीब सात हाथियों जितना भारी।",
+  "पर आधी मेहराब हवा में टिकी कैसे? केबलों ने पीछे से पकड़े रखा।",
+  "आख़िर में, जैक ने जगह खोली, और आख़िरी टुकड़ा बैठ गया।",
+  "मेहराब का पूरा वज़न, अब सिली हुई चट्टान पर था।",
+  "रेलवे और एफ़कॉन्स का ये पुल, दो हज़ार पच्चीस में खुला।",
+  "इसे तेज़ हवा और भूकंप सोचकर बनाया। और सेंसर, हर पल इस पर नज़र रखते हैं।",
+  "माधवी लता ने लिखा, मैं हज़ारों में से एक हूँ।",
+  "पहाड़ एक ने नहीं, हज़ारों हाथों ने सिला।"
+ ],
+ "story": {
+  "question": "अंदर से टूटी चट्टान पर दुनिया का सबसे ऊँचा रेल पुल कैसे टिका?",
+  "answer_line": 17,
+  "beats": [
+   [
+    "but",
+    "चट्टान अंदर से टूटी थी और उसी पर पुल टिकना था"
+   ],
+   [
+    "but",
+    "सुरक्षा के सवाल पर काम रुक गया"
+   ],
+   [
+    "therefore",
+    "जाँच हुई, तब खुदाई आगे बढ़ी"
+   ],
+   [
+    "but",
+    "अंदर की चट्टान जाँच से अलग निकली"
+   ],
+   [
+    "therefore",
+    "खोदो, पढ़ो, फिर डिज़ाइन बनाओ, और पहाड़ को लोहे से सिलो"
+   ],
+   [
+    "but",
+    "आधी मेहराब हवा में टिक नहीं सकती थी"
+   ],
+   [
+    "therefore",
+    "केबलों ने पकड़ा, आख़िरी टुकड़ा बैठा, वज़न चट्टान पर गया"
+   ],
+   [
+    "but",
+    "तारीफ़ मिली तो उन्होंने कहा, मैं हज़ारों में से एक हूँ"
+   ]
+  ],
+  "retell": "एक प्रोफ़ेसर ने टूटे पहाड़ को लोहे से सिलने में मदद की, तब पुल टिका",
+  "send_to": "उस दोस्त को जो टीम का काम करके भी अकेले तारीफ़ नहीं लेता",
+  "feeling": "pride",
+  "shape": "the hidden half: the famous thing stands on work nobody can see",
+  "test": "a famous structure told through one living person who refuses the solo credit"
+ },
+ "sources": [
+  "https://link.springer.com/article/10.1007/s40098-025-01270-y (G. Madhavi Latha, Design as You Go, Indian Geotechnical Journal, 2025)",
+  "https://www.taylorfrancis.com/chapters/oa-edit/10.1201/9781003645955-14/engineering-impossible-foundation-design-innovation-slope-stabilization-beneath-chenab-bridge-sitharam-srinivas-mantrala",
+  "https://www.bridgeweb.com/Standing-foot-firm/8777",
+  "https://pib.gov.in/PressReleasePage.aspx?PRID=1709652",
+  "https://www.wsp.com/en-gl/insights/chenab-bridge-connecting-the-arch-up-in-the-clouds",
+  "https://e-mosty.cz/wp-content/uploads/e-mosty-March23-Chenab-Bridge.pdf",
+  "https://www.business-standard.com/india-news/chenab-bridge-iisc-professor-madhavi-latha-unsung-heroes-tribute-125061000889_1.html",
+  "https://www.aol.com/news/pictured-world-highest-railway-arch-120540493.html",
+  "https://cag.gov.in/uploads/download_audit_report/2012/Union_Performance_Rail_Links_Kashmir_Union_Government_Railways_19_2012_Chapter_3.pdf",
+  "https://en.wikipedia.org/wiki/Chenab_Rail_Bridge"
+ ],
+ "check": "METHOD: apart from Wikipedia, source pages could not be opened in this session (network settings); facts come from search-tool extracts of the pages listed. See research.md for a row per sentence. She was a geotechnical consultant to the contractor Afcons and calls her role help with slope stabilisation schemes and foundations on slopes, so line 1 says she was engaged in the work, never that she alone did it. 'Stitching' is our picture for bolts and cable anchors. 40 m anchors = 13 storeys at 3 m a storey. 35 tonnes = about seven elephants at 5 tonnes. The 2008 stop: alignment, safety and stability. Blast, soldiers, borders and the inauguration are left out on purpose."
+}

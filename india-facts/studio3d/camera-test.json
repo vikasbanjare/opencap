@@ -1,0 +1,36 @@
+{
+"_sky": {
+"top": "#0c55b8",
+"mid": "#4aa0ea",
+"low": "#ffe2b4",
+"not": []
+},
+"s42": {
+"m": "full_360"
+},
+"s08": {
+"m": "panorama_l"
+},
+"s37": {
+"m": "extreme_wide"
+},
+"s16": {
+"m": "extreme_close"
+},
+"s07": {
+"m": "close_up",
+"up": 0.12
+},
+"s40": {
+"m": "tilt_down"
+},
+"s18": {
+"m": "pan_reveal"
+},
+"s33": {
+"m": "panorama_r"
+},
+"s41": {
+"m": "arc_close"
+}
+}

@@ -1,0 +1,76 @@
+{
+ "state": "लद्दाख",
+ "title": "बिना बिजली, पाइप से बर्फ़ का पहाड़ कैसे बनता है? | Ice Stupas of Ladakh",
+ "lines": [
+  "लद्दाख में एक पाइप, बिना बिजली के, बर्फ़ का पहाड़ बनाता है।",
+  "पंप भी नहीं। पानी ख़ुद उछलता है, और गिरते-गिरते जम जाता है।",
+  "पर पानी ऊपर जाता कैसे है? और पहाड़, धूप में जल्दी पिघलता क्यों नहीं?",
+  "खेत को पानी बसंत में चाहिए। पर ऊपर की बर्फ़, गर्मी में पिघलती है।",
+  "चेवांग नोरफेल ने, सर्दी का पानी दीवारों के पीछे जमाया। पर चपटी बर्फ़ पर, धूप ज़्यादा पड़ती है।",
+  "फिर मई में, सोनम वांगचुक ने, पुल के नीचे बर्फ़ देखी। छाँव में बची हुई।",
+  "पर खुले मैदान में, छाँव कौन दे?",
+  "जवाब था, शंकु। नीचे चौड़ा, ऊपर नुकीला। बर्फ़ बहुत, पर धूप के सामने कम।",
+  "पहला क़दम: पाइप का एक सिरा, गाँव से ऊपर, नाले में डालो।",
+  "दूसरा क़दम: पाइप को नीचे लाओ। पानी, लगभग उसी ऊँचाई तक लौटना चाहता है।",
+  "तीसरा क़दम: पाइप को सीधा खड़ा करो। पानी फव्वारा बनकर उछलता है।",
+  "चौथा क़दम: रात की ठंड। बूँदें जमती हैं। परत पर परत चढ़ती है।",
+  "पहला नमूना, दो मंज़िल ऊँचा। पंद्रह टैंकर पानी जितना। मई के बीच तक टिका।",
+  "बाद में एक स्तूप, ग्यारह मंज़िल पहुँचा। चार गाँवों के खेतों को पानी मिला।",
+  "लेकिन दुश्मन निकली... वही ठंड। पानी, पाइप में ही जम जाता। खोलने में, कभी छह घंटे लगते।",
+  "वैज्ञानिकों ने नापा: तीन-चौथाई से ज़्यादा पानी, स्तूप में टिका ही नहीं।",
+  "झगड़ा भी हुआ। नीचे के गाँव फ़े ने कहा: पानी हमारा भी है। प्रशासन को रोकना पड़ा।",
+  "अब एक मशीन, मौसम देखकर पानी खोलती है। एक टेस्ट में, सातवें हिस्से पानी से, उतनी ही बर्फ़ बनी।",
+  "साबित ये है, कि सर्दी का पानी बसंत तक रुक सकता है। पर ये ग्लेशियरों की जगह ले लेगा? ये साबित नहीं।",
+  "असल में, पहाड़ पाइप ने नहीं, ठंड ने बनाया। पाइप ने, बस पानी को... सही रात तक पहुँचाया।"
+ ],
+ "story": {
+  "question": "बिना पंप का पानी ऊपर कैसे जाता है, और बर्फ़ बसंत तक कैसे टिकती है?",
+  "answer_line": 18,
+  "beats": [
+   [
+    "but",
+    "खेत को पानी बसंत में चाहिए, बर्फ़ गर्मी में पिघलती है"
+   ],
+   [
+    "therefore",
+    "सर्दी का पानी जमाकर रखो"
+   ],
+   [
+    "but",
+    "चपटी बर्फ़ जल्दी पिघलती है"
+   ],
+   [
+    "therefore",
+    "बर्फ़ को शंकु का आकार दो"
+   ],
+   [
+    "but",
+    "पाइप के अंदर पानी जम जाता है"
+   ],
+   [
+    "but",
+    "नीचे के गाँव ने पानी पर सवाल उठाया"
+   ],
+   [
+    "therefore",
+    "मौसम देखकर चलने वाला नया तरीक़ा"
+   ]
+  ],
+  "retell": "लद्दाख में लोग सर्दी का पानी बर्फ़ के पहाड़ में जमाकर बसंत में खेत सींचते हैं",
+  "send_to": "उस दोस्त को जो हर मुश्किल का जुगाड़ ढूँढ लेता है",
+  "feeling": "awe",
+  "shape": "an idea tested, criticised and improved",
+  "test": "give the criticism the same weight as the invention"
+ },
+ "sources": [
+  "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.771342/full",
+  "https://india.mongabay.com/2024/07/automatic-ice-stupa-in-rural-ladakh-could-be-a-gamechanger/",
+  "https://www.cambridge.org/core/journals/global-sustainability/article/changing-hydrosocial-relations-in-the-era-of-climate-change-the-case-of-water-governance-and-new-technologies-in-ladakhs-cryosphere/8E5B4C8CCBA01D07E36D284E264532A8",
+  "https://dialogue.earth/en/water/ice-stupa-ladakh/",
+  "https://www.colorado.edu/tibethimalayainitiative/2018/03/11/ladakhs-artificial-glaciers-ice-stupas-and-other-attempts-survive-warming-planet",
+  "https://www.nationalgeographic.com/magazine/article/one-way-to-fight-climate-change-make-your-own-glaciers-perpetual-feature",
+  "https://www.rolex.org/landscapes/ice-towers-in-the-desert",
+  "https://timesofindia.indiatimes.com/india/new-tech-for-ice-stupas-to-beat-ladakh-water-woes/articleshow/119228263.cms"
+ ],
+ "check": "Prototype 6 m, 150,000 litres = 15 tankers of 10,000 litres, last ice 18 May 2014; built October 2013 or early 2014 depending on source, so no year is spoken. Shara Phuktsey 33.5 m (11 storeys at 3 m), about 7.5 million litres, won a 2019 contest, helped four villages: National Geographic. Six hours to clear a pipe: Times of India, Aman Dedhia. Water loss over three-quarters: Frontiers in Earth Science 2022, one Ladakh and two Swiss structures. One-seventh: Guttannen, Switzerland, 150 cubic metres sprayed for 61 of ice against 1,100 for 53, small test, not Ladakh. Phey dispute: the Leh administration ordered diversion to stop; a project engineer says the share taken was tiny; a 2026 paper says that stupa no longer runs. The automatic version uses valves and a control board, so 'no electricity' describes the original method only. Friction means the jet stays below the intake level: 'almost'. Credit: Norphel first, Wangchuk's cone after. METHOD: web pages could not be opened in this session; facts come from search-tool extracts of the pages listed (see research.md)."
+}

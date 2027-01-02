@@ -1,0 +1,83 @@
+{
+ "state": "बिहार",
+ "title": "घरवालों से कुदाल छुपाकर नहर खोदी | बिहार के लौंगी भुइयां | Laungi Bhuiyan Canal",
+ "lines": [
+  "बिहार का एक आदमी कुदाल जंगल में छुपाकर ख़ाली हाथ लौटता था।",
+  "चोरों से नहीं। अपने ही घरवालों से छुपाकर।",
+  "पूरा गाँव उन्हें पागल कहता था। क्या गाँव सही था?",
+  "लौंगी भुइयां देखते थे, बारिश का पानी पहाड़ से उतरकर नदी में बह जाता।",
+  "खेत सूखे। लड़के कमाने शहर चले जाते।",
+  "बकरियाँ चराते हुए उन्होंने सोचा: पानी का रुख़ मोड़ दूँ, तो वो गाँव आ सकता है।",
+  "पहला क़दम: जंगल घूमकर, पहाड़ से गाँव तक का नक़्शा।",
+  "दूसरा: ढलान। नहर लगातार नीचे उतरे, तभी पानी बहेगा।",
+  "तीसरा: कुदाल से पथरीली ज़मीन काटना, कमर तक गहरी।",
+  "कोई साथ नहीं आया। घरवालों को लगा, उन्हें कुछ हो गया है।",
+  "लेकिन कुदाल जंगल में थी। वो फिर पहुँच जाते।",
+  "करीब तीन किलोमीटर। चलकर देखो, तो स्कूल का पीरियड निकल जाए।",
+  "उनके हिसाब से, तीस साल लगे।",
+  "मुखिया ने बीस बताए।",
+  "फिर बरसात आई। पानी नहर से गाँव के तालाब तक पहुँचा।",
+  "जहाँ मक्का-चना ही होता था, वहाँ गेहूँ और धान उगे।",
+  "गाँव ग़लत था। अब वही तारीफ़ करते हैं।",
+  "लेकिन नहर कच्ची है। ख़बर छपी: हर साल बारिश उसे काटती है।",
+  "सरकारी काम वन विभाग में अटका। आज का हाल पक्का नहीं पता।",
+  "पचहत्तर की उम्र में भी, वो नए तालाब खोद रहे हैं।",
+  "और अब, वो कुदाल कोई नहीं छुपाता।"
+ ],
+ "story": {
+  "question": "जिसे पूरा गाँव पागल कहता था, क्या उसकी कुदाल से पानी गाँव तक आया?",
+  "answer_line": 16,
+  "beats": [
+   [
+    "but",
+    "काम अच्छा था, पर अपने ही घरवाले कुदाल छुपा देते थे"
+   ],
+   [
+    "therefore",
+    "उन्होंने कुदाल जंगल में छुपानी शुरू की"
+   ],
+   [
+    "but",
+    "पानी पहाड़ से उतरकर नदी में बह जाता था, खेत सूखे थे"
+   ],
+   [
+    "therefore",
+    "नक़्शा, ढलान, कुदाल: पानी का रुख़ मोड़ने का काम"
+   ],
+   [
+    "but",
+    "झाड़-फूँक हुई, कई बार खाना नहीं मिला, कोई साथ नहीं आया"
+   ],
+   [
+    "therefore",
+    "वो अकेले खोदते रहे और पानी तालाब तक पहुँचा"
+   ],
+   [
+    "but",
+    "कच्ची नहर को वही बारिश काटती है और सरकारी काम अटका"
+   ],
+   [
+    "therefore",
+    "वो आज भी खोद रहे हैं, और कुदाल अब कोई नहीं छुपाता"
+   ]
+  ],
+  "retell": "घरवालों से कुदाल छुपाकर एक आदमी ने नहर खोदी और पानी गाँव ले आया",
+  "send_to": "उस दोस्त को जिसके काम पर घरवाले हँसते हैं, पर वो रुकता नहीं",
+  "feeling": "pride",
+  "shape": "the insult answered: his own people hide his spade, the water answers them",
+  "test": "the hook is a small strange habit (hiding a spade), not the size of the feat; one object, one man, large in frame"
+ },
+ "sources": [
+  "https://www.thehindu.com/news/national/canal-man-laungi-bhuiya-begins-second-project-to-help-more-farmers/article67932388.ece (The Hindu, 10 March 2024)",
+  "https://www.outlookindia.com/national/laungi-bhuiyan-the-unsung-hero-who-carved-a-canal-over-30-years (Outlook, 30 June 2024)",
+  "https://www.bbc.com/hindi/india-54296384 (BBC Hindi, 26 September 2020)",
+  "https://www.aljazeera.com/features/2020/10/30/mad-man-digs-for-20-years-to-make-canal-in-remote-india-village (Al Jazeera, 30 October 2020)",
+  "https://www.aninews.in/news/national/general-news/man-in-gaya-carves-out-3-km-long-canal-to-irrigate-parched-fields20200913040249/ (ANI, 13 September 2020)",
+  "https://www.tribuneindia.com/news/nation/bihar-man-digs-5-km-canal-to-bring-water-to-his-village-141007 (IANS in The Tribune, 13 September 2020)",
+  "https://timesofindia.indiatimes.com/city/patna/gaya-man-dug-a-canal-for-20-yrs-to-bring-water/articleshow/78133462.cms (Times of India, 16 September 2020)",
+  "https://www.vice.com/en/article/this-man-in-india-dug-a-canal-to-bring-water-to-his-village/ (Vice, 23 September 2020)",
+  "https://www.inextlive.com/laungi-bhuiyan-canal-man-from-bihar-digs-out-3-kilometer-canal-single-handed-without-any-help-and-he-becomes-inspiration-for-rainwater-harvesting-1711451461 (Dainik Jagran inext, 6 April 2024)",
+  "https://www.jagran.com/bihar/gaya-cws-ngo-supports-bihars-canal-man-laungi-bhuiyans-dream-cws-ngo-bihar-5-km-canal-40310858.html (Dainik Jagran, 18 July 2026)"
+ ],
+ "check": "Hidden spade: The Hindu only, told by his son Brahmdeo. Length: 3 km in ANI, BBC, Al Jazeera, The Hindu and Outlook; 2 km in the Times of India; 5 km in IANS and Jagran. Years: 30 by his own account to ANI; 20 by the headman (IANS), and the Times of India quotes him as starting in 2001. The canal reached the village pond in ANI, The Hindu and Outlook; Al Jazeera says he stopped a kilometre short of the village. A journalist claimed an older canal from a 1914 plan and showed no proof (BBC, Vice). Washed by rain every year and forest clearance: Outlook, June 2024; today's state is not known. Age 75 and new ponds: Jagran, July 2026. No report says how he judged the slope, so line 8 is physics, not a claim about him. School period is about 35 to 40 minutes, the time to walk 3 km."
+}

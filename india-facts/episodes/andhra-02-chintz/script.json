@@ -1,0 +1,60 @@
+{
+ "state": "आंध्र",
+ "title": "इंग्लैंड ने इस भारतीय फूल को बैन क्यों किया? | Machilipatnam Chintz",
+ "lines": [
+  "आंध्र के एक फूल को, इंग्लैंड ने बैन कर दिया था।",
+  "वो फूल, मैं हूँ।",
+  "मैं किसी बाग़ में नहीं उगा। मछलीपट्टनम में, कपड़े पर खिला।",
+  "पर मेरा लाल रंग, धुलने पर भी नहीं जाता था।",
+  "ये राज़, यूरोप को नहीं पता था।",
+  "इसलिए लंदन की औरतें, मेरी दीवानी हो गईं।",
+  "लेकिन वहाँ के बुनकरों का, काम छिनने लगा।",
+  "तो जिसने मुझे पहना, उस पर सड़क पर स्याही फेंकी गई।",
+  "फिर क़ानून आया: मुझे पहना, तो जुर्माना।",
+  "पर जिसे पहन नहीं सकते थे... उसी की नक़ल करने लगे।",
+  "करीब पचास साल बाद, वो क़ानून मिट गया।",
+  "मैं नहीं मिटा।",
+  "मछलीपट्टनम में, आज भी रोज़ खिलता हूँ।"
+ ],
+ "story": {
+  "question": "क्या बैन से वो फूल मिट गया?",
+  "answer_line": 11,
+  "beats": [
+   [
+    "but",
+    "रंग धुलता नहीं था"
+   ],
+   [
+    "therefore",
+    "लंदन दीवाना हुआ"
+   ],
+   [
+    "but",
+    "बुनकरों का काम छिना"
+   ],
+   [
+    "therefore",
+    "हमले और क़ानून"
+   ],
+   [
+    "but",
+    "नक़ल शुरू हुई"
+   ],
+   [
+    "therefore",
+    "क़ानून मिटा, फूल नहीं"
+   ]
+  ],
+  "retell": "एक भारतीय फूल इतना सुंदर था कि इंग्लैंड ने उसे पहनना जुर्म बना दिया",
+  "send_to": "उस दोस्त को जिसे कपड़ों और फ़ैशन का शौक़ है",
+  "feeling": "pride",
+  "shape": "object tells its own life",
+  "test": "the object speaks in first person"
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Calico_Acts",
+  "https://indigoandasphalt.substack.com/p/calico-madams-and-the-war-on-printed",
+  "https://www.metmuseum.org/essays/indian-textiles-trade-and-production"
+ ],
+ "check": "The ban covered printed calico in general; the Coromandel coast was a main source, so the flower stands for that cloth. Attacks were in 1719; act passed 1721, repealed 1774."
+}

@@ -1,0 +1,77 @@
+{
+ "state": "गुजरात",
+ "title": "नमक के बीच इस शहर ने पानी कैसे बचाया? | Dholavira, 4,500 Years Ago",
+ "lines": [
+  "गुजरात का ये शहर, नमक के बीच, मीठा पानी जमा करता था।",
+  "पानी लाने वाले बस दो नाले थे। वो भी, सिर्फ़ बरसात में बहते थे।",
+  "तो शहर की प्यास बुझी कैसे? और इतना समझदार शहर, ख़ाली क्यों हो गया?",
+  "ये है धोलावीरा। हड़प्पा सभ्यता का शहर। क़रीब साढ़े चार हज़ार साल पुराना।",
+  "आज चारों तरफ़ सफ़ेद रण है। तब वहाँ, शायद उथला समंदर था।",
+  "पहला क़दम: नाले रोको। मानसर और मनहर, दोनों पर बाँध बने। बरसात का पानी, शहर की तरफ़ मुड़ गया।",
+  "दूसरा क़दम: ढलान पकड़ो। शहर की ज़मीन, चार मंज़िल जितनी नीचे उतरती है।",
+  "उसी ढलान पर, सोलह या उससे ज़्यादा तालाब। एक भरता, तो पानी अगले में उतरता।",
+  "पूरब वाला, ओलंपिक पूल से डेढ़ गुना लंबा था। और तीन मंज़िल से ज़्यादा गहरा।",
+  "तीसरा क़दम: क़िले की बारिश भी पकड़ो। नीचे, नालियों का जाल था। सबसे बड़ी में, आदमी चल सकता था।",
+  "चौथा क़दम: चट्टान काटो। दक्षिण का एक तालाब, सीधे पत्थर में तराशा गया।",
+  "पाँचवाँ क़दम: कुआँ। पानी खींचो, पत्थर की नाँद में डालो। नाली उसे, टंकी तक ले जाती।",
+  "और सबसे अनोखी बात। पूरब वाले तालाब की तली में, एक और कुआँ था।",
+  "शायद इसलिए, कि तालाब सूख जाए... तब भी पानी मिले।",
+  "अनुमान है, सारे तालाब मिलाकर, क़रीब सौ ओलंपिक पूल पानी।",
+  "शहर सदियों चला। फिर इमारतें और कारीगरी, दोनों बिगड़ने लगीं।",
+  "एक अध्ययन कहता है, क़रीब चार हज़ार साल पहले लंबा सूखा पड़ा। पास आने वाली, बर्फ़ीली नदी भी घट गई।",
+  "पर क्या वजह सिर्फ़ सूखा था? विद्वान एकमत नहीं।",
+  "लोग लिखावट भी छोड़ गए। पर उसे, आज तक कोई पक्का नहीं पढ़ पाया।",
+  "जो साबित है, वो पत्थर में है। बाँध। सीढ़ियाँ। नालियाँ। कुएँ।",
+  "इस शहर ने, बारिश को रोकना सीख लिया। पर बारिश का रूठना... नहीं रोक पाया।"
+ ],
+ "story": {
+  "question": "नमक के बीच शहर ने पानी कैसे जमा किया, और वो ख़ाली क्यों हुआ?",
+  "answer_line": 16,
+  "beats": [
+   [
+    "but",
+    "नाले सिर्फ़ बरसात में बहते थे"
+   ],
+   [
+    "therefore",
+    "दोनों नालों पर बाँध बने"
+   ],
+   [
+    "therefore",
+    "ढलान पर एक के बाद एक तालाब"
+   ],
+   [
+    "therefore",
+    "क़िले की बारिश भी नालियों से जमा हुई"
+   ],
+   [
+    "but",
+    "तालाब सूख भी सकते थे"
+   ],
+   [
+    "therefore",
+    "तालाब की तली में एक और कुआँ"
+   ],
+   [
+    "but",
+    "लंबे सूखे के बाद शहर ख़ाली हो गया"
+   ]
+  ],
+  "retell": "एक शहर ने हर बूँद बचाई पर बारिश रूठी तो वो ख़ाली हो गया",
+  "send_to": "उस दोस्त को जिसके घर रोज़ टैंकर से पानी आता है",
+  "feeling": "awe",
+  "shape": "follow one drop of water through a city",
+  "test": "same drop of water carries every step"
+ },
+ "sources": [
+  "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/IndOc-Gulf/Dholavira-Bisht2015.pdf",
+  "https://whc.unesco.org/en/list/1645/",
+  "https://bharatiya-jnana-sarita.info/pdfs/FinalSamvadsangrahah_Chapter_8.pdf",
+  "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1598265",
+  "https://www.nature.com/articles/s41598-017-05745-8",
+  "https://www.nature.com/articles/srep26555",
+  "https://www.harappa.com/slide/reservoir-dholavira",
+  "https://www.indiawaterportal.org/technology/dholaviras-water-wisdom-what-a-4500-year-old-city-teaches-modern-india-about-managing-scarcity"
+ ],
+ "check": "East reservoir 73.4 x 29.3 m at the top, deepest level 10.6 m, flights of 30 steps (Bisht); a 50 m Olympic pool gives 1.47 times the length. Some secondary pages give 80 x 12 x 7 m: rejected. 13 m fall across the city = four storeys. 'Sixteen or more' reservoirs. 250,000 cubic metres is an estimate credited to Bisht; other pages say 300,000; 100 pools at 2,500 cubic metres is our sum. The well in the reservoir floor is in Bisht's report; its purpose as a dry-season backup is our reading, spoken as shayad. Shallow sea around the island: Khonde and others 2017, spoken as shayad. Dates: UNESCO c. 3000-1500 BCE, IIT Kharagpur c. 3500-1800 BCE. Drought and glacier-fed river: IIT Kharagpur, 2020; Sarkar and others 2016 argue crop change mattered more than climate for the wider Harappan decline. 'Largest stepwell' and 'three times the Great Bath' left out: disputed. METHOD: web pages could not be opened in this session; facts come from search-tool extracts of the pages listed (see research.md)."
+}

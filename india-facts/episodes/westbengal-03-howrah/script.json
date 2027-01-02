@@ -1,0 +1,72 @@
+{
+ "state": "पश्चिम बंगाल",
+ "title": "हावड़ा ब्रिज नदी में बिना खंभे के कैसे खड़ा है? | How Howrah Bridge Was Built",
+ "lines": [
+  "पश्चिम बंगाल का ये पुल, नदी में एक भी पाँव नहीं रखता।",
+  "नीचे नावें चलती रहीं, और ऊपर, दोनों किनारों से लोहा बढ़ता गया।",
+  "पर वो गिरा क्यों नहीं? और बीच में, दोनों हिस्से मिले कैसे?",
+  "ये है हावड़ा ब्रिज। दूसरे विश्व युद्ध के बीच बना।",
+  "खंभे, जहाज़ों का रास्ता रोकते। इसलिए सारा वज़न, किनारों पर डाला गया।",
+  "पहला क़दम: हर किनारे पर, एक विशाल खोखली नींव। पाँच टेनिस कोर्ट जितनी बड़ी।",
+  "अंदर से मिट्टी निकालो, और वो अपने ही वज़न से धँसती जाती है। नौ-दस मंज़िल गहरी।",
+  "एक रात, मिट्टी अचानक खिसकी। पूरी नींव दो फ़ुट गिरी। ज़मीन काँप गई।",
+  "दूसरा क़दम: संतुलन। हर मीनार के दोनों तरफ़, लोहे की एक-एक बाँह।",
+  "पीछे वाली, ज़मीन से बाँध दी। ताकि आगे वाली, नदी पर बढ़े, और गिरे नहीं।",
+  "तीसरा क़दम: क्रेन, पुल पर ही चढ़ी। लोहा जोड़ती, और उसी पर आगे बढ़ती।",
+  "दस में से क़रीब नौ टन स्टील, टाटा ने भारत में बनाया।",
+  "नाप इतनी पक्की, कि सौ मीटर में फ़र्क़ आया... बस दो मिलीमीटर।",
+  "चौथा क़दम: आख़िरी जोड़। बीच के दो हिस्से। हर एक, चार सौ हाथियों जितना भारी।",
+  "सोलह विशाल जैक लगे। और दोनों किनारे, हवा में मिल गए।",
+  "फिर सड़क, ऊपर के ढाँचे से लटका दी गई।",
+  "कहते हैं, इसमें एक भी नट-बोल्ट नहीं। मुख्य ढाँचा रिवेट से जुड़ा है। पर हर पुर्ज़ा? ये साबित नहीं।",
+  "और पान की पीक? उसने खंभे नहीं, नीचे लगे पतले कवर गलाए।",
+  "पुल खुला, तो जापानी हमले का डर था। कोई जश्न नहीं। रात में, बस एक ट्राम निकली।",
+  "तब ये, अपनी तरह का, दुनिया का तीसरा सबसे लंबा पुल था।",
+  "रिवेट कितने लगे? पक्की गिनती, हमें नहीं मिली।",
+  "पर इतना पक्का है। नदी में इसका पाँव नहीं... क्योंकि दोनों पाँव, किनारे की मिट्टी में गहरे गड़े हैं।"
+ ],
+ "story": {
+  "question": "बिना खंभे के पुल नदी के ऊपर कैसे बढ़ा, और बीच में कैसे जुड़ा?",
+  "answer_line": 21,
+  "beats": [
+   [
+    "but",
+    "खंभे जहाज़ों का रास्ता रोकते"
+   ],
+   [
+    "therefore",
+    "सारा वज़न किनारों की गहरी नींव पर"
+   ],
+   [
+    "but",
+    "एक रात नींव दो फ़ुट गिर गई"
+   ],
+   [
+    "therefore",
+    "पीछे की बाँह ज़मीन से बाँधी, आगे की बाँह नदी पर बढ़ी"
+   ],
+   [
+    "therefore",
+    "सोलह जैक ने बीच का जोड़ मिलाया"
+   ],
+   [
+    "but",
+    "युद्ध के डर से जश्न नहीं, एक अकेली ट्राम"
+   ]
+  ],
+  "retell": "हावड़ा ब्रिज दोनों किनारों से हवा में बढ़ा और नदी के बीच में जाकर जुड़ा",
+  "send_to": "उस दोस्त को जो रोज़ हावड़ा से आता जाता है",
+  "feeling": "pride",
+  "shape": "two halves grow toward each other and must meet",
+  "test": "myth check inside a build story (bolts, paan)"
+ },
+ "sources": [
+  "https://www.tatasteel.com/media/6317/howrah-bridge.pdf",
+  "https://www.bbjconst.com/howrah-bridge.html",
+  "https://en.wikipedia.org/wiki/Howrah_Bridge",
+  "https://www.bbc.com/news/world-asia-india-15837262",
+  "https://www.taipeitimes.com/News/world/archives/2010/07/17/2003478100",
+  "https://www.business-standard.com/article/pti-stories/gutka-paan-eaters-turn-howrah-bridge-into-spittoon-112053000282_1.html"
+ ],
+ "check": "Monolith 55.31 x 24.8 m (Tata: 180 x 81 ft) = 1,372 sq m, about 5 tennis courts of 261 sq m. Depth 31.41 m Kolkata side, 26.53 m Howrah side = nine to ten storeys at 3 m. Steel: Tata share given as 23,000 or 23,500 of 26,500 tons (87-89%), so 'about nine in ten'. 5/64 inch in 325 ft = 2 mm in 99 m; this is the lower chord of the anchor arm, quoted from Shirley-Smith by Tata Steel. Suspended halves 2,000 tons each; 400 elephants is our sum at 5 tonnes. 16 jacks of 800 tons: BBJ and Wikipedia; exactly how they were worked was not found, so the narration does not say. Bolts: Tata Steel's own book repeats 'not a nut or a bolt used', but reports of the 2005 barge damage describe trolley guides 'bolted and welded' to the girders, so the absolute claim is called unproven. Paan: 2007 to 2011, base hoods 6 mm to under 3 mm; BBC quotes the port chairman saying 'hanger bases', other port officials say hoods. Third longest cantilever in 1943: Tata and Wikipedia. Opened 3 February 1943. METHOD: web pages could not be opened in this session; facts come from search-tool extracts of the pages listed (see research.md)."
+}

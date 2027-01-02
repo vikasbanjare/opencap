@@ -1,0 +1,473 @@
+{
+ "state": "उत्तराखंड",
+ "title": "जान की शर्त लिखकर ल्हासा पहुँचा उत्तराखंड का मास्टर | Nain Singh Rawat",
+ "tempo": 1.15,
+ "sources": [
+  "https://archive.org/details/dli.ministry.15645 (Montgomerie 1868, Journal of the RGS vol 38, pp 129 onward, with Nain Singh's own diary extracts)",
+  "https://archive.org/details/in.ernet.dli.2015.70704 (Journal of the RGS vol 47, 1877: medal speeches; Trotter on Nain Singh. Archive title wrongly says vol 38)",
+  "https://archive.org/details/punditsbritishex0000wall (Derek Waller, The Pundits, 1990; read through search-inside passages)",
+  "https://en.wikipedia.org/wiki/Nain_Singh_Rawat",
+  "https://en.wikipedia.org/wiki/Pundit_(explorer)",
+  "https://en.wikipedia.org/wiki/Lhasa (modern position and height)"
+ ],
+ "claims": [
+  {
+   "t": "At the border (Kirong) he signed a declaration: loss of his life if found in Lhasa (his own diary)",
+   "status": "documented"
+  },
+  {
+   "t": "He reached Lhasa on 10 January 1866 in disguise",
+   "status": "documented"
+  },
+  {
+   "t": "Equal trained pace; a rosary of 100 beads, one bead for every 100 paces",
+   "status": "documented"
+  },
+  {
+   "t": "The prayer wheel held slips of paper with his counts and bearings",
+   "status": "documented"
+  },
+  {
+   "t": "Mercury in a wooden bowl as a mirror for measuring star heights with a sextant",
+   "status": "documented"
+  },
+  {
+   "t": "Heights from the temperature of boiling water",
+   "status": "documented"
+  },
+  {
+   "t": "He saw the officer from the border in a Lhasa street, changed his room and seldom went out",
+   "status": "documented"
+  },
+  {
+   "t": "Over 1,200 miles surveyed, about 1,930 km",
+   "status": "documented"
+  },
+  {
+   "t": "Compared with Delhi to Chennai: between the straight line and the road distance",
+   "status": "estimate"
+  },
+  {
+   "t": "He was not taught to work out his own results (Waller only)",
+   "status": "documented"
+  },
+  {
+   "t": "Latitude of Lhasa within a kilometre; north-south only, longitude was about 12 km out",
+   "status": "documented"
+  },
+  {
+   "t": "Height came out too low; the thermometer broke, the cause is not certain",
+   "status": "documented"
+  },
+  {
+   "t": "The printed report left a dash in place of his name",
+   "status": "documented"
+  },
+  {
+   "t": "Patron's Medal of the Royal Geographical Society, 1877, given in his name",
+   "status": "documented"
+  }
+ ],
+ "root": 138.59,
+ "seed": 31,
+ "bpm": 94,
+ "hook_end": 4.28,
+ "turn": 46.0,
+ "mood": [
+  [
+   0,
+   5.28,
+   "build"
+  ],
+  [
+   5.28,
+   10.56,
+   "tense"
+  ],
+  [
+   10.56,
+   14.72,
+   "joy"
+  ],
+  [
+   14.72,
+   19.76,
+   "calm"
+  ],
+  [
+   19.76,
+   31.36,
+   "build"
+  ],
+  [
+   31.36,
+   39.28,
+   "calm"
+  ],
+  [
+   39.28,
+   46.0,
+   "build"
+  ],
+  [
+   46.0,
+   52.56,
+   "tense"
+  ],
+  [
+   52.56,
+   58.4,
+   "joy"
+  ],
+  [
+   58.4,
+   63.28,
+   "calm"
+  ],
+  [
+   63.28,
+   68.72,
+   "build"
+  ],
+  [
+   68.72,
+   73.44,
+   "calm"
+  ],
+  [
+   73.44,
+   78.96,
+   "tense"
+  ],
+  [
+   78.96,
+   86.0,
+   "joy"
+  ]
+ ],
+ "quiet": [
+  [
+   48.7,
+   49.4
+  ],
+  [
+   77.3,
+   78.8
+  ]
+ ],
+ "cues": [
+  [
+   0,
+   "deep",
+   0.5
+  ],
+  [
+   0.5,
+   "tick",
+   0.35
+  ],
+  [
+   1.1,
+   "tick",
+   0.35
+  ],
+  [
+   1.7,
+   "tick",
+   0.35
+  ],
+  [
+   2.4,
+   "whoosh",
+   0.35
+  ],
+  [
+   3.2,
+   "tick",
+   0.35
+  ],
+  [
+   3.9,
+   "tick",
+   0.35
+  ],
+  [
+   6.05,
+   "thud",
+   0.65
+  ],
+  [
+   7.4,
+   "boom",
+   0.5
+  ],
+  [
+   8.8,
+   "deep",
+   0.6
+  ],
+  [
+   10.6,
+   "bell",
+   0.5
+  ],
+  [
+   10.6,
+   "whoosh",
+   0.4
+  ],
+  [
+   13.6,
+   "shimmer",
+   0.35,
+   1.0
+  ],
+  [
+   15.75,
+   "thud",
+   0.35
+  ],
+  [
+   17.4,
+   "whoosh",
+   0.25
+  ],
+  [
+   19.9,
+   "boom",
+   0.4
+  ],
+  [
+   20.5,
+   "tick",
+   0.45
+  ],
+  [
+   21.1,
+   "tick",
+   0.45
+  ],
+  [
+   21.7,
+   "tick",
+   0.45
+  ],
+  [
+   22.9,
+   "tick",
+   0.4
+  ],
+  [
+   23.3,
+   "tick",
+   0.4
+  ],
+  [
+   23.7,
+   "tick",
+   0.4
+  ],
+  [
+   24.85,
+   "bell",
+   0.45
+  ],
+  [
+   28.9,
+   "creak",
+   0.35,
+   0.6
+  ],
+  [
+   29.6,
+   "whoosh",
+   0.3
+  ],
+  [
+   31.4,
+   "boom",
+   0.4
+  ],
+  [
+   32.8,
+   "shimmer",
+   0.4,
+   1.2
+  ],
+  [
+   33.7,
+   "drops",
+   0.4,
+   0.9
+  ],
+  [
+   35.0,
+   "shimmer",
+   0.45,
+   1.0
+  ],
+  [
+   36.0,
+   "whoosh",
+   0.3
+  ],
+  [
+   38.2,
+   "thud",
+   0.4
+  ],
+  [
+   39.4,
+   "boom",
+   0.4
+  ],
+  [
+   40.6,
+   "drops",
+   0.4,
+   1.0
+  ],
+  [
+   43.5,
+   "bell",
+   0.45
+  ],
+  [
+   44.9,
+   "bell",
+   0.35
+  ],
+  [
+   46.0,
+   "crowd",
+   0.3,
+   1.6
+  ],
+  [
+   47.8,
+   "boom",
+   0.9
+  ],
+  [
+   48.8,
+   "deep",
+   0.6
+  ],
+  [
+   50.0,
+   "whoosh",
+   0.4
+  ],
+  [
+   50.9,
+   "creak",
+   0.45,
+   0.5
+  ],
+  [
+   51.6,
+   "thud",
+   0.5
+  ],
+  [
+   52.6,
+   "bell",
+   0.45
+  ],
+  [
+   55.6,
+   "whoosh",
+   0.4
+  ],
+  [
+   56.4,
+   "tick",
+   0.35
+  ],
+  [
+   57.0,
+   "tick",
+   0.35
+  ],
+  [
+   57.6,
+   "tick",
+   0.35
+  ],
+  [
+   60.9,
+   "creak",
+   0.3,
+   0.6
+  ],
+  [
+   61.9,
+   "thud",
+   0.55
+  ],
+  [
+   64.35,
+   "thud",
+   0.5
+  ],
+  [
+   65.4,
+   "shimmer",
+   0.35,
+   1.0
+  ],
+  [
+   69.6,
+   "thud",
+   0.4
+  ],
+  [
+   70.5,
+   "tick",
+   0.5
+  ],
+  [
+   73.9,
+   "thud",
+   0.7
+  ],
+  [
+   74.6,
+   "creak",
+   0.4,
+   0.7
+  ],
+  [
+   77.4,
+   "lowbell",
+   0.5
+  ],
+  [
+   79.0,
+   "deep",
+   0.4
+  ],
+  [
+   80.5,
+   "shimmer",
+   0.45,
+   1.2
+  ],
+  [
+   81.8,
+   "bell",
+   0.5
+  ],
+  [
+   83.4,
+   "boom",
+   0.5
+  ],
+  [
+   83.45,
+   "shimmer",
+   0.5,
+   1.8
+  ]
+ ]
+}

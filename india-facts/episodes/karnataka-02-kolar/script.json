@@ -1,0 +1,259 @@
+{
+ "state": "कर्नाटक",
+ "title": "KGF: तपती चट्टान में 3 किलोमीटर नीचे कैसे उतरे? | Kolar Gold Fields",
+ "lines": [
+  "कर्नाटक में, लोग मोमबत्ती लेकर तपती चट्टान के अंदर उतरते थे।",
+  "जितना नीचे, चट्टान उतनी गरम। और कभी-कभी, वो फट पड़ती।",
+  "फिर इंसान वहाँ, तीन किलोमीटर नीचे कैसे पहुँचा?",
+  "ये है कोलार गोल्ड फ़ील्ड्स, के जी एफ़।",
+  "सोने की पतली परत, चट्टान में नीचे ही नीचे जाती थी।",
+  "इसलिए लोग भी पीछे उतरे, लोहे के पिंजरे में।",
+  "उसे खींचता था, क़रीब तीन मंज़िला पहिया।",
+  "सुरंगें इतनी फैलीं, कि जोड़ो तो दिल्ली से मुंबई।",
+  "फिर सौ किलोमीटर से दूर, एक झरने से बिजली आई।",
+  "लेकिन मशीनों के लिए। मज़दूर के हाथ में, मोमबत्ती ही रही।",
+  "सबसे नीचे, चट्टान गरम चाय जितनी तपती थी।",
+  "चट्टान फटती, तो झटका ज़मीन के ऊपर तक जाता।",
+  "पचपन साल में, हादसों ने क़रीब चौंतीस सौ जानें लीं।",
+  "फिर भी लोग आए। ज़्यादातर दलित थे, अकाल और ज़ुल्म से भागे हुए।",
+  "वो कहते थे, नीचे जाओ तो मौत, ऊपर आओ तो पैसा।",
+  "दशकों बाद, बड़े पंखे लगे। तब जाकर, गरमी सहने लायक हुई।",
+  "फिर एक मशीन ने हवा को फ़्रिज जितना ठंडा किया, और नीचे भेजा।",
+  "एक टन पत्थर से मिलता था औसतन, छोटे पासे जितना सोना।",
+  "सोना घटा, ख़र्च बढ़ा, और दो हज़ार एक में खदान बंद हुई।",
+  "आज सुरंगों में पानी भरा है।",
+  "और वो मोमबत्ती?",
+  "इतनी कम मिलती, कि उसे बचाने के लिए, मज़दूर कई बार अँधेरे में चलते।"
+ ],
+ "story": {
+  "question": "इतनी गरम चट्टान में इंसान तीन किलोमीटर नीचे तक कैसे पहुँचा?",
+  "answer_line": 16,
+  "beats": [
+   [
+    "therefore",
+    "सोने की परत नीचे जाती थी, इसलिए लोग भी उसके पीछे उतरे"
+   ],
+   [
+    "but",
+    "बिजली आई, पर मशीनों के लिए; मज़दूर के हाथ में मोमबत्ती रही"
+   ],
+   [
+    "but",
+    "गहराई में चट्टान तपती और फटती थी, और जानें गईं"
+   ],
+   [
+    "but",
+    "फिर भी लोग आए, क्योंकि पीछे अकाल और ज़ुल्म था"
+   ],
+   [
+    "therefore",
+    "दशकों बाद पंखे लगे और ठंडी हवा नीचे भेजी गई"
+   ],
+   [
+    "but",
+    "सोना घटता गया और खदान बंद हुई"
+   ],
+   [
+    "but",
+    "मोमबत्ती इतनी कम मिलती थी कि मज़दूर उसे बचाकर अँधेरे में चलते थे"
+   ]
+  ],
+  "retell": "के जी एफ़ के मज़दूर मोमबत्ती बचाने के लिए खदान के अँधेरे में चलते थे",
+  "send_to": "उस दोस्त को जिसे के जी एफ़ सिर्फ़ फ़िल्म लगती है",
+  "feeling": "awe",
+  "shape": "the descent: one candle goes down and every gain in depth brings a worse danger",
+  "test": "no numbered steps, no hero by name: one candle carries the story and its secret is kept for the last line"
+ },
+ "shots": [
+  {
+   "line": 0,
+   "picture": "One small flame drops into a black shaft; the rock walls go from cool blue to glowing red as it sinks.",
+   "move": "birds_eye",
+   "camera": "Long smooth fall down the shaft, bird's eye, lens just above the candle; starts on the bright shaft mouth",
+   "signature": true,
+   "text": "कर्नाटक में, लोग मोमबत्ती लेकर तपती चट्टान के अंदर उतरते थे।"
+  },
+  {
+   "line": 1,
+   "picture": "Sweat beads form on a miner's forehead; behind him a hairline crack runs across the wall, then chips burst out and hang. Nobody is hit.",
+   "move": "profile",
+   "camera": "Slow profile track from face to crack",
+   "signature": false,
+   "text": "जितना नीचे, चट्टान उतनी गरम। और कभी-कभी, वो फट पड़ती।"
+  },
+  {
+   "line": 2,
+   "picture": "The ground is cut open like a cake: town on top, one thin shaft growing down and down, a tiny flame at its tip.",
+   "move": "crane_down",
+   "camera": "Crane down along the cutaway, from sky to the deepest point",
+   "signature": true,
+   "text": "फिर इंसान वहाँ, तीन किलोमीटर नीचे कैसे पहुँचा?"
+  },
+  {
+   "line": 3,
+   "picture": "Early morning: the steel shaft tower stands over the town, its two wheels start to turn, miners walk in. Name title lands.",
+   "move": "orbit_r",
+   "camera": "Half orbit round the tower, low sun behind it",
+   "signature": false,
+   "text": "ये है कोलार गोल्ड फ़ील्ड्स, के जी एफ़।"
+  },
+  {
+   "line": 4,
+   "picture": "Inside clear rock one tilted white quartz sheet lights up with gold specks, from the surface down into the dark.",
+   "move": "push_in",
+   "camera": "Push through solid rock, then ride down along the sheet",
+   "signature": true,
+   "text": "सोने की पतली परत, चट्टान में नीचे ही नीचे जाती थी।"
+  },
+  {
+   "line": 5,
+   "picture": "From the shaft floor: a small square of daylight far above; the steel cage comes down, grows and fills the frame, faces lit by candles.",
+   "move": "worm_rise",
+   "camera": "Worm's eye straight up the shaft; the cage grows until it fills the frame",
+   "signature": true,
+   "text": "इसलिए लोग भी पीछे उतरे, लोहे के पिंजरे में।"
+  },
+  {
+   "line": 6,
+   "picture": "The rope leads up out of the shaft to the giant winding wheel; it turns, rope winds on, a three-storey house stands ghosted beside it, the operator small on his platform.",
+   "move": "pedestal",
+   "camera": "Pedestal up the rim of the drum",
+   "signature": false,
+   "text": "उसे खींचता था, क़रीब तीन मंज़िला पहिया।"
+  },
+  {
+   "line": 7,
+   "picture": "Tunnels branch out like roots, then lift out, straighten into one line and lie across a map shape from Delhi to Mumbai.",
+   "move": "pull_reveal",
+   "camera": "Scale jump: from one tunnel back to the whole country in one smooth pull out",
+   "signature": true,
+   "text": "सुरंगें इतनी फैलीं, कि जोड़ो तो दिल्ली से मुंबई।"
+  },
+  {
+   "line": 8,
+   "picture": "White water drops into a pipe, a wheel spins, then pole after pole stands up across dry land to the mine.",
+   "move": "truck_r",
+   "camera": "Track right along the wire, pole to pole",
+   "signature": false,
+   "text": "फिर सौ किलोमीटर से दूर, एक झरने से बिजली आई।"
+  },
+  {
+   "line": 9,
+   "picture": "The electric winding hall glows; the cage drops out of its light and the faces are lit by one candle only. Near silence here.",
+   "move": "tilt_down",
+   "camera": "Slow tilt down from bright hall to dark cage",
+   "signature": false,
+   "text": "लेकिन मशीनों के लिए। मज़दूर के हाथ में, मोमबत्ती ही रही।"
+  },
+  {
+   "line": 10,
+   "picture": "A steaming tea glass stands against the rock; the wall turns the same warm red, sweat drips and dries. Label: 65 डिग्री से ज़्यादा.",
+   "move": "push_in",
+   "camera": "Slow push in from glass to wall",
+   "signature": false,
+   "text": "सबसे नीचे, चट्टान गरम चाय जितनी तपती थी।"
+  },
+  {
+   "line": 11,
+   "picture": "Empty tunnel: dust jumps, the wall bursts, time freezes with stones in the air; then a ring of movement runs up and a lamp swings in a hut above.",
+   "move": "arc_close",
+   "camera": "Frozen moment orbit, then one smooth rise through the rock to the hut",
+   "signature": true,
+   "text": "चट्टान फटती, तो झटका ज़मीन के ऊपर तक जाता।"
+  },
+  {
+   "line": 12,
+   "picture": "A wooden rack of towels and candles; candles go out softly row after row until the rack is dim. No bodies.",
+   "move": "truck_l",
+   "camera": "Very slow track left along the rack",
+   "signature": false,
+   "text": "पचपन साल में, हादसों ने क़रीब चौंतीस सौ जानें लीं।"
+  },
+  {
+   "line": 13,
+   "picture": "Dry cracked field at dawn; families with bundles walk past a big closed gate toward the shaft tower. As they near it the first huts rise and a child runs ahead.",
+   "move": "crane_up",
+   "camera": "Crane up from the child to the long rows of huts",
+   "signature": false,
+   "text": "फिर भी लोग आए। ज़्यादातर दलित थे, अकाल और ज़ुल्म से भागे हुए।"
+  },
+  {
+   "line": 14,
+   "picture": "Full cage, faces close: one man starts the line with a half smile, the others join in; on 'पैसा' daylight slides down over their faces.",
+   "move": "tilt_down",
+   "camera": "Slow tilt from the light above down to the faces",
+   "signature": false,
+   "text": "वो कहते थे, नीचे जाओ तो मौत, ऊपर आओ तो पैसा।"
+  },
+  {
+   "line": 15,
+   "picture": "Huge fan blades begin to turn; a dead strip of cloth on the tunnel roof lifts and streams; a miner closes his eyes, his shoulders drop, he breathes. From here on carbide lamps, not candles.",
+   "move": "hero_low",
+   "camera": "Low glide between the turning blades to the miner's face",
+   "signature": true,
+   "text": "दशकों बाद, बड़े पंखे लगे। तब जाकर, गरमी सहने लायक हुई।"
+  },
+  {
+   "line": 16,
+   "picture": "In a surface hall warm orange air enters pipes and comes out blue, frost growing; it pours down the shaft, slowly warms to orange and turns blue again in a rock chamber two kilometres down.",
+   "move": "spiral_down",
+   "camera": "The air is the camera: along the pipes, over the edge and one long glide down the shaft",
+   "signature": true,
+   "text": "फिर एक मशीन ने हवा को फ़्रिज जितना ठंडा किया, और नीचे भेजा।"
+  },
+  {
+   "line": 17,
+   "picture": "A heap of a tonne of rock sinks away to powder; one small gold cube is left on a rough palm. Label: औसत, क़रीब 15 ग्राम.",
+   "move": "birds_eye",
+   "camera": "Bird's eye down to macro on the palm",
+   "signature": true,
+   "text": "एक टन पत्थर से मिलता था औसतन, छोटे पासे जितना सोना।"
+  },
+  {
+   "line": 18,
+   "picture": "The great wheel slows, turns once more and stops; rust spreads over it, grass grows, the sun sweeps once.",
+   "move": "orbit_l",
+   "camera": "Slow opposite orbit to shot 4",
+   "signature": true,
+   "text": "सोना घटा, ख़र्च बढ़ा, और दो हज़ार एक में खदान बंद हुई।"
+  },
+  {
+   "line": 19,
+   "picture": "Clear dark water rises round an empty cage and becomes a mirror.",
+   "move": "pedestal",
+   "camera": "Pedestal up with the water line",
+   "signature": false,
+   "text": "आज सुरंगों में पानी भरा है।"
+  },
+  {
+   "line": 20,
+   "picture": "The dark water becomes the dark of an old tunnel; one small flame stands in it, held by a miner whose face we see.",
+   "move": "push_in",
+   "camera": "Slow push in to flame and face",
+   "signature": false,
+   "text": "और वो मोमबत्ती?"
+  },
+  {
+   "line": 21,
+   "picture": "He pinches the flame out, tucks the candle into his head cloth and walks on, one hand on the wall, sure of every step; behind him one after another does the same. Cool faint light keeps them readable. The last candle's thread of smoke stays. Hold 1.5 s, in silence.",
+   "move": "pull_reveal",
+   "camera": "Smooth pull back along the line of men, mirror of the opening fall: first we followed the light, now we leave without it",
+   "signature": true,
+   "text": "इतनी कम मिलती, कि उसे बचाने के लिए, मज़दूर कई बार अँधेरे में चलते।"
+  }
+ ],
+ "look": "Two fighting colours: deep true-blue cool air and shade against ember-red hot rock. Single accent: candle yellow, also used for the gold. Surface scenes in clear morning light. Steam-free, no beige.",
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC12319360/ (Rao 2025, full text read)",
+  "https://sahapedia.org/search-gold-1 (read)",
+  "https://www.gold.org/goldhub/research/gold-mining-in-india-gold-market-series (Kolar section read)",
+  "https://archive.nptel.ac.in/content/storage2/courses/123106002/MODULE%20-%20III/Lecture%209.pdf (Kolar sections read)",
+  "https://www.deccanherald.com/content/512209/of-humble-beginnings.html (read)",
+  "https://commons.wikimedia.org/wiki/File:The_winding_engine_at_the_Champion_Reef_Mine,_Kolar_Gold_Fields.jpg (caption read)",
+  "https://en.wikipedia.org/wiki/Kolar_Gold_Fields (read)",
+  "https://onepetro.org/ISRMIS/proceedings-abstract/IS89/All-IS89/ISRM-IS-1989-088/45826 (search extract only)",
+  "https://science.thewire.in/environment/karnataka-kolar-gold-mine-contamination-silicosis/ (search extract only)"
+ ],
+ "check": "Checked against full pages on 1 January 2027: Rao 2025, Sahapedia, World Gold Council, NPTEL, Deccan Herald, Commons. Still extract only: thickness of the gold sheet, water in the tunnels. Line indexes start at 0. See research.md for a row per sentence.",
+ "camera_note": "move = name in studio3d/camera.py; the free camera text describes the cinema intent. Shaft fall (0), rock push (4) and air glide (16) need their own camera paths. spiral_up, hero_low, tilt_up, pedestal and crane_down have failed before: check start, middle, end."
+}

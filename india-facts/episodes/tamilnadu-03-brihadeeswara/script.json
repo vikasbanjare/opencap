@@ -1,0 +1,73 @@
+{
+ "state": "तमिलनाडु",
+ "title": "बीस मंज़िल ऊपर ये भारी पत्थर कैसे चढ़ा? | Brihadeeswara Temple, Thanjavur",
+ "lines": [
+  "तमिलनाडु के इस मैदान में, इंसानों ने पत्थर का पहाड़ खड़ा किया।",
+  "जबकि आसपास, ऐसा पत्थर मिलता ही नहीं।",
+  "तो वो आया कहाँ से? और चोटी की भारी शिला... ऊपर चढ़ी कैसे?",
+  "ये है तंजावुर का बृहदीश्वर मंदिर। राजराज चोल का बनवाया। करीब हज़ार साल पुराना।",
+  "ऊँचाई, करीब साठ मीटर। यानी, बीस मंज़िला इमारत।",
+  "पहला क़दम: पत्थर लाना। ग्रेनाइट, करीब पचास किलोमीटर या और दूर से आया।",
+  "दूसरा क़दम: चौड़ा चबूतरा, और उस पर मोटी दोहरी दीवारें।",
+  "तीसरा क़दम: हर परत, थोड़ा अंदर खिसकाकर रखना। तेरह मंज़िल तक।",
+  "इसलिए ये शिखर, बाहर से पहाड़ है। और अंदर से... खोखला।",
+  "अब चोटी। किताबें कहती हैं, वहाँ अस्सी टन की शिला है। यानी, करीब सोलह हाथी।",
+  "कहते हैं, उसे चढ़ाने के लिए, छह किलोमीटर लंबी सीधी ढलान बनी।",
+  "पर हमारा हिसाब कहता है, उसमें मंदिर के पत्थर से सौ गुना से भी ज़्यादा मिट्टी लगती।",
+  "दूसरा तरीक़ा: घुमावदार ढलान। मंदिर से लिपटी, और उसी के साथ ऊपर उठती हुई।",
+  "इसमें मिट्टी बहुत कम लगती। इतिहासकार कुडवायिल बालसुब्रमण्यन ने, इसी को सही माना।",
+  "उनके मुताबिक़, ऊपर का गुंबद भी एक पत्थर नहीं, कई पत्थरों का जोड़ है।",
+  "पर शिला कैसे चढ़ी, इसका लिखा सबूत नहीं मिला। दोनों ढलानें, अंदाज़ा हैं।",
+  "पक्का इतना है: चोटी का कलश, ख़ुद राजा ने दिया।",
+  "शिलालेखों में इसका एक नाम है, दक्षिण मेरु। यानी, दक्षिण का पर्वत।",
+  "जहाँ पहाड़ नहीं था... वहाँ चोलों ने, अपना पहाड़ बना लिया।"
+ ],
+ "story": {
+  "question": "चोटी की भारी शिला इतनी ऊपर कैसे चढ़ी, और पत्थर आया कहाँ से?",
+  "beats": [
+   [
+    "but",
+    "आसपास ग्रेनाइट नहीं"
+   ],
+   [
+    "therefore",
+    "पत्थर दूर से लाया गया"
+   ],
+   [
+    "therefore",
+    "हर परत अंदर खिसकी, शिखर खोखला"
+   ],
+   [
+    "but",
+    "सीधी ढलान में मिट्टी बहुत ज़्यादा"
+   ],
+   [
+    "therefore",
+    "घुमावदार ढलान का विचार"
+   ],
+   [
+    "but",
+    "गुंबद एक पत्थर नहीं"
+   ],
+   [
+    "but",
+    "तरीक़ा कहीं लिखा नहीं मिला"
+   ]
+  ],
+  "retell": "चोलों ने मैदान में पत्थर का पहाड़ बनाया, पर शिला कैसे चढ़ी, कोई नहीं जानता",
+  "send_to": "उस दोस्त को जो कहता है एक ही पत्थर है",
+  "feeling": "awe",
+  "shape": "two theories tested against each other",
+  "test": "weigh two rival methods on screen and correct a famous claim",
+  "answer_line": 16
+ },
+ "sources": [
+  "https://whc.unesco.org/en/list/250/",
+  "https://archive.org/details/flEe_rajarajesvaram-the-pinnacle-of-chola-art-by-b.-venkata-raman-mudgala-trust-madras",
+  "https://archive.org/details/MiddleCholaTemplesRajarajaIToKulottungaIAd9851070",
+  "https://archive.org/details/india.history.resource.93073",
+  "https://nirappirikai.blogspot.com/2010/10/blog-post_22.html (quotes Kudavayil Balasubramanian, Rajarajecharam, p. 477)",
+  "https://thelivingrock.substack.com/p/an-eighty-tonne-stone-six-miles-of"
+ ],
+ "check": "Height: UNESCO 59.82 m; others 63.4 m or 66 m, so 'about 60'. The famous stone is a flat square slab 7.77 m wide UNDER the dome, at about 57 m, not the dome. Balasubrahmanyam and Venkataraman call the slab one block of about 80 tons (a computed weight); Kudavayil Balasubramanian says the round sikhara is many joined stones and that 80 tons is wrong. We read him through two Tamil blogs quoting p. 477, not the book. 16 elephants = 80 t at 5 t each. Stone source: Mammalai (about 50 km, tradition), Pachaimalai and Sittannavasal are all named; none proven. River transport is a suggestion. '100 times more earth' is OUR sum: a straight ramp 6 km long, 60 m high, 10 m wide on top with 1:1 sides needs about 9 million cubic metres, against about 50,000 cubic metres of temple stone. Time: begun about year 19, pinnacle pot given year 25 day 275 of the reign; start year is inferred. 400 dancers: SII II no. 66, on the enclosure wall. The inscription silence on method is reported by one modern audit of the published volume, so we say 'not found so far'. No-shadow story left out: false."
+}

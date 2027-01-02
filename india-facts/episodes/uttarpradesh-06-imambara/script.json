@@ -1,0 +1,70 @@
+{
+ "state": "उत्तर प्रदेश|लखनऊ",
+ "title": "बिना खंभे की ये विशाल छत टिकी कैसे है? | Bada Imambara, Lucknow",
+ "lines": [
+  "लखनऊ के इस हॉल की छत में, न खंभा है, न लकड़ी।",
+  "और ऊपर एक भूलभुलैया है, जहाँ लोग आज भी रास्ता भूल जाते हैं।",
+  "तो छत गिरती क्यों नहीं? और ऊपर, भूलभुलैया क्यों बनाई?",
+  "ये है अवध के नवाब, आसफ़ुद्दौला का बड़ा इमामबाड़ा।",
+  "हॉल करीब पचास मीटर लंबा है। यानी एक क़तार में पाँच बसें।",
+  "पहला क़दम: ईंट और गारे का एक कच्चा साँचा। छत के आकार का।",
+  "दूसरा क़दम: ऊपर चूने और टूटी ईंटों की, कई फ़ुट मोटी परत।",
+  "तीसरा क़दम: इंतज़ार। एक-दो साल, छत को सूखने दिया।",
+  "चौथा क़दम: साँचा हटा दिया। और छत... वहीं टिकी रही।",
+  "राज़ गोलाई में है। मेहराब अपना बोझ, किनारों की दीवारों पर डालती है।",
+  "दोनों तरफ़ के बरामदे, उन्हें थामते हैं। जैसे दो मज़बूत कंधे।",
+  "और भूलभुलैया? ठोस भराई की जगह, पतले गलियारे छोड़े गए। माना जाता है, इमारत का बोझ घटाने के लिए।",
+  "मशहूर क़िस्सा है, सत्रह सौ चौरासी के अकाल में, नवाब ने इसे, भूखों को काम देने के लिए बनवाया।",
+  "अकाल सच था। पर राहत का ये काम, उस दौर के लेखक अबू तालिब ने नहीं लिखा।",
+  "ये क़िस्सा, करीब अस्सी साल बाद की किताबों में मिलता है। सच हो सकता है, पर साबित नहीं।",
+  "बाद में यहाँ तोपें रखी गईं। फिर भी पुराना गज़ेटियर कहता है: छत से एक ईंट नहीं गिरी।",
+  "यानी जिस छत का सहारा दिखता नहीं... उसका सहारा, उसकी अपनी गोलाई है।"
+ ],
+ "story": {
+  "question": "बिना खंभे की छत टिकी कैसे है, और उसके ऊपर भूलभुलैया क्यों है?",
+  "beats": [
+   [
+    "but",
+    "छत के नीचे खंभा नहीं"
+   ],
+   [
+    "therefore",
+    "कच्चे साँचे पर छत ढाली"
+   ],
+   [
+    "therefore",
+    "साँचा हटा, मेहराब टिकी"
+   ],
+   [
+    "therefore",
+    "बरामदे दीवारों को थामते हैं"
+   ],
+   [
+    "therefore",
+    "ऊपर ठोस की जगह गलियारे"
+   ],
+   [
+    "but",
+    "अकाल वाला क़िस्सा साबित नहीं"
+   ],
+   [
+    "but",
+    "कड़े आलोचक ने भी मज़बूत माना"
+   ]
+  ],
+  "retell": "लखनऊ की छत कच्चे साँचे पर ढाली गई, साँचा हटा, और वो आज तक खड़ी है",
+  "send_to": "उस दोस्त को जो भूलभुलैया में खो चुका है",
+  "feeling": "surprise",
+  "shape": "how it stands, then a famous story put on trial",
+  "test": "use a contemporary writer to check a loved legend",
+  "answer_line": 14
+ },
+ "sources": [
+  "https://www.gutenberg.org/ebooks/61178 (James Fergusson, own measurements and vault method)",
+  "https://archive.org/details/india.history.resource.144 (Abu Talib, Tafzihul Ghafilin, written in the period, English translation)",
+  "https://archive.org/details/in.ernet.dli.2015.181611 (Lucknow District Gazetteer)",
+  "https://archive.org/details/cu31924023977360",
+  "https://deprimotemporibus650107.substack.com/p/bara-imambara-a-counter-narrative (quotes Hussein Keshani, Muqarnas 23, 2006)"
+ ],
+ "check": "Hall: Fergusson 162 ft x 53 ft 6 in (49.4 x 16.3 m); others 50 x 16 m. Height about 15 m rests on Wikipedia-type sources only, so not spoken. Vault method is Fergusson's 19th-century account; the gazetteer repeats him. He says it has no thrust: wrong by modern statics, so we show side halls bracing it, which is our reading of the plan. 'No wood' is the roof: a narrow wooden gallery exists in the hall. Maze purpose: repeated widely, no engineering study found, so 'mana jata hai'. FAMINE: the 1784 famine is documented; the relief-work story is in the gazetteer and later guides, but Abu Talib does not mention it. Srivastava traces it to Wyman 1866 as the earliest he found; Keshani (via Srivastava, paper not read) calls it questionable and dates the building 1786-1791. Completed 1205 AH (Sept 1790 to Aug 1791). Left out: nobles demolishing walls at night, 20,000-22,000 workers, 489 doors, 1,024 paths, tunnels, urad dal mortar: no evidence found. Abu Talib also accuses the Nawab's builders of taking bricks from homes; in research.md, not in the film."
+}

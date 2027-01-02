@@ -1,0 +1,74 @@
+{
+ "state": "उत्तराखंड",
+ "title": "जान की शर्त लिखकर ल्हासा पहुँचा उत्तराखंड का मास्टर | Nain Singh Rawat",
+ "lines": [
+  "उत्तराखंड के एक स्कूल मास्टर ने, तिब्बत का रास्ता क़दमों से नाप दिया।",
+  "सरहद पर लिखकर दिया था: ल्हासा में दिखूँ, तो मेरी जान ले लेना।",
+  "फिर भी, वो ल्हासा पहुँचे।",
+  "नाम, नैन सिंह। काम: भेस बदलकर, ल्हासा को नक़्शे पर सही जगह बिठाना।",
+  "पहला तरीक़ा: एक बराबर क़दम। हर सौ क़दम पर, माला का एक दाना।",
+  "गिनती छुपती प्रार्थना चक्र में। अंदर मंत्र नहीं, नाप की पर्चियाँ।",
+  "दूसरा तरीक़ा: तारे। कटोरे में पारा बना आईना। तारे की ऊँचाई से, शहर की जगह निकलती है।",
+  "तीसरा तरीक़ा: उबलता पानी। जितनी ऊँचाई, उतनी कम गर्मी में पानी उबलता है।",
+  "लेकिन ल्हासा की सड़क पर, सरहद वाला वही अफ़सर दिख गया।",
+  "उन्होंने कमरा बदला, और छुपे रहे।",
+  "करीब दो हज़ार किलोमीटर नापकर लौटे। जैसे दिल्ली से चेन्नई, क़दम गिनकर।",
+  "पर नतीजा उन्हें पता नहीं था। हिसाब लगाना सिखाया ही नहीं गया था।",
+  "ल्हासा की जगह में चूक? उत्तर-दक्षिण में, पंद्रह मिनट की सैर से भी कम।",
+  "ऊँचाई कम निकली। थर्मामीटर टूटा था, वजह पक्की नहीं।",
+  "रिपोर्ट छपी। राज़ बचाने को, नाम की जगह... बस लकीर।",
+  "फिर लंदन से सबसे ऊँचा मेडल आया। इस बार नाम था: नैन सिंह।"
+ ],
+ "story": {
+  "question": "जान की शर्त लिखकर गया मास्टर, क्या सही नाप ला पाया?",
+  "answer_line": 12,
+  "beats": [
+   [
+    "but",
+    "लिखकर दिया कि ल्हासा में दिखे तो जान ले लेना, फिर भी गए"
+   ],
+   [
+    "therefore",
+    "तीन छुपे तरीक़े: क़दम, तारे, उबलता पानी"
+   ],
+   [
+    "but",
+    "सरहद वाला अफ़सर ल्हासा में दिख गया"
+   ],
+   [
+    "therefore",
+    "कमरा बदलकर छुपे रहे, नाप पूरी की"
+   ],
+   [
+    "but",
+    "नतीजा उन्हें ख़ुद नहीं पता था"
+   ],
+   [
+    "therefore",
+    "हिसाब हुआ और जगह सही निकली"
+   ],
+   [
+    "but",
+    "रिपोर्ट में नाम की जगह लकीर थी"
+   ],
+   [
+    "therefore",
+    "मेडल नाम लेकर दिया गया"
+   ]
+  ],
+  "retell": "एक मास्टर ने जान की शर्त लिखी, फिर भी क़दम गिनकर ल्हासा नाप आया",
+  "send_to": "उस दोस्त को जो चुपचाप बड़ा काम करता है और नाम नहीं माँगता",
+  "feeling": "pride",
+  "shape": "the secret: we know what he signed, and he never knew how right he was",
+  "test": "best surprise (the signed life pledge) inside 10 seconds, one person's struggle in 3D, about 70 seconds"
+ },
+ "sources": [
+  "https://archive.org/details/dli.ministry.15645 (Montgomerie 1868, Journal of the RGS vol 38, pp 129 onward, with Nain Singh's own diary extracts)",
+  "https://archive.org/details/in.ernet.dli.2015.70704 (Journal of the RGS vol 47, 1877: medal speeches; Trotter on Nain Singh. Archive title wrongly says vol 38)",
+  "https://archive.org/details/punditsbritishex0000wall (Derek Waller, The Pundits, 1990; read through search-inside passages)",
+  "https://en.wikipedia.org/wiki/Nain_Singh_Rawat",
+  "https://en.wikipedia.org/wiki/Pundit_(explorer)",
+  "https://en.wikipedia.org/wiki/Lhasa (modern position and height)"
+ ],
+ "check": "Pace 31.5 inches = 80 cm, 2,000 to a mile (Montgomerie p 145; Waller); the popular 33 inches is not used. 'Over 1,200 miles' = 1,930 km. Latitude 29 39 17 in the tables against 29 39 14 today; longitude was about 12 km out, so the line says north-south only. Under 1 km is less than 15 minutes on foot. Height 11,700 ft against about 11,990 today. The pledge is in his own diary: loss of his life if found in Lhasa 'within this year' (Montgomerie's summary drops the time limit, and so do we); he arrived 10 January 1866, so whether the term had run out is unclear, yet both he and Montgomerie write as if his life was still at stake. 'Not taught the calculation': Waller only; his reason (so they would not be tempted to falsify data) is not spoken. The report prints 'Pundit ——'. Medal: RGS Patron's Medal 1877, called by its president the highest honour the Society can confer; it was handed over in Calcutta on 1 January 1878, so 'London se' means from the London society. We do not say his name was engraved on it. No total number of paces is given."
+}

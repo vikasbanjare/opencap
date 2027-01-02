@@ -1,0 +1,75 @@
+{
+ "state": "राजस्थान",
+ "title": "ज़मीन के अंदर ये उल्टा पिरामिड क्यों खोदा गया? | Chand Baori, Abhaneri",
+ "lines": [
+  "राजस्थान में, पानी तक पहुँचने के लिए, एक उल्टा पिरामिड खोदा गया।",
+  "गर्मी में पानी जितना नीचे जाता, सीढ़ियाँ उतना ही पीछा करतीं।",
+  "पर इतनी सारी सीढ़ियाँ क्यों? और वो भी ऐसी, आड़ी-तिरछी?",
+  "ये है आभानेरी की चाँद बावड़ी। माना जाता है, करीब बारह सौ साल पुरानी।",
+  "इसे तेरह मंज़िला कहते हैं। पर यहाँ एक मंज़िल, बस एक इंसान जितनी ऊँची है।",
+  "नाप जोड़िए, तो गहराई करीब बीस मीटर। यानी ज़मीन के अंदर, छह-सात मंज़िला इमारत।",
+  "बनाने का तरीक़ा कहीं लिखा नहीं मिला। पर बनावट, और दूसरी बावड़ियाँ, इशारा देती हैं।",
+  "पहला क़दम: खुदाई। ऊपर का मुँह इतना चौड़ा, कि करीब पाँच टेनिस कोर्ट आ जाएँ।",
+  "सीधी दीवार काटते, तो मिट्टी ढह सकती थी। इसलिए हर मंज़िल पर, गड्ढा सँकरा होता गया।",
+  "दूसरा क़दम: पानी मिलने तक खोदते जाना।",
+  "तीसरा क़दम: कच्ची दीवारों पर पत्थर चढ़ाना, ताकि वो टिकी रहें।",
+  "चौथा क़दम: सीढ़ियाँ। असली दिमाग़, यहीं लगा।",
+  "सामने सीढ़ी बनाते, तो सारी जगह खा जाती। इसलिए सीढ़ियाँ, दीवार से चिपकाकर, दाएँ-बाएँ मोड़ दी गईं।",
+  "सात क़दम उतरो, एक चबूतरा। फिर सात, फिर चबूतरा। और तीन तरफ़ बन गया, तिकोनों का ये जाल।",
+  "फ़ायदा? पानी किसी भी मंज़िल पर हो, कई लोग एक साथ पहुँच सकते हैं।",
+  "कुल सीढ़ियाँ, करीब साढ़े तीन हज़ार बताई जाती हैं। यानी, नौ बार क़ुतुब मीनार चढ़ना।",
+  "और ठंडक? नीचे धूप कम पहुँचती है। चारों तरफ़ ज़मीन है। और भाप बनता पानी, गर्मी ले जाता है।",
+  "इसीलिए नीचे की हवा, करीब पाँच डिग्री ठंडी बताते हैं।",
+  "तो ये जाल, सिर्फ़ सजावट नहीं। ये बदलते पानी तक पहुँचने का रास्ता है।",
+  "कहते हैं, इसे राजा चाँद ने बनवाया। पर शिलालेख नहीं मिला। कितने साल लगे, कोई नहीं जानता।",
+  "लोग इमारतें, आसमान छूने के लिए बनाते हैं। इन्होंने बनाई... पानी छूने के लिए।"
+ ],
+ "story": {
+  "question": "इतनी सारी आड़ी-तिरछी सीढ़ियाँ क्यों बनाई गईं?",
+  "beats": [
+   [
+    "but",
+    "पानी हर मौसम में नीचे-ऊपर होता है"
+   ],
+   [
+    "therefore",
+    "पानी तक खुदाई"
+   ],
+   [
+    "but",
+    "सीधी दीवार ढह सकती थी"
+   ],
+   [
+    "therefore",
+    "हर मंज़िल पर गड्ढा सँकरा"
+   ],
+   [
+    "therefore",
+    "सीढ़ियाँ दीवार से चिपकीं"
+   ],
+   [
+    "therefore",
+    "हर स्तर पर पानी तक रास्ता"
+   ],
+   [
+    "but",
+    "बनाने वाले का सबूत नहीं"
+   ]
+  ],
+  "retell": "चाँद बावड़ी की आड़ी-तिरछी सीढ़ियाँ सजावट नहीं, घटते-बढ़ते पानी तक पहुँचने का रास्ता थीं",
+  "send_to": "उस दोस्त को जो जयपुर घूमने जा रहा है",
+  "feeling": "awe",
+  "shape": "a pattern that turns out to be a tool",
+  "test": "solve one visual puzzle: why the zigzag",
+  "answer_line": 18
+ },
+ "sources": [
+  "https://www.asaqs.co.za/news/738750/ (step module and depth; read through search extracts)",
+  "https://en.wikipedia.org/wiki/Chand_Baori",
+  "https://en.wikipedia.org/wiki/Abhaneri",
+  "https://www.sciencedirect.com/science/article/pii/S209526352400075X (stepwell cooling study; read through search extracts)",
+  "https://bharatsamagra.com/place/chand-baori-stepwell/",
+  "https://en.wikipedia.org/wiki/Stepwell"
+ ],
+ "check": "DEPTH: heritage inventory figure (IGNCA / Culture Ministry portal, seen in search extracts) 19.5 m; step-by-step sum 13 x 7 x 0.23 m = 20.9 m; most travel pages and Wikipedia say 30 m. We say about 20. One level is about 1.61 m. Wikipedia's text also mentions ten landings against 13 levels. Top about 35 m square (popular sources, no measured drawing found): 1,225 sq m = 4.7 tennis courts. Steps 3,500 is a repeated figure, no published count found. Qutub Minar 379 steps x 9 = 3,411; Wikipedia gives both 379 and 399, so about nine climbs either way. Cooling: 5-6 C on many pages without a source; the 2024 study lists 3-7 C but its table gives Chand Baori a wrong date and storey count, so 'batai jati hai'. BUILDING METHOD is a reconstruction from the shape and general stepwell practice, and is said so. Date 8th-9th century by style. Upper arcade added later, usually put in the 18th century. Left out: built in one night, ghosts, secret tunnel, world's deepest stepwell, who damaged the carvings."
+}
