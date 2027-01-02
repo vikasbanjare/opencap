@@ -121,7 +121,7 @@ def s03(n):
     for f in range(1,n+1):
         for j,(q,w,h_) in enumerate(O):p_,k=pos(j,sec(f));q.location=p_;q.keyframe_insert('location',frame=f)
     def fn(p,i,m,T_):
-        t=sec(i+1);lean(p,10);tg={}
+        t=sec(i+1);lean(p,34);tg={}
         for j,(a,(x,y,r),s0,t0,S_) in enumerate(PT):
             h_=O[j][2];w=O[j][1]
             if t>=t0-.25 and t<t0+.95:tg[S_]=(j,t)
@@ -433,7 +433,7 @@ def s28(n):
 # ================= it was never seen again; one photograph =================
 def s29(n):
     """morning. the cloth is there, the register is not"""
-    sky(elev=38,az=216);guest(n,night=False,wallcols=('#5f9dbb','#86b9d0','#aed5e3'),hh=3.6);D.sun(38,200,2.2,(1,.95,.86));stoolo(0,0,.42,.86,.66);M.area((-1.,-2.6,2.6),(0,.2,.8),(2.,1.6),62,(1,.97,.92));nx,ny=40,34;u,v=np.meshgrid(np.linspace(-.40,.40,nx),np.linspace(-.29,.29,ny));cm=B.ground('wrapm',('#4a6a78','#6f93a0','#9dbac2'),14.,.4,.004,fine=5);lf=lambda t:S01((t-.80)/.65)*.40
+    sky(elev=38,az=216);guest(n,night=False,wallcols=('#5f9dbb','#86b9d0','#aed5e3'),hh=3.6);D.sun(38,200,2.2,(1,.95,.86));stoolo(0,0,.42,.86,.66);M.area((-1.,-2.6,2.6),(0,.2,.8),(2.,1.6),62,(1,.97,.92));nx,ny=40,34;u,v=np.meshgrid(np.linspace(-.40,.40,nx),np.linspace(-.29,.29,ny));cm=B.ground('wrapm',('#4a6a78','#6f93a0','#9dbac2'),14.,.4,.004,fine=5);lf=lambda t:S01((t-.88)/.65)*.40
     A=V((-.34,.26,0));G=lambda t:V((-.34+.10*lf(t),.27-.02*lf(t),.440+lf(t)))
     def sh(h_):
         d=np.hypot(u+.34,v-.27);w=np.clip(1-d/(.22+h_*1.05),0,1)**1.15;x=u+(.10*h_/.40*.4)*w;y=v-.02*w;z=.436+h_*w+.006*np.sin(u*22+v*9)*(1-w)+.010*np.sin((u-v)*26)*w*(h_/.4);return np.stack([x,y,z],-1).reshape(-1,3).astype(np.float32)
@@ -442,8 +442,8 @@ def s29(n):
         a=lf(sec(f))/.40*N_;i0=int(a);w=a-i0
         for j in range(1,N_+1):kb['k%d'%j].value=(1-w if j==i0 else w if j==i0+1 else 0.);kb['k%d'%j].keyframe_insert('value',frame=f)
     def fn(p,i,L):
-        t=sec(i+1);lean(p,8+12*S01(t/.6)-9*S01((t-.85)/.55));k=S01((t-.0)/.70);v_=sh(lf(t)).reshape(ny,nx,3);d=V(v_[ny-2,3]);pinch(p,'R',V((-.25,-.30,1.0)).lerp(L(d),k),(.2,-.2,.9),(.1,-.8,-.55),c=.42);palm(p,'L',V((.24,-.30,1.0)).lerp(V((.34,-.30,1.10)),S01((t-1.5)/.35)),(.3,-1,.1),True,.12);p.look(L(V((0,0,.43))).lerp(V((.25,-2,1.45)),S01((t-1.45)/.35)),.92);p.face(0,0,0,0,7*S01((t-1.3)/.3))
-    P=man('gosx',-.10,.66,0,0,n,fn,amt=.15);glasses(P);expr(P,[(1,0),(28,.3),(40,1.),(n,1.1)],'worry');face(-.1,.3,1.45,8.,.3);shoot(n,lambda u,i:(mx((.75,-1.55,1.12),(-.25,-2.30,1.42),u),mx((.02,.2,.66),(0,.3,.98),u),31))
+        t=sec(i+1);lean(p,10+28*S01(t/.75)-26*S01((t-.92)/.65));k=S01((t-.0)/.70);v_=sh(lf(t)).reshape(ny,nx,3);d=V(v_[ny-2,3]);pinch(p,'R',V((-.25,-.30,1.0)).lerp(L(d),k),(.2,-.2,.9),(.1,-.8,-.55),c=.42);palm(p,'L',V((.24,-.30,1.0)).lerp(V((.34,-.30,1.10)),S01((t-1.5)/.35)),(.3,-1,.1),True,.12);p.look(L(V((0,0,.43))).lerp(V((.25,-2,1.45)),S01((t-1.45)/.35)),.92);p.face(0,0,0,0,7*S01((t-1.3)/.3))
+    P=man('gosx',-.12,.60,0,0,n,fn,amt=.15);glasses(P);expr(P,[(1,0),(28,.3),(40,1.),(n,1.1)],'worry');face(-.1,.3,1.45,8.,.3);shoot(n,lambda u,i:(mx((.75,-1.55,1.12),(-.25,-2.30,1.42),u),mx((.02,.2,.66),(0,.3,.98),u),31))
 def s30(n):
     """a friend lays the one print on the desk; on it the painter is still there"""
     study(n,cols=('#86ac78','#abc99a','#cfe2bd'));table2(1.7,1.0,.76);zt=.762;w,h_=.40,.5333;q=sheetm('print',w,h_,pagem('prm','s30',n,('#f4f3ee','#fbfaf6','#ffffff')),.003);cb=B.mesh('prb',*B.box(0,0,-.0035,w,h_,.003),PL('prbm','#f4f3ee',.6));cb.parent=q;cm=camera60();cm.location=(.44,.06,zt+.042);cm.rotation_euler.z=.5;sp=sweep('cstrap',smooth([(.37,.08,zt+.05),(.32,.20,zt+.01),(.45,.30,zt+.006),(.56,.18,zt+.01),(.50,.09,zt+.05)],8),.005,PL('camb','#1e1f22',.6),6);Y=.80;ps=lambda t:way(t,[(0,(-.30,.26,zt+.16)),(.72,(-.05,-.14,zt+.004))]);rz=lambda t:.30*(1-S01(t/.72))+.02
