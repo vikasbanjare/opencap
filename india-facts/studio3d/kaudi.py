@@ -12,7 +12,7 @@ from nainsingh import man,walk,give,put,chest,fist,grip,palm,expr,person,empty
 PL=B.plain;HERE=os.path.dirname(os.path.abspath(__file__));ART=os.environ.get('ART') or os.path.join(HERE,'chhaya_art')
 S=lambda x,a,b:(lambda t:t*t*(3-2*t))(np.clip((np.asarray(x,float)-a)/(b-a),0,1))
 # the same numbers as SIZE in kaudi.html: metres wide, metres high
-PLAY=dict(s01=(5,6),s02=(5,6),s03=(5,6),s04=(3.4,4),s05=(7,2.3),s06=(6,5),s08=(10,4),s11=(1.9,1.5),s12=(5,5),s13=(5,5),s14=(3,3),s15=(5,5),s16=(5,5),s17=(4.4,3.9),s18=(4.4,3.9),s19=(5,9),s20=(5,6),s22=(5,5),s23=(4,4),s24=(6,6),s25=(7,4),s27=(3.6,2.6),s28=(5,4.4),s29=(14,4),s31=(4.4,3.9),s32=(5,6))
+PLAY=dict(s01=(5,6),s02=(5,6),s03=(5,6),s04=(3.4,4),s05=(7,2.3),s06=(6,5),s08=(10,4),s11=(1.9,1.5),s12=(5,5),s13=(5,5),s14=(3,3),s15=(5,5),s16=(5,5),s17=(4.4,3.9),s18=(4.4,3.9),s19=(5,9),s20=(5,6),s22=(5,5),s23=(4,4),s24=(5.4,5.4),s25=(7,4),s27=(3.6,1.5),s28=(5,4.4),s29=(14,4),s31=(4.4,3.9),s32=(5,6))
 # =====================================================================  people
 def tricorne():
     n=72;ph=np.arange(n)*TAU/n;c=np.abs(np.cos(1.5*ph))**1.5;pr=[];cc=[];hc,gd=rgb('#1c1d2c'),rgb('#d3a640')
@@ -80,6 +80,23 @@ def pinch(p,S_,t,thumb=(0,-.3,1),fing=(0,-.55,-.85),c=.46,pole=None,it=4):
             else:b=m
         go(b)
     return Q_
+def press(p,S_,t,fing=(0,-1,-.05),curl=.06):
+    """flat hand on the ground: fingertips touch the floor when t has z = .005 (person space, target = the hollow of the hand). The upper body leans as far as needed"""
+    x=1 if S_=='L' else -1;t=V(t);s0,c0=p.q.get('spine',H.ID).copy(),p.q.get('chest',H.ID).copy();Q_=p.handq(S_,V((-x,0,0)),V(fing));w=p.gripwr(S_,t,Q_)
+    def go(a):p.q['spine']=s0@Rx(a*.65);p.q['chest']=c0@Rx(a*.35);p.arm(S_,w,Q_,V((x*.75,.15,.75)));p.curl(S_,curl,thumb=.1,spread=3);return (p.g('hand'+S_)[1]-w).length
+    a,b=0.,50.
+    if go(0.)>.003:
+        for _ in range(10):
+            m=(a+b)/2
+            if go(m)>.003:a=m
+            else:b=m
+        go(b)
+def grips(p,S_):
+    """the two finger pads of a pinch: first finger, thumb (person space)"""
+    x=1 if S_=='L' else -1;m=lambda v:V((v[0]*x,v[1],v[2]));a,b=p.g('ind2'+S_),p.g('thu2'+S_);return a[1]+a[0]@(m(p.s.fg['ind'][3]-p.s.fg['ind'][2])*.85),b[1]+b[0]@(m(p.s.fg['thu'][3]-p.s.fg['thu'][2])*.85)
+def fine(P,l=1):
+    """smoother skin for shots with the hand near the lens"""
+    m=P.body.modifiers.new('sub','SUBSURF');m.levels=m.render_levels=l
 def tip(p,S_):
     """where thumb and first finger meet"""
     a=p.g('ind2'+S_);b=p.g('thu2'+S_);x=1 if S_=='L' else -1;m=lambda v:V((v[0]*x,v[1],v[2]));e=a[1]+a[0]@(m(p.s.fg['ind'][3]-p.s.fg['ind'][2]))*.85;f=b[1]+b[0]@(m(p.s.fg['thu'][3]-p.s.fg['thu'][2]))*.85;return e.lerp(f,.5)

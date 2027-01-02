@@ -7,7 +7,7 @@ shot  final s  size              height        direction     move               
 s01   3.1      close>medium      floor         front         rise and pull back                courtyard, lime wall, morning       a shell is laid (grey wakes in colour, lifts the moon, two bites)
 s02   1.8      over the shoulder eye           behind him    arc right                         same wall, nearer                   he holds a shell up (three more bites)
 s03   3.2      face CU 1         eye           from right    slow push, half round             milk-blue wall, veranda shade       lips go on (verse pours out, shrug, the signs drop)
-s04   2.4      extreme close 1   eye           front         rack focus there and back         same                                one shell turns in his fingers (the eaten moon waits)
+s04   2.4      extreme close 1   eye           front         slow arc                          same                                one shell turns in his fingers (the eaten moon waits)
 s05   1.9      full              hip           side          tracking right                    cloth on a line, yard               he walks to the meeting (carries a bag on a stick, waves)
 s06   3.8      wide two-shot     eye           front         slow crane down                   rose garden wall, door to the sea   he taps the tube (both wake, the tube grows to the turban)
 s07   3.0      hero low          knee          from left     push in, tilt up                  sky and palms                       his arm goes up to the sky
@@ -22,7 +22,7 @@ s15   2.3      face CU 2         eye           over Muttu    push in            
 s16   2.0      face CU 3         slightly low  round him     HALF CIRCLE                       lime wall                           silence (the play stops and loses its colour)
 s17   2.3      wide              low           front left    crane up                          beach, white sail                   he remembers (the boy listens behind the palm)
 s18   2.3      close profile     eye           side right    arc left                          same sail, nearer                   his mouth forms the word (a hand covers the last sign)
-s19   3.0      very wide         WORM'S EYE    straight on   rise with the snake               high milk wall, pale floor          he steps back (snake: over the floor, up the wall, round the moon)
+s19   3.0      very wide         WORM'S EYE    straight on   rise with the snake               high milk wall, pale floor          he looks puzzled (the painted word opens, the snake uncoils from it round the moon)
 s20   2.5      medium            eye           from left     arc right                         lime wall                           a hand lifts a clay ball (a plain round shadow pushes the snake off)
 s21   1.2      extreme close 3   floor         side          small dolly                       sand, low sun                       the ball's real shadow slides over a shell
 s22   1.6      POINT OF VIEW     sitting       up            small rise                        lemon wall                          he begs with open hands (Muttu hugs the chest)
@@ -30,7 +30,7 @@ s23   2.2      face close-up     eye           front         lean-in, arc       
 s24   1.6      BIRD'S EYE        high          straight down turning                           sand                                round and round (the shadows chase each other)
 s25   2.3      wide              eye           front         pan right to the door             lime wall, blue door                he goes (the shadow looks round and leaves last)
 s26   3.3      wide              low           behind right  crane up                          beach, the only night               the real moon turns dark
-s27   4.0      insert, long      floor         along         ONE LONG TAKE, tracking right     sand, low rose wall                 two rows grow, one shell too many (two dark discs cover)
+s27   4.0      insert, long      floor         along         ONE LONG TAKE, tracking right     sand, low rose wall                 the last four shells are laid, one too many (puppet moon and real moon cover)
 s28   2.7      medium            floor         from right    dolly out                         same                                the row slides (the moon comes running, late)
 s29   3.9      wide              eye           along         long track right                  long wall, evening gold             nobody, then Muttu (from mouth to ear through the centuries)
 s30   2.1      close             eye           profile       from eyepiece to lens             beach, morning                      he sets his eye to the tube and laughs
@@ -108,11 +108,13 @@ def s03(n):
     def fn(p,t,L):rest(p,'L');g=V((-.18,-.44,.44+.035*math.sin(t*6)));palm(p,'R',g,(.25,-1,.25),True,.3);p.look(V((-.15,-1,.75)),.55);p.face(.15,-4,3,0,2);say(p,t,1.,13.)
     sitter(X,Y,34,n,fn,sm=(.2,.5));shoot(n,lambda u,i:(orb((-.16,-1.75,.92),26-34*u,-5+2*u,1.45-.20*u),mx((-.12,-1.4,.90),(-.12,-1.4,.93),u),32),fstop=5.6,focus=lambda i:(-.25,-1.9,.82))
 def s04(n):
-    veranda(n,'s04',.30,-.55,.62);c=V((-.045,-1.05,.735));o=cowrie(True,0);pt=lambda t:c+V((.002*math.sin(t*2),0,.004*math.sin(t*2.6)))
-    for i in range(1,n+1):t=sec(i);p=pt(t);o.location=p+V((0,0,-.004));o.rotation_euler=(1.35+.25*math.sin(t*1.3),.15,1.57+.75*math.sin(t*1.5-1));[o.keyframe_insert(q,frame=i) for q in('location','rotation_euler')]
-    def fn(p,t,L):pinch(p,'R',L(pt(t)+V((.002,.004,.002))),(.75,-.15,.55),(.35,-.25,.75),pole=(-.9,.1,-.9));rest(p,'L')
-    sitter(-.34,-.74,34,n,fn);f=lambda i:mx(c,(0,0,1.25),S01((sec(i)-.75)/.35)*(1-S01((sec(i)-1.72)/.35)))
-    shoot(n,lambda u,i:(c+V((.04-.06*u,-.205,-.020+.010*u)),c+V((.004,.0,.016)),42),fstop=2.6,focus=f,near=.02)
+    """the shell is held between thumb and first finger and turns about the line between the two"""
+    veranda(n,'s04',.34,-.58,.50);c=V((-.03,-1.05,.74));o=cowrie(True,0);o.rotation_mode='QUATERNION';o.scale=(1.3,)*3;pt=lambda t:c+V((.002*math.sin(t*2),0,.004*math.sin(t*2.6)));X,Y,rz=-.30,-.72,30
+    def fn(p,t,L):
+        pinch(p,'R',L(pt(t)),(.75,-.15,.55),(.35,-.25,.75),pole=(-.9,.1,-.9));rest(p,'L');i=int(round(t*24))+1
+        if 1<=i<=n:
+            a,b=grips(p,'R');R=Matrix.Rotation(math.radians(rz),3,'Z');d=(R@(b-a)).normalized();u=V((0,-1,.25));u=(u-d*u.dot(d)).normalized();l=d.cross(u);q=Matrix((l,d,u)).transposed().to_quaternion();q=Quaternion(d,2.9*S01((t-.25)/1.5)+.25*math.sin(t*1.3))@q;m=V((X,Y,0))+R@((a+b)*.5*p.P.h);o.rotation_quaternion=q;o.location=m-q@V((0,0,.0052*1.3));o.keyframe_insert('location',frame=i);o.keyframe_insert('rotation_quaternion',frame=i)
+    P=sitter(X,Y,rz,n,fn);fine(P,1);shoot(n,lambda u,i:(c+V((.07-.13*u,-.56,-.02+.03*u)),c+V((.010,.0,.052)),44),fstop=6.3,focus=lambda i:c,near=.02)
 # ================= two men =================
 def s05(n):
     sky(48,214,rot=.9);ground(('#b08a5a','#d6b27e','#ecd2a4'),peb=200);sail('s05',n,5.6,1.84,(0,0,0),0,.66,'wash',COTTON,.20,True,line=True);wall(None,n,-12,12,2.3,y=4.5,cols=LEMON,name='bw');behind(n,5.5,5,(-7,-3.4,1.5,5.5,9));x0=-1.62
@@ -192,13 +194,22 @@ def s12(n):
         w=abs(math.sin(t*4.2));g=V((-.15,-.40,.40+.05*w));Q_=p.handq('R',V((.3,-.1,1)),V((.15,-1,.25)));p.arm('R',g,Q_,V((-.8,.5,-.5)));p.curl('R',.75,idx=.05,thumb=.5);rest(p,'L');p.look(L(V((.2,-5,1.0))).lerp(L(V((.4,0,2.9))),S01((t-1.35)/.4)*(1-S01((t-2.9)/.4))),.75);p.face(.05,0,0,0,3);say(p,t,1.1,14)
     sitter(X,Y,26,n,fn,sm=(.4,.8));[heap(k,-.52+j*.13,-2.98,0,1.,j+2) for j,k in enumerate((3,7,1,5))];b,_,_=leafbook();b.location=(-.95,-2.92,0);b.rotation_euler.z=.25;shoot(n,lambda u,i:(mx((.95,-5.25,.95),(-.25,-5.45,.80),u),mx((.10,-1.2,1.08),(.02,-1.2,1.10),u),25.5))
 def s13(n):
-    chamber(n,'s13',-1.55,.42,(1.95,2.85,2.3));M.area((-.6,-5.2,3.4),(-.4,-1,.8),(3.6,2.4),170,(1,.95,.88));ry=-2.86;hx=lambda t:way(t,[(0,(-.36,ry+.02,.075)),(.32,(-.34,ry+.01,.030)),(1.30,(.15,ry+.02,.026)),(1.6,(.17,ry+.06,.06)),(2.4,(.17,ry+.10,.09))]);r=random.Random(5)
-    for j in range(5):
-        for o in heap((1,7,9,9,4)[j],-.235+j*.115,ry,0,1.15,j+3):
-            e=V(o.location);z=o.rotation_euler.z;s_=r.uniform(.0,.05);w=r.uniform(-4,4);up=o.rotation_euler.x
-            for i in range(1,n+1):t=sec(i);x=e.x if t<.3 else max(e.x,hx(min(t,1.45)).x+.055+s_);d=x-e.x;o.location=(x,e.y+d*.25*math.sin(w*3),e.z);o.rotation_euler=(up,0,z+w*d*3);o.keyframe_insert('location',frame=i);o.keyframe_insert('rotation_euler',frame=i)
-    def fn(p,t,L):p.add('spine',Rx(16));p.add('chest',Rx(8));palm(p,'R',L(hx(t)+V((-.01,.035,.008))),(.05,-1,-.16),False,.10);rest(p,'L');p.look(L(V((hx(t).x,ry,0))),.8)
-    sitter(-.02,-2.30,6,n,fn);shoot(n,lambda u,i:(V((-.24+.36*u,-3.40,.15)),V((-.12+.24*u,-2.6,.12)),30),fstop=4.,focus=lambda i:(hx(sec(i)).x,ry,.02),near=.02)
+    """the flat hand lies on the floor; a shell starts to move when the edge of the hand reaches it, and the heaps are pushed into one"""
+    chamber(n,'s13',-1.55,.42,(1.95,2.85,2.3));M.area((-.6,-5.2,3.4),(-.4,-1,.8),(3.6,2.4),170,(1,.95,.88));ry=-2.86;hy=ry+.050;hx=lambda t:way(t,[(0,(-.375,hy+.01,.050)),(.28,(-.355,hy,.005)),(1.34,(.10,hy,.005)),(1.62,(.10,hy,.005)),(2.1,(.03,hy+.03,.17)),(3,(.03,hy+.03,.17))]);r=random.Random(5);edge=.069;S_=[o for j in range(5) for o in heap((1,7,9,9,4)[j],-.235+j*.105,ry,0,1.15,j+3)];S_.sort(key=lambda o:-o.location.x);off=[];q=0
+    while len(off)<len(S_) and q<60000:
+        q+=1;a=(r.uniform(0,.045+.0035*len(off)+q*2e-6),r.uniform(-.058,.052))
+        if all(math.hypot(a[0]-b[0],a[1]-b[1])>.0225 for b in off):off.append(a)
+    off.sort(key=lambda a:-a[0])
+    for o,(ax,ay) in zip(S_,off):
+        e=V(o.location);z=o.rotation_euler.z;up=o.rotation_euler.x;w=r.uniform(-5,5)
+        for i in range(1,n+1):
+            t=min(sec(i),1.34);x=e.x;k=0.
+            if t>.28:
+                E_=hx(t).x+edge;k=S01((E_-e.x)/.16)
+                if E_>e.x:x=E_+ax*k
+            d=x-e.x;lay(o,x,e.y+(ry+ay-e.y)*k,0,z+w*d*2.2,abs(up)>1,1.15);o.keyframe_insert('location',frame=i);o.keyframe_insert('rotation_euler',frame=i)
+    def fn(p,t,L):press(p,'R',L(hx(t)));rest(p,'L');p.look(L(V((hx(t).x+.08,ry,0))),.8)
+    sitter(-.13,-2.385,0,n,fn);shoot(n,lambda u,i:(V((-.21+.34*u,-3.42,.19)),V((-.13+.25*u,-2.6,.10)),30),fstop=5.,focus=lambda i:(hx(sec(i)).x+.05,ry,.02),near=.02)
 def s14(n):
     sun_=sky(17.2,250,5.6,.36,rot=.2,warm=(1,.86,.62));room('s14',n,LIME,6.2,5.4,4.3,-1.03,1.03,wl=(-1.44,-.76,2.06,3.94),size=k2('s14',.64));M.area((1.5,-5.,3.),(0,-1,1),(3.5,2.5),42,(.80,.88,1.))
     for i in range(1,n+1):a=math.radians(250.9-1.8*(i-1)/n);sun_.rotation_euler=V((math.sin(a)*math.cos(.30),math.cos(a)*math.cos(.30),math.sin(.30))).to_track_quat('Z','Y').to_euler();sun_.keyframe_insert('rotation_euler',frame=i)
@@ -231,9 +242,11 @@ def s18(n):
     def fn(p,t,L):rest(p,'L');k=S01((t-.9)/.5);palm(p,'R',V((-.30,-.27,.235)),(-.2,-1,-.3));p.look(L(V((-.55,0,2.2))),.95);p.face(.1+.2*k,0,-2,0,-2*k);say(p,t,.7*(1-k),12)
     P=sitter(X,Y,-112,n,fn,sm=(0,0));expr(P,[(1,.1),(24,.2),(40,.9),(n,1.)],'worry');shoot(n,lambda u,i:(mx((.35,-4.75,1.00),(-.15,-4.70,.95),u),mx((.10,0,1.42),(.14,0,1.40),u),30),fstop=8.,focus=lambda i:(0,-1.1,1.5))
 def s19(n):
-    sky(56,204,rot=1.3);ground(('#cfc3ae','#e6dcc8','#f6efe0'),-14,14,-14,.2,'s19',n,(-2.7,-3.2,0),.07,.25,'court',30,size=Z.PLAY['s19']);wall('s19',n,-8,8,6.6,-2.7,-3.2,0,MILK,size=Z.PLAY['s19']);behind(n,1.5,8,(-7,-4.5,4.8,7.5),False)
-    def gg(p,i,L):t=sec(i+1);k=S01((t-.35)/.7);lean(p,-5*k);p.look(L(V((.1,0,3.4))),.9);[palm(p,S_,V((x*.27,-.16,.80)).lerp(V((x*.34,-.34,1.18)),k),(x*.2,-.6,.3+.6*k),True,.2) for S_,x in H.SD]
-    P=man('muttu',-1.45,-1.35,0,150,n,gg);expr(P,[(1,0),(n,.9)],'worry');shoot(n,lambda u,i:(mx((.55,-6.3,.34),(-.15,-6.0,.62),u),mx((-.15,0,1.50),(-.02,0,2.12),u),23))
+    sky(56,204,rot=1.3);ground(('#cfc3ae','#e6dcc8','#f6efe0'),-14,14,-14,.2,None,n,st=.07,rough=.25,name='court',peb=30);wall('s19',n,-8,8,6.6,-2.7,-3.2,0,MILK,size=Z.PLAY['s19']);behind(n,1.5,8,(-7,-4.5,4.8,7.5),False)
+    def gg(p,i,L):
+        """he has said the word; now he looks at what comes out of it, a hand at his chin, head on one side"""
+        t=sec(i+1);k=S01((t-.45)/.5);lean(p,3-5*S01((t-1.2)/.5));palm(p,'L',V((.10,-.20,1.02)),(-.9,-.3,.05),True,.3);g=V((-.20,-.26,1.10)).lerp(V((-.05,-.165,1.43)),k);Q_=p.handq('R',V((.6,-.3,.5)),V((.45,.15,.85)));p.arm('R',g-V((0,.0,.06)),Q_,V((-.8,-.1,-.8)));p.curl('R',.55,idx=.35,thumb=.3);a=S01((t-1.15)/1.1);p.look(L(V((-1.72,0,3.1)).lerp(V((-.55,0,3.0)),a)),.95);p.add('head',Ry(9*k-16*S01((t-1.7)/.5)))
+    P=man('muttu',.80,-.80,0,-96,n,gg);expr(P,[(1,.1),(n,.5)],'worry');shoot(n,lambda u,i:(mx((-.45,-6.3,.34),(.02,-6.1,.62),u),mx((-.28,0,1.50),(.02,0,2.05),u),22.5))
 # ================= the truth =================
 def claym():return B.ground('ball',('#8a4528','#b5653c','#d08a5c'),14.,.35,.004,rough=.85)
 def s20(n):
@@ -263,15 +276,16 @@ def s23(n):
         rest(p,'L')
     sitter(.02,-2.2,4,n,fn,sm=(.3,1.2));shoot(n,lambda u,i:(mx((.30,-3.92,.88),(-.06,-3.62,.86),u),mx((.0,-1.9,.99),(-.02,-1.9,.95),u),31),fstop=5.,focus=lambda i:(0,-2.42,.84))
 def s24(n):
-    sky(64,230,rot=.5);k=.64;ground(('#c6a06c','#dcbd8a','#eed6aa'),-8,8,-8,8,'s24',n,(-3*k,-3*k,0),.05,.3,'snd',50,size=k2('s24',k));r0=.34
-    for kd,a0 in(('muttu',0.),('gentil',-1.75)):
-        P=Z.person(kd);w=lambda t:2.15*t+.3+a0;pth=[(math.sin(w(q*n/24/24))*r0,math.cos(w(q*n/24/24))*r0,0) for q in range(25)]
+    """from high above: they walk on opposite sides of a circle, 1.3 m apart, and never meet; each pulls his own shadow along"""
+    sky(64,230,rot=.5);k=.64;ground(('#c6a06c','#dcbd8a','#eed6aa'),-8,8,-8,8,'s24',n,(-2.7*k,-2.7*k,0),.05,.3,'snd',30,size=k2('s24',k));r0=.62
+    for kd,a0 in(('muttu',0.),('gentil',-math.pi)):
+        P=Z.person(kd);w=lambda t:1.6*t+.55+a0;pth=[(math.sin(w(q*n/24/24))*r0,math.cos(w(q*n/24/24))*r0,0) for q in range(25)]
         def fn(p,i,kd=kd):
             t=sec(i+1)
-            if kd=='gentil':[palm(p,S_,V((x*.16,-.50,1.10+.03*math.sin(t*9+x))),(-x*.1,-1,.1),True,.2) for S_,x in H.SD];p.look(V((.3,-1,1.3)),.5)
-            else:palm(p,'R',V((-.34,.02,1.15+.05*math.sin(t*8))),(-.6,.3,.3),True,.2);p.look(V((.8,-.5,1.7)),.4)
+            if kd=='gentil':palm(p,'R',V((-.20,-.44,1.14+.04*math.sin(t*9))),(.2,-1,.2),True,.2);palm(p,'L',V((.20,-.36,1.02)),(-.1,-1,.1),True,.2);p.look(V((.9,-.6,1.6)),.7);p.face(0,0,0,6,6);say(p,t,.8)
+            else:palm(p,'R',V((-.36,-.10,1.28+.05*math.sin(t*8))),(-.5,-.2,.8),False,.1);p.look(V((.5,-1,1.9)),.4)
         walk(P,n,pth,fn);expr(P,[(1,.6),(n,.9)])
-    shoot(n,lambda u,i:(V((.05,-1.15,8.0-.6*u)),V((0,-.30,0)),40,-10+20*u))
+    shoot(n,lambda u,i:(V((.0,-2.25,7.3-.35*u)),V((0,-.42,0)),46,-6+12*u))
 def s25(n):
     sky(45,212,rot=1.0);ground(RED);wall('s25',n,-8,8,4.4,-3.35,.12,0,LIME,((1.18,2.20,-.1,2.35),),size=k2('s25',.72));sea(n,16,-1.2);Z.palms(n,[(3.4,7,-.6),(-4.5,4,0),(-7,5,0),(6.5,4,0)],4);P=Z.person('muttu');bg=bag(.09,.16);give(P,bg);pth=smooth([(.55,-1.15,0),(1.15,-.85,0),(1.60,-.25,0),(1.78,.6,0),(1.95,1.7,0),(2.1,2.7,0)],6);L_=1.35*n/24;q=[pth[0]];d=0
     def fn(p,i):g=V((-.24,-.05+.08*math.sin(i*.17),.775));put(P,bg,i,g-V((0,0,.19)));fist(p,'R',g,.85,(0,0,1),(0,-.3,-1));p.face(0,0,0,0,2)
@@ -292,10 +306,10 @@ def s26(n):
     P=man('gentil',e.x+.36,e.y-.10,0,172,n,ge);expr(P,[(1,.2),(n,1.)]);shoot(n,lambda u,i:(mx((-.95,-5.0,.60),(-.45,-4.9,1.05),u),mx((.30,0,1.36),(.30,0,1.62),u),29))
 # ================= how good was it =================
 RX=.0262;N1,N2=45,46
-def rows(n,tm,y=(-2.90,-2.965),x0=-.59,sh=None):
+def rows(n,tm,y=(-2.90,-2.965),x0=-.59,sh=None,last=0):
     """two rows of shells: real length (upper) and computed length (lower, one more: 219 minutes against 214.5). tm(j,q) = second at which shell j lands. sh(t) = slide of the lower row"""
     r=random.Random(7)
-    for q,(k,yy) in enumerate(((N1,y[0]),(N2,y[1]))):
+    for q,(k,yy) in enumerate(((N1,y[0]),(N2-last,y[1]))):
         for j in range(k):
             o=cowrie(True,j+q);rz=1.57+r.uniform(-.14,.14);e=V((x0+j*RX,yy,0));up=q==1;t0=tm(j,q) if tm else -1
             if sh:
@@ -308,13 +322,19 @@ def rows(n,tm,y=(-2.90,-2.965),x0=-.59,sh=None):
 def sandyard(n,play,k,ox,oz,hh):
     sky(40,214,rot=.8);ground(('#c6a06c','#dcbd8a','#eed6aa'),-7,7,-8,2,st=.05,rough=.35,name='sd',peb=0);wall(play,n,-8,8,hh,ox,oz,0,ROSE,size=k2(play,k));behind(n,1.2,5,(-6,-3,2.2,5.5),False)
 def s27(n):
-    sandyard(n,'s27',.62,-.62,.12,3.0);tl=3.05;rows(n,lambda j,q:-.25+2.75*(j/N2)**.92+.05*q if not(q and j==N2-1) else tl);ps=V((-.59+(N2-1)*RX,-2.965,.0));hp=lambda t:way(t,[(2.2,(ps.x+.20,-2.60,.20)),(2.72,(ps.x+.03,-2.93,.075)),(tl+.06,(ps.x,-2.965,.018)),(tl+.25,(ps.x,-2.965,.020)),(3.75,(ps.x+.10,-2.80,.12))])
-    def fn(p,t,L):pinch(p,'R',L(hp(t)),(-.9,-.15,.25),(.0,-.45,-.9));rest(p,'L');p.add('spine',Rx(0));p.look(L(ps),.8)
-    sitter(ps.x+.36,-2.42,-12,n,fn);shoot(n,lambda u,i:(mx((-.56,-3.36,.17),(ps.x-.07,-3.46,.20),u),mx((-.34,-2.72,.0),(ps.x-.01,-2.72,.03),u),31),fstop=5.,focus=lambda i:mx((-.35,-2.93,.01),(ps.x,-2.95,.01),glide((i-1)/(n-1))),near=.02,e=lambda k:.3*k+.7*S01(k))
+    """the row is nearly done; his hand lays the last four shells, the last one is one too many. On the wall the moon of the shells and the real moon slide together"""
+    sandyard(n,'s27',.62,-.35,.0,3.0);TL=[1.75,2.20,2.65,3.10];slot=lambda j:V((-.59+(N2-4+j)*RX,-2.965,0.));pile=[V((-.59+N2*RX+.045+.030*(j%2),-2.93-.034*(j//2),0.)) for j in range(4)];rows(n,lambda j,q:-1.,last=4);ps=slot(3);K_=[(0,slot(0)+V((.14,.22,.16))),(1.05,slot(0)+V((.10,.14,.11)))]
+    for j,tl in enumerate(TL):K_+=[(tl-.27,pile[j]+V((0,0,.010))),(tl-.22,pile[j]+V((0,0,.012))),(tl-.10,pile[j].lerp(slot(j),.55)+V((0,0,.040))),(tl,slot(j)+V((0,0,.010))),(tl+.05,slot(j)+V((0,0,.012)))]
+    K_+=[(3.65,ps+V((.16,.20,.15))),(9,ps+V((.16,.20,.15)))];hp=lambda t:way(t,K_)
+    for j,tl in enumerate(TL):
+        o=cowrie(True,j+N2)
+        for i in range(1,n+1):t=sec(i);p=pile[j] if t<tl-.245 else slot(j) if t>tl else hp(t)-V((0,0,.010));lay(o,p.x,p.y,max(0.,p.z),1.57+.12*math.sin(j*3)+(.9 if t<tl-.245 else .9*(1-S01((t-tl+.245)/.2))),True,1.2);o.keyframe_insert('location',frame=i);o.keyframe_insert('rotation_euler',frame=i)
+    def fn(p,t,L):pinch(p,'R',L(hp(t)),(-.30,-.95,.15),(.25,-.10,-.95));rest(p,'L');p.look(L(slot(1)),.8)
+    sitter(ps.x+.33,-2.47,-10,n,fn);shoot(n,lambda u,i:(mx((-.56,-3.36,.17),(ps.x-.07,-3.46,.20),u),mx((-.34,-2.72,.0),(ps.x-.01,-2.72,.03),u),31),fstop=6.3,focus=lambda i:mx((-.35,-2.93,.01),(ps.x,-2.95,.01),glide((i-1)/(n-1))),near=.02,e=lambda k:S01(k/.72)*.9+.1*k)
 def s28(n):
-    sandyard(n,'s28',.50,-1.62,.42,3.6);sh=lambda t:.125*S01((t-.40)/1.0);rows(n,None,sh=sh);x0=-.59;hp=lambda t:V((x0-.016+sh(t),-2.965,.016)) if t<1.5 else way(t,[(1.5,(x0-.016+.125,-2.965,.016)),(2.1,(x0-.02,-2.80,.13))])
+    sandyard(n,'s28',.46,-1.56,.34,3.6);sh=lambda t:.125*S01((t-.40)/1.0);rows(n,None,sh=sh);x0=-.59;hp=lambda t:V((x0-.016+sh(t),-2.965,.016)) if t<1.5 else way(t,[(1.5,(x0-.016+.125,-2.965,.016)),(2.1,(x0-.02,-2.80,.13))])
     def fn(p,i,L):kneel(p,24);g=L(hp(sec(i+1)));Q_=p.handq('L',V((.1,-.3,1)),V((.35,-.75,-.55)));p.arm('L',g+V((-.05,.13,.075)),Q_,V((.8,.4,.2)));p.curl('L',.55,idx=.12,thumb=.5);palm(p,'R',V((-.20,-.36,.42)),(.1,-1,-.3));p.look(L(V((-.3,-2.95,0))),.8)
-    man('gentil',-.95,-2.50,0,30,n,fn);shoot(n,lambda u,i:(mx((-.36,-3.50,.22),(-.34,-3.98,.44),u),mx((-.38,-2.5,.06),(-.36,-1.6,.22),u),26),fstop=8.,focus=lambda i:mx((-.4,-2.96,.0),(-.2,-1.5,.8),S01((sec(i)-.6)/.7)),near=.02)
+    man('gentil',-.95,-2.50,0,30,n,fn);shoot(n,lambda u,i:(mx((-.36,-3.50,.22),(-.34,-3.98,.44),u),mx((-.38,-2.5,-.04),(-.36,-1.6,.0),u),26),fstop=8.,focus=lambda i:mx((-.4,-2.96,.0),(-.2,-1.5,.8),S01((sec(i)-.6)/.7)),near=.02)
 # ================= where the knowledge was =================
 def s29(n):
     sky(**{**GOLDEN,'rot':.4});ground(RED,-14,14,-10,1);wall('s29',n,-10,11,4.4,-4.9,.55,0,LIME,size=k2('s29',.70));behind(n,1.5,11,(-8,-5,-2,1.5,4.8,8.5));xm=-4.9+(1.15+6*1.92)*.70
