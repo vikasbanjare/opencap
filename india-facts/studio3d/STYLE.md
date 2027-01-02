@@ -26,3 +26,12 @@ Asked for by the owner on 2 January 2027: our films looked like every other 3D f
 
 ## Test
 The first film in this style is compared with the 3D films before it at 24 and 72 hours: share watched, shares, follows. One film proves nothing; decide after four.
+
+## Learned from the first film (Puducherry, 2 January 2027)
+- It works: an independent viewer saw within about one second that the shadow is alive and belongs to him, with the sound off.
+- The Mac renders such a film in about 20 minutes (flat walls are cheap). Order: `kaudi_art.sh` first, then the scenes.
+- Faults found in review: a palm that hovers while things slide away, shells that fly in by themselves, unexplained coloured discs, two people merging when seen from above, a giant blurred hand, a state tag over his face. Check these on stills before rendering.
+- The shadow may show a belief only if the source says the person held it. The snake comes out of the painted word, not out of the man.
+- One side's account gets a tag on screen ("ल जाँती के मुताबिक़").
+- White walls are bright: keep the finishing brightness near .85 and look for walls that are not white in the next films.
+- Cover: the painted shadow large, the person small beside it, words on deep blue sky.
