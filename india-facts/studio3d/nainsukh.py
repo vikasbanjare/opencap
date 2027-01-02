@@ -320,7 +320,7 @@ def pile(x,y,z,k,rz=0.,seed=1,s=1.):
     r=random.Random(seed);b=bahi(s,'bp%d'%seed,False);b.location=(x,y,z);b.rotation_euler.z=math.radians(rz)
     for i in range(1,k):o=B.link(bpy.data.objects.new('bpp',b.data));o.location=(x+r.uniform(-.015,.015),y+r.uniform(-.015,.015),z+i*.056*s);o.rotation_euler.z=math.radians(rz+r.uniform(-7,7));o.scale=(s,)*3
     return z+k*.056*s
-def veranda(n,w=7.,cols=('#a9c9c4','#c6dfd8','#e2f0ea'),y=1.6,play=None,garden=True):
+def veranda(n,w=7.,cols=('#58a598','#7cc2b2','#a3d8c8'),y=1.6,play=None,garden=True):
     """a priests' house at Kurukshetra: a cool sea-green room wall, open on the left to trees and a tank, wooden pillars, racks of registers"""
     wl=plasterm('verw',cols);m=slatem('verf',('#8fa0a2','#aebcba','#ced8d2'),bw=.8,bh=.8,ax=(1,0,0),ay=(0,1,0),moss=0.,jt=.5,bump=.3,rough=.45);k=K();k.add(B.box(1.2,y+.1,0,w-1.4,.2,3.3),wl);k.add(B.box(w/2+.4,-1.5,0,.2,7,3.3),wl);wd=M.wood('vwd','#5a4430')
     for x in(-2.15,):

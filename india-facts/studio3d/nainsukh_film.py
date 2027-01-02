@@ -101,7 +101,7 @@ def s01(n):
 def s02(n):
     sky(elev=40,az=216);pathset(n,'s02');valley(n);pinenear([(-4.6,6.5,1.5,7.5),(-2.4,8.5,.6,6.4)]);C.birds(n,(20,60,4),5,v=(-3,1,.3),s=.7);shoot(n,lambda u,i:(mx((-.55,-4.35,1.50),(.25,-3.75,2.15),u),mx((-.70,1.2,1.70),(.72,1.2,1.38),u),mx((32,0,0),(31,0,0),u)[0]))
 # ================= the pictures, and the empty back =================
-def study(n,win=True,cols=('#8fb0ae','#b2cdc8','#d3e5de')):
+def study(n,win=True,cols=('#cf9f45','#e2b964','#f0d28c')):
     """his work room: cool green-grey wall, a window on the hills"""
     indoor(.62);wl=plasterm('stw',cols);k=K();wd=M.wood('stwd','#5d4a36');x0,x1,z0,z1=.55,1.75,1.15,2.45
     if win:
@@ -153,7 +153,7 @@ def s05(n):
 # ================= he leaves the office =================
 def s06(n):
     """the file is shut, the bag is on his shoulder, he walks out of the door"""
-    sky(elev=44,az=206);k=K();wl=plasterm('ofw',('#a9b7ac','#c6d0c2','#e0e6d8'));out=plasterm('ofo',('#c8d6d2','#e0eae4','#f6faf4'));wd=M.wood('ofd','#4f5f52');dx,dw,dh=.05,.62,2.25
+    sky(elev=44,az=206);k=K();wl=plasterm('ofw',('#cf9f45','#e2b964','#f0d28c'));out=plasterm('ofo',('#6fb09c','#93c9b4','#b7decb'));wd=M.wood('ofd','#4f5f52');dx,dw,dh=.05,.62,2.25
     k.add(B.box(-2.4,-1.5,0,5.1-2*dw,.20,3.3),out) if 0 else None
     for a,b_,c,d in((-4,dx-dw,0,3.4),(dx+dw,4,0,3.4),(dx-dw,dx+dw,dh,3.4)):k.add(B.box((a+b_)/2,-1.5,c,b_-a,.20,d-c),out)
     for x in(dx-dw-.04,dx+dw+.04):k.add(B.box(x,-1.62,0,.12,.10,dh+.06),wd)
@@ -295,7 +295,7 @@ tp=lambda x,y:V((TX+x*TS,1.0,TZ-y*TS))
 SL=lambda x,y:(x+(.42 if x<3 else .0),y-(.10 if x<3 else -.24))                     # the paper hangs beside the painted person
 NODES=[(2.10,-.78),(1.22,-1.72),(2.28,-1.98),(.72,-2.86),(1.72,-3.05),(3.20,-2.42)];LINKS=[(0,1),(0,2),(1,3),(1,4),(2,5)]
 def wallroom(n,play):
-    indoor(.60);z=TS*4.2;wl=plasterm('trw',('#a3bccb','#c3d6df','#e2eef1'),play,n,(TX,1.0,TZ),(z,z),emit=.04);k=K();X,Z=np.meshgrid(np.linspace(-4,4,60),np.linspace(0,8.,66));fastmesh('tw',np.stack([X,1.0-.02*np.abs(fb(X*.6,Z*.6,o=3,s=3)),Z],-1).reshape(-1,3),gridf(60,66),wl,True);fl=M.wood('trf','#6f6250');fastmesh('tf',np.array([(-5,-7,0),(5,-7,0),(5,1,0),(-5,1,0)],float),np.array([(0,1,2,3)]),fl,False);k.add(B.box(0,.97,0,8,.03,.12),M.wood('shw','#6a5238'));k.build('skirting');D.sun(40,226,3.6,(1,.95,.86));M.area((-1.6,-3.,2.8),(0,.9,1.5),(2.2,1.8),60,(1,.97,.92))
+    indoor(.60);z=TS*4.2;wl=plasterm('trw',('#cf8f80','#e4ae9b','#f2ccb8'),play,n,(TX,1.0,TZ),(z,z),emit=.04);k=K();X,Z=np.meshgrid(np.linspace(-4,4,60),np.linspace(0,8.,66));fastmesh('tw',np.stack([X,1.0-.02*np.abs(fb(X*.6,Z*.6,o=3,s=3)),Z],-1).reshape(-1,3),gridf(60,66),wl,True);fl=M.wood('trf','#6f6250');fastmesh('tf',np.array([(-5,-7,0),(5,-7,0),(5,1,0),(-5,1,0)],float),np.array([(0,1,2,3)]),fl,False);k.add(B.box(0,.97,0,8,.03,.12),M.wood('shw','#6a5238'));k.build('skirting');D.sun(40,226,3.6,(1,.95,.86));M.area((-1.6,-3.,2.8),(0,.9,1.5),(2.2,1.8),60,(1,.97,.92))
 def slip(x,y,i,w=.17,h_=.115,name='sl'):
     x,y=SL(x,y)
     q=sheetm(name,w,h_,pagem('slm','sl' if i!=5 else None) if i!=5 else pagem('slb'),.003);q.rotation_euler=(math.pi/2,.05*math.sin(i*2.3),0);p=tp(x,y);q.location=p+V((0,-.030,0));k=K();k.add(B.ball(0,h_/2-.014,.006,.0075,n=10,m=8),PL('pinh','#e2ac3a',.3,.6));o=k.build('pn',True);o.parent=q;return q
@@ -433,7 +433,7 @@ def s28(n):
 # ================= it was never seen again; one photograph =================
 def s29(n):
     """morning. the cloth is there, the register is not"""
-    sky(elev=38,az=216);guest(n,night=False,wallcols=('#a9bcc4','#c6d5d8','#e4eeec'),hh=3.6);D.sun(38,200,2.2,(1,.95,.86));stoolo(0,0,.42,.86,.66);M.area((-1.,-2.6,2.6),(0,.2,.8),(2.,1.6),62,(1,.97,.92));nx,ny=40,34;u,v=np.meshgrid(np.linspace(-.40,.40,nx),np.linspace(-.29,.29,ny));cm=B.ground('wrapm',('#4a6a78','#6f93a0','#9dbac2'),14.,.4,.004,fine=5);lf=lambda t:S01((t-.45)/.6)*.40
+    sky(elev=38,az=216);guest(n,night=False,wallcols=('#5f9dbb','#86b9d0','#aed5e3'),hh=3.6);D.sun(38,200,2.2,(1,.95,.86));stoolo(0,0,.42,.86,.66);M.area((-1.,-2.6,2.6),(0,.2,.8),(2.,1.6),62,(1,.97,.92));nx,ny=40,34;u,v=np.meshgrid(np.linspace(-.40,.40,nx),np.linspace(-.29,.29,ny));cm=B.ground('wrapm',('#4a6a78','#6f93a0','#9dbac2'),14.,.4,.004,fine=5);lf=lambda t:S01((t-.45)/.6)*.40
     A=V((-.34,.26,0));G=lambda t:V((-.34+.10*lf(t),.27-.02*lf(t),.440+lf(t)))
     def sh(h_):
         d=np.hypot(u+.34,v-.27);w=np.clip(1-d/(.22+h_*1.05),0,1)**1.15;x=u+(.10*h_/.40*.4)*w;y=v-.02*w;z=.436+h_*w+.006*np.sin(u*22+v*9)*(1-w)+.010*np.sin((u-v)*26)*w*(h_/.4);return np.stack([x,y,z],-1).reshape(-1,3).astype(np.float32)
@@ -446,7 +446,7 @@ def s29(n):
     P=man('gosx',-.10,.66,0,0,n,fn,amt=.15);glasses(P);expr(P,[(1,0),(28,.3),(40,1.),(n,1.1)],'worry');face(-.1,.3,1.45,8.,.3);shoot(n,lambda u,i:(mx((.75,-1.55,1.12),(-.25,-2.30,1.42),u),mx((.02,.2,.66),(0,.3,.98),u),31))
 def s30(n):
     """a friend lays the one print on the desk; on it the painter is still there"""
-    study(n);table2(1.7,1.0,.76);zt=.762;w,h_=.40,.5333;q=sheetm('print',w,h_,pagem('prm','s30',n,('#f4f3ee','#fbfaf6','#ffffff')),.003);cb=B.mesh('prb',*B.box(0,0,-.0035,w,h_,.003),PL('prbm','#f4f3ee',.6));cb.parent=q;cm=camera60();cm.location=(.44,.06,zt+.042);cm.rotation_euler.z=.5;sp=sweep('cstrap',smooth([(.37,.08,zt+.05),(.32,.20,zt+.01),(.45,.30,zt+.006),(.56,.18,zt+.01),(.50,.09,zt+.05)],8),.005,PL('camb','#1e1f22',.6),6);Y=.80;ps=lambda t:way(t,[(0,(-.30,.26,zt+.16)),(.72,(-.05,-.14,zt+.004))]);rz=lambda t:.30*(1-S01(t/.72))+.02
+    study(n,cols=('#86ac78','#abc99a','#cfe2bd'));table2(1.7,1.0,.76);zt=.762;w,h_=.40,.5333;q=sheetm('print',w,h_,pagem('prm','s30',n,('#f4f3ee','#fbfaf6','#ffffff')),.003);cb=B.mesh('prb',*B.box(0,0,-.0035,w,h_,.003),PL('prbm','#f4f3ee',.6));cb.parent=q;cm=camera60();cm.location=(.44,.06,zt+.042);cm.rotation_euler.z=.5;sp=sweep('cstrap',smooth([(.37,.08,zt+.05),(.32,.20,zt+.01),(.45,.30,zt+.006),(.56,.18,zt+.01),(.50,.09,zt+.05)],8),.005,PL('camb','#1e1f22',.6),6);Y=.80;ps=lambda t:way(t,[(0,(-.30,.26,zt+.16)),(.72,(-.05,-.14,zt+.004))]);rz=lambda t:.30*(1-S01(t/.72))+.02
     for f in range(1,n+1):t=sec(f);key(q,f,loc=ps(t),rot=(0,0,rz(t)))
     def fn(p,i,L):
         t=sec(i+1);lean(p,22-8*S01((t-1.3)/.4));c=ps(t);r=rz(t);e=c+V((-.10*math.cos(r)-(h_/2-.012)*math.sin(r),(h_/2-.012)*math.cos(r)-.10*math.sin(r),.004));k=S01((t-.95)/.3);pinch(p,'R',L(e.lerp(V((-.42,.34,zt+.03)),k)+V((0,0,.05*math.sin(k*math.pi)))),(.1,-.3,.9),(.1,-.8,-.55),c=.42);palm(p,'L',L(V((.40,.30,zt+.012))),(-.1,-1,-.06),False,.08);p.look(L(V((0,-.1,.77))),.92);p.face(0)

@@ -85,7 +85,7 @@ function treeW(t,full=0){const gt=[.10,.45,.60,.95,1.10,1.35];BR.forEach((b,i)=>
  TREE.forEach((n,i)=>{if(!n[3])return;const k=full?1:pop(t,gt[i]+.38,.32);if(k>.01)chitr({x:n[0],y:n[1],s:n[2]*k,sit:2,ph:t*2+i,flip:i%2?1:-1,...n[3],eye:.8,tilt:-.05,hands:[[.16,.22],[.20,.16]],arms:null})})}
 /** the large face (s27). units of headP. line by line; skin and eye follow */
 const PROF=cat([[.060,-.150],[.064,-.130],[.068,-.112],[.078,-.094],[.091,-.078],[.099,-.068],[.096,-.0605],[.083,-.0575],[.079,-.0515],[.0875,-.0455],[.0835,-.0405],[.0755,-.0380],[.0835,-.0335],[.0820,-.0265],[.0735,-.0215],[.0750,-.0120],[.0690,-.0010],[.0510,.0055],[.0220,.0000],[-.0080,-.0130],[-.0290,-.0330]],12);
-function bigface(t){const u=ss(t,1.42,1.95),sk=ss(t,1.50,1.98),op=ss(t,1.98,2.30),b=Math.max(0,1-Math.abs(t-2.74)*13),lidv=Math.max(1-op,b),ey=lerp(.55,.95,ss(t,2.36,2.56));
+function bigface(t){const u=ss(t,1.18,1.70),sk=ss(t,1.26,1.73),op=ss(t,1.73,2.05),b=0,lidv=Math.max(1-op,b),ey=lerp(.55,.95,ss(t,2.15,2.40));
  // coat and shoulders
  shape(k=>{k.moveTo(-.040,-.030);k.quadraticCurveTo(-.075,.012,-.155,.040);k.quadraticCurveTo(-.215,.075,-.230,.190);k.lineTo(.170,.190);k.quadraticCurveTo(.165,.085,.110,.052);k.quadraticCurveTo(.060,.034,.034,.010);k.closePath()},C.lf,.0075);shape(k=>{k.moveTo(.022,.012);k.quadraticCurveTo(.060,.060,.030,.190);k.lineTo(.056,.190);k.quadraticCurveTo(.090,.070,.046,.020);k.closePath()},C.tur,.005);for(let i=0;i<4;i++)for(let j=0;j<5-(i<1);j++)flower(-.165+i*.022*(j%2)+j*.046,.082+i*.032,.0095,C.cre,C.lfd,5);
  shape(k=>{k.moveTo(-.036,-.050);k.lineTo(-.042,.012);k.quadraticCurveTo(.0,.040,.040,.014);k.lineTo(.030,-.020);k.closePath()},BL,.0065);
