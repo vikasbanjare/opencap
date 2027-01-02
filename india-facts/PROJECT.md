@@ -46,15 +46,16 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 Only this project's files. The external SSD holds nothing of this project (checked 1 January 2027): never clean there. `drive_get.py` brings a film back.
 On 1 January 2027 all 54 films were in the backup; 19 GB were cleared.
 
-## Now (1 January 2027)
+## Now (2 January 2027)
 | Film | State |
 |---|---|
 | Kailasa | posted 28 December, 6 pm, both |
 | Howrah, ice stupas, Pamban | posted 29 to 31 December, both |
-| Dholavira | scheduled 1 January, 6 pm, both |
+| Dholavira | posted 1 January, 6 pm, both |
 | Thanjavur, Ramappa, Imambara, Nain Singh | scheduled 2 to 5 January, 6 pm, both |
 | Laungi Bhuiyan, Chenab Bridge | new camera work; scheduled 6 and 7 January, 6 pm, both |
-| Arunachal cane bridge, Kolar mine, Kuttanad (orders 54 to 56) | researched, voices recorded, scenes being built with `studio3d/BRIEF.md` and `studio3d/CAMERA.md`; planned for 8, 9 and 10 January, 6 pm; then render on the Mac, review, covers, schedule |
+| Arunachal cane bridge, Kolar mine, Kuttanad (orders 54 to 56) | new camera work; scheduled 8, 9 and 10 January, 6 pm, both; backed up |
+| **Puducherry, cowries and the eclipse** (`puducherry-01-kaudi`, film `kaudi`) | first film in our own style (`studio3d/STYLE.md`); voice done, scenes being built; planned for 11 January, 6 pm |
 | Chand Baori | on hold: needs better sources |
 
 Thumbnails: all 42 shadow films done on YouTube, and all scheduled Reels on Instagram. Reels already posted keep their old covers.
