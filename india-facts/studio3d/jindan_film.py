@@ -392,12 +392,12 @@ def s27(n):
     for a_,b_ in((-3.55,-2.95),(-2.9,-2.3)):
         k.add(B.box((a_+b_)/2,-.10,.9,b_-a_,.05,1.9),gr);[k.add(B.box((a_+b_)/2,-.14,1.0+i*.095,b_-a_-.10,.04,.05),PL('shut2','#6b9a88',.7)) for i in range(18)]
     for x in(2.55,3.75):k.add(B.box(x,-.05,0,.10,.16,2.75),gr)
-    k.build('shut');trees([(3.6,7,0,1.)],n);X1,X2,Y=-.44,.34,-1.55
+    k.build('shut');trees([(3.6,7,0,1.)],n);X1,X2,Y=-.40,.25,-1.55
     def fs(p,i,L):t=sec(i+1);k=S01((t-.25)/.6);breathe(p,t);lean(p,4+13*k);p.look(L(V((X2,Y,1.42))).lerp(V((.02,-.7,1.15)),.25*k),.85);p.face(.25*S01((t-1.2)/.4),0,-3*k);p.hang('L',8,3,16);palm(p,'R',V((-.20,-.33,1.00)),(.3,-1,-.05),True,.2)
     S_=man('son',X1-.10,Y,0,84,n,fs);expr(S_,[(1,0),(30,.1),(n,1.)]);q=H.Pose(S_);hd={}
     def ck(t):
         """his right cheek in the world: the same pose as above, without the small extras"""
-        p=H.Pose(S_);p.feet();i=int(t*24);L=local(X1-.10,Y,0,84,S_.h);fs(p,i,L);Qh,Xh=p.g('head');m=Xh+Qh@V((-.088,.012,.040));a=math.radians(84);R=Matrix.Rotation(a,3,'Z');return V((X1-.10,Y,0))+R@(m*S_.h)
+        p=H.Pose(S_);p.feet();i=int(t*24);L=local(X1-.10,Y,0,84,S_.h);fs(p,i,L);Qh,Xh=p.g('head');m=Xh+Qh@V((-.090,.036,.058));a=math.radians(84);R=Matrix.Rotation(a,3,'Z');return V((X1-.10,Y,0))+R@(m*S_.h)
     def fr(p,i,L):
         t=sec(i+1);breathe(p,t,1.);k=S01((t-.55)/.65);c=L(ck(t));e=(1-k)*V((.02,-.05,-.22));st=.012*math.sin(t*3.5)*S01((t-1.3)/.3);Q=p.handq('L',V((0,.30,1)),V((-.16,-1,.38)));p.arm('L',p.gripwr('L',c+V((.004,.030,-.022+st))+e,Q),Q,V((.8,.3,-.8)));p.curl('L',.13,thumb=.15,spread=2);palm(p,'R',V((-.12,-.26,1.02)),(.8,-.4,0),False,.25);p.look(L(V((X1,Y,1.56))),.9);p.face(.28-.10*S01((t-1.2)/.4),0,0,0,4*k)
     P=woman('rani2',X2,Y,0,-84,n,fr);expr(P,[(1,.1),(30,.4),(n,1.2)]);fine(P);face(-.05,Y-.3,1.5,9.,0);shoot(n,lambda u,i:(orb((-.02,-1.2,1.55),-34+62*u,1,4.5+.3*u),V((.0,-.75,1.74)),31))
