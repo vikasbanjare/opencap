@@ -467,7 +467,7 @@ def s32(n):
         z=max(z,.30-3.*S(y,1.9,4.)*1.) if y<4 else z;Q.append((x,y,z+.22+.25*S(y,4,20)))
     Zs=np.array([q[2] for q in Q]);ker=np.ones(13)/13;Zs=np.maximum(np.convolve(np.pad(Zs,6,'edge'),ker,'valid')+.25,Zs);Q=[(a,b,float(z)) for (a,b,_),z in zip(Q,Zs)];Lg=sum(math.dist(a,b) for a,b in zip(Q,Q[1:]));paintline('stroke',Q,[.10+.95*S(q[1],3,26)+.0 for q in Q],n,lambda t:Lg*S01((t-1.05)/2.05)**1.1)
     shoot(n,lambda u,i:(way(u,[(0,(-2.80,-3.35,1.28)),(.34,(.05,-3.5,1.75)),(1,(3.6,3.,5.6))]),way(u,[(0,(-2.95,.9,1.14)),(.34,(.75,1.3,1.05)),(.66,(5.2,20,-3.)),(1,(c[0]-1.5,c[1],-4.5))]),32),w=6.,e=lambda k:S01(k/.93)*.92+.08*k)
-EXPO={'s16': 0.0, 's21': 0.75, 's22': 0.6, 's23': 0.45, 's24': -0.08, 's25': 0.45, 's26': 0.3, 's27': 0.62, 's28': -0.05, 's17': -0.1}
+EXPO={'s16': 0.0, 's21': 0.75, 's22': 0.6, 's23': 0.45, 's24': -0.45, 's25': 0.45, 's26': 0.3, 's27': 0.62, 's28': -0.05, 's17': -0.1}
 if __name__=='__main__':
     a=B.args();mode=a[0]
     for s in a[1:]:
