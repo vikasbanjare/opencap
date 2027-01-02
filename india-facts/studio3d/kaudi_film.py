@@ -246,7 +246,7 @@ def s19(n):
     def gg(p,i,L):
         """he has said the word; now he looks at what comes out of it, a hand at his chin, head on one side"""
         t=sec(i+1);k=S01((t-.45)/.5);lean(p,3-5*S01((t-1.2)/.5));palm(p,'L',V((.10,-.20,1.02)),(-.9,-.3,.05),True,.3);g=V((-.20,-.26,1.10)).lerp(V((-.05,-.165,1.43)),k);Q_=p.handq('R',V((.6,-.3,.5)),V((.45,.15,.85)));p.arm('R',g-V((0,.0,.06)),Q_,V((-.8,-.1,-.8)));p.curl('R',.55,idx=.35,thumb=.3);a=S01((t-1.15)/1.1);p.look(L(V((-1.72,0,3.1)).lerp(V((-.55,0,3.0)),a)),.95);p.add('head',Ry(9*k-16*S01((t-1.7)/.5)))
-    P=man('muttu',.80,-.80,0,-96,n,gg);expr(P,[(1,.1),(n,.5)],'worry');shoot(n,lambda u,i:(mx((-.45,-6.3,.34),(.02,-6.1,.62),u),mx((-.28,0,1.50),(.02,0,2.05),u),22.5))
+    P=man('muttu',.80,-.80,0,-96,n,gg);expr(P,[(1,.1),(n,.5)],'worry');shoot(n,lambda u,i:(mx((-.45,-6.3,.34),(.02,-6.1,.62),u),mx((-.34,0,1.35),(-.10,0,1.80),u),27))
 # ================= the truth =================
 def claym():return B.ground('ball',('#8a4528','#b5653c','#d08a5c'),14.,.35,.004,rough=.85)
 def s20(n):
