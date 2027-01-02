@@ -1,0 +1,28 @@
+# Our own style: the living shadow (जीती-जागती छाया)
+Asked for by the owner on 2 January 2027: our films looked like every other 3D facts channel.
+
+**One sentence:** a real 3D person stands in daylight, and their shadow comes alive as a coloured leather-puppet play that shows what they plan, remember, fear or hide.
+
+## Why this one
+- It is our name: India Shadow Tales. Our two old styles (3D and shadow films) become one.
+- It carries meaning, so it is not decoration: **solid = what really happened, shadow = what is in the mind, the past or the legend.** The viewer always knows what is proven and what is not.
+- Checked on 2 January 2027 (one search, not proof): Shuddh Vedas and Indian History animate whole films as leather puppets; Kurzgesagt-like flat drawing and tiny-world dioramas are everywhere. We found nobody who joins a solid 3D person with a living coloured shadow. Pure puppet films are therefore NOT our style.
+- From big animation films (Puss in Boots: The Last Wish): people remember a picture made by hand with rules, not a perfect computer picture.
+
+## Rules
+1. First the normal grey shadow. Then something touches the wall (cane, hand, tool, lamp) and the shadow wakes up. Never start with the play already running, except in the hook.
+2. The puppet wears the same clothes and colours as the person, so everyone sees: this is them.
+3. The shadow falls on something real in the scene: cliff, temple wall, sail, cloth, dust, water, snow. It bends over the surface.
+4. Puppets: side face, big open eye, thick dark edge, punched light holes, visible joints with a gold pin. Flat strong colours: red, turmeric, leaf, blue, sea green, plum. Never glow, never neon.
+5. The world round it stays quiet: pale wall, plain ground, daylight. The colour belongs to the shadow.
+6. Four to seven shadow moments in a film, one in the first 3 seconds and one in the last shot. The HOW is always shown in solid 3D.
+7. The shadow does something the person does not: walks away, waves back, shows a danger behind them, refuses. Best moments of the film.
+8. Patterns change with the state (waves, trees, borders, dress). The method never changes.
+9. Camera rules stay (`CAMERA.md`): smooth, many angles. With a wall the camera moves in an arc, in and out, along; it never turns behind the wall.
+10. Same checks as always: facts, flash limit, captions clear of hands and faces.
+
+## Tools
+`engine/chhaya/puppets.js` (people, water, fish, sun, flowers), `engine/chhaya/bridge.html` (example: `draw(t)`), `engine/chhaya/shoot.js` (makes the pictures), `studio3d/chhaya_test.py` (example scene: the play is multiplied into the wall's own colour).
+
+## Test
+The first film in this style is compared with the 3D films before it at 24 and 72 hours: share watched, shares, follows. One film proves nothing; decide after four.

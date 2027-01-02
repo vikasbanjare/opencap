@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#fff"><canvas id=c width=1512 height=2520></canvas><script src=puppets.js></script><script>
+// the shadow of ONE cane becomes the whole bridge. units: metres on the wall, 6 x 9, y down
+const cv=document.getElementById('c'),K=360;const ctx=cv.getContext('2d');
+// wall 4.2 m wide, 7 m high; z is measured up from the ground: y = 7 - z. The hand that holds the cane is at HX,HZ.
+const HX=1.42,HZ=1.30;
+const at=u=>{const q=u;const x=(1-q)*(1-q)*HX+2*q*(1-q)*2.75+q*q*4.5,z=(1-q)*(1-q)*HZ+2*q*(1-q)*1.18+q*q*3.35;return[x,7-z]};
+window.draw=t=>{use(ctx);ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,1512,2520);ctx.setTransform(K,0,0,K,0,0);
+ const gr=ss(t,.5,2.0),rs=ss(t,.9,2.3),sn=ss(t,1.2,2.2);
+ if(sn>0){ctx.save();const r=.36*sn;sun(1.25,7-3.02+(1-sn)*.5,r,t);ctx.restore()}
+ // ropes
+ const end=lerp(.02,1,gr);const rope=(off,lw,c)=>{ctx.beginPath();for(let i=0;i<=60;i++){const u=i/60*end,[x,y]=at(u);i?ctx.lineTo(x,y+off):ctx.moveTo(x,y+off)}ctx.lineWidth=lw+.026;ctx.strokeStyle=INK;ctx.lineCap='round';if(gr<=0)return;ctx.stroke();ctx.lineWidth=lw;ctx.strokeStyle=c;ctx.stroke()};
+ const H=.92;for(let i=0;i<=34;i++){const u=i/34;if(u>end*rs*1.02)continue;const[x,y]=at(u),[x2,y2]=at(Math.min(1,u+1/34));const k=ss(end*rs-u,0,.06);ctx.lineWidth=.016;ctx.strokeStyle=INK;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(lerp(x,x2,1),lerp(y,y2-H*.62,k));ctx.moveTo(x2,y2);ctx.lineTo(x,lerp(y,y-H*.62,k));ctx.stroke()}
+ // people behind the hand rope
+ const pp=[[.20,.0,C.red,C.gold,C.blue,0,0],[.45,.4,C.blue,C.red,C.leaf,1,0],[.68,1.1,C.leaf,C.gold,C.red,0,1]];
+ for(const[u0,o,a,b,c,w,l]of pp){const a0=ss(t,1.7+o*.35,2.3+o*.35);if(a0<=0)continue;const u=u0+.030*t;const[x,y]=at(u);ctx.save();puppet({x,y:y-.01,s:1.22*a0,ph:t*5.2+o*3,robe:a,trim:b,under:c,woman:w,load:l,hat:w?0:C.gold});ctx.restore()}
+ rope(0,.060,C.gold);if(rs>0){ctx.globalAlpha=1;ctx.save();rope(-H*.62*rs,.042,C.gold);ctx.restore()}
+ for(let i=0;i<=8;i++){const u=.04+i*.118;if(u>end*rs)continue;const[x,y]=at(u);pin(x,y,.036);pin(x,y-H*.62*rs,.030)}
+ const wv=ss(t,1.0,2.0);if(wv>0){ctx.save();ctx.translate(0,(1-wv)*2.2);water(7-.86,4.4,.86,t);fish(2.0+t*.16,7-.93+.04*Math.sin(t*2),.15,C.gold,t*4);fish(3.5-t*.05,7-.90,.13,C.leaf,t*4+2);ctx.restore()}
+};draw(5)</script>

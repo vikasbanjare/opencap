@@ -15,6 +15,7 @@ Two styles run side by side for comparison: **3D explainers** (one a day, 6:00 p
 - Captions hold only the story line, the source (YouTube) and hashtags. No licence text, no map credit.
 - No paid tools, no AI pictures or video, no vidIQ for posting. Posts are scheduled, never "Share now".
 - Published posts are never deleted or replaced. The owner's other projects, files and accounts are never touched.
+- **Own style (2 January 2027):** 3D person plus living coloured shadow. Read `studio3d/STYLE.md` before planning any new film.
 
 ## Where things are
 | What | Where |
