@@ -42,7 +42,7 @@ from lib import V
 from mathutils import Matrix,Quaternion
 from nainsukh import *
 TEMPO=1.14;FPS=24;DIR='kf-nainsukh'
-T=[('s01',0),('s02',1.86),('s03',3.84),('s04',8.10),('s05',11.35),('s06',13.30),('s07',17.50),('s08',19.50),('s09',23.40),('s10',26.75),('s11',31.40),('s12',34.60),('s13',36.70),('s14',41.30),('s15',42.45),('s16',43.50),('s17',44.50),('s18',45.60),('s19',48.70),('s20',52.05),('s21',55.20),('s22',58.30),('s23',60.70),('s24',62.30),('s25',66.85),('s26',69.90),('s27',72.50),('s28',76.00),('s29',80.40),('s30',83.10),('s31',86.05),('s32',89.30),('end',94.00)]
+T=[('s01',0),('s02',1.86),('s03',6.35),('s04',8.10),('s05',11.35),('s06',13.30),('s07',17.50),('s08',19.50),('s09',23.40),('s10',26.75),('s11',31.40),('s12',34.60),('s13',36.70),('s14',41.30),('s15',42.45),('s16',43.50),('s17',44.50),('s18',45.60),('s19',48.70),('s20',52.05),('s21',55.20),('s22',58.30),('s23',60.70),('s24',62.30),('s25',66.85),('s26',69.90),('s27',72.50),('s28',76.00),('s29',80.40),('s30',83.10),('s31',86.05),('s32',89.30),('end',94.00)]
 F={a:(round(t/TEMPO*FPS),round(T[i+1][1]/TEMPO*FPS)) for i,(a,t) in enumerate(T[:-1])}
 frames=lambda s:F[s][1]-F[s][0]
 sec=lambda i:(i-1)/24.                                           # seconds since the start of the shot, the same clock as draw(t) in nainsukh.html
@@ -114,7 +114,7 @@ def study(n,win=True,cols=('#cf9f45','#e2b964','#f0d28c')):
 def s03(n):
     """he lays out small paintings, one after the other"""
     study(n);table2(1.7,.95,.76);zt=.762;X,Y=0,.94;P=person('gosx');glasses(P);L=local(X,Y,0,0,P.h)
-    PT=[('p1',(-.285,.04,.02),(-.58,.36),.05,'R'),('p4',(.020,.215,.03),(.58,.36),.85,'L'),('p3',(.300,.01,-.03),(.58,.36),1.65,'L'),('p2',(-.01,-.065,-.02),(-.58,.36),2.35,'R')];O=[]
+    PT=[('p1',(-.285,.04,.02),(-.58,.36),-9.,'R'),('p4',(.020,.215,.03),(.58,.36),-9.,'L'),('p3',(.300,.01,-.03),(.58,.36),.05,'L'),('p2',(-.01,-.065,-.02),(-.58,.36),.55,'R')];O=[]
     for a,(x,y,r),s0,t0,S_ in PT:w,h_=W.STILLS[a];q=sheetm('pt'+a,w,h_,pagem('pm'+a,a),.004);q.rotation_euler.z=r;b=B.mesh('pb'+a,*B.box(0,0,-.003,w+.012,h_+.012,.0025),PL('mount','#efe3c4',.9));b.parent=q;O.append((q,w,h_))
     def pos(j,t):
         a,(x,y,r),s0,t0,S_=PT[j];k=S01((t-t0)/.55);return V((x,y,zt+.004+.002*j)).lerp(V((s0[0],s0[1],zt+.03)),1-k)+V((0,0,.10*math.sin(k*math.pi))),k
@@ -128,7 +128,7 @@ def s03(n):
         for S_,x in(('R',-1),('L',1)):
             rest=V((x*.40,.34,zt+.02))
             if S_ in tg:
-                j,_=tg[S_];p_,k=pos(j,t);g=p_+V((x*O[j][1]*.30*(-1 if j==1 else 1) if j!=3 else -O[j][1]*.28,O[j][2]/2-.012,.004));a=S01((t-PT[j][3]+.25)/.22)*(1-S01((t-PT[j][3]-.68)/.25));g=rest.lerp(g,a)
+                j,_=tg[S_];p_,k=pos(j,t);g=p_+V((x*O[j][1]*.30*(-1 if j==1 else 1) if j!=3 else -O[j][1]*.28,O[j][2]/2-.012,.004));a=S01((t-PT[j][3]+.25)/.30)*(1-S01((t-PT[j][3]-.68)/.25));g=rest.lerp(g,a)
             else:g=rest;a=0
             pinch(p,S_,L(g+V((0,0,.004))),(0,-.35,.85),(0,-.75,-.65),c=.42)
         p.look(L(V((.1*math.sin(t*1.2),-.05,.78))),.9)
@@ -324,7 +324,7 @@ def s20(n):
     sky(elev=42,az=214,rot=.2);ghat(n,11,y0=.55);bells(n,1.75,.5);X1,X2=-.42,.50
     def hp(p,t,L):
         k=S01((t-.45)/.45);breathe(p,t)
-        for S_,x in H.SD:palm(p,S_,V((x*.16,-.28,1.02)).lerp(V((x*.25,-.36,1.12)),k),V((x*.1,-1,.0)).lerp(V((x*.55,-.85,.10)),k),True,.10)
+        p.hang('L',9,3,16);palm(p,'R',V((-.16,-.22,.98)).lerp(V((-.06,-.20,1.20)),k),V((.2,-1,.2)).lerp(V((.75,-.25,.45)),k),False,.14)
         p.look(L(V((X1,-.3,1.5))),.8);p.add('head',Rz(9*math.sin((t-.7)*7.5)*S01((t-.7)/.12)*(1-S01((t-1.9)/.2))));p.face(.05);p.add('spine',Rx(3*k))
     P=man('hp',X2,-.05,0,-32,n,lambda p,i,L:hp(p,sec(i+1),L),amt=.2);expr(P,[(1,0),(20,.5),(n,.6)],'worry')
     nb=None;P=person('gos');glasses(P);a=K();a.add(B.box(0,.0,0,.110,.150,.006),PL('nbcov','#35525c',.6));a.add(B.box(0,0,.006,.102,.142,.005),PL('nbp2','#f3ecd8',.9));A_=a.build('nba');give(P,A_);a=K();a.add(B.box(.055,0,0,.110,.150,.005),PL('nbcov','#35525c',.6));a.add(B.box(.055,0,-.004,.102,.142,.004),PL('nbp2','#f3ecd8',.9));Bn=a.build('nbb');Bn.parent=A_;Bn.location=(-.055,0,.0125)
@@ -433,7 +433,7 @@ def s28(n):
 # ================= it was never seen again; one photograph =================
 def s29(n):
     """morning. the cloth is there, the register is not"""
-    sky(elev=38,az=216);guest(n,night=False,wallcols=('#5f9dbb','#86b9d0','#aed5e3'),hh=3.6);D.sun(38,200,2.2,(1,.95,.86));stoolo(0,0,.42,.86,.66);M.area((-1.,-2.6,2.6),(0,.2,.8),(2.,1.6),62,(1,.97,.92));nx,ny=40,34;u,v=np.meshgrid(np.linspace(-.40,.40,nx),np.linspace(-.29,.29,ny));cm=B.ground('wrapm',('#4a6a78','#6f93a0','#9dbac2'),14.,.4,.004,fine=5);lf=lambda t:S01((t-.45)/.6)*.40
+    sky(elev=38,az=216);guest(n,night=False,wallcols=('#5f9dbb','#86b9d0','#aed5e3'),hh=3.6);D.sun(38,200,2.2,(1,.95,.86));stoolo(0,0,.42,.86,.66);M.area((-1.,-2.6,2.6),(0,.2,.8),(2.,1.6),62,(1,.97,.92));nx,ny=40,34;u,v=np.meshgrid(np.linspace(-.40,.40,nx),np.linspace(-.29,.29,ny));cm=B.ground('wrapm',('#4a6a78','#6f93a0','#9dbac2'),14.,.4,.004,fine=5);lf=lambda t:S01((t-.80)/.65)*.40
     A=V((-.34,.26,0));G=lambda t:V((-.34+.10*lf(t),.27-.02*lf(t),.440+lf(t)))
     def sh(h_):
         d=np.hypot(u+.34,v-.27);w=np.clip(1-d/(.22+h_*1.05),0,1)**1.15;x=u+(.10*h_/.40*.4)*w;y=v-.02*w;z=.436+h_*w+.006*np.sin(u*22+v*9)*(1-w)+.010*np.sin((u-v)*26)*w*(h_/.4);return np.stack([x,y,z],-1).reshape(-1,3).astype(np.float32)
@@ -442,7 +442,7 @@ def s29(n):
         a=lf(sec(f))/.40*N_;i0=int(a);w=a-i0
         for j in range(1,N_+1):kb['k%d'%j].value=(1-w if j==i0 else w if j==i0+1 else 0.);kb['k%d'%j].keyframe_insert('value',frame=f)
     def fn(p,i,L):
-        t=sec(i+1);lean(p,20-9*S01((t-.6)/.5));k=S01((t-.05)/.35);v_=sh(lf(t)).reshape(ny,nx,3);d=V(v_[ny-2,3]);pinch(p,'R',V((-.25,-.30,1.0)).lerp(L(d),k),(.2,-.2,.9),(.1,-.8,-.55),c=.42);palm(p,'L',V((.24,-.30,1.0)).lerp(V((.34,-.30,1.10)),S01((t-1.3)/.3)),(.3,-1,.1),True,.12);p.look(L(V((0,0,.43))).lerp(V((.25,-2,1.45)),S01((t-1.25)/.3)),.92);p.face(0,0,0,0,7*S01((t-1.0)/.3))
+        t=sec(i+1);lean(p,8+12*S01(t/.6)-9*S01((t-.85)/.55));k=S01((t-.0)/.70);v_=sh(lf(t)).reshape(ny,nx,3);d=V(v_[ny-2,3]);pinch(p,'R',V((-.25,-.30,1.0)).lerp(L(d),k),(.2,-.2,.9),(.1,-.8,-.55),c=.42);palm(p,'L',V((.24,-.30,1.0)).lerp(V((.34,-.30,1.10)),S01((t-1.5)/.35)),(.3,-1,.1),True,.12);p.look(L(V((0,0,.43))).lerp(V((.25,-2,1.45)),S01((t-1.45)/.35)),.92);p.face(0,0,0,0,7*S01((t-1.3)/.3))
     P=man('gosx',-.10,.66,0,0,n,fn,amt=.15);glasses(P);expr(P,[(1,0),(28,.3),(40,1.),(n,1.1)],'worry');face(-.1,.3,1.45,8.,.3);shoot(n,lambda u,i:(mx((.75,-1.55,1.12),(-.25,-2.30,1.42),u),mx((.02,.2,.66),(0,.3,.98),u),31))
 def s30(n):
     """a friend lays the one print on the desk; on it the painter is still there"""
@@ -465,7 +465,7 @@ def s32(n):
     for s_ in np.linspace(0,1,150):
         x=.95+(c[0]-.95)*s_+4.5*math.sin(s_*math.pi*2.)*s_*(1-s_)*3.2;y=1.35+(c[1]-6-1.35)*s_;z=float(terr(x,y)[0])
         z=max(z,.30-3.*S(y,1.9,4.)*1.) if y<4 else z;Q.append((x,y,z+.22+.25*S(y,4,20)))
-    Zs=np.array([q[2] for q in Q]);ker=np.ones(13)/13;Zs=np.maximum(np.convolve(np.pad(Zs,6,'edge'),ker,'valid')+.25,Zs);Q=[(a,b,float(z)) for (a,b,_),z in zip(Q,Zs)];Lg=sum(math.dist(a,b) for a,b in zip(Q,Q[1:]));paintline('stroke',Q,[.10+.95*S(q[1],3,26)+.0 for q in Q],n,lambda t:Lg*S01((t-1.05)/2.05)**1.1)
+    Zs=np.array([q[2] for q in Q]);Zs=np.array([Zs[max(0,i-7):i+8].max() for i in range(len(Zs))]);ker=np.hanning(23)[1:-1];ker/=ker.sum();Zs=np.convolve(np.pad(Zs,10,'edge'),ker,'valid')+.18;Q=[(a,b,float(z)) for (a,b,_),z in zip(Q,Zs)];Lg=sum(math.dist(a,b) for a,b in zip(Q,Q[1:]));paintline('stroke',Q,[.10+.95*S(q[1],3,26)+.0 for q in Q],n,lambda t:Lg*S01((t-1.05)/2.05)**1.1)
     shoot(n,lambda u,i:(way(u,[(0,(-2.80,-3.35,1.28)),(.34,(.05,-3.5,1.75)),(1,(3.6,3.,5.6))]),way(u,[(0,(-2.95,.9,1.14)),(.34,(.75,1.3,1.05)),(.66,(5.2,20,-3.)),(1,(c[0]-1.5,c[1],-4.5))]),32),w=6.,e=lambda k:S01(k/.93)*.92+.08*k)
 EXPO={'s16': 0.0, 's21': 0.75, 's22': 0.6, 's23': 0.45, 's24': -0.45, 's25': 0.45, 's26': 0.3, 's27': 0.62, 's28': -0.05, 's17': -0.1}
 if __name__=='__main__':
