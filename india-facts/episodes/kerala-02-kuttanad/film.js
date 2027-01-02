@@ -1,6 +1,6 @@
 import {film3d} from '../../engine/film3d.js';
 const W={c:'#9fe6e6',c2:'#38a6ac'},R={c:'#ff9a6a',c2:'#dd5a34'};
-await film3d({ep:'kerala-02-kuttanad',dur:94.1,tempo:1.17,grade:'saturate(1.12) contrast(1.05) brightness(.87)',fx:{cool:'#0a86a0',warm:'#ff9a2e',tone:.20,glow:.20,near:{c:'230,255,236',n:12,a:.13}},band:'10,34,36',tags:[[-.5,4.9,'kl','केरल','',300]],titles:[
+await film3d({ep:'kerala-02-kuttanad',dur:94.1,tempo:1.17,grade:'saturate(1.12) contrast(1.05) brightness(.90)',fx:{cool:'#0a86a0',warm:'#ff9a2e',tone:.20,glow:.20,near:{c:'230,255,236',n:12,a:.13}},band:'10,34,36',tags:[[-.5,4.9,'kl','केरल','',300]],titles:[
 ['झील के नीचे खेत?',300,150,5.0,7.55],['दीवार पहले',330,170,16.65,18.45],
 ['चक्रम',300,200,39.85,41.7],['करीब 2 आदमी ऊँचा',300,130,41.95,44.05],['12-14 आदमी',1150,160,44.35,46.95],
 ['बनाने वालों का नहीं',1190,140,56.35,57.95],['प्रतीक',250,150,61.85,64.0,{tag:1,c:'#1f6468'}],

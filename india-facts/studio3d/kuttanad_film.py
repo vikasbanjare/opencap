@@ -191,7 +191,7 @@ def weeds(pts,n,seed=3):
         for f in range(1,n+6,6):o.rotation_euler=(.10*math.sin(f*.06+ph),.14*math.sin(f*.05+ph),a);o.keyframe_insert('rotation_euler',frame=f)
 def s10(n):
     """behind him, from the bright surface down to the clay"""
-    under(n,D_=7.5,at_=(0,2));P0=lambda f:V((.0,-2.2,.10)).lerp(V((.05,.55,-1.50)),glide((f-1)/(n-1)));dr=lambda f:V((0,.90,-.42)).lerp(V((.02,.62,-.78)),S01((f-1)/(n*.5))).lerp(V((.0,.80,-.60)),S01((f-n*.6)/(n*.4))).normalized();D1=person('dv')
+    under(n,D_=7.5,at_=(0,2));P0=lambda f:V((.0,-2.2,-.86)).lerp(V((.05,.55,-1.56)),glide((f-1)/(n-1)));dr=lambda f:V((0,.90,-.42)).lerp(V((.02,.62,-.78)),S01((f-1)/(n*.5))).lerp(V((.0,.80,-.60)),S01((f-n*.6)/(n*.4))).normalized();D1=person('dv')
     def M_(f):d=dr(f);z=d;y=(V((0,0,1))-z*z.z).normalized();x=y.cross(z);R_=Matrix((x,y,z)).transposed().to_4x4();R_.translation=P0(f)-d*.95*D1.h;return R_
     def hnd(f,s_):
         d=dr(f);a=P0(f)+d*(.62+.20*math.cos(f*.24))+V((s_*(.26-.16*math.cos(f*.24)),0,-.06));return a.lerp(V((.05+s_*.15,1.12,BED+.16)),S01((f-n*.72)/(n*.24)))
@@ -359,16 +359,15 @@ def s22(n):
         walk(P,n,pth,fn)
     shot(n,[(0,(8.1,-3.55,-1.35),(7.45,-2.5,-2.1),34),(.25,(8.3,-3.9,-1.25),(6.9,-1.9,-2.0),32),(1,(10.0,-6.4,1.05),(2.4,2.1,-.75),28)])
 def s23(n):
-    o=setup_(n,lk=dict(az=285,elev=34,strength=4.6,rot=.3,fill=.75),aim=(1,2),R=13,grass=.4,hh=.55,pal=3);who=['k4','wm','k1','k3','wm2','k2','k8']
-    for j,kd in enumerate(who):
-        y=-.55+j*.52;P=person(kd);x=-.03+.12*(j%2);rz=-90+(6 if j%2 else -6);Q.on(P,(x,y,topz(x)),rz);f=int(n*(j-.4)/(len(who)-1.3));tool_=None
-        def fn(p,i,m,t,f=f,tl=tool_,j=j):
-            k=S01((i-f+9)/11);p.set('neck',Rz((22 if j%2 else -20)*(1-k)),Rx(7*(1-k)));p.set('head',Rz((20 if j%2 else -18)*(1-k)),Rx(5*(1-k)-1));p.face(0,0,-8*(1-k),0,2)
-            if tl:tl(p,i)
-            else:p.hang('R')
-            p.hang('L')
-        act(P,1,n,fn,.4);expr(P,[(1,.0),(n,.18)])
-    dz=topz(0)+1.43;shot(n,[(0,(-1.72,-.45,dz+.03),(0,-.55,dz-.04),78),(1,(-1.66,2.46,dz+.06),(0,2.59,dz-.03),78)],fstop=4.,e=lambda u:.55*glide(u)+.45*u)
+    """five of the people who built the wall stand together and look at us: near, still, sharp"""
+    o=setup_(n,lk=dict(az=285,elev=34,strength=4.6,rot=.3,fill=.80),aim=(1,2),R=13,grass=.4,hh=.55,pal=3)
+    for j,(kd,y,x) in enumerate((('k1',.20,-.10),('wm',.76,-.16),('k4',1.32,-.08),('k3',.46,.52),('wm2',1.06,.50))):
+        P=person(kd);rz=-90+(7,0,-7,4,-4)[j];Q.on(P,(x,y,topz(x)),rz)
+        def fn(p,i,m,t,j=j):
+            k=1-S01((i-2-j*3)/16);p.set('neck',Rz((9 if j%2 else -8)*k),Rx(5*k));p.set('head',Rz((8 if j%2 else -7)*k),Rx(3*k));p.face(-.03,0,0,0,3);p.hang('R');p.hang('L')
+        act(P,1,n,fn,.3);expr(P,[(1,.05),(n,.22)])
+    dz=topz(0)+1.42;shot(n,[(0,(-2.25,.45,dz+.02),(0,.68,dz-.13),42),(1,(-2.02,.92,dz+.05),(0,.80,dz-.11),42)],fstop=8.)
+
 def s24(n):
     o=setup_(n,lk=dict(az=205,elev=36,strength=4.8,rot=.5),aim=(0,4),R=10,grass=0,hh=.5,pal=0,tufts=False);zt=topz(0)+.02;k=K();wd=woodw('tblw',('#4a2c1a','#70462a','#98683e'));[k.add(B.box(-.02,-.34+j*.22,zt+.02,1.5,.205,.035),wd) for j in range(4)];k.build('board');z0=zt+.056
     cl=B.ground('yclo',('#c98a14','#e6a81e','#f4c850'),14.,.5,.01);X_,Y=np.meshgrid(np.linspace(-.27,.27,40),np.linspace(-.20,.20,30));rr=np.hypot(X_/.27,Y/.20);fastmesh('ycloth',np.stack([X_+.10,Y-.22,z0+.006+.055*rr**2.4+.012*np.sin(np.arctan2(Y,X_)*9)*rr**2],-1).reshape(-1,3),gridf(40,30),cl)
@@ -447,7 +446,20 @@ def s30(n):
             for f,u in((fb_-1,0),(fb_+4,.25),(fb_+12,1.)):q.location=l+V((1.2+2.2*u,(q.location.y-y0)*.1*u,-2.3*u))*u;q.rotation_euler=(rt.x,rt.y+1.35*u,rt.z);q.keyframe_insert('location',frame=f);q.keyframe_insert('rotation_euler',frame=f)
     o['mat'].hide_render=False;o['mat'].keyframe_insert('hide_render',frame=1);o['mat'].hide_render=True;o['mat'].keyframe_insert('hide_render',frame=fb_+2)
     B.mesh('core',*B.box(-.1,y0,-3.,2.4,5.2,1.15),claym('bclay',cols=('#4a3128','#74503e','#9c7058'),wl=-9));hx,hz=1.62,-.58;B.mesh('hole',*B.ball(hx-.02,y0,hz,.07,.09,.08,14,10),PL('holem','#1a0e0a',.3),True).name='hole';hl=bpy.data.objects['hole'];hl.hide_render=False;hl.keyframe_insert('hide_render',frame=1);hl.hide_render=True;hl.keyframe_insert('hide_render',frame=fb_+2);[(setattr(hl,'scale',(s,)*3),hl.keyframe_insert('scale',frame=f)) for f,s in((1,1.),(fb_-1,1.)) ]if 0 else None
-    for j,(r_,a,b) in enumerate(((.045,1,0),(.085,int(fb_*.35),1),(.15,int(fb_*.68),2))):m=D.flowmat('lk%d'%j,2.6,.8,BR,emit=.06,soft=.3);D.pour('lk%d'%j,(hx,y0+.03*(j-1),hz),(hx+1.5+.45*j,y0+.05*(j-1),FIELD+.05),r_,n,[(1,1. if j==0 else 0.)]+([(a,1.)] if j else [])+[(fb_+4,0.)],m,3.6,.06)
+    MUD=PL('mudjet','#b99668',.18);sc=bpy.context.scene;sc.frame_set(1);dg=bpy.context.evaluated_depsgraph_get()
+    def face(x,y):                                             # the real surface of the wall below the crack
+        p=V((x,y,1.2))
+        for _ in range(10):
+            hit,q,_n,_i,ob,_m=sc.ray_cast(dg,p,V((0,0,-1)))
+            if not hit:return FIELD
+            if ob.name.startswith(('wall','land','field','ground','mud')):return q.z
+            p=q-V((0,0,.01))
+        return q.z
+    xs=np.linspace(hx+.03,hx+2.6,26)
+    for j,(f0,w0,w1,dy) in enumerate(((-18,.05,.30,0.),(int(fb_*.20),.05,.60,.16),(int(fb_*.42),.06,.95,-.18),(int(fb_*.66),.08,1.7,.05))):   # muddy water runs down the wall, each time wider
+        path=[(x,y0+dy*(x-xs[0])/1.2+.05*math.sin(x*5+j*2),face(x,y0+dy*(x-xs[0])/1.2)+.018+.008*j) for x in xs]
+        m=D.flowmat('lk%d'%j,1.6,.8,BR,emit=.05,soft=.35);ribbon('lk%d'%j,path,[(w0+(w1-w0)*((x-xs[0])/2.7)**.8)*(1+.10*math.sin(x*9+j)) for x in xs],m,0.,7);run(m,n,3.2);keyval(m,'front',[(1,-.3 if f0>0 else 1.2),(max(2,f0),-.3 if f0>0 else 1.3),(max(3,f0+13),3.6),(n+1,3.6)])
+    for j,(vx,sz,k_) in enumerate(((1.1,.007,60),(1.6,.009,80))):D.spray((hx+.02,y0,hz+.03),n,sz,k_,(vx,0,.25),.8,1+int(fb_*.45*j),11+j,every=5,life=11,mat=MUD)
     D.spray((hx+1.7,y0,FIELD+.08),n,.012,40,(.6,0,1.5),1.6,1,3,every=8,life=12,mat=PL('dropb','#d9c8a8',.1,emit=.2))
     mt=D.flowmat('tor',.9,1.0,BR,emit=.05,soft=1.2);xs=np.linspace(-3.5,15,40);p=[(x,y0+.15*math.sin(x),float(np.interp(x,[-3.5,-1.2,.6,2.2,4.2,15],[-.02,-.10,-.55,-1.45,-1.85,-1.95]))) for x in xs];ribbon('tor',p,[float(np.interp(x,[-3.5,-1,1.5,4,15],[4.6,3.9,3.6,5.,11.])) for x in xs],mt,0.,9);run(mt,n,7.5);keyval(mt,'front',[(1,-2),(fb_,-2),(fb_+2,2.5),(n+1,17.)])
     for j in range(5):D.spray((2.6+j*.9,y0+(-1)**j*.5,-1.6),n,.022,90,(2.0,0,2.4),3.,fb_+3+j*2,j,every=9,life=15,mat=PL('dropb','#d9c8a8',.1,emit=.2))
