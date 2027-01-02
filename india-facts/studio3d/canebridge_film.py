@@ -315,22 +315,35 @@ def top(n,near=(100,134,-18,18),fine=.14,trees=8000,rnear=(-40,90),gr=True,clr=(
     if gr:C.green(near,8,46,90,5,2,4,clear=(*((sg*x,y,2.2) for x,y,_ in C.ANC),*clr),line=[((sg*100,0),(sg*116,0),4.2)],seed=9,tr=(8,12))
 def s18(n):
     top(n,clr=((116,-9,5),(112,-8,5),(122.5,-9,3.5)),lk=dict(az=212,elev=46));tx,ty=119.,-5.2;tz=h(tx,ty);c=V((tx,ty,tz+1.25));r=.60
-    o=C.turns((0,0,0),r,4.25,.075,.022,name='wrap',sides=9);o.location=c;keyval(B._M['c_wrap'],'show',[(1,.10),(int(n*.80),1.02),(n+1,1.02)])
-    sweep('ld',[(tx-.25,ty-.58+.02,c.z-.15),(112,-4.2,40.1),(108,-3.6,38.9),(100,-3.2,35.6),(80,-2.5,28)],.022,C.canem('c_ld'),8)
+    # the rope lies ON the bark: its distance from the axis is measured on the real trunk. It comes in behind the tree, runs round four times and leaves to the right.
+    bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();sc=bpy.context.scene;TT=4*TAU+math.radians(63);m=220;tt=np.linspace(0,1,m);an=math.pi/2-tt*TT;zs=(tt-.5)*.075*4.25
+    def bark(a,z):
+        d=V((math.cos(a),math.sin(a),0));p=c+V((0,0,z))+d*1.5
+        for _ in range(12):
+            hit,q,_n,_i,_o,_m=sc.ray_cast(dg,p,-d)
+            if not hit:break
+            k=math.hypot(q.x-c.x,q.y-c.y)
+            if k<.40:break
+            if k<.98 and _o.name.startswith('anc'):return k
+            p=q-d*.004
+        return r
+    R0=np.array([max(bark(a,z+dz) for dz in(-.03,0,.03)) for a,z in zip(an,zs)]);R1=np.array([R0[max(0,i-3):i+4].max() for i in range(m)]);R1=np.convolve(np.pad(R1,4,'edge'),np.ones(9)/9,'valid')+.020;print('BARK',R0.min().round(3),R0.max().round(3),(R0==r).mean().round(2))
+    WP=[V((c.x+math.cos(q)*k,c.y+math.sin(q)*k,c.z+z)) for q,k,z in zip(an,R1,zs)];o=sweep('wrap',WP,.022,C.canem('c_wrap'),9);at=o.data.attributes.new('rv','FLOAT','POINT');at.data.foreach_set('value',np.repeat(tt,9).astype(np.float32));keyval(B._M['c_wrap'],'show',[(1,.10),(int(n*.80),1.02),(n+1,1.02)])
+    sweep('ld',smooth([WP[2],WP[0],WP[0]+V((-.55,.02,-.03)),(112,-4.2,40.1),(108,-3.6,38.9),(100,-3.2,35.6),(80,-2.5,28)],6),.022,C.canem('c_ld'),8)
     for j,(kd,az,rr,rz) in enumerate((('c4',-70,1.55,0),('boni',-22,1.60,0),('w3',150,1.9,0))):
         pass
     ae=lambda i:TAU*4.25*(.10+.92*min(1,(i-1)/(n*.80)))
     # two men pull the free end, backs against the pull
-    E=V((tx+2.0,ty-2.55,tz+1.0))
+    E=V((tx+2.0,ty-2.55,tz+1.0));A0=WP[-1]
     for j,(kd,t_) in enumerate((('boni',.40),('c4',.86))):
-        a=V((tx+.48,ty-.38,c.z+.10));d=(E-a).normalized();q=a+d*(1.05+1.05*j);side=V((-d.y,d.x,0))*(-.20 if j else .20);X,Y=q.x+d.x*.24+side.x*.7,q.y+d.y*.24+side.y*.7;rz=math.degrees(math.atan2(-d.x,d.y));P=person(kd);z0=h(X,Y);P.root.location=(X,Y,z0);P.root.rotation_euler.z=math.radians(rz);bpy.context.view_layer.update();l=local(X,Y,z0,rz,P.h)
+        a=A0.copy();d=(E-a).normalized();q=a+d*(1.05+1.05*j);side=V((-d.y,d.x,0))*(-.20 if j else .20);X,Y=q.x+d.x*.24+side.x*.7,q.y+d.y*.24+side.y*.7;rz=math.degrees(math.atan2(-d.x,d.y));P=person(kd);z0=h(X,Y);P.root.location=(X,Y,z0);P.root.rotation_euler.z=math.radians(rz);bpy.context.view_layer.update();l=local(X,Y,z0,rz,P.h)
         def fn(p,i,m,t,l=l,a=a,d=d,j=j,P=P):
             w=.5-.5*math.cos(i*.33);lean(p,-9-8*w,.10+.05*w,.10*w)
             for S_,x in H.SD:b=p.J['foot'+S_];p.leg(S_,V((b.x+x*.07,b.y-.24-.10*x,b.z)),Rz(10*x),V((x*.2,-1,0)))
             for S_,dd in(('R',.0),('L',-.20)):g=l(a+d*(1.05+1.05*j+dd+.10*w));R_=Matrix.Rotation(-math.radians(rz_(l)),3,'Z') if 0 else None;fist(p,S_,g,.92,(0,-1,.05),((-.4 if S_=='L' else .4),0,-1),((1 if S_=='L' else -1),.3,-.4))
             p.look(V((0,-2.,1.3)),.6);p.face(0,0,0,5,-3)
         act(P,1,n,fn,.1);expr(P,[(1,.7),(n,1.1)])
-    a=V((tx+.48,ty-.38,c.z+.10));sweep('fe',[a,a.lerp(E,.5)+V((0,0,-.02)),E,E+V((.5,-.6,-.9))],.022,C.canem('c_ld'),8)
+    a=A0.copy();sweep('fe',[WP[-3],a,a.lerp(E,.5)+V((0,0,-.02)),E,E+V((.5,-.6,-.9))],.022,C.canem('c_ld'),8)
     shoot(n,lambda u,i:(orb(c+V((.35,-.5,.05)),2-102*u,8+4*u,4.5-.2*u),c+V((.42-.1*u,-.50,.05)),29),near=.05)
 def s19(n):
     gorge(n,(90,128,-14,14),.4,9000,rnear=(-46,50),amp=1.1,lk=dict(az=196,elev=44),mists=C.MISTS[:2],ma=.3);C.ends((1,),0,True,fat=1.3);xs=np.linspace(-30,L,56)
@@ -545,7 +558,7 @@ if __name__=='__main__':
         s,_,fx=s.partition('@');t=time.time();B.reset(3);n=N(s);C.DENS[0]=.45 if mode=='draft' else 1.;C.LITE[0]=mode=='draft'
         try:
             globals()[s](n);print('BUILT',s,round(time.time()-t,1),flush=True);D.air();B.setup((int(os.environ.get('SM','1')) if mode=='draft' else 16) if mode!='film' else 12,blur=mode=='film')
-            bpy.context.scene.view_settings.exposure={'s36':.25}.get(s,.18)
+            bpy.context.scene.view_settings.exposure={'s36':.25,'s08':.34,'s09':.62,'s11':.62}.get(s,.18)
             if mode=='draft':q=bpy.context.scene.eevee;q.use_raytracing=False;q.use_fast_gi=False;q.shadow_pool_size='128';q.shadow_resolution_scale=.5;q.shadow_ray_count=1;q.shadow_step_count=2;[setattr(l,'use_shadow',bool(os.environ.get('SHADOW'))) for l in bpy.data.lights];[setattr(o,'visible_shadow',False) for o in bpy.data.objects if o.name.startswith(('far','land1','land2','land3','river','fern','shr'))]
             if mode!='film':
                 ks=[int(x) for x in fx.split(',')] if fx else [1,n//2,n]
