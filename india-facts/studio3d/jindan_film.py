@@ -40,7 +40,7 @@ from lib import V
 from mathutils import Matrix,Quaternion
 from jindan import *
 TEMPO=1.08;FPS=24;DIR='kf-jindan'
-T=[('s01',0),('s02',3.24),('s03',4.80),('s04',8.96),('s05',10.48),('s06',14.96),('s07',18.96),('s08',22.32),('s09',25.28),('s10',28.36),('s11',30.48),('s12',33.04),('s13',36.48),('s14',40.48),('s15',44.00),('s16',46.40),('s17',48.16),('s18',51.12),('s19',55.44),('s20',58.04),('s21',62.16),('s22',65.20),('s23',67.08),('s24',69.52),('s25',72.80),('s26',74.56),('s27',77.44),('s28',81.20),('s29',84.32),('s30',87.68),('end',91.75)]
+T=[('s01',0),('s02',3.24),('s03',4.80),('s04',8.96),('s05',10.48),('s06',14.96),('s07',18.96),('s08',23.52),('s09',25.28),('s10',28.36),('s11',30.48),('s12',33.04),('s13',36.48),('s14',40.48),('s15',44.00),('s16',46.40),('s17',48.16),('s18',51.12),('s19',55.44),('s20',58.04),('s21',62.16),('s22',65.20),('s23',67.08),('s24',69.52),('s25',72.80),('s26',74.56),('s27',77.44),('s28',81.20),('s29',84.32),('s30',87.68),('end',91.75)]
 F={a:(round(t/TEMPO*FPS),round(T[i+1][1]/TEMPO*FPS)) for i,(a,t) in enumerate(T[:-1])}
 frames=lambda s:F[s][1]-F[s][0]
 sec=lambda i:(i-1)/24.                                           # seconds since the start of the shot, the same clock as draw(t) in jindan.html
@@ -287,7 +287,7 @@ def s18(n):
     late(elev=30,az=230,rot=.5);swall(n,'s18',-9,9,5.6,-3.45,.10,0,HONEY,(),'sw');floor_(n);trees([(-4,4,0,1.),(3.6,5,0,1.1)],n);X,Y=.78,-2.35
     def fh(p,t,L):
         k=S01((t-.15)/.3)*(1-S01((t-1.75)/.3));w=S01((t-1.9)/.3);wv=math.sin(max(0,t-2.1)*9)*(1-S01((t-3.2)/.4));mo=V((-.075,-.165,1.50));Q=p.handq('R',V((.35,-.15,1)),V((-.15,-.55,.75)));p.arm('R',V((-.20,-.12,.96)).lerp(mo+V((-.075,.045,-.060)),k).lerp(V((-.40,-.33,1.16+.05*wv)),w),Q,V((-.8,.3,-.7)));p.curl('R',.14,thumb=.2);p.look(L(V((-1.5,-1.7,1.5))),.9);p.face(0,0,2,0,3+5*w);say(p,t,1.6*(S01((t-.3)/.1)*(1-S01((t-1.5)/.1))+S01((t-1.95)/.1)*(1-S01((t-3.5)/.1))),13)
-    P=hav(X,Y,-52,n,fh);expr(P,[(1,.2),(n,.9)]);face(X-.3,Y-.3,1.6,7.,-.3);m=musket();fd=lambda t:1-S01((t-2.0)/.35);SX,SY=-1.30,-2.10;ca=lambda t:V((SX+.34,SY-.02,.90)).lerp(V((SX+.36,SY-.02,1.08)),fd(t));dr=lambda t:V((-.03,.02,1)).lerp(V((.93,.10,.16)),fd(t)).normalized()
+    P=hav(X,Y,-52,n,fh);expr(P,[(1,.2),(n,.9)]);face(X-.3,Y-.3,1.6,7.,-.3);m=musket();fd=lambda t:1-S01((t-2.0)/.35);SX,SY=-1.30,-2.10;ca=lambda t:V((SX+.34,SY-.02,.90)).lerp(V((SX+.36,SY-.02,1.08)),fd(t));dr=lambda t:V((-.03,.02,1)).lerp(V((.50,-.10,.86)),fd(t)).normalized()
     for i in range(1,n+1):t=sec(i);d=dr(t);key(m,i,loc=ca(t)-d*.62);m.rotation_mode='QUATERNION';m.rotation_quaternion=d.to_track_quat('Z','X');m.keyframe_insert('rotation_quaternion',frame=i)
     def fs(p,i,L):
         t=sec(i+1);breathe(p,t,.5);d=dr(t);R=L(V((SX,SY,0))+d)-L(V((SX,SY,0)));fist(p,'R',L(ca(t)-d*.20),.75,tuple(R),(.5,-.6,.1),(-.8,.5,-.6));fist(p,'L',L(ca(t)+d*.24),.75,tuple(R),(-.7,-.6,0),(.8,.5,-.6));p.look(L(V((X,Y,1.6))).lerp(L(V((-.6,-1.2,1.4))),S01((t-2.2)/.4)),.95);p.face(0,0,0,0,4)
@@ -382,7 +382,7 @@ def s26(n):
     lid=lambda t:math.radians(-104+104*S01((t-1.80)/.62))
     for i in range(1,n+1):key(ld,i,rot=(lid(sec(i)),0,0))
     def fn(p,i,L):
-        t=sec(i+1);lean(p,17);h_=hp(t);a=lid(t);e=V((0,.225+(-.22)*math.cos(a),.78+.03+(-.22)*math.sin(a)))
+        t=sec(i+1);lean(p,17);h_=hp(t);a=lid(t);e=V((0,.225-.38*math.cos(a)-.05*math.sin(a),.78-.38*math.sin(a)+.05*math.cos(a)+.012))
         pinch(p,'L',L(h_),(.15,-.1,.8),(.1,-.85,-.55),c=.42)
         k=S01((t-1.50)/.28);palm(p,'R',V((-.26,-.24,1.06)).lerp(L(e+V((.28,.0,.022))),k),V((.1,-1,-.1)).lerp(V((.2,-1,-.10)),k),False,.10);p.look(L(V((0,-.1,.5))),.85)
     P=man('off',.78,.03,0,-92,n,fn);fine(P);shoot(n,lambda u,i:(mx((-.62,-1.25,1.72),(.05,-1.62,1.52),u),mx((.04,-.02,.76),(.12,.02,.86),u),31),fstop=8.)
@@ -397,7 +397,7 @@ def s27(n):
     S_=man('son',X1-.10,Y,0,84,n,fs);expr(S_,[(1,0),(30,.1),(n,1.)]);q=H.Pose(S_);hd={}
     def ck(t):
         """his right cheek in the world: the same pose as above, without the small extras"""
-        p=H.Pose(S_);p.feet();i=int(t*24);L=local(X1-.10,Y,0,84,S_.h);fs(p,i,L);Qh,Xh=p.g('head');m=Xh+Qh@V((-.082,-.058,.058));a=math.radians(84);R=Matrix.Rotation(a,3,'Z');return V((X1-.10,Y,0))+R@(m*S_.h)
+        p=H.Pose(S_);p.feet();i=int(t*24);L=local(X1-.10,Y,0,84,S_.h);fs(p,i,L);Qh,Xh=p.g('head');m=Xh+Qh@V((-.088,.012,.040));a=math.radians(84);R=Matrix.Rotation(a,3,'Z');return V((X1-.10,Y,0))+R@(m*S_.h)
     def fr(p,i,L):
         t=sec(i+1);breathe(p,t,1.);k=S01((t-.55)/.65);c=L(ck(t));e=(1-k)*V((.02,-.05,-.22));st=.012*math.sin(t*3.5)*S01((t-1.3)/.3);Q=p.handq('L',V((0,.30,1)),V((-.16,-1,.38)));p.arm('L',p.gripwr('L',c+V((.004,.030,-.022+st))+e,Q),Q,V((.8,.3,-.8)));p.curl('L',.13,thumb=.15,spread=2);palm(p,'R',V((-.12,-.26,1.02)),(.8,-.4,0),False,.25);p.look(L(V((X1,Y,1.56))),.9);p.face(.28-.10*S01((t-1.2)/.4),0,0,0,4*k)
     P=woman('rani2',X2,Y,0,-84,n,fr);expr(P,[(1,.1),(30,.4),(n,1.2)]);fine(P);face(-.05,Y-.3,1.5,9.,0);shoot(n,lambda u,i:(orb((-.02,-1.2,1.55),-34+62*u,1,4.5+.3*u),V((.0,-.75,1.74)),31))
