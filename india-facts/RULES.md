@@ -12,6 +12,7 @@ Numbers marked † are our own working limits, not platform rules. Change them w
 ## 0b. Story choice gate (before any script)
 1. Search YouTube for the story in Hindi and English first. If several Shorts already tell it the same way, drop it. Famous is not a reason to pick it.
 2. If the event is known, tell it from the person history ignored (the bride, the patient, the contractor), not the famous one.
+2b. Search inside YouTube itself (`ytlook.py` on the Mac, right after any upload) BEFORE the voice is made. A web search missed nine Shorts about Jind Kaur.
 3. Write down what the search showed. A few top results are a check, not proof that nobody has made it.
 
 ## 1. Script gate (before any animation)

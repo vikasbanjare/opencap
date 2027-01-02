@@ -35,3 +35,9 @@ The first film in this style is compared with the 3D films before it at 24 and 7
 - One side's account gets a tag on screen ("ल जाँती के मुताबिक़").
 - White walls are bright: keep the finishing brightness near .85 and look for walls that are not white in the next films.
 - Cover: the painted shadow large, the person small beside it, words on deep blue sky.
+
+## Learned from the second film (Jind Kaur, 2 January 2027)
+- Check every hand and weapon against bodies AS SEEN FROM THE CAMERA: a musket a metre in front of the queen looked as if it touched her; a hand on a cheek covered his mouth. Look at close-ups before the full render.
+- Shadow in 26 of 30 shots on the same stone wall feels the same after a while. Keep to 4 to 7 big moments and change the place.
+- The dark shade behind a tag must fade, not vanish (fixed in `engine/film3d.js`).
+- Cover: words below 240 px from the top, or the profile grid cuts them.
