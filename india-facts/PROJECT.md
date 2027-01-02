@@ -56,7 +56,7 @@ On 1 January 2027 all 54 films were in the backup; 19 GB were cleared.
 | Laungi Bhuiyan, Chenab Bridge | new camera work; scheduled 6 and 7 January, 6 pm, both |
 | Arunachal cane bridge, Kolar mine, Kuttanad (orders 54 to 56) | new camera work; scheduled 8, 9 and 10 January, 6 pm, both; backed up |
 | **Puducherry, cowries and the eclipse** (order 57, film `kaudi`) | first film in our own style (`studio3d/STYLE.md`); scheduled 11 January, 6 pm, both; backed up; frames kept on the Mac until the owner has seen it |
-| **Jind Kaur's escape from Chunar** (`uttarpradesh-07-jindan`, film `jindan`) | second film in our own style; voice done, scenes being built; planned for 12 January, 6 pm. Before posting: search YouTube by hand for the same story |
+| **Jind Kaur's escape from Chunar** (`uttarpradesh-07-jindan`, film `jindan`) | second film in our own style; scenes built (30 shots, 85 s), being rendered; planned for 12 January, 6 pm. Before posting: search YouTube by hand for the same story |
 | Chand Baori | on hold: needs better sources |
 
 Thumbnails: all 42 shadow films done on YouTube, and all scheduled Reels on Instagram. Reels already posted keep their old covers.
