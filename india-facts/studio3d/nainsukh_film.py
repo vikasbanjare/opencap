@@ -114,7 +114,7 @@ def study(n,win=True,cols=('#cf9f45','#e2b964','#f0d28c')):
 def s03(n):
     """he lays out small paintings, one after the other"""
     study(n);table2(1.7,.95,.76);zt=.762;X,Y=0,.94;P=person('gosx');glasses(P);L=local(X,Y,0,0,P.h)
-    PT=[('p1',(-.285,.04,.02),(-.58,.36),-9.,'R'),('p4',(.020,.215,.03),(.58,.36),-9.,'L'),('p3',(.300,.01,-.03),(.58,.36),.05,'L'),('p2',(-.01,-.065,-.02),(-.58,.36),.55,'R')];O=[]
+    PT=[('p1',(-.285,.04,.02),(-.58,.36),-9.,'R'),('p4',(.020,.215,.03),(.58,.36),-9.,'L'),('p3',(.300,.01,-.03),(.50,.30),-.22,'L'),('p2',(-.01,-.065,-.02),(-.58,.36),.55,'R')];O=[]
     for a,(x,y,r),s0,t0,S_ in PT:w,h_=W.STILLS[a];q=sheetm('pt'+a,w,h_,pagem('pm'+a,a),.004);q.rotation_euler.z=r;b=B.mesh('pb'+a,*B.box(0,0,-.003,w+.012,h_+.012,.0025),PL('mount','#efe3c4',.9));b.parent=q;O.append((q,w,h_))
     def pos(j,t):
         a,(x,y,r),s0,t0,S_=PT[j];k=S01((t-t0)/.55);return V((x,y,zt+.004+.002*j)).lerp(V((s0[0],s0[1],zt+.03)),1-k)+V((0,0,.10*math.sin(k*math.pi))),k
