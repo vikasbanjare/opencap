@@ -40,6 +40,7 @@ def build():
     c=B.cam(39)
     for f in range(1,N+1):
         u=S01((f-1)/(N-1));a=math.radians(-16+25*u);d=6.6-1.0*S01(1-(f-1)/40.);t=V((-.62+.72*S01((f-14)/70.),-.2,1.20+.10*u));p=t+V((math.sin(a)*d,-math.cos(a)*d,.18+.35*u));B.look(c,p,t);[c.keyframe_insert(q,frame=f) for q in('location','rotation_quaternion')]
+if '--' in sys.argv:sys.argv=['x']+B.args()
 m=sys.argv[1];build();B.setup(16,blur=m=='film',exposure=.25)
 if m=='still':
     for f in sys.argv[3:]:
