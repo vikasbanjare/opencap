@@ -41,3 +41,11 @@ The first film in this style is compared with the 3D films before it at 24 and 7
 - Shadow in 26 of 30 shots on the same stone wall feels the same after a while. Keep to 4 to 7 big moments and change the place.
 - The dark shade behind a tag must fade, not vanish (fixed in `engine/film3d.js`).
 - Cover: words below 240 px from the top, or the profile grid cuts them.
+
+## Learned from the third film (Nainsukh, 2 January 2027)
+- When a name is spoken for the first time, only its owner is on screen. A scholar under the word "नैनसुख" was taken for the painter.
+- A date tag belongs to the event in the picture: check it against `research.md` shot by shot.
+- Give every room its own wall colour from the start (turmeric, sea green, clay pink, sky, leaf). Pale grey-green rooms failed the colour check and cost a second render.
+- `pinch()` bends the whole body when a hand cannot reach: the body then jumps. Put the person closer or lean them on purpose, slowly.
+- Open palms held out by a priest can look like begging. Use a small head-shake and one raised hand.
+- The key picture is finished ON the word, and then stays still and unblinking for about a second.

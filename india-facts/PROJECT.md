@@ -57,7 +57,7 @@ On 1 January 2027 all 54 films were in the backup; 19 GB were cleared.
 | Arunachal cane bridge, Kolar mine, Kuttanad (orders 54 to 56) | new camera work; scheduled 8, 9 and 10 January, 6 pm, both; backed up |
 | **Puducherry, cowries and the eclipse** (order 57, film `kaudi`) | first film in our own style (`studio3d/STYLE.md`); scheduled 11 January, 6 pm, both; backed up; frames kept on the Mac until the owner has seen it |
 | **Jind Kaur's escape from Chunar** (order 58, film `jindan`) | second film in our own style; scheduled 12 January, 6 pm, both; backed up. Found after upload: several small Shorts tell the same escape (two in Hindi, under 100 views each); the owner was told and may replace it before the 12th. Kept on the Mac until then |
-| **Himachal, the search for the painter Nainsukh** (`himachal-02-nainsukh`, film `nainsukh`) | third film in our own style; voice done, scenes being built; planned for 13 January. YouTube searched: nobody tells it |
+| **Himachal, the search for the painter Nainsukh** (order 59, `himachal-02-nainsukh`, film `nainsukh`) | third film in our own style; Instagram scheduled 13 January, 6 pm; YouTube upload waits for the daily limit (3 January, after 1:30 pm); backed up. YouTube searched: nobody tells it |
 | Chand Baori | on hold: needs better sources |
 
 Thumbnails: all 42 shadow films done on YouTube, and all scheduled Reels on Instagram. Reels already posted keep their old covers.
